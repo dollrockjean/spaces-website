@@ -351,7 +351,9 @@ const firstClipIndex = () => {
   return pick === 'mix' ? 0 : Object.keys(VIDEOS).indexOf(pick);
 };
 const firstClip = () => Object.keys(VIDEOS)[firstClipIndex()];
-const clipSize = () => { const w = $('#site').clientWidth || innerWidth; return w < 760 ? 540 : w * (devicePixelRatio || 1) <= 1600 ? 720 : 1080; };
+// The hero crops the video to fill the screen (object-fit: cover), so a tall phone screen blows a 16:9 clip up a lot.
+// Pick the file from the pixels it really has to cover, so phones and sharp screens get the 1080 file.
+const clipSize = () => { const site = $('#site'), hero = $('.hero', site); const w = site.clientWidth || innerWidth, h = (hero && hero.clientHeight) || innerHeight; const need = Math.max(w, h * 16 / 9) * (devicePixelRatio || 1); return need <= 960 ? 540 : need <= 1440 ? 720 : 1080; };
 const clipSrc = id => `assets/video/${id}-${clipSize()}.mp4`;
 function droneVideo() {
   const pick = clipId();
