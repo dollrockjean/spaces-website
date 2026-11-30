@@ -609,3 +609,23 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 .awards-proof { max-width: 980px; padding-top: 24px; }
 .awards-proof .proof { margin-top: 24px; }
 .ftr-award { color: inherit; }
+
+/* ---------- privacy page, footer legal links, cookie notice ---------- */
+.legal { max-width: 760px; padding-top: calc(var(--hdr) + var(--hdr-top) + 48px); }
+.legal p { margin: 0 0 1em; line-height: 1.7; text-wrap: pretty; }
+.legal .lede { margin-bottom: 1.4em; }
+.legal-date { color: var(--soft); font-size: .9em; margin: -.2em 0 1.2em !important; }
+.h-sm { font-family: var(--f-head); font-weight: 400; font-size: 1.45em; line-height: 1.2; margin: 1.8em 0 .5em; }
+.linklike { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ftr-legal { margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.ftr-legal a, .ftr-legal .linklike { font-size: 1em; opacity: .9; }
+
+/* The notice sits on the page itself (not inside the site), so it uses plain colors. */
+.consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 2147483000; max-width: 520px; margin: 0 auto; background: #FFFFFF; color: #232A31; border: 1px solid rgba(35,42,49,.18); border-radius: 8px; box-shadow: 0 14px 44px rgba(0,25,40,.22); padding: 18px 18px 16px; font: 400 14px/1.5 Montserrat, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.consent p { margin: 0 0 14px; }
+.consent a { color: inherit; text-underline-offset: 3px; }
+.consent-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.consent-btns button { font: 600 14px/1 Montserrat, system-ui, sans-serif; min-height: 46px; border-radius: 6px; border: 1.5px solid #232A31; background: #FFFFFF; color: #232A31; cursor: pointer; }
+.consent-btns button:hover { background: #232A31; color: #FFFFFF; }
+.consent-btns button:focus-visible { outline: 3px solid #A98A4E; outline-offset: 2px; }
+@media (min-width: 700px) { .consent { left: 24px; right: auto; bottom: 24px; margin: 0; } }

@@ -12,17 +12,38 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 /* A short fingerprint of the code, so visitors always get the newest files (replaces bumping ?v= by hand). */
 export function version() {
   const h = crypto.createHash('sha1');
-  ['css/site.css', 'css/editor.css', 'js/imgmeta.js', 'js/data.js', 'js/site.js', 'js/editor.js'].forEach(f => h.update(read(f)));
+  ['css/site.css', 'css/editor.css', 'js/imgmeta.js', 'js/data.js', 'js/site.js', 'js/analytics.js', 'js/editor.js'].forEach(f => h.update(read(f)));
   return h.digest('hex').slice(0, 8);
 }
 
 /* The page template with its {{...}} parts filled in. site = full address of the site's home, ending in "/". */
 export function page({ base, site, index }) {
+  const cfg = config();
   return read('tools/template.html')
+    .replaceAll('{{CSP}}', csp(cfg))
+    .replaceAll('{{CONFIG}}', configMeta(cfg))
     .replaceAll('{{BASE}}', base)
     .replaceAll('{{SITE}}', site)
     .replaceAll('{{V}}', version())
     .replaceAll('{{ROBOTS}}', index ? '' : '<meta name="robots" content="noindex">\n');
+}
+
+/* Which other sites the page may talk to. Analytics addresses are only allowed once an analytics id is set. */
+export function csp(cfg) {
+  const tracking = !!(cfg.ga4Id || cfg.clarityId);
+  const origin = u => { try { return new URL(u).origin; } catch { return ''; } };
+  const form = origin(cfg.formEndpoint || '');
+  const script = ["'self'", ...(tracking ? ['https://www.googletagmanager.com', 'https://www.clarity.ms', 'https://scripts.clarity.ms'] : [])];
+  const connect = ["'self'", 'https://script.google.com', 'https://script.googleusercontent.com', ...(form && !/script\.google\.com$/.test(form) ? [form] : []),
+    ...(tracking ? ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com', 'https://*.clarity.ms', 'https://c.bing.com'] : [])];
+  const img = ["'self'", 'data:', 'blob:', ...(tracking ? ['https://*.google-analytics.com', 'https://*.googletagmanager.com', 'https://*.clarity.ms', 'https://c.bing.com'] : [])];
+  return `default-src 'self'; script-src ${script.join(' ')}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src ${img.join(' ')}; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src ${connect.join(' ')}; form-action 'self'; base-uri 'self'; object-src 'none'`;
+}
+
+/* The few settings the page's own code reads (form address, analytics ids). Nothing secret: all of it is public by design. */
+export function configMeta(cfg) {
+  const j = JSON.stringify({ form: cfg.formEndpoint || '', ga4: cfg.ga4Id || '', clarity: cfg.clarityId || '', hosts: cfg.analyticsHosts || [] });
+  return `<meta name="sdh-config" content="${j.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">`;
 }
 
 /* The site's default words and photos from js/data.js, read without a browser. */
@@ -34,7 +55,7 @@ export function siteData() {
 /* Every page address the site has, worked out from js/data.js. room: true for the small room-by-room pages. */
 export function routes() {
   const d = siteData();
-  const list = ['', 'build', 'about-us', 'custom-homes', 'additions', 'remodeling', 'projects', 'studio', 'about', 'team', 'awards', 'blog', 'faq', 'university', 'contact']
+  const list = ['', 'build', 'about-us', 'custom-homes', 'additions', 'remodeling', 'projects', 'studio', 'about', 'team', 'awards', 'blog', 'faq', 'university', 'contact', 'privacy-policy']
     .map(p => ({ path: p }));
   d.PROJECTS.forEach(h => {
     const photos = d.PHOTOS.filter(p => p.project === h.id);

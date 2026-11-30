@@ -4,7 +4,8 @@
 <head>
 <meta charset="utf-8">
 <base href="{{BASE}}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="{{CSP}}">
+{{CONFIG}}
 {{ROBOTS}}<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Custom Home Builder in Grand Rapids, MI | Spaces Designer Homes</title>
@@ -68,5 +69,6 @@
 <script src="js/imgmeta.js?v={{V}}"></script>
 <script src="js/data.js?v={{V}}"></script>
 <script src="js/site.js?v={{V}}"></script>
+<script src="js/analytics.js?v={{V}}"></script>
 </body>
 </html>

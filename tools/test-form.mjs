@@ -1,0 +1,171 @@
+/* Tests the contact form end to end, with no internet and no Google account:
+   the page's real form code (js/site.js) talks to the real Sheet script (contact-form/Code.gs),
+   which runs here against a pretend Google Sheet, cache, lock and mailer.
+   Run: node tools/test-form.mjs     (exits 1 if anything fails) */
+import fs from 'node:fs';
+import path from 'node:path';
+import vm from 'node:vm';
+import { JSDOM, VirtualConsole } from 'jsdom';
+import { ROOT, page } from './lib.mjs';
+
+let failed = 0, passed = 0;
+const ok = (cond, name, extra = '') => { cond ? passed++ : failed++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${cond ? '' : '  ' + extra}`); };
+
+/* ---------- a pretend Google behind Code.gs ---------- */
+function pretendGoogle({ mailFails = false } = {}) {
+  const rows = [], mails = [], cache = new Map(), props = { ALERT_EMAILS: 'tracy@example.com,tim@example.com' };
+  const sheet = { appendRow: r => rows.push(r), setFrozenRows() {} };
+  const ctx = vm.createContext({
+    console,
+    SpreadsheetApp: { getActive: () => ({ getSheetByName: () => sheet, insertSheet: () => sheet }) },
+    CacheService: { getScriptCache: () => ({ get: k => cache.get(k) ?? null, put: (k, v) => cache.set(k, v) }) },
+    LockService: { getScriptLock: () => ({ waitLock() {}, releaseLock() {} }) },
+    Utilities: { formatDate: () => '2026113012', base64EncodeWebSafe: s => Buffer.from(String(s)).toString('base64url') },
+    PropertiesService: { getScriptProperties: () => ({ getProperty: k => props[k] ?? null }) },
+    MailApp: { sendEmail: o => { if (mailFails) throw new Error('mail quota'); mails.push(o); } },
+    ContentService: { MimeType: { JSON: 'json' }, createTextOutput: s => ({ text: s, setMimeType() { return this; } }) },
+  });
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'contact-form/Code.gs'), 'utf8'), ctx);
+  const post = body => JSON.parse(vm.runInContext('doPost', ctx)({ postData: { contents: typeof body === 'string' ? body : JSON.stringify(body) } }).text);
+  return { rows, mails, cache, post, get: () => JSON.parse(vm.runInContext('doGet', ctx)().text) };
+}
+
+const good = { name: 'Pat Example', email: 'Pat@Example.com', phone: '616-555-0100', place: 'Holland', kind: 'A remodel', message: 'We want a new kitchen.', form: 'contact', heard: 'Google search', ref: 'google.com', tag: '', first: '/remodeling/', pages: 3 };
+
+/* ---------- 1. the Sheet script on its own ---------- */
+{
+  const g = pretendGoogle();
+  ok(g.get().ok === true && g.rows.length === 0, 'GET only says "working", returns no data');
+  ok(g.post(good).ok === true && g.rows.length === 1, 'valid message is saved');
+  ok(g.mails.length === 1 && g.mails[0].to === 'tracy@example.com,tim@example.com' && g.mails[0].replyTo === 'pat@example.com', 'alert email goes to both people, Reply goes to the visitor');
+  ok(/Heard about us: Google search/.test(g.mails[0].body) && /google\.com/.test(g.mails[0].body), 'email says how they heard and where they came from');
+  const r = g.rows[0];
+  ok(r[3] === 'pat@example.com' && r[8] === 'Google search' && r[9] === 'google.com' && r[10] === '/remodeling/' && r[11] === 3 && r[12] === 'New', 'row has every column in the right place', JSON.stringify(r));
+  ok(g.post({ ...good, email: 'pat2@example.com', website: 'http://spam' }).ok === true && g.rows.length === 1, 'bot that fills the hidden field is dropped silently');
+  ok(g.post({ ...good, email: 'not-an-email' }).error === 'email', 'bad email is refused');
+  ok(g.post({ ...good, email: 'a1@example.com', name: '' }).error === 'name', 'missing name is refused');
+  const n = g.rows.length;
+  ok(g.post({ ...good, email: 'a2@example.com', place: '' }).ok === true && g.rows.length === n, 'missing town (what bots skip) is dropped silently');
+  ok(g.post({ ...good, email: 'a3@example.com', kind: 'Buy crypto' }).ok === true && g.rows.length === n, 'made-up project type is dropped silently');
+  ok(g.post(good).error === 'wait', 'same email twice in 2 minutes is told to wait');
+  g.post({ ...good, email: 'f@example.com', name: '=HYPERLINK("http://x")', message: '+cmd' });
+  const f = g.rows.at(-1);
+  ok(f[2].startsWith("'=") && f[7].startsWith("'+"), 'text that could run as a spreadsheet formula is made plain');
+  g.post({ ...good, email: 'l@example.com', message: 'visit http://evil.ru now' });
+  ok(g.rows.at(-1).at(-1) === 'Check: has a link' && /Check: has a link/.test(g.mails.at(-1).subject), 'messages with links are saved but flagged');
+  g.post({ ...good, email: 'x@example.com', name: '<b>Al</b>', heard: 'made up' });
+  ok(g.rows.at(-1)[2] === 'bAl/b' && g.rows.at(-1)[8] === '', 'angle brackets removed; unknown "heard" answer ignored');
+  ok(g.post('not json').error === 'server', 'garbage in gives a clean error, no crash');
+  const big = pretendGoogle(); for (let i = 0; i < 30; i++) big.post({ ...good, email: `u${i}@example.com` });
+  ok(big.post({ ...good, email: 'one-more@example.com' }).error === 'busy', 'over 30 messages an hour is refused (flood guard)');
+  const nomail = pretendGoogle({ mailFails: true });
+  ok(nomail.post(good).ok === true && nomail.rows.length === 1, 'if the alert email fails the message is STILL saved and the visitor sees success');
+}
+
+/* ---------- 2. the real page form talking to that script ---------- */
+const scripts = ['js/imgmeta.js', 'js/data.js', 'js/site.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
+
+/* Opens the contact page in a pretend browser whose network goes to `net(body) -> {ok,json|throw}`. */
+function openContact(net) {
+  const html = page({ base: '/', site: 'https://spacesdesignerhomes.com/', index: true })
+    .replace(/<meta name="sdh-config"[^>]*>/, `<meta name="sdh-config" content="${JSON.stringify({ form: 'https://script.google.com/macros/s/TEST/exec' }).replace(/"/g, '&quot;')}">`);
+  const vc = new VirtualConsole();
+  const dom = new JSDOM(html, { url: 'https://spacesdesignerhomes.com/contact/?team=off', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
+  const w = dom.window;
+  w.HTMLMediaElement.prototype.play = () => Promise.resolve(); w.HTMLMediaElement.prototype.load = () => {};
+  w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
+  Object.defineProperty(w.HTMLElement.prototype, 'innerText', { get() { return this.textContent; } });   // jsdom has no innerText; browsers do
+  w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  const calls = [];
+  w.fetch = async (url, opts) => { calls.push({ url, body: JSON.parse(opts.body) }); return net(JSON.parse(opts.body), calls.length); };
+  w.eval(scripts + '\n;window.__t = { FORM_TIMING, sendForm, T };');
+  w.__t.FORM_TIMING.minMs = 0; w.__t.FORM_TIMING.retryMs = 5;
+  const form = w.document.querySelector('.contact-form'), msg = form.querySelector('.form-msg');
+  const fill = (v = {}) => { const d = { name: 'Pat Example', email: 'pat@example.com', phone: '616-555-0100', place: 'Holland', kind: 'A remodel', msg: 'We want a new kitchen.', heard: 'Google search', ...v }; for (const [k, val] of Object.entries(d)) form.elements[k].value = val; };
+  const send = async () => { form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 60)); };
+  return { w, form, msg, fill, send, calls, storage: w.localStorage };
+}
+const answer = g => async body => ({ ok: true, status: 200, json: async () => g.post(body) });
+
+{ // happy path
+  const g = pretendGoogle(), s = openContact(answer(g));
+  ok(!!s.form && !!s.form.elements.heard && s.form.getAttribute('data-clarity-mask') === 'True', 'contact page has the form, the "how did you hear" question and the Clarity mask');
+  s.fill(); await s.send();
+  ok(g.rows.length === 1 && /Thanks! We got your message/.test(s.msg.textContent), 'happy path: saved in the Sheet and visitor sees thanks', s.msg.textContent);
+  ok(g.mails.length === 1, 'happy path: alert email sent');
+  ok(s.form.elements.name.value === '' && s.form.querySelector('button').disabled === false, 'form clears and the button works again');
+  ok(s.calls.length === 1 && s.calls[0].body.first === '/contact/' && s.calls[0].body.pages >= 1, 'sends the landing page and pages viewed');
+}
+{ // sending is never faked
+  const g = pretendGoogle(), s = openContact(async () => { throw new Error('offline'); });
+  s.fill({ msg: 'Please call me about a cottage.' }); await s.send();
+  ok(s.calls.length === 2, 'network down: tries twice before giving up', 'calls=' + s.calls.length);
+  ok(/could not send/.test(s.msg.textContent) && !/Thanks/.test(s.msg.textContent), 'network down: says it did NOT send (no fake thanks)', s.msg.textContent);
+  ok(s.form.elements.msg.value === 'Please call me about a cottage.' && s.form.elements.email.value === 'pat@example.com', 'network down: everything typed is still there');
+  const links = [...s.msg.querySelectorAll('a')].map(a => a.getAttribute('href'));
+  ok(links.some(h => h.startsWith('tel:6166827119')) && links.some(h => h.startsWith('mailto:info@spacesdesignerhomes.com?subject=') && decodeURIComponent(h).includes('Please call me about a cottage.')), 'network down: phone link and a ready-to-send email with their message', links.join(' '));
+  ok(s.storage.getItem('spaces-form-sent') === null && g.rows.length === 0, 'network down: not marked as sent');
+}
+{ // flaky: first try fails, second works
+  const g = pretendGoogle(); let n = 0;
+  const s = openContact(async body => { if (++n === 1) throw new Error('blip'); return { ok: true, status: 200, json: async () => g.post(body) }; });
+  s.fill(); await s.send();
+  ok(g.rows.length === 1 && /Thanks/.test(s.msg.textContent), 'one network blip is retried and still goes through');
+}
+{ // first try landed but the answer was lost
+  const g = pretendGoogle(); let n = 0;
+  const s = openContact(async body => { n++; const out = g.post(body); if (n === 1) throw new Error('response lost'); return { ok: true, status: 200, json: async () => out }; });
+  s.fill(); await s.send();
+  ok(g.rows.length === 1 && /Thanks/.test(s.msg.textContent), 'lost answer then "wait" on retry counts as success (no duplicate, no false error)', s.msg.textContent);
+}
+{ // server error and http error
+  const s = openContact(async () => ({ ok: true, status: 200, json: async () => ({ ok: false, error: 'server' }) }));
+  s.fill(); await s.send();
+  ok(/could not send/.test(s.msg.textContent), 'script error: honest failure message');
+  const s2 = openContact(async () => ({ ok: false, status: 500, json: async () => ({}) }));
+  s2.fill(); await s2.send();
+  ok(/could not send/.test(s2.msg.textContent) && s2.calls.length === 2, 'HTTP 500: honest failure message after retry');
+}
+{ // validation never reaches the network
+  const s = openContact(async () => { throw new Error('should not be called'); });
+  s.fill({ name: '' }); await s.send();
+  ok(s.calls.length === 0 && /name/i.test(s.msg.textContent), 'missing name: asked for it, nothing sent', s.msg.textContent);
+  s.fill({ email: 'nope' }); await s.send();
+  ok(s.calls.length === 0 && /email/i.test(s.msg.textContent), 'bad email: asked to check it, nothing sent', s.msg.textContent);
+  s.fill({ kind: '' }); await s.send();
+  ok(s.calls.length === 0, 'no project type: nothing sent');
+}
+{ // spam trap + double click + one-a-minute
+  const g = pretendGoogle(), s = openContact(answer(g));
+  s.fill(); s.form.elements.website.value = 'http://spam'; await s.send();
+  ok(s.calls.length === 0 && /Thanks/.test(s.msg.textContent), 'bot trap: nothing sent, bot is told thanks');
+  const s2 = openContact(answer(g)); s2.fill();
+  s2.form.dispatchEvent(new s2.w.Event('submit', { bubbles: true, cancelable: true }));
+  s2.form.dispatchEvent(new s2.w.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise(r => setTimeout(r, 80));
+  ok(s2.calls.length === 1 && g.rows.length === 1, 'double click sends once');
+  s2.fill({ email: 'second@example.com' }); await s2.send();
+  ok(s2.calls.length === 1 && /wait a minute/.test(s2.msg.textContent), 'second message within a minute from the same browser is held back politely');
+}
+{ // fast autofill is delayed, not lost
+  const g = pretendGoogle(), s = openContact(answer(g));
+  s.w.__t.FORM_TIMING.minMs = 150; s.form.dataset.t = String(Date.now());
+  s.fill(); s.form.dispatchEvent(new s.w.Event('submit', { bubbles: true, cancelable: true }));
+  await new Promise(r => setTimeout(r, 40));
+  ok(s.calls.length === 0, 'very fast submit: waits instead of sending instantly');
+  await new Promise(r => setTimeout(r, 250));
+  ok(g.rows.length === 1, 'very fast submit: still delivered after the short wait (a real person is never dropped)');
+}
+{ // no endpoint (preview)
+  const html = page({ base: '/', site: 'https://spacesdesignerhomes.com/', index: true }).replace(/<meta name="sdh-config"[^>]*>/, '<meta name="sdh-config" content="{}">');
+  const dom = new JSDOM(html, { url: 'https://spacesdesignerhomes.com/contact/?team=off', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
+  const w = dom.window; w.HTMLMediaElement.prototype.play = () => Promise.resolve(); w.HTMLMediaElement.prototype.load = () => {}; w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
+  w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
+  w.eval(scripts);
+  const f = w.document.querySelector('.contact-form'); for (const [k, v] of Object.entries({ name: 'A', email: 'a@b.co', place: 'X', kind: 'A remodel' })) f.elements[k].value = v;
+  f.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 30));
+  ok(/preview/.test(f.querySelector('.form-msg').textContent), 'with no form address set the page says "preview, nothing sent" (never claims delivery)');
+}
+
+console.log(`\n${passed} passed, ${failed} failed`);
+process.exit(failed ? 1 : 0);

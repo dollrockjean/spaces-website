@@ -26,8 +26,14 @@ In the cog panel, open **Save & Send**, then **Open a version file**, and pick t
 - `/awards/` (About menu, footer, and a strip on the home and Our Story pages). Words and ratings: `awards` in `js/data.js`.
 - Award photos: copy them into `assets/img/awards/` (hidden data stripped, no client names in file names), then list each in `awards.photos` as `{ src: 'file.jpg', alt: 'what it shows' }` and run the build. The photo section stays hidden until at least one photo is listed.
 
+## Settings, redirects, tests (added 2026-11-30)
+- `tools/site.config.json` also holds `formEndpoint` (the Sheet script address), `ga4Id` and `clarityId` (see `contact-form/SETUP.md` and `contact-form/ANALYTICS.md`). Blank means off.
+- `tools/redirects.json`: old WordPress addresses to new pages. On the real domain the build writes them to `_redirects` (Cloudflare Pages), plus `_headers`. Add pairs from VanDenBerg's Redirection export.
+- A privacy page lives at `/privacy-policy/` (words in `privacy` in `js/data.js`). It names Google Analytics and Clarity, so do not launch without them, or edit the page first. Have Tracy read it.
+- Tests (no internet needed): `node tools/test-form.mjs` and `node tools/test-analytics.mjs`.
+
 ## Before launch
-- Switch on the contact form: `contact-form/SETUP.md` (private, add-only Google Sheet).
+- Switch on the contact form: `contact-form/SETUP.md` (private, add-only Google Sheet). Switch on statistics: `contact-form/ANALYTICS.md`.
 - In `tools/site.config.json` set origin `https://spacesdesignerhomes.com`, base `/`, index `true`, run the build, push, and point the domain at GitHub Pages (CNAME). The preview stays hidden from search until then.
 - Confirm team names, roles and headshots, and the name of the "Modern Farmhouse" project.
 

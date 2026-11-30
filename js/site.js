@@ -23,6 +23,26 @@ const EDITOR_ON = (() => {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 
+/* Settings the build puts in the page (tools/site.config.json): form address, analytics ids. All public by design. */
+const SDH = (() => { try { return JSON.parse(document.querySelector('meta[name="sdh-config"]').content) || {}; } catch (e) { return {}; } })();
+
+/* Where this visit came from, kept for this visit only (session storage) and sent only when someone presses Send. */
+const VISIT = (() => {
+  const own = location.hostname;
+  let v = null;
+  try { v = JSON.parse(sessionStorage.getItem('sdh-visit') || 'null'); } catch (e) { /* storage blocked */ }
+  if (!v) {
+    const q = new URLSearchParams(location.search);
+    let ref = ''; try { ref = new URL(document.referrer).hostname.replace(/^www\./, ''); } catch (e) { /* no referrer */ }
+    if (ref === own.replace(/^www\./, '')) ref = '';
+    const tag = ['utm_source', 'utm_medium', 'utm_campaign'].map(k => q.get(k) || '').filter(Boolean).join(' / ');
+    v = { ref, tag, first: location.pathname, pages: 0 };
+  }
+  return v;
+})();
+const tracking = () => !!(SDH.ga4 || SDH.clarity);
+const saveVisit = () => { try { sessionStorage.setItem('sdh-visit', JSON.stringify(VISIT)); } catch (e) { /* fine */ } };
+
 /* Real page addresses (spacesdesignerhomes.com/team/), so Google and answer engines can read each page.
    BASE is where the site lives, from the <base> tag: "/" on the real domain, "/spaces-website/" on the preview.
    Templates still write links as "#/team"; render() turns them into real addresses. Old "#/" links still work. */
@@ -169,6 +189,7 @@ const App = {
     document.title = page.title(this.route.param, this.route.sub) + (this.route.name ? ' | Spaces Designer Homes' : '');
     setMeta();
     afterRender();
+    VISIT.pages++; saveVisit();
     this.emit('render');
   },
 };
@@ -287,6 +308,7 @@ function footer() {
     <div class="ftr-bottom">
       <p class="ftr-tag">${E('footer.tagline')}</p>
       <p>© ${new Date().getFullYear()} Spaces Designer Homes LLC. BBB Accredited Business. ${link('awards', esc(T('awards.award')) + ', ' + esc(T('awards.awardDetail')), 'ftr-award')}. Serving Grand Rapids, Holland, Saugatuck, Lowell, Spring Lake, Muskegon and the lakeshore.</p>
+      <p class="ftr-legal">${link('privacy-policy', 'Privacy policy')}${tracking() ? '<button class="linklike" type="button" data-cookie-choices>Cookie choices</button>' : ''}</p>
     </div>
   </footer>`;
 }
@@ -451,6 +473,7 @@ const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post
 
 /* The Sheet script only accepts these, so a bot that makes up its own answer is dropped. */
 const KIND_CHOICES = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];
+const HEARD_CHOICES = ['A friend, family or past client', 'Google search', 'Facebook or Instagram', 'Houzz', 'Drove by a Spaces project', 'Builder or trade referral', 'Other'];
 
 function contactBlock() {
   const tel = T('biz.phone').replace(/\D/g, '');
@@ -461,7 +484,7 @@ function contactBlock() {
         <li><span>Email</span><a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a></li>
         <li><span>Visit the studio</span><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${esc(T('biz.street'))}, Grand Rapids</a></li>
       </ul></div>
-    <form class="contact-form" novalidate data-t="${Date.now()}">
+    <form class="contact-form" novalidate data-clarity-mask="True" data-t="${Date.now()}">
       <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
       <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
       <label><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
@@ -469,6 +492,7 @@ function contactBlock() {
       <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="full">What are you planning?<select name="kind" required><option value="">Choose one</option>${KIND_CHOICES.map(k => `<option>${k}</option>`).join('')}</select></label>
       <label class="full">Tell us a little about it<textarea name="msg" rows="4" maxlength="2000"></textarea></label>
+      <label class="full"><span>How did you hear about us? <span class="opt">(optional)</span></span><select name="heard"><option value="">Choose one</option>${HEARD_CHOICES.map(k => `<option>${k}</option>`).join('')}</select></label>
       <button class="btn btn-solid full" type="submit">${E('contact.button')}</button>
       <p class="form-note full">No pressure and no sales pitch. Prefer to talk? Call <a href="tel:${tel}">${esc(T('biz.phone'))}</a>.</p>
       <p class="form-msg full" role="status"></p>
@@ -764,7 +788,7 @@ function universityPage() {
   return `<section class="sec uni" data-sec="university" data-label="Spaces University">
     <img class="uni-badge" src="assets/logo/badge-university.svg?v=2" alt="Spaces University badge">
     ${E('pages.university.title', 'h1', 'h-lg')}<p class="soon-tag">${E('pages.university.lead')}</p>${E('pages.university.body', 'p', 'lede')}
-    <form class="notify" novalidate data-t="${Date.now()}"><label><span class="sr">Your email</span><input name="email" type="email" placeholder="Your email" required maxlength="150"></label><label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn-solid" type="submit">Tell me when it opens</button><p class="form-msg" role="status"></p></form>
+    <form class="notify" novalidate data-clarity-mask="True" data-t="${Date.now()}"><label><span class="sr">Your email</span><input name="email" type="email" placeholder="Your email" required maxlength="150"></label><label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn-solid" type="submit">Tell me when it opens</button><p class="form-msg" role="status"></p></form>
   </section>`;
 }
 
@@ -804,8 +828,20 @@ const PAGES = {
   faq: { title: () => 'Questions', render: faqPage },
   university: { title: () => 'Spaces University', render: universityPage },
   contact: { title: () => 'Contact Us', render: () => `<div class="contact-page">${contactBlock()}</div>` },
+  'privacy-policy': { title: () => 'Privacy Policy', render: privacyPage, desc: () => T('privacy.intro') },
   'not-found': { title: () => 'Page not found', render: notFoundPage },
 };
+
+function privacyPage() {
+  const tel = T('biz.phone').replace(/\D/g, '');
+  return `<section class="sec legal" data-sec="privacy" data-label="Privacy policy">
+    ${E('privacy.title', 'h1', 'h-lg')}<p class="legal-date">${E('privacy.updated')}</p>${E('privacy.intro', 'p', 'lede')}
+    ${T('privacy.sections').map((s, i) => `<h2 class="h-sm" data-edit="content.privacy.sections.${i}.h">${esc(s.h)}</h2>${s.p.map((t, j) => `<p data-edit="content.privacy.sections.${i}.p.${j}">${esc(t)}</p>`).join('')}`).join('')}
+    <h2 class="h-sm">Contact us about your information</h2>
+    <p>Spaces Designer Homes LLC, ${esc(T('biz.street'))}, ${esc(T('biz.city'))}. Call <a href="tel:${tel}">${esc(T('biz.phone'))}</a> or email <a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a>.</p>
+    ${tracking() ? '<p><button class="linklike" type="button" data-cookie-choices>Change my cookie choice</button></p>' : ''}
+  </section>`;
+}
 
 function notFoundPage() {
   return `<section class="sec not-found" data-sec="not-found" data-label="Page not found">
@@ -933,19 +969,43 @@ document.addEventListener('touchend', e => {
 /* ---------- contact form safety ----------
    Spam traps: a hidden field people never see (bots fill it in), a minimum time on the page,
    and one message per minute from the same browser. Whatever people type is cleaned and cut
-   to a sensible length before it goes anywhere. The Google Sheet side checks all of this again. */
-const FORM_ENDPOINT = '';   // the add-only Google Sheet script address, once it exists (see contact-form/SETUP.md)
+   to a sensible length before it goes anywhere. The Google Sheet side checks all of this again.
+   Sending is honest: "thanks" shows only after the Sheet confirms, a failed send keeps what was typed and offers phone and a ready-made email. */
+const FORM_ENDPOINT = SDH.form || '';   // the add-only Google Sheet script address, set in tools/site.config.json (see contact-form/SETUP.md)
+const FORM_TIMING = { minMs: 3000, retryMs: 1500, timeoutMs: 20000 };
 const clean = (v, max) => String(v || '').normalize('NFC').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/[<>]/g, '').replace(/[ \t]+/g, ' ').trim().slice(0, max);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* One try at sending. Gives back the script's answer, or throws if the network, the timeout or the server failed. */
+async function postLead(data) {
+  const ctl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = setTimeout(() => ctl && ctl.abort(), FORM_TIMING.timeoutMs);
+  try {
+    const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined });
+    if (!r.ok) throw new Error('http ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(timer); }
+}
+
+/* When sending fails we say so, keep everything they typed, and hand them two other ways in,
+   including an email already filled in with what they wrote. */
+function failureNote(data) {
+  const email = T('biz.email'), phone = T('biz.phone');
+  const body = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n').slice(0, 1500);
+  const mail = `mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(body)}`;
+  return `We could not send that just now, and nothing has been lost: what you typed is still here. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a>, <a href="${esc(mail)}">email us this message</a>, or press Send again in a minute.`;
+}
+
 async function sendForm(form, msg) {
   const f = new FormData(form);
-  const quiet = () => { msg.textContent = 'Thanks! We got your message.'; form.reset(); };
-  if (f.get('website')) return quiet();                                     // a bot filled the hidden trap
-  if (form.dataset.t && Date.now() - +form.dataset.t < 3000) return quiet(); // sent faster than a person can type
+  const quiet = text => { msg.textContent = text || 'Thanks! We got your message and will be in touch soon.'; form.reset(); };
+  if (f.get('website')) return quiet();                                     // a bot filled the hidden trap: pretend it worked
   let last = 0; try { last = +localStorage.getItem('spaces-form-sent') || 0; } catch (e) { /* storage blocked */ }
   if (Date.now() - last < 60000) { msg.textContent = 'Thanks, we already have your message. Please wait a minute before sending another.'; return; }
   const data = {
     name: clean(f.get('name'), 100), email: clean(f.get('email'), 150).toLowerCase(), phone: clean(f.get('phone'), 30).replace(/[^0-9+()\-. ]/g, ''),
     place: clean(f.get('place'), 80), kind: clean(f.get('kind'), 40), message: clean(f.get('msg'), 2000), form: form.classList.contains('notify') ? 'university' : 'contact',
+    heard: clean(f.get('heard'), 40), ref: clean(VISIT.ref, 80), tag: clean(VISIT.tag, 120), first: clean(VISIT.first, 120), pages: Math.min(+VISIT.pages || 0, 999),
   };
   if (data.form === 'contact') {
     const missing = !data.name ? 'name' : !data.place ? 'place' : !KIND_CHOICES.includes(data.kind) ? 'kind' : '';
@@ -953,17 +1013,33 @@ async function sendForm(form, msg) {
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { msg.textContent = 'Please check your email address.'; return; }
   if (!FORM_ENDPOINT) { msg.textContent = 'Thanks! This is a preview, so nothing was sent yet. On the live site this goes straight to the Spaces team.'; form.reset(); return; }
-  msg.textContent = 'Sending…';
+  const btn = form.querySelector('button[type="submit"]');
+  const label = btn ? btn.textContent : '';
+  const busy = on => { if (btn) { btn.disabled = on; btn.textContent = on ? 'Sending…' : label; } form.setAttribute('aria-busy', String(on)); };
+  if (form.dataset.sending) return;                                         // a second click while the first is still going
+  form.dataset.sending = '1'; busy(true); msg.textContent = 'Sending…';
   try {
-    const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) });
-    const out = await r.json();
-    if (!out.ok) throw new Error(out.error || 'not saved');
-    try { localStorage.setItem('spaces-form-sent', String(Date.now())); } catch (e) { /* fine */ }
-    quiet();
-  } catch (err) {
-    // Never pretend it was sent. Keep what they typed and give them another way to reach Spaces.
-    msg.innerHTML = `That did not go through. Please call <a href="tel:${T('biz.phone').replace(/\D/g, '')}">${esc(T('biz.phone'))}</a> or email <a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a>.`;
-  }
+    // A person who fills the form faster than 3 seconds (autofill) just waits the rest of it; only bots are stopped by this.
+    const wait = FORM_TIMING.minMs - (Date.now() - (+form.dataset.t || 0));
+    if (wait > 0) await sleep(wait);
+    let out = null, retried = false;
+    for (let attempt = 0; attempt < 2 && !out; attempt++) {
+      try { out = await postLead(data); }
+      catch (err) { if (attempt === 0) { retried = true; await sleep(FORM_TIMING.retryMs); } }
+    }
+    // The first try may have landed even though the answer was lost; "wait" on the second try means it did.
+    if (out && !out.ok && out.error === 'wait' && retried) out = { ok: true };
+    if (!out) { msg.innerHTML = failureNote(data); return; }
+    if (out.ok) {
+      try { localStorage.setItem('spaces-form-sent', String(Date.now())); } catch (e) { /* fine */ }
+      quiet(data.form === 'university' ? 'Thanks! We will email you when Spaces University opens.' : '');
+      window.dispatchEvent(new CustomEvent('sdh:lead', { detail: { form: data.form, kind: data.kind } }));
+      return;
+    }
+    if (out.error === 'email') msg.textContent = 'Please check your email address.';
+    else if (out.error === 'wait') msg.textContent = 'Thanks, we already have your message. Please wait a couple of minutes before sending another.';
+    else msg.innerHTML = failureNote(data);
+  } finally { delete form.dataset.sending; busy(false); }
 }
 
 /* Delegated events on the site (survive re-renders) */

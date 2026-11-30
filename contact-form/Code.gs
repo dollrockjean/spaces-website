@@ -12,8 +12,9 @@
  */
 
 const SHEET = 'Messages';
-const HEADERS = ['Received', 'Form', 'Name', 'Email', 'Phone', 'Location', 'Project type', 'Message', 'Status'];
+const HEADERS = ['Received', 'Form', 'Name', 'Email', 'Phone', 'Location', 'Project type', 'Message', 'Heard about us', 'Came from', 'First page', 'Pages viewed', 'Status'];
 const KINDS = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];   // must match KIND_CHOICES in js/site.js
+const HEARD = ['A friend, family or past client', 'Google search', 'Facebook or Instagram', 'Houzz', 'Drove by a Spaces project', 'Builder or trade referral', 'Other'];   // must match HEARD_CHOICES in js/site.js
 const LIMITS = { perHour: 30, perEmailMinutes: 2 };
 
 // No reading allowed: a visit to the address only says it is working.
@@ -33,6 +34,10 @@ function doPost(e) {
       place: clean_(d.place, 80),
       kind: pick_(d.kind, KINDS),
       message: clean_(d.message, 2000),
+      heard: pick_(d.heard, HEARD),
+      from: [clean_(d.ref, 80), clean_(d.tag, 120)].filter(Boolean).join(' | '),   // the site or link that sent them, and any campaign tag
+      first: clean_(d.first, 120),
+      pages: Math.max(0, Math.min(999, parseInt(d.pages, 10) || 0)),
     };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(row.email)) return out_({ ok: false, error: 'email' });
     if (row.form === 'contact' && !row.name) return out_({ ok: false, error: 'name' });
@@ -49,12 +54,14 @@ function doPost(e) {
     const lock = LockService.getScriptLock();
     lock.waitLock(10000);
     try {
-      sheet_().appendRow([new Date(), row.form, safe_(row.name), safe_(row.email), safe_(row.phone), safe_(row.place), safe_(row.kind), safe_(row.message), linky ? 'Check: has a link' : 'New']);
+      sheet_().appendRow([new Date(), row.form, safe_(row.name), safe_(row.email), safe_(row.phone), safe_(row.place), safe_(row.kind), safe_(row.message), safe_(row.heard), safe_(row.from), safe_(row.first), row.pages, linky ? 'Check: has a link' : 'New']);
     } finally { lock.releaseLock(); }
     cache.put(hourKey, String(count + 1), 3600);
     cache.put(emailKey, '1', LIMITS.perEmailMinutes * 60);
 
-    alert_(row, linky);
+    // The message is already saved. If the alert email fails (daily mail limit, bad address), the visitor must still see success,
+    // otherwise they would send it again. The failure is logged in the script's Executions page.
+    try { alert_(row, linky); } catch (mailErr) { console.error('Alert email failed: ' + mailErr); }
     return out_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -92,7 +99,7 @@ function alert_(row, linky) {
   const subject = row.form === 'university' ? 'Spaces University sign-up'
     : (linky ? '[Check: has a link] ' : '') + 'New website inquiry: ' + (row.kind || 'project') + ', ' + row.name + (row.place ? ' (' + row.place + ')' : '');
   const body = [
-    'Name: ' + row.name, 'Email: ' + row.email, 'Phone: ' + (row.phone || '(none)'), 'Location: ' + (row.place || '(none)'), 'Project: ' + (row.kind || '(none)'), '',
+    'Name: ' + row.name, 'Email: ' + row.email, 'Phone: ' + (row.phone || '(none)'), 'Location: ' + (row.place || '(none)'), 'Project: ' + (row.kind || '(none)'), 'Heard about us: ' + (row.heard || '(not said)'), 'Came from: ' + (row.from || '(typed the address or unknown)') + (row.first ? ', landed on ' + row.first : ''), '',
     linky ? 'This message has a web link in it. Do not click links from people you do not know.\n' : '',
     row.message || '(no message)', '', 'Saved in the Spaces Website Messages sheet.',
   ].join('\n');

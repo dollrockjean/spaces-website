@@ -1,0 +1,23 @@
+{
+  "_help": "Old spacesdesignerhomes.com addresses (WordPress) and where visitors should land on the new site. The build turns each pair into a permanent (301) redirect in the _redirects file, with and without the trailing slash. Add pairs from VanDenBerg's Redirection export here. Only used when the build is for the real domain (base is /).",
+  "redirects": [
+    ["/new-construction/", "/custom-homes/"],
+    ["/project/", "/projects/"],
+    ["/project/holland-cottage/", "/projects/holland-cottage/"],
+    ["/project/south-haven-living/", "/projects/south-haven-living/"],
+    ["/project/spring-lake/", "/projects/spring-lake/"],
+    ["/project/muskegon-dune/", "/projects/muskegon-dune/"],
+    ["/project/pool-house/", "/projects/pool-house/"],
+    ["/project/fennville-cottage/", "/projects/fennville-cottage/"],
+    ["/project/lowell-contemporary/", "/projects/lowell-contemporary/"],
+    ["/project/saugatuck-living/", "/projects/saugatuck-living/"],
+    ["/project/weekend-at-the-cottage/", "/projects/"],
+    ["/project/home-on-river/", "/projects/"],
+    ["/project/golden-view/", "/projects/"],
+    ["/project/saugatuck-cottage/", "/projects/"],
+    ["/project/lake-allegan-home/", "/projects/"],
+    ["/index.php", "/"],
+    ["/contact-us/", "/contact/"],
+    ["/home/", "/"]
+  ]
+}
