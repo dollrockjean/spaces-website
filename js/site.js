@@ -323,7 +323,7 @@ const stickyBar = () => (App.route.name === '' && App.state.settings.stickyConta
 
 const lightboxShell = () => `<div class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top"><span class="lb-count"></span><button type="button" class="lb-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Close</button></div>
-  <figure><img alt=""><figcaption></figcaption></figure>
+  <figure><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption></figcaption></figure>
   <div class="lb-nav"><button type="button" class="lb-prev" aria-label="Previous photo">${chevron(-1)}</button><button type="button" class="lb-next" aria-label="Next photo">${chevron(1)}</button></div></div>`;
 
 /* ---------- home page sections ---------- */
