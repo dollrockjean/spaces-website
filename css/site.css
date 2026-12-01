@@ -546,8 +546,8 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 
 /* ---------- house and room pages: easy to find your way ---------- */
 .backbar { position: sticky; top: calc(var(--hdr) + var(--hdr-top)); z-index: 30; margin-top: calc(var(--hdr) + var(--hdr-top)); padding: 10px var(--pad); background: var(--bg); box-shadow: 0 1px 0 rgba(0,0,0,.06); }
-.site .back-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 20px 0 14px; border-radius: 999px; background: var(--alt); color: var(--ink); font-weight: 600; font-size: .98em; text-decoration: none; max-width: 100%; }
-.back-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.site .back-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 10px 20px 10px 14px; border-radius: 999px; background: var(--alt); color: var(--ink); font-weight: 600; font-size: .98em; text-decoration: none; max-width: 100%; }
+.back-btn span { white-space: normal; line-height: 1.25; }
 .site .back-btn:hover { background: var(--ink); color: var(--bg); }
 .back-btn svg, .btn-ico { width: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 @container site (min-width: 1240px) { .backbar { padding-left: calc((100% - var(--max)) / 2 + var(--pad)); } }
