@@ -6,7 +6,16 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const config = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/site.config.json'), 'utf8'));
+/* Settings come from tools/site.config.json. A host can override three of them without a code change
+   (Cloudflare Pages: Settings > Variables): SITE_ORIGIN, SITE_BASE and SITE_INDEX (1 = let search engines in). */
+export const config = () => {
+  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/site.config.json'), 'utf8'));
+  const env = process.env;
+  if (env.SITE_ORIGIN) cfg.origin = env.SITE_ORIGIN.replace(/\/$/, '');
+  if (env.SITE_BASE) cfg.base = env.SITE_BASE;
+  if (env.SITE_INDEX !== undefined && env.SITE_INDEX !== '') cfg.index = /^(1|true|yes)$/i.test(env.SITE_INDEX);
+  return cfg;
+};
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 /* A short fingerprint of the code, so visitors always get the newest files (replaces bumping ?v= by hand). */

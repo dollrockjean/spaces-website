@@ -34,7 +34,7 @@ In the cog panel, open **Save & Send**, then **Open a version file**, and pick t
 
 ## Before launch
 - Switch on the contact form: `contact-form/SETUP.md` (private, add-only Google Sheet). Switch on statistics: `contact-form/ANALYTICS.md`.
-- In `tools/site.config.json` set origin `https://spacesdesignerhomes.com`, base `/`, index `true`, run the build, push, and point the domain at GitHub Pages (CNAME). The preview stays hidden from search until then.
+- Hosting is Cloudflare Pages (see the vault note Spaces Launch Plan 2026-12-02). Cloudflare builds with `npm ci --prefix tools && node tools/build.mjs && rm -rf tools/node_modules`, output folder `/`, and variables NODE_VERSION=22, SITE_ORIGIN=https://spacesdesignerhomes.com, SITE_BASE=/, SITE_INDEX=0 (set 1 on switch day). tools/site.config.json stays on the github.io preview.
 - Confirm team names, roles and headshots, and the name of the "Modern Farmhouse" project.
 
 ## Security rules
