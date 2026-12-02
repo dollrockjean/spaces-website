@@ -20,7 +20,7 @@ export function schemaFor(path, d, SITE, pages) {
     const items = [{ name: 'Home', path: '' }];
     parts.forEach((_, i) => {
       const p = parts.slice(0, i + 1).join('/');
-      if (pages[p]) items.push({ name: clean(pages[p].title), path: p });
+      if (pages[p]) items.push({ name: (pages[p].name || clean(pages[p].title)), path: p });
     });
     out.push({
       '@type': 'BreadcrumbList',
@@ -41,7 +41,7 @@ export function schemaFor(path, d, SITE, pages) {
     if (m) out.push({ '@type': 'Person', '@id': `${url(path)}#person`, name: m.name, jobTitle: m.role, description: m.bio, url: url(path), worksFor: biz });
   } else if (top === 'team') {
     out.push({
-      '@type': 'ItemList', name: clean(here.title),
+      '@type': 'ItemList', name: (here.name || clean(here.title)),
       itemListElement: C.team.map((m, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Person', '@id': `${url('team/' + m.id)}#person`, name: m.name, jobTitle: m.role, url: url('team/' + m.id) } })),
     });
   } else if (top === 'blog' && id) {
@@ -53,7 +53,7 @@ export function schemaFor(path, d, SITE, pages) {
     });
   } else if (top === 'blog') {
     out.push({
-      '@type': 'Blog', name: clean(here.title), url: url(path), publisher: biz,
+      '@type': 'Blog', name: (here.name || clean(here.title)), url: url(path), publisher: biz,
       blogPost: C.posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.date, url: url('blog/' + p.id) })),
     });
   } else if (top === 'projects' && id) {
@@ -61,7 +61,7 @@ export function schemaFor(path, d, SITE, pages) {
     if (h) {
       const photos = d.PHOTOS.filter(p => p.project === id && (!room || p.cat === room));
       out.push({
-        '@type': 'ImageGallery', name: clean(here.title), description: here.desc, url: url(path),
+        '@type': 'ImageGallery', name: (here.name || clean(here.title)), description: here.desc, url: url(path),
         about: d.KINDS[h.kind], creator: biz,
         contentLocation: { '@type': 'Place', name: h.town === 'West Michigan' ? 'West Michigan' : `${h.town}, Michigan` },
         image: photos.slice(0, 12).map(p => SITE + d.IMG + p.src),
@@ -74,11 +74,11 @@ export function schemaFor(path, d, SITE, pages) {
       url: url(path), image: img(pg.photo), provider: biz,
     });
   } else if (top === 'awards') {
-    out.push({ '@type': 'AboutPage', name: clean(here.title), description: here.desc, url: url(path), about: biz });
+    out.push({ '@type': 'AboutPage', name: (here.name || clean(here.title)), description: here.desc, url: url(path), about: biz });
   } else if (top === 'about' || top === 'about-us') {
-    out.push({ '@type': 'AboutPage', name: clean(here.title), url: url(path), about: biz });
+    out.push({ '@type': 'AboutPage', name: (here.name || clean(here.title)), url: url(path), about: biz });
   } else if (top === 'contact') {
-    out.push({ '@type': 'ContactPage', name: clean(here.title), url: url(path), about: biz });
+    out.push({ '@type': 'ContactPage', name: (here.name || clean(here.title)), url: url(path), about: biz });
   }
 
   return out.map(o => `<script type="application/ld+json">\n${JSON.stringify({ '@context': 'https://schema.org', ...o }, null, 1).replace(/</g, '\\u003c')}\n</script>`).join('\n');

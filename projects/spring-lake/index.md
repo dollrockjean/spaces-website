@@ -1,0 +1,21 @@
+Source: https://dollrockjean.github.io/spaces-website/projects/spring-lake/
+
+[All homes](https://dollrockjean.github.io/spaces-website/projects/)
+
+# Spring Lake
+
+Spring Lake, Michigan5 photos
+
+![Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg)
+
+Drone video. Press play to watch.
+
+Tap a room to see its photos.
+
+[**Front**1 photo](https://dollrockjean.github.io/spaces-website/projects/spring-lake/FullFront/)[**Living spaces**2 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/LivingAreas/)[**Mudroom & laundry**1 photo](https://dollrockjean.github.io/spaces-website/projects/spring-lake/Mudroom/)[**Bathrooms**1 photo](https://dollrockjean.github.io/spaces-website/projects/spring-lake/SecondaryBaths/)
+
+## More homes
+
+[![Muskegon Dune, a Spaces Designer Homes project in Muskegon](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg) Muskegon DuneMuskegon4 photos](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)[![Pool House, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-wide.jpg) Pool HouseWest Michigan8 photos](https://dollrockjean.github.io/spaces-website/projects/pool-house/)[![Remodel highlights, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/home8.jpg) Remodel highlightsWest Michigan6 photos](https://dollrockjean.github.io/spaces-website/projects/remodels/)
+
+[See all homes](https://dollrockjean.github.io/spaces-website/projects/)

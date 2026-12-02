@@ -9,20 +9,22 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 - Studio: 3624 29th St SE, #A, Grand Rapids, Michigan 49512
 - Award: 2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan
 - Ratings: 4.4 stars on Google, 5.0 stars on Houzz
+- Every page below is a clean Markdown copy of the page on the site. The same pages as normal web pages: https://dollrockjean.github.io/spaces-website/
+- All of it in one file: https://dollrockjean.github.io/spaces-website/llms-full.txt
 
 ## Main pages
 
-- [Custom Homes](https://dollrockjean.github.io/spaces-website/custom-homes/): Whether you have a few saved photos or a full plan, our in-house design team builds a fully custom 2D and 3D model of your home, so you can see it before…
-- [Home Additions](https://dollrockjean.github.io/spaces-website/additions/): A sunroom, a primary suite, a bigger kitchen or a pool house. We design additions that look like they were always there, matching rooflines, materials and…
-- [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/): From one bathroom to a whole home, we plan and build remodels start to finish. Your personal designer helps you choose every material, and we are honest…
-- [Design Studio](https://dollrockjean.github.io/spaces-website/studio/): Picking materials at big-box stores is overwhelming. At the Spaces Design Studio you sit down with your own designer, see your home in 3D and hold the…
-- [Our Projects](https://dollrockjean.github.io/spaces-website/projects/): Every home here is a real Spaces home. Open one to walk through it room by room.
-- [Our Story](https://dollrockjean.github.io/spaces-website/about/): Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors, and by never settling on who we could become.…
-- [Our Team](https://dollrockjean.github.io/spaces-website/team/): One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.
-- [Awards](https://dollrockjean.github.io/spaces-website/awards/): 2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan. Spaces Designer Homes is rated 4.4 on Google and 5.0 on Houzz.
-- [Questions](https://dollrockjean.github.io/spaces-website/faq/): Straight answers. If yours is not here, just ask.
-- [Blog](https://dollrockjean.github.io/spaces-website/blog/): Plain answers about building, remodeling and living well in West Michigan. Video posts are on the way.
-- [Contact Us](https://dollrockjean.github.io/spaces-website/contact/): A conversation, not a sales pitch. Share a little about what you're picturing and we'll reach out to set up a time to talk.
+- [Custom Homes](https://dollrockjean.github.io/spaces-website/custom-homes/index.md): Fully custom homes in West Michigan, designed and built by one team. Our in-house designers build a 2D and 3D model so you see your home before a board is cut.
+- [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): A sunroom, a primary suite, a bigger kitchen or a pool house. Spaces designs additions that look like they were always there, matching your home’s materials.
+- [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): From one bathroom to a whole home, we plan and build remodels start to finish. Your personal designer helps you choose every material and we are honest on cost.
+- [Design Studio](https://dollrockjean.github.io/spaces-website/studio/index.md): Sit down with your own designer at the Spaces Design Studio in Grand Rapids, touch real samples and choose cabinets, counters, floors, tile and lighting.
+- [Our Projects](https://dollrockjean.github.io/spaces-website/projects/index.md): See real Spaces homes in Saugatuck, Fennville, Holland, Lowell, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.
+- [Our Story](https://dollrockjean.github.io/spaces-website/about/index.md): Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors. Read how one team designs and builds your home.
+- [Our Team](https://dollrockjean.github.io/spaces-website/team/index.md): Meet the Spaces Designer Homes team. One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.
+- [Awards](https://dollrockjean.github.io/spaces-website/awards/index.md): 2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan. Spaces Designer Homes is rated 4.4 on Google and 5.0 on Houzz.
+- [Questions](https://dollrockjean.github.io/spaces-website/faq/index.md): Straight answers on custom home cost, build time, pricing and process in West Michigan from Spaces Designer Homes. If yours is not here, just ask.
+- [Blog](https://dollrockjean.github.io/spaces-website/blog/index.md): Plain answers about building, remodeling and living well in West Michigan, from the Spaces Designer Homes team. Video posts are on the way.
+- [Contact Us](https://dollrockjean.github.io/spaces-website/contact/index.md): Tell us about your project and we will reach out to set up a time to talk. Call 616-682-7119 or visit the studio at 3624 29th St SE, Grand Rapids.
 
 ## Common questions
 
@@ -108,30 +110,35 @@ Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule fo
 
 ## Blog
 
-- [Planning a custom home in West Michigan: budget, land, design and the build](https://dollrockjean.github.io/spaces-website/blog/planning-guide/): What a custom home costs, how to pick a lot, how design works and how long the build takes, answered by our team.
-- [What does a custom home really cost in West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/): The honest number, and the three things that move it most.
-- [What is behind the walls matters most](https://dollrockjean.github.io/spaces-website/blog/behind-the-walls/): Why framing, waterproofing and mechanicals get the same care as the kitchen.
-- [Our five steps, from first idea to keys](https://dollrockjean.github.io/spaces-website/blog/five-steps/): Vision, Plan & Budget, Guided Selections, Construction and Keyholder.
+- [Planning a custom home in West Michigan: budget, land, design and the build](https://dollrockjean.github.io/spaces-website/blog/planning-guide/index.md): What a custom home costs, how to pick a lot, how design works and how long the build takes, answered by our team.
+- [What does a custom home really cost in West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/index.md): A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in. See the three things that move the price most.
+- [What is behind the walls matters most](https://dollrockjean.github.io/spaces-website/blog/behind-the-walls/index.md): Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.
+- [Our five steps, from first idea to keys](https://dollrockjean.github.io/spaces-website/blog/five-steps/index.md): Every Spaces home follows five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder, guided by one team from idea to keys.
 
 ## Projects
 
-- [Saugatuck Living](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/): Saugatuck Living in Saugatuck, a custom home by Spaces Designer Homes. Walk through 4 photos room by room.
-- [Fennville Cottage](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/): Fennville Cottage in Fennville, a custom home by Spaces Designer Homes. Walk through 13 photos room by room.
-- [Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/): Modern Farmhouse in West Michigan, a custom home by Spaces Designer Homes. Walk through 13 photos room by room.
-- [Lowell Contemporary](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/): Lowell Contemporary in Lowell, a custom home by Spaces Designer Homes. Walk through 10 photos room by room.
-- [Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/): Holland Cottage in Holland, a custom home by Spaces Designer Homes. Walk through 12 photos room by room.
-- [South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/): South Haven Living in South Haven, a custom home by Spaces Designer Homes. Walk through 8 photos room by room.
-- [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/): Spring Lake in Spring Lake, a custom home by Spaces Designer Homes. Walk through 5 photos room by room.
-- [Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/): Muskegon Dune in Muskegon, a custom home by Spaces Designer Homes. Walk through 4 photos room by room.
-- [Pool House](https://dollrockjean.github.io/spaces-website/projects/pool-house/): Pool House in West Michigan, an addition by Spaces Designer Homes. Walk through 8 photos room by room.
-- [Remodel highlights](https://dollrockjean.github.io/spaces-website/projects/remodels/): Remodel highlights in West Michigan, remodeling work by Spaces Designer Homes. Walk through 6 photos room by room.
-- [More Spaces homes](https://dollrockjean.github.io/spaces-website/projects/more-work/): More Spaces homes in West Michigan, a custom home by Spaces Designer Homes. Walk through 5 photos room by room.
+- [Saugatuck Living](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/index.md): Saugatuck Living, a custom home by Spaces Designer Homes in Saugatuck, Michigan. Walk through 4 photos room by room and see how one team builds.
+- [Fennville Cottage](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/index.md): Fennville Cottage, a custom home by Spaces Designer Homes in Fennville, Michigan. Walk through 13 photos room by room and see how one team builds.
+- [Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/index.md): Modern Farmhouse, a custom home by Spaces Designer Homes in West Michigan. Walk through 13 photos room by room and see how one team builds.
+- [Lowell Contemporary](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/index.md): Lowell Contemporary, a custom home by Spaces Designer Homes in Lowell, Michigan. Walk through 10 photos room by room and see how one team builds.
+- [Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/index.md): Holland Cottage, a custom home by Spaces Designer Homes in Holland, Michigan. Walk through 12 photos room by room and see how one team builds.
+- [South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/index.md): South Haven Living, a custom home by Spaces Designer Homes in South Haven, Michigan. Walk through 8 photos room by room and see how one team builds.
+- [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/index.md): Spring Lake, a custom home by Spaces Designer Homes in Spring Lake, Michigan. Walk through 5 photos room by room and see how one team builds.
+- [Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/index.md): Muskegon Dune, a custom home by Spaces Designer Homes in Muskegon, Michigan. Walk through 4 photos room by room and see how one team builds.
+- [Pool House](https://dollrockjean.github.io/spaces-website/projects/pool-house/index.md): Pool House, a home addition by Spaces Designer Homes in West Michigan. Walk through 8 photos room by room and see how one team builds.
+- [Remodel highlights](https://dollrockjean.github.io/spaces-website/projects/remodels/index.md): Remodel highlights, a remodel by Spaces Designer Homes in West Michigan. Walk through 6 photos room by room and see how one team builds.
+- [More Spaces homes](https://dollrockjean.github.io/spaces-website/projects/more-work/index.md): More Spaces homes, a custom home by Spaces Designer Homes in West Michigan. Walk through 5 photos room by room and see how one team builds.
 
 ## Team
 
-- [Tracy Anderson, Founder / Owner](https://dollrockjean.github.io/spaces-website/team/tracy/): Tracy Anderson, Founder / Owner at Spaces Designer Homes. Tracy has been building homes since 2010 and started Spaces in 2017. Tracy stays personally…
-- [Beth Buskard, Design Selections Coordinator](https://dollrockjean.github.io/spaces-website/team/beth/): Beth Buskard, Design Selections Coordinator at Spaces Designer Homes. Beth helps homeowners choose every finish in the Design Studio. Clients call her “so…
-- [Bill Jarman, Construction Superintendent](https://dollrockjean.github.io/spaces-website/team/bill/): Bill Jarman, Construction Superintendent at Spaces Designer Homes. Bill keeps builds on schedule and on budget, and makes sure the work behind the walls…
-- [Tim Lamson, Sales & Marketing](https://dollrockjean.github.io/spaces-website/team/tim/): Tim Lamson, Sales & Marketing at Spaces Designer Homes. Tim leads sales and marketing at Spaces, and is glad to answer your first questions about building…
-- [Doug Wickens, Project Developer](https://dollrockjean.github.io/spaces-website/team/doug/): Doug Wickens, Project Developer at Spaces Designer Homes. Doug helps you put your project together: where the house sits on your property, and working…
-- [Victoria Willis, Permits & Inspections](https://dollrockjean.github.io/spaces-website/team/victoria/): Victoria Willis, Permits & Inspections at Spaces Designer Homes. Victoria handles permits and inspections, so the paperwork is right and your build keeps…
+- [Tracy Anderson](https://dollrockjean.github.io/spaces-website/team/tracy/index.md): Tracy Anderson, Founder / Owner at Spaces Designer Homes. Tracy has been building homes since 2010 and started Spaces in 2017.
+- [Beth Buskard](https://dollrockjean.github.io/spaces-website/team/beth/index.md): Beth Buskard, Design Selections Coordinator at Spaces Designer Homes. Beth helps homeowners choose every finish in the Design Studio.
+- [Bill Jarman](https://dollrockjean.github.io/spaces-website/team/bill/index.md): Bill Jarman, Construction Superintendent at Spaces Designer Homes. Bill keeps builds on schedule and on budget, and makes sure the work behind the walls is…
+- [Tim Lamson](https://dollrockjean.github.io/spaces-website/team/tim/index.md): Tim Lamson, Sales & Marketing at Spaces Designer Homes. Tim leads sales and marketing at Spaces, and is glad to answer your first questions about building…
+- [Doug Wickens](https://dollrockjean.github.io/spaces-website/team/doug/index.md): Doug Wickens, Project Developer at Spaces Designer Homes. Doug helps you put your project together: where the house sits on your property, and working…
+- [Victoria Willis](https://dollrockjean.github.io/spaces-website/team/victoria/index.md): Victoria Willis, Permits & Inspections at Spaces Designer Homes. Victoria handles permits and inspections, so the paperwork is right and your build keeps…
+
+## Optional
+
+- [Spaces University](https://dollrockjean.github.io/spaces-website/university/index.md): Free classes and guides for anyone thinking about building or remodeling: how budgets really work, how to pick a lot, what to ask any builder, and more.
+- [Privacy Policy](https://dollrockjean.github.io/spaces-website/privacy-policy/index.md): Plain-language privacy policy: what Spaces Designer Homes LLC collects when you use this website, why we collect it, and the choices you have.

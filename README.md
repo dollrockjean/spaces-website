@@ -14,10 +14,13 @@ A new website for Spaces Designer Homes, with a built-in customize panel (the co
 - `css/editor.css`: the panel, device frames and edit modes.
 - `tools/template.html`: the page shell (head, Google business details). Edit this, not the `index.html` files.
 - `tools/build.mjs`: makes one ready-to-read file per page (`team/doug/index.html` and so on), plus `404.html`, `sitemap.xml` and `robots.txt`. Search and answer engines read each page's words, title and description without running code.
+- `js/seo.js`: the search title and description for every page (one place). Change a page's search wording here, not in `site.js`.
+- `tools/markdown.mjs`: the build uses this to save a clean Markdown copy of every page (`custom-homes/index.md`), plus `llms.txt` and `llms-full.txt`, for AI tools.
+- `tools/check-seo.mjs`: `node tools/check-seo.mjs` after a build checks titles, descriptions, canonicals, one h1, JSON-LD, alt text, Markdown copies, sitemap, llms.txt, robots and that the preview is still hidden.
 - `tools/site.config.json`: where the site lives. Preview: github.io, hidden from search. At launch: the real domain, `index: true`.
 
 ## After every change
-Run `node tools/build.mjs` (first time on a computer: `npm install --prefix tools`), then commit and push. The build also stamps new file versions, so there is no `?v=` to bump by hand. The page folders at the top level (`team/`, `blog/`, `projects/` ...) are made by the build: do not edit them.
+Run `node tools/build.mjs` (first time on a computer: `npm install --prefix tools`), then `node tools/check-seo.mjs`, then commit and push. The build also stamps new file versions, so there is no `?v=` to bump by hand. The page folders at the top level (`team/`, `blog/`, `projects/` ...) are made by the build: do not edit them.
 
 ## Taking in a client's version
 In the cog panel, open **Save & Send**, then **Open a version file**, and pick the `.json` file they sent. Their notes show in the **Notes** tab, with pins on the page.

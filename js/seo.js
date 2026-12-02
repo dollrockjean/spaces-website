@@ -1,0 +1,105 @@
+/* Search titles and descriptions, one place. Loaded before site.js; site.js asks this for what goes in <title>
+   and the description tag, and tools/build.mjs saves the answer into each page file, so search and answer
+   engines read it without running any code.
+   Rules: title under about 60 characters, description 120 to 160. Only say what the page itself says.
+   A page not listed here keeps the title and description site.js works out on its own.
+   `name` is the short label used in breadcrumbs and llms.txt. */
+const SDH_SEO = (() => {
+  const SUF = ' | Spaces Designer Homes';
+  const PAGES = {
+    '': { t: 'Custom Home Builder, Grand Rapids' + SUF, name: 'Home',
+      d: 'Boutique custom home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.' },
+    build: { t: 'What We Build' + SUF, name: 'What we build',
+      d: 'Custom homes, additions and remodels across Grand Rapids and the West Michigan lakeshore, designed and built by one in-house Spaces Designer Homes team.' },
+    'about-us': { t: 'About Spaces Designer Homes', name: 'About Spaces',
+      d: 'Meet Spaces Designer Homes, a boutique builder serving Grand Rapids and West Michigan. One team designs and builds your home, from first idea to keys.' },
+    'custom-homes': { t: 'Custom Homes in West Michigan' + SUF, name: 'Custom Homes',
+      d: 'Fully custom homes in West Michigan, designed and built by one team. Our in-house designers build a 2D and 3D model so you see your home before a board is cut.' },
+    additions: { t: 'Home Additions in West Michigan' + SUF, name: 'Home Additions',
+      d: 'A sunroom, a primary suite, a bigger kitchen or a pool house. Spaces designs additions that look like they were always there, matching your home’s materials.' },
+    remodeling: { t: 'Home Remodeling in West Michigan' + SUF, name: 'Remodeling',
+      d: 'From one bathroom to a whole home, we plan and build remodels start to finish. Your personal designer helps you choose every material and we are honest on cost.' },
+    projects: { t: 'Custom Home Projects and Photos' + SUF, name: 'Our Projects',
+      d: 'See real Spaces homes in Saugatuck, Fennville, Holland, Lowell, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.' },
+    studio: { t: 'Design Studio in Grand Rapids' + SUF, name: 'Design Studio',
+      d: 'Sit down with your own designer at the Spaces Design Studio in Grand Rapids, touch real samples and choose cabinets, counters, floors, tile and lighting.' },
+    about: { t: 'Our Story' + SUF, name: 'Our Story',
+      d: 'Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors. Read how one team designs and builds your home.' },
+    team: { t: 'Meet the Spaces Team' + SUF, name: 'Our Team',
+      d: 'Meet the Spaces Designer Homes team. One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.' },
+    awards: { t: 'BBB Torch Award for Ethics Winner' + SUF, name: 'Awards' },
+    blog: { t: 'Building and Remodeling Blog' + SUF, name: 'Blog',
+      d: 'Plain answers about building, remodeling and living well in West Michigan, from the Spaces Designer Homes team. Video posts are on the way.' },
+    faq: { t: 'Custom Home Building FAQ' + SUF, name: 'Questions',
+      d: 'Straight answers on custom home cost, build time, pricing and process in West Michigan from Spaces Designer Homes. If yours is not here, just ask.' },
+    university: { t: 'Spaces University' + SUF, name: 'Spaces University',
+      d: 'Free classes and guides for anyone thinking about building or remodeling: how budgets really work, how to pick a lot, what to ask any builder, and more.' },
+    contact: { t: 'Contact Spaces Designer Homes in Grand Rapids', name: 'Contact Us',
+      d: 'Tell us about your project and we will reach out to set up a time to talk. Call 616-682-7119 or visit the studio at 3624 29th St SE, Grand Rapids.' },
+    'privacy-policy': { t: 'Privacy Policy' + SUF, name: 'Privacy Policy',
+      d: 'Plain-language privacy policy: what Spaces Designer Homes LLC collects when you use this website, why we collect it, and the choices you have.' },
+  };
+  // Blog posts: the post's own wording, with a shorter title and a description built from the post itself.
+  const POSTS = {
+    'what-does-it-cost': { t: 'Custom Home Cost in West Michigan' + SUF,
+      d: 'A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in. See the three things that move the price most.' },
+    'behind-the-walls': { t: 'What Is Behind the Walls Matters' + SUF,
+      d: 'Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.' },
+    'five-steps': { t: 'Our Five Steps, From Idea to Keys' + SUF,
+      d: 'Every Spaces home follows five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder, guided by one team from idea to keys.' },
+  };
+  const project = id => (typeof PROJECTS !== 'undefined' ? PROJECTS : []).find(p => p.id === id);
+  const photoCount = id => (typeof PHOTOS !== 'undefined' ? PHOTOS : []).filter(p => p.project === id).length;
+  const where = h => (h.town && h.town !== 'West Michigan' ? `${h.town}, Michigan` : 'West Michigan');
+  const kindWord = h => ({ custom: 'custom home', addition: 'home addition', remodel: 'remodel' }[h.kind] || 'home');
+  // ", Custom Home" after the name, unless the name already says what it is.
+  const tag = h => (h.kind === 'custom' && !/home/i.test(h.name) ? ', Custom Home' : h.kind === 'addition' && !/addition/i.test(h.name) ? ', Home Addition' : '');
+  const room = key => ((typeof CATS !== 'undefined' ? CATS : []).find(c => c[0] === key) || [])[1];
+
+  /* The entry for a page: { t, d } with either part missing when site.js's own answer should stand. */
+  function entry(r) {
+    if (!r) return {};
+    const { name, param: id, sub } = r;
+    if (name === 'blog' && id) return POSTS[id] || {};
+    if (name === 'projects' && id) {
+      const h = project(id);
+      if (!h) return {};
+      const n = photoCount(id);
+      if (sub && room(sub)) return {
+        t: `${room(sub)}, ${h.name}${SUF}`,
+        d: `${room(sub)} photos from ${h.name}, a ${kindWord(h)} by Spaces Designer Homes in ${where(h)}. Open the project to walk through every room.`,
+      };
+      return {
+        t: `${h.name}${tag(h)}${SUF}`,
+        d: `${h.name}, a ${kindWord(h)} by Spaces Designer Homes in ${where(h)}. Walk through ${n} photo${n === 1 ? '' : 's'} room by room and see how one team builds.`,
+      };
+    }
+    if (name === 'team' && id) {
+      const m = ((typeof DEFAULT_CONTENT !== 'undefined' && DEFAULT_CONTENT.team) || []).find(x => x.id === id);
+      if (!m) return {};
+      const full = `${m.name}, ${m.role}${SUF}`;
+      return { t: full.length > 60 ? `${m.name}, ${m.role} | Spaces` : full, d: (d => d.length >= 120 ? d : `${m.name}, ${m.role} at Spaces Designer Homes. ${m.bio || ''}`)(fit([`${m.name}, ${m.role} at Spaces Designer Homes.`, ...(m.bio || '').split(/(?<=[.!?])\s+/)])) };
+    }
+    return PAGES[name || ''] || {};
+  }
+  /* As many whole sentences as fit in 160 characters. */
+  function fit(sentences) {
+    let out = '';
+    for (const x of sentences) { if ((out + ' ' + x).trim().length > 160) break; out = (out + ' ' + x).trim(); }
+    return out;
+  }
+  /* A description cut at a sentence end when it must be shortened, never mid-word with dots. */
+  function trim(d) {
+    d = (d || '').trim().replace(/\s+/g, ' ');
+    if (d.length <= 160) return d;
+    const cut = d.slice(0, 160);
+    const stop = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '), cut.lastIndexOf('! '));
+    return stop >= 100 ? cut.slice(0, stop + 1) : cut.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+  }
+  return {
+    title: (r, fallback) => entry(r).t || fallback,
+    desc: (r, fallback) => trim(entry(r).d || fallback),
+    /* Short label for breadcrumbs and llms.txt (route key, e.g. "custom-homes"). */
+    name: key => (PAGES[key] || {}).name,
+  };
+})();

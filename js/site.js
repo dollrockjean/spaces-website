@@ -186,7 +186,8 @@ const App = {
     const page = PAGES[this.route.name];
     stopHero();
     site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${page.render(this.route.param, this.route.sub)}</main>` + footer() + stickyBar() + lightboxShell());
-    document.title = page.title(this.route.param, this.route.sub) + (this.route.name ? ' | Spaces Designer Homes' : '');
+    const own = page.title(this.route.param, this.route.sub) + (this.route.name ? ' | Spaces Designer Homes' : '');
+    document.title = SDH_SEO.title(this.route, own);   // js/seo.js has the search titles
     setMeta();
     afterRender();
     VISIT.pages++; saveVisit();
@@ -1133,14 +1134,17 @@ function setMeta() {
   const here = location.origin + pageUrl(currentPath());
   const pg = PAGES[App.route.name];
   const lede = $('.lede', main) || $('p', main);
-  const desc = !App.route.name ? '' : ((pg.desc && pg.desc(App.route.param, App.route.sub)) || (lede ? lede.textContent : '')).trim().replace(/\s+/g, ' ');
+  const own = ((pg.desc && pg.desc(App.route.param, App.route.sub)) || (lede ? lede.textContent : '')).trim().replace(/\s+/g, ' ');
+  const desc = App.route.name ? SDH_SEO.desc(App.route, own) : SDH_SEO.desc(App.route, '');
   const img = App.route.name && $('img[data-full], .post-photo img', main);
-  meta('meta[name="description"]', 'content', desc && (desc.length > 158 ? desc.slice(0, 155).replace(/\s+\S*$/, '') + '…' : desc));
+  meta('meta[name="description"]', 'content', desc);
   meta('meta[property="og:description"]', 'content', desc);
   meta('meta[property="og:title"]', 'content', document.title);
+  meta('meta[name="twitter:description"]', 'content', desc);
+  meta('meta[name="twitter:title"]', 'content', document.title);
   meta('meta[property="og:url"]', 'content', here);
   meta('link[rel="canonical"]', 'href', here);
-  if (img) meta('meta[property="og:image"]', 'content', new URL(img.dataset.full || img.getAttribute('src'), document.baseURI).href);
+  if (img) { const full = new URL(img.dataset.full || img.getAttribute('src'), document.baseURI).href; meta('meta[property="og:image"]', 'content', full); meta('meta[name="twitter:image"]', 'content', full); }
 }
 
 const inFrame = () => document.body.classList.contains('device-phone') || document.body.classList.contains('device-tablet');
