@@ -6,12 +6,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { ROOT, config, page, routes, siteData } from './lib.mjs';
+import { execFileSync } from 'node:child_process';
 import { schemaFor } from './schema.mjs';
+import { toMarkdown } from './markdown.mjs';
 
 const cfg = config();
 const SITE = cfg.origin + cfg.base;
-const scripts = ['js/imgmeta.js', 'js/data.js', 'js/site.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8'));
+const scripts = ['js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8'));
 const problems = [];
+const mdOf = {};   // each page's Markdown copy, filled while the pages are drawn
 
 /* Draw one page the way a browser would, and return its finished HTML. */
 function render(route, { noindex = false } = {}) {
@@ -35,7 +38,10 @@ function render(route, { noindex = false } = {}) {
   // The top video is picked in the visitor's browser (random start, file sized to their screen), so the saved page
   // only shows the still frame and does not start downloading a clip the page is about to swap out.
   doc.querySelectorAll('.hero-video video').forEach(v => { v.removeAttribute('src'); v.setAttribute('preload', 'none'); });
-  return dom.serialize();   // the page's own timers are left to run out; the build exits when done
+  if (!noindex) mdOf[route] = toMarkdown(doc.querySelector('main'), `${SITE}${route ? route + '/' : ''}`, SITE);
+  // data-t is the moment the form was drawn (a spam check made fresh on every visit); saving it would
+  // make every page look changed on every build.
+  return dom.serialize().replace(/ data-t="\d+"/g, '');   // the page's own timers are left to run out; the build exits when done
 }
 
 /* Remove the page files the last build made, so a deleted page does not linger. */
@@ -59,40 +65,71 @@ const write = (rel, text) => {
 
 const list = routes();
 const data = siteData();
+const C = data.DEFAULT_CONTENT;
 const unesc = t => t.replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'");
+const SUFFIX = ' | Spaces Designer Homes';
+const roomName = k => (data.CATS.find(c => c[0] === k) || [])[1] || k;
+/* Short page name for breadcrumbs and llms.txt, from the site's own data (the search title is longer on purpose). */
+function nameOf(p) {
+  const [top, id, room] = p.split('/');
+  if (top === 'projects' && id) { const h = data.PROJECTS.find(x => x.id === id); return h ? (room ? `${roomName(room)}, ${h.name}` : h.name) : p; }
+  if (top === 'team' && id) return (C.team.find(m => m.id === id) || {}).name || p;
+  if (top === 'blog' && id) return (C.posts.find(x => x.id === id) || {}).title || p;
+  return seoName(p);
+}
+const seoName = p => new JSDOM('').window.eval(scripts[0] + ';' + scripts[1] + ';' + scripts[2] + ';SDH_SEO.name(' + JSON.stringify(p) + ')');
 const pages = {};
 const html = {};
 list.forEach(r => {
   html[r.path] = render(r.path);
+  const title = unesc((html[r.path].match(/<title>([^<]*)<\/title>/) || [])[1] || '');
   pages[r.path] = {
-    title: unesc((html[r.path].match(/<title>([^<]*)<\/title>/) || [])[1] || ''),
+    title,
+    name: nameOf(r.path) || title.replace(SUFFIX, ''),
     desc: unesc((html[r.path].match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''),
   };
 });
-// Page labels for answer engines go in last, once every page's title is known (breadcrumbs need the parents').
+const mdUrl = p => `${SITE}${p ? p + '/' : ''}index.md`;
+// Page labels for answer engines and the Markdown copy's address go in last, once every page's title is known (breadcrumbs need the parents').
 list.forEach(r => {
   const ld = schemaFor(r.path, data, SITE, pages);
-  write(r.path ? `${r.path}/index.html` : 'index.html', ld ? html[r.path].replace('</head>', ld + '\n</head>') : html[r.path]);
+  const alt = `<link rel="alternate" type="text/markdown" href="${mdUrl(r.path)}" title="Markdown copy of this page">`;
+  write(r.path ? `${r.path}/index.html` : 'index.html', html[r.path].replace('</head>', `${alt}\n${ld ? ld + '\n' : ''}</head>`));
 });
+// A clean Markdown copy of every page (example: /custom-homes/index.md), for AI tools that read text, not code.
+const mdPage = r => {
+  const body = mdOf[r.path].replace(/^(!\[[^\n]*\n+)+/, '');   // a photo above the heading is dropped; the heading comes first
+  const h1 = /^# /m.test(body);
+  return `${h1 ? '' : `# ${pages[r.path].name}\n\n`}Source: ${SITE}${r.path ? r.path + '/' : ''}\n\n${body}\n`;
+};
+list.forEach(r => write(r.path ? `${r.path}/index.md` : 'index.md', mdPage(r)));
 // Shown by GitHub Pages for any address that has no file. It still draws the right page if the address is real.
 write('404.html', render('page-not-found', { noindex: true }).replace(/<link rel="canonical"[^>]*>\n?/, ''));
 
+/* Sitemap. lastmod is the day the page file last changed in git (today if it has unsaved changes). Project pages list their photos. */
+const git = (...a) => { try { return execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
 const today = new Date().toISOString().slice(0, 10);
+const lastmod = file => (git('status', '--porcelain', '--', file) ? '' : git('log', '-1', '--format=%cs', '--', file)) || today;
+const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const photosOf = r => { const [top, id] = r.path.split('/'); return top === 'projects' && id ? data.PHOTOS.filter(p => p.project === id) : []; };
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${list.filter(r => !r.room).map(r => `  <url><loc>${SITE}${r.path ? r.path + '/' : ''}</loc><lastmod>${today}</lastmod></url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${list.filter(r => !r.room).map(r => `  <url><loc>${SITE}${r.path ? r.path + '/' : ''}</loc><lastmod>${lastmod(r.path ? `${r.path}/index.html` : 'index.html')}</lastmod>${photosOf(r).map(p => `<image:image><image:loc>${esc(SITE + data.IMG + p.src)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `);
 // Answer-engine crawlers are named on purpose, so a later "block bots" setting at the host cannot silently catch them.
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
+// Content Signals (contentsignals.org, read by Cloudflare): what the page may be used for. Flip it in tools/site.config.json ("contentSignal").
+const signal = cfg.contentSignal === undefined ? 'search=yes, ai-input=yes, ai-train=no' : cfg.contentSignal;
+const sig = signal ? `Content-Signal: ${signal}\n` : '';
 write('robots.txt', cfg.index
-  ? `User-agent: *\nAllow: /\n\n${AI_BOTS.map(b => `User-agent: ${b}`).join('\n')}\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`
+  ? `User-agent: *\n${sig}Allow: /\n\n${AI_BOTS.map(b => `User-agent: ${b}`).join('\n')}\n${sig}Allow: /\n\nSitemap: ${SITE}sitemap.xml\n`
   : 'User-agent: *\nDisallow: /\n');
 
 /* A plain-text map of the site for AI tools (llmstxt.org). Built only from the site's own words. */
-const C = data.DEFAULT_CONTENT;
-const line = r => `- [${pages[r].title.replace(' | Spaces Designer Homes', '')}](${SITE}${r ? r + '/' : ''})${pages[r].desc ? ': ' + pages[r].desc : ''}`;
+const line = r => `- [${pages[r].name}](${SITE}${r ? r + '/' : ''}index.md): ${pages[r].desc}`;
 const group = pre => list.filter(r => !r.room && r.path.startsWith(pre + '/')).map(r => line(r.path)).join('\n');
+const MAIN = ['custom-homes', 'additions', 'remodeling', 'studio', 'projects', 'about', 'team', 'awards', 'faq', 'blog', 'contact'];
 write('llms.txt', `# ${C.biz.name}
 
 > ${C.footer.blurb}
@@ -104,10 +141,12 @@ ${C.voice.facts.introBody.replace(/\s*Every photo on this page[^.]*\./, '')}
 - Studio: ${C.biz.street}, ${C.biz.city}
 - Award: ${C.awards.award}, ${C.awards.awardDetail}
 - Ratings: ${C.awards.proof.slice(0, 2).map(x => `${x.big} ${x.label}`).join(', ')}
+- Every page below is a clean Markdown copy of the page on the site. The same pages as normal web pages: ${SITE}
+- All of it in one file: ${SITE}llms-full.txt
 
 ## Main pages
 
-${['custom-homes', 'additions', 'remodeling', 'studio', 'projects', 'about', 'team', 'awards', 'faq', 'blog', 'contact'].map(line).join('\n')}
+${MAIN.map(line).join('\n')}
 
 ## Common questions
 
@@ -124,7 +163,14 @@ ${group('projects')}
 ## Team
 
 ${group('team')}
+
+## Optional
+
+- [Spaces University](${SITE}university/index.md): ${pages.university.desc}
+- [Privacy Policy](${SITE}privacy-policy/index.md): ${pages['privacy-policy'].desc}
 `);
+// Every page's text in one file (room-by-room photo pages left out: they only repeat the project page).
+write('llms-full.txt', `# ${C.biz.name}: full site text\n\nSource: ${SITE}\n\n${list.filter(r => !r.room).map(r => `---\n\n${mdPage(r).replace(/^# (.*)$/m, '# $1')}`).join('\n')}`);
 write('.nojekyll', '');
 
 /* Cloudflare Pages reads these two files (GitHub Pages ignores them). Written only for the real domain. */
@@ -140,6 +186,6 @@ if (cfg.base === '/') {
 if (cfg.index && cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);   // proves to IndexNow the site is ours
 fs.writeFileSync(manifestFile, JSON.stringify(written, null, 1) + '\n');
 
-console.log(`Built ${list.length} pages + 404, sitemap, robots, llms.txt for ${SITE}${cfg.index ? '' : ' (preview: hidden from search)'}`);
+console.log(`Built ${list.length} pages (each with a .md copy) + 404, sitemap, robots, llms.txt, llms-full.txt for ${SITE}${cfg.index ? '' : ' (preview: hidden from search)'}`);
 if (problems.length) console.log(`\n${problems.length} problem(s):\n` + [...new Set(problems)].slice(0, 20).join('\n'));
 process.exit(problems.length ? 1 : 0);
