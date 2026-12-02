@@ -8,7 +8,7 @@ const BLOCKS = new Set(['ADDRESS', 'ARTICLE', 'ASIDE', 'BLOCKQUOTE', 'DETAILS', 
 
 export function toMarkdown(root, base, siteRoot = base) {
   const abs = href => { try { return new URL(href, siteRoot).href; } catch { return ''; } };
-  const hidden = e => e.hidden || e.getAttribute('aria-hidden') === 'true' || /(^|\s)(lightbox|sr-only|skip)(\s|$)/.test(e.className || '') || e.id === 'lightbox';
+  const hidden = e => e.hidden || e.getAttribute('aria-hidden') === 'true' || /(^|\s)(lightbox|sr-only|skip|hero-meta)(\s|$)/.test(e.className || '') || e.id === 'lightbox';
   const skip = e => SKIP.has(e.tagName.toUpperCase()) || hidden(e);
   const collapse = t => t.replace(/[ \t\r\n ]+/g, ' ');
 
