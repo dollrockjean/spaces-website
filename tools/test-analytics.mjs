@@ -8,7 +8,7 @@ import { ROOT, page, csp } from './lib.mjs';
 
 let failed = 0, passed = 0;
 const ok = (c, name, extra = '') => { c ? passed++ : failed++; console.log(`${c ? 'PASS' : 'FAIL'}  ${name}${c ? '' : '  ' + extra}`); };
-const code = ['js/imgmeta.js', 'js/data.js', 'js/site.js', 'js/analytics.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
+const code = ['js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js', 'js/analytics.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
 
 function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1234', consent = null, team = false, urlPath = '/' } = {}) {
   const cfg = { form: '', ga4: ga, clarity: cl, hosts: ['spacesdesignerhomes.com', 'www.spacesdesignerhomes.com'] };

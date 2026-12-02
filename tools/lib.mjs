@@ -6,13 +6,14 @@ import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const config = () => JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/site.config.json'), 'utf8'));
+// SDH_CONFIG=path/to/other.json builds with other settings (to rehearse launch day) without touching the real file.
+export const config = () => JSON.parse(fs.readFileSync(process.env.SDH_CONFIG || path.join(ROOT, 'tools/site.config.json'), 'utf8'));
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 /* A short fingerprint of the code, so visitors always get the newest files (replaces bumping ?v= by hand). */
 export function version() {
   const h = crypto.createHash('sha1');
-  ['css/site.css', 'css/editor.css', 'js/imgmeta.js', 'js/data.js', 'js/site.js', 'js/analytics.js', 'js/editor.js'].forEach(f => h.update(read(f)));
+  ['css/site.css', 'css/editor.css', 'js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js', 'js/analytics.js', 'js/editor.js'].forEach(f => h.update(read(f)));
   return h.digest('hex').slice(0, 8);
 }
 

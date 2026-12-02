@@ -63,7 +63,7 @@ const good = { name: 'Pat Example', email: 'Pat@Example.com', phone: '616-555-01
 }
 
 /* ---------- 2. the real page form talking to that script ---------- */
-const scripts = ['js/imgmeta.js', 'js/data.js', 'js/site.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
+const scripts = ['js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
 
 /* Opens the contact page in a pretend browser whose network goes to `net(body) -> {ok,json|throw}`. */
 function openContact(net) {
