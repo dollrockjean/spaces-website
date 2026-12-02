@@ -32,6 +32,9 @@ function render(route, { noindex = false } = {}) {
   const doc = w.document;
   doc.documentElement.classList.remove('site-ready');
   if (!doc.documentElement.className) doc.documentElement.removeAttribute('class');
+  // The top video is picked in the visitor's browser (random start, file sized to their screen), so the saved page
+  // only shows the still frame and does not start downloading a clip the page is about to swap out.
+  doc.querySelectorAll('.hero-video video').forEach(v => { v.removeAttribute('src'); v.setAttribute('preload', 'none'); });
   return dom.serialize();   // the page's own timers are left to run out; the build exits when done
 }
 
