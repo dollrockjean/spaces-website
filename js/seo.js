@@ -47,6 +47,8 @@ const SDH_SEO = (() => {
       d: 'Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.' },
     'five-steps': { t: 'Our Five Steps, From Idea to Keys' + SUF,
       d: 'Every Spaces home follows five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder, guided by one team from idea to keys.' },
+    'planning-guide': { t: 'Planning a Custom Home in West Michigan' + SUF,
+      d: 'What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.' },
   };
   const project = id => (typeof PROJECTS !== 'undefined' ? PROJECTS : []).find(p => p.id === id);
   const photoCount = id => (typeof PHOTOS !== 'undefined' ? PHOTOS : []).filter(p => p.project === id).length;
