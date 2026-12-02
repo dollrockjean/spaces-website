@@ -1,0 +1,39 @@
+Source: https://dollrockjean.github.io/spaces-website/studio/
+
+# Design Studio
+
+Where your home stops being an idea.
+
+Picking materials at big-box stores is overwhelming. At the Spaces Design Studio you sit down with your own designer, see your home in 3D and hold the real samples in your hands. Many clients choose everything in one visit. Others take it room by room. Either way, nothing is ordered until you sign off.
+
+[Book a studio visit](https://dollrockjean.github.io/spaces-website/contact/)
+
+## What you will choose here
+
+- Cabinetry
+- Hardware
+- Flooring
+- Lighting
+- Countertops
+- Tile & backsplash
+- Plumbing fixtures
+- Paint & trim
+
+## A visit, *step by step*
+
+1. Step 1 Bring your ideas Saved photos, a Pinterest board or just a feeling. Every starting point works.
+2. Step 2 See it in 3D Walk through a model of your rooms before anything is built.
+3. Step 3 Hold the real thing Cabinets, hardware, floors, lighting, counters and tile, all in one room.
+4. Step 4 Sign off with confidence You approve every choice and its price before we order a thing.
+
+## Finishes from homes *we built*
+
+Cabinets, tile, lighting and counters, the kind of choices you make in the studio.
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Share a little about what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)

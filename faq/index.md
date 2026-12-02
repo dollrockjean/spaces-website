@@ -1,0 +1,93 @@
+Source: https://dollrockjean.github.io/spaces-website/faq/
+
+# Common questions
+
+Straight answers. If yours is not here, just ask.
+
+**How much does a custom home cost in West Michigan?**
+
+A nicely appointed 3,000 square foot custom home typically runs around $750,000 all-in, including design, site costs and finishes. We give you a clear picture of where your budget goes before you commit to anything.
+
+**How long does it take to build?**
+
+Construction takes about 8 months for a fully custom home in West Michigan. Design and selections add time up front, depending on how quickly decisions come together.
+
+**Do you charge by the square foot?**
+
+No. We quote each home on what your family needs, not by the square foot, and break it down in plain numbers.
+
+**Do you do additions and remodels too?**
+
+Yes. Kitchens, baths, additions and whole-home renovations, at all price points. There is no minimum budget.
+
+**Is design included in the price?**
+
+Yes. Design selections are included in the build price. Your Design Selections Coordinator walks you through every finish at our Grand Rapids Design Studio.
+
+**What warranty comes with a Spaces home?**
+
+Every new Spaces home comes with a 12-month warranty. After that, our Keyholder Program keeps us in touch for as long as you own the home.
+
+**Where in West Michigan do you build?**
+
+All over West Michigan, from Grand Rapids to the lakeshore. Past homes include Grand Rapids, Holland, Saugatuck, Lowell, Spring Lake, Muskegon, South Haven and Fennville.
+
+**How many homes do you build a year?**
+
+About 8 to 10 homes a year across West Michigan, plus additions and remodels. Spaces has been building since 2017, led by a builder working since 2010.
+
+**Are you insured and accredited?**
+
+Yes. Spaces is a licensed builder (license #2102218546), fully insured, a BBB Accredited member and a member of the Home Builders Association. We won the 2026 BBB Torch Award for Ethics, Category II, from BBB Serving Western Michigan.
+
+**How long do permits take?**
+
+A typical permit takes about 30 days. Lakefront, dune and wetland lots can take longer and cost more, because they involve protected areas.
+
+**How many design and selection meetings are there?**
+
+Usually two to three. Exterior selections start after the contract is signed, and two interior selection meetings usually happen after groundbreaking.
+
+**When should I talk to a lender?**
+
+Before design starts, so you know how much you can qualify for.
+
+**Do you charge to look at a lot before I buy it?**
+
+No. We will look at a lot with you before you buy it, at no charge.
+
+**What do a well and septic system add?**
+
+A well typically costs about $8,000 to $10,000. A regular, non-engineered septic system typically costs about $12,000 to $15,000.
+
+**Does a walkout lot cost more?**
+
+Usually not much. It depends on the lot and the design, and some lots need less excavation and framing than a poured wall.
+
+**Can I buy just the design or blueprints?**
+
+Yes. Design-only blueprints are priced per square foot, based on the size of the home, and include two revisions. Extra revisions are billed at the draftsman's hourly rate.
+
+**What do remodels cost?**
+
+Every job is quoted on its own, but recent projects give a feel: a fireplace remodel about $23,000, a primary bath and mudroom about $69,000, basement remodels from about $64,000 to $133,000, and a full kitchen and main floor renovation about $200,000.
+
+**What planning mistake do families make most?**
+
+Not spending enough time with the plans and picturing how they will actually live in the home. That can lead to disappointment with how the home flows.
+
+**Can I visit the job site?**
+
+Yes, and we encourage it. We just ask that visits be scheduled with our construction team for safety.
+
+**What happens after I move in?**
+
+Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule for you, and a direct line to the people who built your home for as long as you own it.
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Share a little about what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)

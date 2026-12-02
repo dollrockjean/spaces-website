@@ -1,0 +1,19 @@
+Source: https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/
+
+[All posts](https://dollrockjean.github.io/spaces-website/blog/)
+
+October 14, 2026
+
+# What does a custom home really *cost in West Michigan?*
+
+![Kitchen in Lowell Contemporary, Lowell, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lowell-009.jpg)
+
+A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in. Anyone who gives you a hard number before they understand your vision, your lot and your finishes is guessing. Three things drive the price, roughly in this order: your finishes and selections, your lot and the site work it needs, and how complex the design is. The same 3,000 square feet can swing six figures depending on what goes into it. That is why we put real numbers on each of these before you commit. The price you approve should reflect decisions you made, not assumptions someone buried.
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Share a little about what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
