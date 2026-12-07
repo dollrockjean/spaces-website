@@ -39,10 +39,6 @@ StewardshipA home is one of the biggest trusts a family can give. We treat it th
 
 ## Hear it from *our homeowners*
 
-![Living spaces in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-living.jpg)
-
-Client story video coming soon
-
 > Fabulous experience from beginning to end. House was on budget, on time and is beautiful! We are 100% satisfied and will use them again. G. Makowske
 
 > Building a new home from scratch can feel overwhelming, but the team at Spaces made the process pleasurable. Oh, and they finished ahead of schedule! D. Prahl

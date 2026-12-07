@@ -1,6 +1,6 @@
 # Contact form to a private Google Sheet
 
-Not switched on yet. Until it is, the website form says "this is a preview" and sends nothing.
+Not switched on yet. Until it is, the website form tells visitors to call or email instead, and sends nothing.
 
 ## What it does
 - Every message becomes one new row in a private Google Sheet owned by the Spaces account.

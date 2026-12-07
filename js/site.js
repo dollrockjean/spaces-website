@@ -3,7 +3,7 @@
 
 const STORE_KEY = 'spaces-site-v1';
 
-/* The cog editor is for the Spaces team. It turns on for the preview link (github.io), on Rocco's computer,
+/* The cog editor is for the Spaces team. It turns on for localhost (Rocco's computer),
    or on any browser that has opened the team link once (?team=CODE). ?team=off hides it in that browser, to see the site as visitors do.
    Everyone else gets the plain website: no cog, no editor code, and no saved changes from this browser.
    The code is not a password: the editor only ever changes what this one browser shows. */
@@ -13,12 +13,12 @@ const EDITOR_ON = (() => {
   let saved = null;
   try {
     if (q === TEAM_CODE) localStorage.setItem('spaces-team', '1');
-    if (q === 'off') localStorage.setItem('spaces-team', '0');   // "see it the way visitors do", even on the preview link
+    if (q === 'off') localStorage.setItem('spaces-team', '0');   // "see it the way visitors do"
     saved = localStorage.getItem('spaces-team');
   } catch (e) { /* storage blocked */ }
   if (saved === '0') return false;
   if (saved === '1') return true;
-  return /^(localhost|127\.0\.0\.1)$/.test(location.hostname) || location.hostname.endsWith('github.io');
+  return /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 })();
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -440,9 +440,9 @@ const SECTION_RENDER = {
     const url = App.state.settings.clientVideo;
     return `<section class="sec video" data-sec="video" data-label="Client video & reviews">
       ${E('video.title', 'h2', 'h-md sec-title')}
-      <div class="video-grid">
-        <div class="video-box">${I('content.video.poster', '', false, SIZES.half)}<button type="button" class="play" data-video="${esc(url)}" aria-label="Play client video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-          <p class="video-cap">${url ? E('video.caption') : 'Client story video coming soon'}</p></div>
+      <div class="video-grid${url || EDITOR_ON ? '' : ' solo'}">
+        ${url || EDITOR_ON ? `<div class="video-box">${I('content.video.poster', '', false, SIZES.half)}<button type="button" class="play" data-video="${esc(url)}" aria-label="Play client video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+          <p class="video-cap">${url ? E('video.caption') : 'Team only: no client video yet (this box is hidden from visitors)'}</p></div>` : ''}
         <div class="reviews" aria-roledescription="carousel">
           ${T('reviews').map((r, i) => `<blockquote class="review${i === 0 ? ' on' : ''}"><p data-edit="content.reviews.${i}.text">${esc(r.text)}</p><footer data-edit="content.reviews.${i}.name">${esc(r.name)}</footer></blockquote>`).join('')}
           <div class="rev-nav"><button type="button" class="rev-prev" aria-label="Previous review">${chevron(-1)}</button><span class="rev-count">1 of ${T('reviews').length}</span><button type="button" class="rev-next" aria-label="Next review">${chevron(1)}</button></div>
@@ -686,7 +686,7 @@ function teamPage(id) {
   const team = T('team');
   const tabs = `<nav class="tabs" aria-label="Team members"><a href="#/team"${!id ? ' aria-current="page"' : ''}>Everyone</a>${team.map(m => `<a href="#/team/${m.id}"${m.id === id ? ' aria-current="page"' : ''}>${esc(m.name)}</a>`).join('')}</nav>`;
   const head = m => m.photo ? `<img data-img="content.team.${team.indexOf(m)}.photo" src="${esc(srcOf(m.photo))}" alt="${esc(m.name)}, ${esc(m.role)} at Spaces Designer Homes">`
-    : `<span class="mono" data-img="content.team.${team.indexOf(m)}.photo" role="img" aria-label="Headshot coming soon"><img src="assets/logo/logo-icon-light.svg?v=2" alt=""><b>${initials(m.name)}</b></span>`;
+    : `<span class="mono" data-img="content.team.${team.indexOf(m)}.photo" role="img" aria-label="${esc(m.name)}"><img src="assets/logo/logo-icon-light.svg?v=2" alt=""><b>${initials(m.name)}</b></span>`;
   if (id) {
     const i = team.findIndex(m => m.id === id);
     if (i < 0) return teamPage('');
@@ -1015,7 +1015,12 @@ async function sendForm(form, msg) {
     if (missing) { msg.textContent = { name: 'Please add your name.', place: 'Please tell us the city or township of your property or lot.', kind: 'Please choose what you are planning.' }[missing]; form.elements[missing].focus(); return; }
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { msg.textContent = 'Please check your email address.'; return; }
-  if (!FORM_ENDPOINT) { msg.textContent = 'Thanks! This is a preview, so nothing was sent yet. On the live site this goes straight to the Spaces team.'; form.reset(); return; }
+  if (!FORM_ENDPOINT) {
+    // No form address yet: never pretend a message was sent. Local testing keeps the old pretend-success so the form can be tried.
+    if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { msg.textContent = 'Thanks! This is a local test, so nothing was sent.'; form.reset(); }
+    else msg.textContent = 'Sorry, the form is not working right now. Please call us at 616-682-7119 or email info@spacesdesignerhomes.com.';
+    return;
+  }
   const btn = form.querySelector('button[type="submit"]');
   const label = btn ? btn.textContent : '';
   const busy = on => { if (btn) { btn.disabled = on; btn.textContent = on ? 'Sending…' : label; } form.setAttribute('aria-busy', String(on)); };

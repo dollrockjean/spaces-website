@@ -164,7 +164,7 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
   w.eval(scripts);
   const f = w.document.querySelector('.contact-form'); for (const [k, v] of Object.entries({ name: 'A', email: 'a@b.co', place: 'X', kind: 'A remodel' })) f.elements[k].value = v;
   f.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 30));
-  ok(/preview/.test(f.querySelector('.form-msg').textContent), 'with no form address set the page says "preview, nothing sent" (never claims delivery)');
+  ok(/not working right now.*616-682-7119/.test(f.querySelector('.form-msg').textContent), 'with no form address set the page says to call or email (never claims delivery)');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

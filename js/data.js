@@ -361,7 +361,7 @@ const DEFAULT_CONTENT = {
     button: 'Visit the studio',
     photo: 'studio-samples',
   },
-  blogTeaser: { title: 'From the blog', body: 'Straight answers about building in West Michigan. Videos coming soon.' },
+  blogTeaser: { title: 'From the blog', body: 'Straight answers about building in West Michigan, written by the people who build here.' },
   contact: {
     title: 'Let’s talk about your home',
     body: 'A conversation, not a sales pitch. Tell us a little about what you have in mind and we will be in touch.',

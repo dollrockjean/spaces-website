@@ -279,7 +279,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .rev-nav button:hover { background: rgba(238,232,221,.12); }
 .rev-nav svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .rev-count { font-size: .86em; opacity: .75; }
-@container site (min-width: 900px) { .video-grid { grid-template-columns: 7fr 5fr; gap: 80px; } }
+@container site (min-width: 900px) { .video-grid.solo { grid-template-columns: minmax(0, 46rem); justify-content: center; text-align: center; } .video-grid.solo .rev-nav { justify-content: center; } .video-grid { grid-template-columns: 7fr 5fr; gap: 80px; } }
 
 /* Convictions: photo beside a calm list */
 .convictions { background: var(--alt); display: grid; gap: 40px; }
@@ -629,3 +629,4 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 .consent-btns button:hover { background: #232A31; color: #FFFFFF; }
 .consent-btns button:focus-visible { outline: 3px solid #A98A4E; outline-offset: 2px; }
 @media (min-width: 700px) { .consent { left: 24px; right: auto; bottom: 24px; margin: 0; } }
+.video:has(.video-grid.solo) .sec-title { text-align: center; }
