@@ -185,6 +185,7 @@ const App = {
     const site = $('#site');
     const page = PAGES[this.route.name];
     stopHero();
+    site.classList.remove('menu-open'); document.documentElement.style.overflow = '';
     site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${page.render(this.route.param, this.route.sub)}</main>` + footer() + stickyBar() + lightboxShell());
     const own = page.title(this.route.param, this.route.sub) + (this.route.name ? ' | Spaces Designer Homes' : '');
     document.title = SDH_SEO.title(this.route, own);   // js/seo.js has the search titles
@@ -232,11 +233,11 @@ const link = (route, label, cls = '') => `<a href="#/${route}"${cls ? ` class="$
 
 /* Line drawings for the process steps, built on the roof-and-chimney shape of the Spaces icon. */
 const DRAW = {
-  vision: '<path d="M32 7a19 19 0 0 0-11 34.5c2.2 1.7 3.4 4 3.4 6.6V51h15.2v-2.9c0-2.6 1.2-4.9 3.4-6.6A19 19 0 0 0 32 7Z"/><path d="M26 56h12M28.5 60.5h7"/><path class="g" d="M22.5 31.5 32 23l9.5 8.5"/><path class="g" d="M25.5 28.8V23.5h3v2.6"/><path d="M29 38.5v-4.5h6v4.5"/>',
-  plan: '<path d="M14 7h28l10 10v40H14Z"/><path d="M42 7v10h10"/><path class="g" d="M20 27.5 29 19.5l9 8"/><path class="g" d="M23 24.8V19.8h3.2v2.3"/><path d="M22.5 26.2V34h13v-7.8"/><path d="M20 42h24M20 48h16"/>',
-  swatch: '<rect x="11" y="15" width="15" height="36" rx="1.5" transform="rotate(-14 18.5 51)"/><rect x="24.5" y="11" width="15" height="40" rx="1.5"/><rect class="g" x="38" y="15" width="15" height="36" rx="1.5" transform="rotate(14 45.5 51)"/><path d="M24.5 42h15"/><circle cx="32" cy="46.5" r="1.6"/>',
-  build: '<path d="M8 31 32 11l24 20"/><path class="g" d="M16.5 24V14h6v5"/><path d="M14 27v26h36V27"/><path d="M23 27v26M32 27v26M41 27v26"/><path class="g" d="M14 40h36"/><path d="M8 53h48"/>',
-  key: '<circle cx="19" cy="32" r="15.5"/><path class="g" d="M10.5 35 19 27.2l8.5 7.8"/><path class="g" d="M13.3 30.6V26h3.3v2"/><path d="M13 33.6V41h12v-7.4"/><path d="M34.5 32H60"/><path d="M39 27.5v9"/><path d="M51 32v9.5M57 32v7"/>',
+  vision: '<circle cx="32" cy="32" r="21"/><path d="M32 6v5M32 53v5M6 32h5M53 32h5"/><path d="M32 15.5v2M32 46.5v2M15.5 32h2M46.5 32h2" opacity=".5"/><path class="g f" d="M32 17.5 37 32l-5 14.5L27 32Z"/><path class="g" d="M27 32h10"/><circle cx="32" cy="32" r="1.6"/>',
+  plan: '<path class="f" d="M11 11h37l6 6v36H11Z"/><path d="M48 11v6h6"/><path class="g" d="M18 31 30 21l12 10"/><path class="g" d="M21 28.5V41h18V28.5"/><path class="g" d="M27.5 41v-6.5h5V41"/><path d="M18 47.5h24M18 45.5v4M42 45.5v4"/>',
+  swatch: '<g transform="rotate(-26 32 49)"><rect class="f" x="25.5" y="11" width="13" height="42" rx="2"/><path d="M25.5 19h13"/></g><g transform="rotate(26 32 49)"><rect class="f" x="25.5" y="11" width="13" height="42" rx="2"/><path d="M25.5 19h13"/></g><rect class="f" x="25.5" y="11" width="13" height="42" rx="2"/><path class="g" d="M25.5 19h13M25.5 26h13"/><circle cx="32" cy="47" r="2"/>',
+  build: '<path class="g" d="M9 32 32 13l23 19Z"/><path class="g" d="M32 13v19M20.5 32 32 22.5 43.5 32"/><path d="M14 32v22M50 32v22M23 32v22M32 32v22M41 32v22"/><path d="M14 43h36" opacity=".5"/><path d="M6 54h52"/>',
+  key: '<circle cx="19" cy="32" r="11.5"/><circle class="g" cx="19" cy="32" r="4.5"/><path d="M30.5 32H57"/><path d="M35 28.5v7"/><path class="g" d="M45 32v6.5h4V35h3.5v5H57V32"/>',
   home: '<path class="g" d="M5 41 16 31.5 27 41"/><path d="M8 38.5V53h16V38.5"/><path d="M29 35.5 44 22.5l15 13"/><path d="M33 32v21h22V32"/><path d="M48.5 27.3V20h4.5v4"/><path class="g" d="M14 26c2-10 13-15 23-11"/><path class="g" d="m33.5 12.5 3.6 2.6-2.4 3.8"/><path d="M4 53h56"/>',
   torch: '<path class="g" d="M32 5c5.5 6 8.5 10.5 8.5 15.5a8.5 8.5 0 0 1-17 0c0-3.2 1.6-5.8 3.6-7.8.3 3 1.7 5 3.7 5.7-1-4.2 0-9 1.2-13.4Z"/><path d="M20 31h24l-4.5 8h-15Z"/><path d="m26.5 39 2.3 20h6.4l2.3-20"/><path d="M8 59h48"/>',
   sign: '<path d="M15 7h25l11 11v39H15Z"/><path d="M40 7v11h11"/><path d="M22 22h12M22 29h20"/><path class="g" d="m23 42 6 6 13-14"/>',
@@ -274,17 +275,18 @@ function header() {
     ? `<li class="has-kids"><a class="nav-top" href="#/${target(n)}"${active(n)}>${n.label}</a><button type="button" class="nav-caret" aria-expanded="false" aria-label="Show ${n.label} pages"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
         <ul class="sub">${n.kids.map(k => `<li><a href="#/${k[0]}">${k[1]}</a></li>`).join('')}${n.label === 'About' ? T('team').map(m => `<li class="sub-person"><a href="#/team/${m.id}">${esc(m.name)}</a></li>`).join('') : ''}</ul></li>`
     : `<li><a class="nav-top" href="#/${n.route}"${active(n)}>${n.label}${n.soon ? ' <small>soon</small>' : ''}</a></li>`).join('');
-  const mobile = NAV.map(n => n.kids
-    ? `<li><a class="m-group" href="#/${target(n)}">${n.label}</a><ul>${n.kids.map(k => `<li><a href="#/${k[0]}">${k[1]}</a></li>`).join('')}</ul></li>`
-    : `<li><a href="#/${n.route}">${n.label}${n.soon ? ' <small>soon</small>' : ''}</a></li>`).join('');
+  const mobile = NAV.map((n, i) => n.kids
+    ? `<li style="--i:${i}"><a class="m-group" href="#/${target(n)}">${n.label}</a><ul>${n.kids.map(k => `<li><a href="#/${k[0]}"${k[0] === r ? ' aria-current="page"' : ''}>${k[1]}</a></li>`).join('')}</ul></li>`
+    : `<li style="--i:${i}"><a href="#/${n.route}"${active(n)}>${n.label}${n.soon ? ' <small>soon</small>' : ''}</a></li>`).join('');
   return `<header class="hdr on-photo" data-sec="header" data-label="Top menu">
     <a class="brand" href="#/" aria-label="Spaces Designer Homes, home">${logo('header')}</a>
     <nav class="nav" aria-label="Main"><ul>${items}</ul></nav>
     <a class="btn btn-hdr" href="#/contact">Contact us</a>
     <a class="call-btn" href="#/contact" aria-label="Contact us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16v11H4z"/><path d="m4.5 7 7.5 6 7.5-6"/></svg></a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mmenu"><span class="bars" aria-hidden="true"></span><span class="sr">Menu</span></button>
-    <div class="mmenu" id="mmenu" hidden>
-      <ul>${mobile}<li><a href="#/contact" class="m-contact">Contact us</a></li></ul>
+    <div class="m-scrim" aria-hidden="true"></div>
+    <div class="mmenu" id="mmenu" inert>
+      <ul>${mobile}<li style="--i:${NAV.length}"><a href="#/contact" class="m-contact">Contact us</a></li></ul>
       <p class="m-reach"><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${esc(T('biz.phone'))}</a><a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a></p>
     </div>
   </header>`;
@@ -308,8 +310,8 @@ function footer() {
     </div>
     <div class="ftr-bottom">
       <p class="ftr-tag">${E('footer.tagline')}</p>
-      <p>© ${new Date().getFullYear()} Spaces Designer Homes LLC. BBB Accredited Business. ${link('awards', esc(T('awards.award')) + ', ' + esc(T('awards.awardDetail')), 'ftr-award')}. Serving Grand Rapids, Holland, Saugatuck, Lowell, Spring Lake, Muskegon and the lakeshore.</p>
-      <p class="ftr-legal">${link('privacy-policy', 'Privacy policy')}${tracking() ? '<button class="linklike" type="button" data-cookie-choices>Cookie choices</button>' : ''}</p>
+      <p>© ${new Date().getFullYear()} Spaces Designer Homes LLC. All rights reserved. BBB Accredited Business. ${link('awards', esc(T('awards.award')) + ', ' + esc(T('awards.awardDetail')), 'ftr-award')}. Serving Grand Rapids, Holland, Saugatuck, Lowell, Spring Lake, Muskegon and the lakeshore.</p>
+      <div class="ftr-legal"><p>${link('privacy-policy', 'Privacy policy')}${link('terms', 'Terms of use')}${tracking() ? '<button class="linklike" type="button" data-cookie-choices>Cookie choices</button>' : ''}</p><p class="ftr-credit">Website by Rocco Doll</p></div>
     </div>
   </footer>`;
 }
@@ -832,8 +834,19 @@ const PAGES = {
   university: { title: () => 'Spaces University', render: universityPage },
   contact: { title: () => 'Contact Us', render: () => `<div class="contact-page">${contactBlock()}</div>` },
   'privacy-policy': { title: () => 'Privacy Policy', render: privacyPage, desc: () => T('privacy.intro') },
+  terms: { title: () => 'Terms of Use', render: termsPage, desc: () => T('terms.intro') },
   'not-found': { title: () => 'Page not found', render: notFoundPage },
 };
+
+function termsPage() {
+  const tel = T('biz.phone').replace(/\D/g, '');
+  return `<section class="sec legal" data-sec="terms" data-label="Terms of use">
+    ${E('terms.title', 'h1', 'h-lg')}<p class="legal-date">${E('terms.updated')}</p>${E('terms.intro', 'p', 'lede')}
+    ${T('terms.sections').map((s, i) => `<h2 class="h-sm" data-edit="content.terms.sections.${i}.h">${esc(s.h)}</h2>${s.p.map((t, j) => `<p data-edit="content.terms.sections.${i}.p.${j}">${esc(t)}</p>`).join('')}`).join('')}
+    <h2 class="h-sm">Questions</h2>
+    <p>Spaces Designer Homes LLC, ${esc(T('biz.street'))}, ${esc(T('biz.city'))}. Call <a href="tel:${tel}">${esc(T('biz.phone'))}</a> or email <a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a>. See also our ${link('privacy-policy', 'privacy policy')}.</p>
+  </section>`;
+}
 
 function privacyPage() {
   const tel = T('biz.phone').replace(/\D/g, '');
@@ -1058,12 +1071,8 @@ function bindSite() {
     const t = e.target;
     // Mobile menu
     const mb = t.closest('.menu-btn');
-    if (mb) {
-      const m = $('#mmenu', site); const open = m.hidden;
-      m.hidden = !open; mb.setAttribute('aria-expanded', String(open)); site.classList.toggle('menu-open', open);
-      return;
-    }
-    if (t.closest('.mmenu a')) site.classList.remove('menu-open');
+    if (mb) { setMenu(!site.classList.contains('menu-open')); return; }
+    if (t.closest('.mmenu a') || t.closest('.m-scrim')) setMenu(false);
     // Dropdowns
     const top = t.closest('.nav-caret');
     if (top) { const ex = top.getAttribute('aria-expanded') === 'true'; $$('.nav-caret', site).forEach(b => b.setAttribute('aria-expanded', 'false')); top.setAttribute('aria-expanded', String(!ex)); return; }
@@ -1155,6 +1164,19 @@ function setMeta() {
 const inFrame = () => document.body.classList.contains('device-phone') || document.body.classList.contains('device-tablet');
 const scrollPos = () => (inFrame() ? $('#site').scrollTop : window.scrollY);
 function scrollSiteTop() { $('#site').scrollTop = 0; if (!inFrame()) window.scrollTo(0, 0); }
+/* Phone menu: slide-in panel. Locks page scroll while open; Escape or a tap outside closes it. */
+function setMenu(open) {
+  const site = $('#site'); const m = $('#mmenu', site); const mb = $('.menu-btn', site);
+  if (!m || !mb) return;
+  site.classList.toggle('menu-open', open);
+  m.inert = !open;
+  mb.setAttribute('aria-expanded', String(open));
+  $('.sr', mb).textContent = open ? 'Close menu' : 'Menu';
+  document.documentElement.style.overflow = open ? 'hidden' : '';
+  if (open) setTimeout(() => { const a = $('a', m); if (a) a.focus({ preventScroll: true }); }, 80);
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#site.menu-open')) { setMenu(false); $('#site .menu-btn').focus(); } });
+
 function updateHeader() {
   const h = $('#site .hdr');
   if (!h) return;

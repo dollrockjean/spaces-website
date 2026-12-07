@@ -142,3 +142,4 @@ Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule fo
 
 - [Spaces University](https://dollrockjean.github.io/spaces-website/university/index.md): Free classes and guides for anyone thinking about building or remodeling: how budgets really work, how to pick a lot, what to ask any builder, and more.
 - [Privacy Policy](https://dollrockjean.github.io/spaces-website/privacy-policy/index.md): Plain-language privacy policy: what Spaces Designer Homes LLC collects when you use this website, why we collect it, and the choices you have.
+- [Terms of Use](https://dollrockjean.github.io/spaces-website/terms/index.md): Plain-language terms of use for the Spaces Designer Homes LLC website: general information only, who owns the photos and plans, and links to other sites.

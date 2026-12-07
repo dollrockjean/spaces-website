@@ -38,6 +38,8 @@ const SDH_SEO = (() => {
       d: 'Tell us about your project and we will reach out to set up a time to talk. Call 616-682-7119 or visit the studio at 3624 29th St SE, Grand Rapids.' },
     'privacy-policy': { t: 'Privacy Policy' + SUF, name: 'Privacy Policy',
       d: 'Plain-language privacy policy: what Spaces Designer Homes LLC collects when you use this website, why we collect it, and the choices you have.' },
+    terms: { t: 'Terms of Use' + SUF, name: 'Terms of Use',
+      d: 'Plain-language terms of use for the Spaces Designer Homes LLC website: general information only, who owns the photos and plans, and links to other sites.' },
   };
   // Blog posts: the post's own wording, with a shorter title and a description built from the post itself.
   const POSTS = {

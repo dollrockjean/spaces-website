@@ -168,6 +168,7 @@ ${group('team')}
 
 - [Spaces University](${SITE}university/index.md): ${pages.university.desc}
 - [Privacy Policy](${SITE}privacy-policy/index.md): ${pages['privacy-policy'].desc}
+- [Terms of Use](${SITE}terms/index.md): ${pages.terms.desc}
 `);
 // Every page's text in one file (room-by-room photo pages left out: they only repeat the project page).
 write('llms-full.txt', `# ${C.biz.name}: full site text\n\nSource: ${SITE}\n\n${list.filter(r => !r.room).map(r => `---\n\n${mdPage(r).replace(/^# (.*)$/m, '# $1')}`).join('\n')}`);
