@@ -10,7 +10,7 @@ A nicely appointed 3,000 square foot custom home typically runs around $750,000 
 
 **How long does it take to build?**
 
-Construction takes about 8 months for a fully custom home in West Michigan. Design and selections add time up front, depending on how quickly decisions come together.
+Construction takes about 6 to 8 months from groundbreaking to move-in for a fully custom home in West Michigan. Design and selections add time up front, depending on how quickly decisions come together.
 
 **Do you charge by the square foot?**
 
@@ -18,7 +18,7 @@ No. We quote each home on what your family needs, not by the square foot, and br
 
 **Do you do additions and remodels too?**
 
-Yes. Kitchens, baths, additions and whole-home renovations, at all price points. There is no minimum budget. We have even built a standalone pool house.
+Yes. Kitchens, baths, additions and whole-home renovations, at all price points. There is no minimum budget. Most home additions run above $80,000, but the range is wide and depends on the size, structure and finishes. We have even built a standalone pool house.
 
 **Is design included in the price?**
 

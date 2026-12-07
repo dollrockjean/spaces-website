@@ -38,7 +38,7 @@ const good = { name: 'Pat Example', email: 'Pat@Example.com', phone: '616-555-01
   ok(g.get().ok === true && g.rows.length === 0, 'GET only says "working", returns no data');
   ok(g.post(good).ok === true && g.rows.length === 1, 'valid message is saved');
   ok(g.mails.length === 1 && g.mails[0].to === 'tracy@example.com,tim@example.com' && g.mails[0].replyTo === 'pat@example.com', 'alert email goes to both people, Reply goes to the visitor');
-  ok(/Heard about us: Google search/.test(g.mails[0].body) && /google\.com/.test(g.mails[0].body), 'email says how they heard and where they came from');
+  ok(/How did they hear about us\?\nGoogle search/.test(g.mails[0].body) && /google\.com/.test(g.mails[0].body), 'email says how they heard and where they came from');
   const r = g.rows[0];
   ok(r[3] === 'pat@example.com' && r[8] === 'Google search' && r[9] === 'google.com' && r[10] === '/remodeling/' && r[11] === 3 && r[12] === 'New', 'row has every column in the right place', JSON.stringify(r));
   ok(g.post({ ...good, email: 'pat2@example.com', website: 'http://spam' }).ok === true && g.rows.length === 1, 'bot that fills the hidden field is dropped silently');

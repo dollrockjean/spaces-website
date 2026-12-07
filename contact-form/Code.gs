@@ -98,10 +98,19 @@ function alert_(row, linky) {
   if (!to) return;
   const subject = row.form === 'university' ? 'Spaces University sign-up'
     : (linky ? '[Check: has a link] ' : '') + 'New website inquiry: ' + (row.kind || 'project') + ', ' + row.name + (row.place ? ' (' + row.place + ')' : '');
+  // Reads like the form's questions and answers, so a person can act on it at a glance.
   const body = [
-    'Name: ' + row.name, 'Email: ' + row.email, 'Phone: ' + (row.phone || '(none)'), 'Location: ' + (row.place || '(none)'), 'Project: ' + (row.kind || '(none)'), 'Heard about us: ' + (row.heard || '(not said)'), 'Came from: ' + (row.from || '(typed the address or unknown)') + (row.first ? ', landed on ' + row.first : ''), '',
-    linky ? 'This message has a web link in it. Do not click links from people you do not know.\n' : '',
-    row.message || '(no message)', '', 'Saved in the Spaces Website Messages sheet.',
+    'A new message came in from the Spaces Designer Homes website. Reply to this email to answer them directly.', '',
+    linky ? 'WARNING: this message has a web link in it. Do not click links from people you do not know.\n' : '',
+    'Who is this?', row.name, '',
+    'What is the best email?', row.email, '',
+    'What is the best phone number?', row.phone || '(none given)', '',
+    'Where is the project?', row.place || '(not said)', '',
+    'What are they planning?', row.kind || '(not said)', '',
+    'How did they hear about us?', row.heard || '(not said)', '',
+    'What did they write?', row.message || '(no message)', '',
+    'Where did they come from? ' + (row.from || 'typed the address or unknown') + (row.first ? ', landed on ' + row.first : ''),
+    'Saved in the Spaces Website Messages sheet.',
   ].join('\n');
   MailApp.sendEmail({ to, subject, body, replyTo: row.email, name: 'Spaces website' });
 }

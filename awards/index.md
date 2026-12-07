@@ -8,7 +8,7 @@ Recognized for the way we do business, not just the homes we build.
 
 Category II, BBB Serving Western Michigan
 
-The Torch Award for Ethics is given by the Better Business Bureau to businesses for ethical practices. We are proud to have won it in 2026. For a builder, it comes down to keeping our word: honest numbers, no surprises, and the same care behind the walls as in the parts you can see.
+Spaces Designer Homes is #1 in Michigan for the BBB Torch Award for Ethics, 2026. The award is given by the Better Business Bureau to businesses for ethical practices, and we are proud to have won it. For a builder, it comes down to keeping our word: honest numbers, no surprises, and the same care behind the walls as in the parts you can see.
 
 ## From *the awards*
 
