@@ -36,7 +36,7 @@ button { font: inherit; color: inherit; }
 .site[data-size="large"] { font-size: 18px; }
 .site[data-size="xl"] { font-size: 20px; }
 .site[data-corners="soft"] { --r: 12px; }
-.site[data-logo="stacked"] { --hdr: 88px; }
+.site[data-logo="stacked"] { --hdr: 96px; }
 .site a { color: inherit; }
 .site :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .site img { background-size: cover; background-position: center; }
@@ -81,8 +81,16 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .logo { width: auto; transition: height .45s cubic-bezier(.22,1,.36,1); }
 .logo-logo-horizontal { height: 44px; }
 @container site (min-width: 1140px) { .logo-logo-horizontal { height: 42px; } }
-.logo-logo-stacked { height: 64px; }
-.hdr.solid .logo-logo-stacked { height: 54px; }
+.logo-logo-stacked { height: 72px; }
+/* Over the big photo the stacked logo is shown large and hangs down from the bar; once you scroll it settles into the bar. */
+.hdr.on-photo .logo-logo-stacked { height: 140px; }
+@container site (min-width: 560px) { .hdr.on-photo .logo-logo-stacked { height: 190px; } }
+@container site (min-width: 1140px) { .hdr.on-photo .logo-logo-stacked { height: 256px; } }
+.hdr.solid .logo-logo-stacked { height: 72px; }
+.hdr .brand { align-self: flex-start; margin-top: calc(var(--hdr-top) + 12px); }
+.hdr.solid .brand { align-self: center; margin-top: 0; }
+.hdr.on-photo::before { inset: 0 0 -170px 0; background: radial-gradient(120% 100% at 0% 0%, rgba(var(--scrim), .66), rgba(var(--scrim), .3) 38%, rgba(var(--scrim), 0) 70%), linear-gradient(rgba(var(--scrim), .5), rgba(var(--scrim), 0) 90px); }
+.hdr.on-photo > .call-btn, .hdr.on-photo > .menu-btn, .hdr.on-photo .nav, .hdr.on-photo .btn-hdr { align-self: flex-start; margin-top: calc(var(--hdr-top) + 22px); }
 .logo-logo-icon { height: 44px; }
 .logo-badge { height: 58px; }
 .hdr.on-photo .logo { filter: drop-shadow(0 1px 8px rgba(0,0,0,.25)); }
@@ -137,11 +145,23 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
   .has-kids:hover .nav-caret svg, .nav-caret[aria-expanded="true"] svg { transform: rotate(180deg); }
   .nav small { display: none; }
   .has-kids { position: relative; }
-  .sub { display: none; position: absolute; top: calc(100% + 4px); left: 4px; min-width: 210px; list-style: none; margin: 0; padding: 8px; background: var(--bg); color: var(--ink); box-shadow: 0 16px 40px rgba(0,25,40,.16); border-radius: max(var(--r), 4px); }
-  .nav-caret[aria-expanded="true"] + .sub, .has-kids:hover .sub, .has-kids:focus-within .sub { display: block; }
-  .sub a { display: block; padding: 9px 14px; text-decoration: none; font-size: .92em; border-radius: max(var(--r), 3px); }
-  .sub a:hover { background: var(--alt); }
-  .sub-person a { padding-left: 26px; color: var(--soft); font-size: .88em; }
+  .sub { position: absolute; top: 100%; left: -6px; z-index: 5; min-width: 230px; list-style: none; margin: 0; padding: 8px; color: #fff; border-radius: max(var(--r), 4px);
+    background: color-mix(in srgb, var(--deep) 94%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: inset 0 1px 0 rgba(183,148,47,.55), 0 22px 48px rgba(6,14,22,.32);
+    visibility: hidden; opacity: 0; transform: translateY(8px); pointer-events: none;
+    /* closing waits a beat (hover intent) so a quick slip of the mouse never snaps it shut */
+    transition: opacity .18s ease .14s, transform .22s cubic-bezier(.22,1,.36,1) .14s, visibility 0s linear .36s; }
+  /* an invisible bridge over the gap between the word and the panel, so the pointer never "falls off" */
+  .sub::before { content: ""; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
+  .nav-caret[aria-expanded="true"] + .sub, .has-kids:focus-within .sub { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; }
+  @media (hover: hover) { .has-kids:hover .sub { visibility: visible; opacity: 1; transform: none; pointer-events: auto; transition-delay: 0s; } }
+  .has-kids[data-closed] .sub { visibility: hidden !important; opacity: 0 !important; pointer-events: none !important; transition-delay: 0s !important; }
+  .sub a { display: block; padding: 10px 14px; text-decoration: none; font-size: .92em; border-radius: max(var(--r), 3px); color: #fff; transition: background-color .15s, color .15s; }
+  .sub a:hover, .sub a:focus-visible { background: rgba(255,255,255,.1); color: var(--gold-light); }
+  .sub a[aria-current] { color: var(--gold-light); }
+  .sub-person { margin: 0; }
+  .sub-person:first-of-type { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.14); }
+  .sub-person a { padding-left: 26px; color: rgba(255,255,255,.72); font-size: .88em; }
   .btn-hdr { display: inline-flex; min-height: 42px; padding: 0 20px; margin-left: 10px; }
   .site .hdr .btn-hdr { background: #F8F5EF; color: #20385A; transition: background-color .25s, color .25s; }
   .site .hdr .btn-hdr:hover { background: var(--gold-light); color: #20385A; }
@@ -167,6 +187,11 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .hero-page .hero-inner { padding-bottom: 52px; }
 .hero-title { font-size: clamp(2.6em, 8.6cqi, 5.4em); line-height: 1.02; margin: 0 0 18px; max-width: 11em; color: #fff; text-shadow: 0 2px 28px rgba(0,0,0,.3); }
 .hero-title em { display: block; color: var(--gold-light); font-style: italic; }
+/* The slogan is always set in quotation marks and italics. The marks come from CSS so editing the words never doubles them. */
+.hero-home .hero-title { font-style: italic; }
+.hero-home .hero-title::before, .slogan::before { content: "\201C"; }
+.hero-home .hero-title em::after, .hero-home .hero-title.one::after, .slogan::after { content: "\201D"; }
+.slogan { font-style: italic; }
 .hero-page .hero-title { font-size: clamp(2.4em, 7.4cqi, 4.4em); margin-bottom: 12px; }
 .hero-sub { font-size: 1.06em; font-weight: 500; line-height: 1.55; max-width: 30em; margin: 0 0 30px; color: rgba(255,255,255,.94); text-shadow: 0 1px 14px rgba(0,0,0,.35); }
 .hero-page .hero-sub { margin: 0; }
@@ -381,7 +406,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .ftr .social a { white-space: nowrap; }
 @container site (max-width: 759px) { .ftr-cols > div:last-child { grid-column: 1 / -1; } }
 .ftr-bottom { margin-top: 56px; font-size: .8em; opacity: .7; }
-.ftr-tag { font-family: var(--f-head); font-size: 1.7em; opacity: 1; margin-bottom: 8px; }
+.ftr-tag { font-family: var(--f-head); font-size: 1.7em; opacity: 1; margin-bottom: 8px; color: var(--gold-light); }
 @container site (min-width: 900px) {
   .ftr { padding-bottom: 48px; }
   .ftr-top { grid-template-columns: 1fr 2.2fr; }

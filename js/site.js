@@ -309,7 +309,7 @@ function footer() {
       </div>
     </div>
     <div class="ftr-bottom">
-      <p class="ftr-tag">${E('footer.tagline')}</p>
+      <p class="ftr-tag slogan">${E('footer.tagline')}</p>
       <p>© ${new Date().getFullYear()} Spaces Designer Homes LLC. All rights reserved. BBB Accredited Business. ${link('awards', esc(T('awards.award')) + ', ' + esc(T('awards.awardDetail')), 'ftr-award')}. Serving Grand Rapids, Holland, Saugatuck, Lowell, Spring Lake, Muskegon and the lakeshore.</p>
       <div class="ftr-legal"><p>${link('privacy-policy', 'Privacy policy')}${link('terms', 'Terms of use')}${tracking() ? '<button class="linklike" type="button" data-cookie-choices>Cookie choices</button>' : ''}</p><p class="ftr-credit">Website by Rocco Doll</p></div>
     </div>
@@ -346,7 +346,7 @@ function heroHome() {
     ${media}
     <div class="hero-shade"></div>
     <div class="hero-inner">
-      <h1 class="hero-title" data-edit="content.hero.title">${esc(a)}${b ? ` <em>${esc(b)}</em>` : ''}</h1>
+      <h1 class="hero-title${b ? '' : ' one'}" data-edit="content.hero.title">${esc(a)}${b ? ` <em>${esc(b)}</em>` : ''}</h1>
       <p class="hero-sub">${EV('sub')}</p>
       <div class="hero-btns"><a class="btn btn-light" href="#/contact">${EV('button')}</a><a class="link-light" href="#/projects">${E('hero.button2')}</a></div>
     </div>
@@ -1176,6 +1176,22 @@ function setMenu(open) {
   if (open) setTimeout(() => { const a = $('a', m); if (a) a.focus({ preventScroll: true }); }, 80);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#site.menu-open')) { setMenu(false); $('#site .menu-btn').focus(); } });
+/* Desktop dropdowns: Escape closes the open one (focus goes back to its arrow); it reopens when you point at it or tab to it again. */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const li = (document.activeElement && document.activeElement.closest && document.activeElement.closest('.has-kids')) || $('#site .has-kids:hover');
+  const open = $('#site .nav-caret[aria-expanded="true"]');
+  if (open) open.setAttribute('aria-expanded', 'false');
+  if (li) { li.dataset.closed = '1'; const c = $('.nav-caret', li); if (c && li.contains(document.activeElement)) c.focus(); }
+});
+const reopenKids = e => { $$('#site .has-kids[data-closed]').forEach(li => { if (!li.contains(e.target)) delete li.dataset.closed; }); };
+document.addEventListener('focusin', reopenKids);
+document.addEventListener('pointerover', e => { const li = e.target.closest && e.target.closest('.has-kids'); if (li && !li.contains(e.relatedTarget)) delete li.dataset.closed; reopenKids(e); });
+document.addEventListener('pointerout', e => {
+  if (e.pointerType === 'touch') return;
+  const li = e.target.closest && e.target.closest('.has-kids');
+  if (li && !li.contains(e.relatedTarget)) setTimeout(() => { if (!li.matches(':hover')) $('.nav-caret', li).setAttribute('aria-expanded', 'false'); }, 220);
+});
 
 function updateHeader() {
   const h = $('#site .hdr');
