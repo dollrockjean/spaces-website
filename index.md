@@ -22,9 +22,9 @@ You've pictured this home for years. We'll help you build it, from the first ske
 
 Modern Farmhouse kitchen, built by Spaces
 
-## We could build your home around the *way you actually live.*
+## We build your home around the *way you actually live.*
 
-You bring the vision: the saved photos, the someday list, the way your family really uses a kitchen. We bring one team that listens first, puts real numbers on every choice, and stays with you long after move-in. You don't need to be a building expert. You just need to feel informed, and we make sure you always are.
+You bring the vision: the saved photos, the someday list, the way your family really uses a kitchen. We bring one team that listens first, puts real numbers on every choice, and stays with you long after move-in. You don't need to be a building expert. You just need to be well informed—and we make sure you always are.
 
 [Read our story](https://dollrockjean.github.io/spaces-website/about/)[Meet the team](https://dollrockjean.github.io/spaces-website/team/)
 
@@ -34,7 +34,7 @@ You bring the vision: the saved photos, the someday list, the way your family re
 
 ## Homes we *have built*
 
-A few recent Spaces homes along the lakeshore and around Grand Rapids.
+Recent Spaces homes along the lakeshore and around Grand Rapids.
 
 [![Outside & back in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg)Fennville CottageFennville](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)[![Front in Modern Farmhouse, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg)Modern FarmhouseWest Michigan](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)[![From above in Saugatuck Living, Saugatuck, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/saugatuck-living-drone-view.jpg)Saugatuck LivingSaugatuck](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)[![Front in Pool House, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-house.jpg)Pool HouseWest Michigan](https://dollrockjean.github.io/spaces-website/projects/pool-house/)[![Front in Lowell Contemporary, Lowell, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg)Lowell ContemporaryLowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)[![Front in Holland Cottage, Holland, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage.jpg)Holland CottageHolland](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[![Front in South Haven Living, South Haven, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg)South Haven LivingSouth Haven](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[![From above in Muskegon Dune, Muskegon, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg)Muskegon DuneMuskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
 
@@ -102,7 +102,7 @@ Straight answers about building in West Michigan, written by the people who buil
 
 ## Tell us about *your home*
 
-A conversation, not a sales pitch. Share a little about what you're picturing and we'll reach out to set up a time to talk.
+A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.
 
 - Call us[616-682-7119](tel:6166827119)
 - Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)

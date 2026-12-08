@@ -25,7 +25,7 @@ Photos from the 2026 BBB Torch Awards for Ethics.
 
 ## Tell us about *your home*
 
-A conversation, not a sales pitch. Share a little about what you're picturing and we'll reach out to set up a time to talk.
+A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.
 
 - Call us[616-682-7119](tel:6166827119)
 - Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)

@@ -180,7 +180,7 @@ const SECTIONS = {
 
 /* Ways the home page can speak. Each voice has its own words in DEFAULT_CONTENT.voice. */
 const VOICES = {
-  you: { name: 'Talks to you', note: 'Speaks right to the visitor: “we could build your home around the way you live.”' },
+  you: { name: 'Talks to you', note: 'Speaks right to the visitor: “we build your home around the way you live.”' },
   story: { name: 'Our story', note: 'Warm and personal, about the Spaces team.' },
   facts: { name: 'Straight facts', note: 'Professional and to the point.' },
   simple: { name: 'Let the photos talk', note: 'Very few words. The pictures do the selling.' },
@@ -247,13 +247,13 @@ const DEFAULT_CONTENT = {
     you: {
       sub: "You've pictured this home for years. We'll help you build it, from the first sketch to the day you get your keys.",
       button: 'Start your home',
-      introTitle: 'We could build your home around the way you actually live.',
-      introBody: "You bring the vision: the saved photos, the someday list, the way your family really uses a kitchen. We bring one team that listens first, puts real numbers on every choice, and stays with you long after move-in. You don't need to be a building expert. You just need to feel informed, and we make sure you always are.",
+      introTitle: 'We build your home around the way you actually live.',
+      introBody: "You bring the vision: the saved photos, the someday list, the way your family really uses a kitchen. We bring one team that listens first, puts real numbers on every choice, and stays with you long after move-in. You don't need to be a building expert. You just need to be well informed—and we make sure you always are.",
       pathsTitle: 'What are you dreaming about?',
       processTitle: "Here's how we'll build it together",
       processBody: "Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.",
       contactTitle: 'Tell us about your home',
-      contactBody: "A conversation, not a sales pitch. Share a little about what you're picturing and we'll reach out to set up a time to talk.",
+      contactBody: "A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.",
     },
     story: {
       sub: 'Custom homes, additions and remodels in West Michigan.',
@@ -264,7 +264,7 @@ const DEFAULT_CONTENT = {
       processTitle: 'How building with us works',
       processBody: 'Five steps, one team. By the time we break ground, you already know what your home will look like, feel like and cost.',
       contactTitle: 'Let’s talk about your home',
-      contactBody: 'A conversation, not a sales pitch. Tell us a little about what you have in mind and we will be in touch.',
+      contactBody: 'A conversation, not a sales pitch. Tell us what you have in mind and we will be in touch.',
     },
     facts: {
       sub: 'A boutique custom builder serving Grand Rapids and the Lakeshore since 2017.',
@@ -314,7 +314,7 @@ const DEFAULT_CONTENT = {
   },
   featured: {
     title: 'Homes we have built',
-    body: 'A few recent Spaces homes along the lakeshore and around Grand Rapids.',
+    body: 'Recent Spaces homes along the lakeshore and around Grand Rapids.',
     items: ['fennville-patio', 'farm-front', 'saugatuck-drone', 'pool-house', 'lowell-front', 'holland-front', 'southhaven-front', 'muskegon-front'],
   },
   process: {
@@ -364,7 +364,7 @@ const DEFAULT_CONTENT = {
   blogTeaser: { title: 'From the blog', body: 'Straight answers about building in West Michigan, written by the people who build here.' },
   contact: {
     title: 'Let’s talk about your home',
-    body: 'A conversation, not a sales pitch. Tell us a little about what you have in mind and we will be in touch.',
+    body: 'A conversation, not a sales pitch. Tell us what you have in mind and we will be in touch.',
     button: 'Send message',
   },
   footer: {
