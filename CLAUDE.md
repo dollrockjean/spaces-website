@@ -54,7 +54,7 @@ The Privacy policy and Terms of use are legal pages. Do not reword them without 
 - Theme: Gallery White (clean white and charcoal) with Antique Gold accents. Brand colors: Soft Linen #EEE8DD, Heritage Navy #20385A, Antique Gold #B7942F, Warm Sand #C8A96F, Lake Blue #6893CC, Deep Harbor #00293B.
 - Font: Modern clean (Jost) for headlines and text. The brand guide uses Barton Modern D for headers and Century Gothic and Montserrat elsewhere; those are the stand-ins' targets if fonts are ever licensed.
 - Logo: the stacked SPACES logo, large over the hero photo and settling into the top bar when you scroll. Do not swap it for the round badge.
-- The torch award uses the real award photo (`assets/img/awards/bbb-torch-badge.jpg`), not a drawing.
+- The torch award uses the real BBB torch logo (`assets/img/awards/bbb-torch-badge.jpg`, cut from the award backdrop photo), not a drawing. Swap in a crisper official file if one turns up.
 - Menus: dropdowns open on hover and keyboard focus, never snap shut on the way to them, and close with Escape. Keep that behavior.
 - Modern practices only: semantic HTML, keyboard and screen-reader friendly, no layout that breaks on a phone, text that stays readable over photos, respect reduced-motion settings.
 - Mobile first: check every change at phone width.

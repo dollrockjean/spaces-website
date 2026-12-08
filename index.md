@@ -11,7 +11,7 @@ You've pictured this home for years. We'll help you build it, from the first ske
 - Built on referrals Spaces since 2017, led by a builder working in West Michigan since 2010. We grow mostly by word of mouth.
 - Keyholder care Seasonal check-ins and a direct line for as long as you own your home.
 
-[![The 2026 BBB Torch Award for Ethics trophy, engraved for Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-badge.jpg)**2026 BBB Torch Award for Ethics winner**Category II, BBB Serving Western Michigan](https://dollrockjean.github.io/spaces-website/awards/)
+[![The BBB torch logo from the 2026 BBB Torch Awards for Ethics](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-badge.jpg)**2026 BBB Torch Award for Ethics winner**Category II, BBB Serving Western Michigan](https://dollrockjean.github.io/spaces-website/awards/)
 
 - 4.4stars on Google
 - 5.0stars on Houzz

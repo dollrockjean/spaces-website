@@ -399,7 +399,7 @@ const SECTION_RENDER = {
   },
   awards() {
     return `<section class="sec award-strip" data-sec="awards" data-label="Award & ratings">
-      <a class="award-badge" href="#/awards"><img class="award-img" src="assets/img/awards/bbb-torch-badge.jpg" width="400" height="400" alt="The 2026 BBB Torch Award for Ethics trophy, engraved for Spaces Designer Homes" loading="lazy" decoding="async"><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
+      <a class="award-badge" href="#/awards"><img class="award-img" src="assets/img/awards/bbb-torch-badge.jpg" width="400" height="400" alt="The BBB torch logo from the 2026 BBB Torch Awards for Ethics" loading="lazy" decoding="async"><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
       ${proofList()}
     </section>`;
   },
@@ -768,7 +768,7 @@ function awardsPage() {
   return `<section class="sec awards" data-sec="awards-top" data-label="Awards">
     ${E('awards.title', 'h1', 'h-lg')}${E('awards.lead', 'p', 'lede')}
     <div class="award-card">
-      <img class="award-img" src="assets/img/awards/bbb-torch-badge.jpg" width="400" height="400" alt="The 2026 BBB Torch Award for Ethics trophy, engraved for Spaces Designer Homes" loading="lazy" decoding="async">
+      <img class="award-img" src="assets/img/awards/bbb-torch-badge.jpg" width="400" height="400" alt="The BBB torch logo from the 2026 BBB Torch Awards for Ethics" loading="lazy" decoding="async">
       <div>${E('awards.award', 'h2', 'h-md')}${E('awards.awardDetail', 'p', 'award-detail')}${E('awards.awardText', 'p')}</div>
     </div>
   </section>
