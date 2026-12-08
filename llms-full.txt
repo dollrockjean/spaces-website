@@ -402,7 +402,7 @@ Source: https://dollrockjean.github.io/spaces-website/team/
 
 One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.
 
-[**TA** Tracy AndersonFounder / Owner](https://dollrockjean.github.io/spaces-website/team/tracy/)[**BB** Beth BuskardDesign Selections Coordinator](https://dollrockjean.github.io/spaces-website/team/beth/)[**BJ** Bill JarmanConstruction Superintendent](https://dollrockjean.github.io/spaces-website/team/bill/)[**TL** Tim LamsonSales & Marketing](https://dollrockjean.github.io/spaces-website/team/tim/)[**DW** Doug WickensProject Developer](https://dollrockjean.github.io/spaces-website/team/doug/)[**VW** Victoria WillisPermits & Inspections](https://dollrockjean.github.io/spaces-website/team/victoria/)
+[**TA** Tracy AndersonFounder / Owner](https://dollrockjean.github.io/spaces-website/team/tracy/)[**BB** Beth BuskardDesign Selections Coordinator](https://dollrockjean.github.io/spaces-website/team/beth/)[**BJ** Bill JarmanConstruction Superintendent](https://dollrockjean.github.io/spaces-website/team/bill/)[![Tim Lamson, Sales & Marketing at Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/team/tim-lamson.jpg) Tim LamsonSales & Marketing](https://dollrockjean.github.io/spaces-website/team/tim/)[**DW** Doug WickensProject Developer](https://dollrockjean.github.io/spaces-website/team/doug/)[**VW** Victoria WillisPermits & Inspections](https://dollrockjean.github.io/spaces-website/team/victoria/)
 
 ## Tell us about *your home*
 
@@ -984,8 +984,6 @@ A conversation, not a sales pitch. Tell us what you're picturing and we'll reach
 ---
 
 Source: https://dollrockjean.github.io/spaces-website/team/tim/
-
-**TL**
 
 # Tim Lamson
 

@@ -1,7 +1,5 @@
 Source: https://dollrockjean.github.io/spaces-website/team/tim/
 
-**TL**
-
 # Tim Lamson
 
 Sales & Marketing
