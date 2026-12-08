@@ -14,7 +14,7 @@ We listen with patience, design with purpose and build with conviction. We walk 
 
 [Meet the team](https://dollrockjean.github.io/spaces-website/team/)[Common questions](https://dollrockjean.github.io/spaces-website/faq/)
 
-[**2026 BBB Torch Award for Ethics winner**Category II, BBB Serving Western Michigan](https://dollrockjean.github.io/spaces-website/awards/)
+[![The 2026 BBB Torch Award for Ethics trophy, engraved for Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-badge.jpg)**2026 BBB Torch Award for Ethics winner**Category II, BBB Serving Western Michigan](https://dollrockjean.github.io/spaces-website/awards/)
 
 - 4.4stars on Google
 - 5.0stars on Houzz

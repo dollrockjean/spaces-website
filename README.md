@@ -46,3 +46,9 @@ In the cog panel, open **Save & Send**, then **Open a version file**, and pick t
 - The cog editor only loads on the preview link, on localhost, or after opening the team link (`?team=sdh-preview`). `?team=off` hides it in that browser to see the site as visitors do. It only changes what that one browser shows.
 - The page may only load from itself, Google Fonts, YouTube/Vimeo players, and send to the Google Sheet form script (Content-Security-Policy in `index.html`).
 - Contact form: see `contact-form/SETUP.md`. The Sheet script can only add rows.
+
+## Preview vs live, and who publishes (added 2026-12-08)
+- `main` is the preview (GitHub Pages, hidden from search). Tim and Rocco can push to it freely; nothing live changes.
+- `live` is what is published at https://spacesdesignerhomes.com. Only Rocco merges or pushes it (the branch needs a pull request). Tim opens a pull request `main` into `live` titled "Ready to publish: ..." and GitHub emails Rocco.
+- Each time Rocco publishes he tags the live version (`live-YYYY-MM-DD`) so any earlier version can be restored. A full bundle backup of the repo is kept outside GitHub.
+- `CLAUDE.md` holds the rules and sound of the site for any AI helper working in this repo.

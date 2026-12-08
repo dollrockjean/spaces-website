@@ -4,6 +4,8 @@ Source: https://dollrockjean.github.io/spaces-website/awards/
 
 Recognized for the way we do business, not just the homes we build.
 
+![The 2026 BBB Torch Award for Ethics trophy, engraved for Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-badge.jpg)
+
 ## 2026 BBB Torch Award *for Ethics winner*
 
 Category II, BBB Serving Western Michigan
