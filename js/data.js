@@ -151,7 +151,7 @@ const THEMES = {
 const FONTS = {
   brand: { name: 'Brand', note: 'Closest free match to the brand guide', head: "'Bodoni Moda', 'Barton Modern D', Didot, serif", body: "'Montserrat', sans-serif", accent: "'Montserrat', sans-serif", load: 'Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Montserrat:ital,wght@0,400;0,500;0,600;1,400' },
   editorial: { name: 'Soft editorial', note: 'Elegant and light, like a magazine', head: "'Cormorant Garamond', serif", body: "'Lato', sans-serif", accent: "'Lato', sans-serif", load: 'Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700' },
-  modern: { name: 'Modern clean', note: 'Simple and current', head: "'Jost', sans-serif", body: "'Jost', sans-serif", accent: "'Jost', sans-serif", load: 'Jost:wght@300;400;500;600' },
+  modern: { name: 'Modern clean', note: 'Simple and current', head: "'Jost', sans-serif", body: "'Jost', sans-serif", accent: "'Jost', sans-serif", load: 'Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500' },
   classic: { name: 'Timeless', note: 'Traditional and easy to read', head: "'Libre Baskerville', serif", body: "'Source Sans 3', sans-serif", accent: "'Source Sans 3', sans-serif", load: 'Libre+Baskerville:ital@0;1&family=Source+Sans+3:wght@400;600' },
   bold: { name: 'Bold display', note: 'Strong headlines with presence', head: "'Playfair Display', serif", body: "'Raleway', sans-serif", accent: "'Raleway', sans-serif", load: 'Playfair+Display:ital,wght@0,500;0,700;1,500&family=Raleway:wght@400;500;600' },
 };
@@ -208,7 +208,7 @@ const SPOTLIGHTS = {
 /* Defaults follow Tim Lamson's "1st Pass Items" version (2026-10-28). */
 const DEFAULT_SETTINGS = {
   theme: 'gallery',
-  fonts: 'brand',
+  fonts: 'modern',
   logo: 'stacked',
   textSize: 'normal',
   corners: 'square',

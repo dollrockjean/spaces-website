@@ -1,7 +1,7 @@
 /* Spaces Designer Homes — site styles.
    Mobile first. Layout uses container queries on #site (not media queries),
    so the "phone view" in the customize panel shows the true phone layout.
-   Two typefaces: the display serif for big headlines only, Montserrat for everything else.
+   One typeface: Jost (Modern clean) for headlines and text. The cog can swap it.
    Sections are separated by space and soft color bands, not lines. */
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -653,7 +653,7 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 .consent p { margin: 0 0 14px; }
 .consent a { color: inherit; text-underline-offset: 3px; }
 .consent-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.consent-btns button { font: 600 14px/1 Montserrat, system-ui, sans-serif; min-height: 46px; border-radius: 6px; border: 1.5px solid #232A31; background: #FFFFFF; color: #232A31; cursor: pointer; }
+.consent-btns button { font: 600 14px/1 Jost, system-ui, sans-serif; min-height: 46px; border-radius: 6px; border: 1.5px solid #232A31; background: #FFFFFF; color: #232A31; cursor: pointer; }
 .consent-btns button:hover { background: #232A31; color: #FFFFFF; }
 .consent-btns button:focus-visible { outline: 3px solid #A98A4E; outline-offset: 2px; }
 @media (min-width: 700px) { .consent { left: 24px; right: auto; bottom: 24px; margin: 0; } }
