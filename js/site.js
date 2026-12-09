@@ -200,7 +200,12 @@ const App = {
 const T = p => getPath(App.state.content, p);
 const E = (p, tag = 'span', cls = '') => `<${tag}${cls ? ` class="${cls}"` : ''} data-edit="content.${p}">${esc(T(p))}</${tag}>`;
 const srcOf = v => (!v ? '' : v.startsWith('data:') || v.includes('/') ? v : photoSrc(v));
-const altOf = v => { const p = photo(v); return p ? `${ROOMS[p.cat] || 'Photo'} in ${projName(p)}, ${p.town}, built by Spaces Designer Homes` : 'Photo of a Spaces Designer Homes project'; };
+const altOf = v => {
+  const p = photo(v); if (!p) return 'Photo of a Spaces Designer Homes project';
+  if (p.project === 'studio') return `Design selections at the Spaces Designer Homes studio, ${p.town}`;
+  const name = projName(p);   // a photo with no project name used to read "More in , Grand Rapids"
+  return name ? `${ROOMS[p.cat] || 'Photo'} in ${name}, ${p.town}, built by Spaces Designer Homes` : `Home by Spaces Designer Homes, ${p.town}`;
+};
 /* Library photos load at the right size for the screen, over a tiny blurred preview,
    so nothing ever flashes white while a photo loads. Uploaded photos are used as is. */
 const SIZES = {
@@ -491,10 +496,10 @@ const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post
 const KIND_CHOICES = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];
 const HEARD_CHOICES = ['A friend, family or past client', 'Google search', 'Facebook or Instagram', 'Houzz', 'Drove by a Spaces project', 'Builder or trade referral', 'Other'];
 
-function contactBlock() {
+function contactBlock(head = 'h2') {   // the Contact page passes h1: it is that page's main heading
   const tel = T('biz.phone').replace(/\D/g, '');
   return `<section class="sec contact" id="contact" data-sec="contact" data-label="Contact us">
-    <div class="contact-text">${EV('contactTitle', 'h2', 'h-lg')}${EV('contactBody', 'p', 'lede')}
+    <div class="contact-text">${EV('contactTitle', head, 'h-lg')}${EV('contactBody', 'p', 'lede')}
       <ul class="contact-ways">
         <li><span>Call us</span><a href="tel:${tel}">${esc(T('biz.phone'))}</a></li>
         <li><span>Email</span><a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a></li>
@@ -844,7 +849,7 @@ const PAGES = {
   awards: { title: () => 'Awards', render: awardsPage, desc: () => `${T('awards.award')}, ${T('awards.awardDetail')}. Spaces Designer Homes is rated 4.4 on Google and 5.0 on Houzz.` },
   faq: { title: () => 'Questions', render: faqPage },
   university: { title: () => 'Spaces University', render: universityPage },
-  contact: { title: () => 'Contact Us', render: () => `<div class="contact-page">${contactBlock()}</div>` },
+  contact: { title: () => 'Contact Us', render: () => `<div class="contact-page">${contactBlock('h1')}</div>` },
   'privacy-policy': { title: () => 'Privacy Policy', render: privacyPage, desc: () => T('privacy.intro') },
   terms: { title: () => 'Terms of Use', render: termsPage, desc: () => T('terms.intro') },
   'not-found': { title: () => 'Page not found', render: notFoundPage },

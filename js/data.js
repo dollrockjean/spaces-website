@@ -272,7 +272,7 @@ const DEFAULT_CONTENT = {
       introTitle: 'Design and construction under one roof.',
       introBody: 'Spaces Designer Homes designs and builds fully custom homes, additions and remodels across West Michigan. An in-house designer, our own showroom and one dedicated team handle design, budgeting, selections and construction, so every decision is settled before we break ground. Every photo on this page is a finished Spaces project.',
       pathsTitle: 'Our services',
-      processTitle: 'Our five-phase process',
+      processTitle: 'Our five-step process',
       processBody: 'Vision, Plan & Budget, Guided Selections, Construction and Keyholder. One team carries your project through every phase.',
       contactTitle: 'Schedule a consultation',
       contactBody: 'Tell us about your project and timeline. We will follow up to set up a first meeting.',
@@ -473,7 +473,7 @@ const DEFAULT_CONTENT = {
     { q: 'Can I buy just the design or blueprints?', a: 'Yes. Design-only blueprints are priced per square foot, based on the size of the home, and include two revisions. Extra revisions are billed at the draftsman\'s hourly rate.' },
     { q: 'What do remodels cost?', a: 'Every job is quoted on its own, but recent projects give a feel: a fireplace remodel about $23,000, a primary bath and mudroom about $69,000, basement remodels from about $64,000 to $133,000, and a full kitchen and main floor renovation about $200,000.' },
     { q: 'What planning mistake do families make most?', a: 'Not spending enough time with the plans and picturing how they will actually live in the home. That can lead to disappointment with how the home flows.' },
-    { q: 'Can I visit the job site?', a: 'Yes, and we encourage it. We just ask that visits be scheduled with our construction team for safety.' },
+    { q: 'Can I visit the job site?', a: 'Yes, and we encourage it. We ask that visits be scheduled with our construction team for safety.' },
     { q: 'What happens after I move in?', a: 'Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule for you, and a direct line to the people who built your home for as long as you own it.' },
   ],
   privacy: {
