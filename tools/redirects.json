@@ -19,5 +19,24 @@
     ["/index.php", "/"],
     ["/contact-us/", "/contact/"],
     ["/home/", "/"]
+  ],
+  "_help_qr": "QR code short links printed on business cards, signs and vehicles (Tim's list, Dec 2026). Each becomes a temporary (302) redirect, with and without the trailing slash, to the home page with tracking tags HubSpot and Google read. 302, not 301, so a target can change later without phones remembering the old one. Any other /go/ address lands on the home page. Never rename a printed /go/ link: change only where it points.",
+  "qr": [
+    ["/go/card-tim", "/?utm_source=business-card&utm_medium=qr&utm_campaign=business-cards&utm_content=tim"],
+    ["/go/card-tracy", "/?utm_source=business-card&utm_medium=qr&utm_campaign=business-cards&utm_content=tracy"],
+    ["/go/card-beth", "/?utm_source=business-card&utm_medium=qr&utm_campaign=business-cards&utm_content=beth"],
+    ["/go/card-doug", "/?utm_source=business-card&utm_medium=qr&utm_campaign=business-cards&utm_content=doug"],
+    ["/go/card-bill", "/?utm_source=business-card&utm_medium=qr&utm_campaign=business-cards&utm_content=bill"],
+    ["/go/show27-custom", "/?utm_source=home-show&utm_medium=qr&utm_campaign=home-show-2027&utm_content=custom-homes"],
+    ["/go/show27-remodel", "/?utm_source=home-show&utm_medium=qr&utm_campaign=home-show-2027&utm_content=remodels"],
+    ["/go/office-sign", "/?utm_source=office-sign&utm_medium=qr&utm_campaign=office-signs&utm_content=front"],
+    ["/go/truck", "/?utm_source=truck-wrap&utm_medium=qr&utm_campaign=vehicles&utm_content=truck"],
+    ["/go/trailer", "/?utm_source=trailer-wrap&utm_medium=qr&utm_campaign=vehicles&utm_content=trailer"],
+    ["/go/yard-1", "/?utm_source=yard-sign&utm_medium=qr&utm_campaign=yard-signs&utm_content=sign-1"],
+    ["/go/yard-2", "/?utm_source=yard-sign&utm_medium=qr&utm_campaign=yard-signs&utm_content=sign-2"],
+    ["/go/yard-3", "/?utm_source=yard-sign&utm_medium=qr&utm_campaign=yard-signs&utm_content=sign-3"],
+    ["/go/yard-4", "/?utm_source=yard-sign&utm_medium=qr&utm_campaign=yard-signs&utm_content=sign-4"],
+    ["/go/yard-5", "/?utm_source=yard-sign&utm_medium=qr&utm_campaign=yard-signs&utm_content=sign-5"],
+    ["/go/yard-6", "/?utm_source=yard-sign&utm_medium=qr&utm_campaign=yard-signs&utm_content=sign-6"]
   ]
 }

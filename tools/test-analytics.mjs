@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { ROOT, page, csp } from './lib.mjs';
+import { ROOT, page, csp, hubspotTag, redirectLines } from './lib.mjs';
 
 let failed = 0, passed = 0;
 const ok = (c, name, extra = '') => { c ? passed++ : failed++; console.log(`${c ? 'PASS' : 'FAIL'}  ${name}${c ? '' : '  ' + extra}`); };
@@ -50,6 +50,21 @@ function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1
   ok(!/googletagmanager|clarity/.test(csp({})), 'page rules allow no analytics sites when no ids are set');
   ok(/script-src 'self' https:\/\/www\.googletagmanager\.com https:\/\/www\.clarity\.ms https:\/\/scripts\.clarity\.ms/.test(csp({ ga4Id: 'G-1' })), 'page rules allow exactly the Google and Clarity script sites once ids are set');
   ok(!/'unsafe-inline'[^;]*;?\s*font/.test(csp({ ga4Id: 'G-1' }).split('script-src')[1].split(';')[0]), 'scripts still cannot be inline'); }
+
+{ // HubSpot (Tim, Dec 2026): every visitor on the real domain, never on the preview or localhost
+  const live = { origin: "https://spacesdesignerhomes.com", analyticsHosts: ["spacesdesignerhomes.com", "www.spacesdesignerhomes.com"], hubspotId: "245324294", hubspotHost: "js-na2.hs-scripts.com" };
+  ok(hubspotTag(live).includes('src="https://js-na2.hs-scripts.com/245324294.js"'), "real domain: HubSpot tracking code is on the page");
+  ok(/script-src [^;]*https:\/\/\*\.hs-scripts\.com/.test(csp(live)) && /connect-src [^;]*https:\/\/\*\.hubspot\.com/.test(csp(live)), "real domain: page rules let HubSpot load and report");
+  ok(hubspotTag({ ...live, origin: "https://dollrockjean.github.io" }) === "" && !/hs-scripts/.test(csp({ ...live, origin: "https://dollrockjean.github.io" })), "preview: no HubSpot");
+  ok(hubspotTag({ ...live, hubspotId: "" }) === "" && !/hubspot/.test(csp({})), "no HubSpot id: nothing loads"); }
+
+{ // QR short links: 302 to the tagged home page, with and without the slash, then a /go/ catch-all
+  const lines = redirectLines(JSON.parse(fs.readFileSync(path.join(ROOT, "tools/redirects.json"), "utf8")));
+  const qr = lines.filter(l => l.startsWith("/go/") && !l.startsWith("/go/*"));
+  ok(qr.length === 32 && qr.every(l => / \/\?utm_source=[^ ]+&utm_medium=qr&utm_campaign=[^ ]+&utm_content=[^ ]+ 302$/.test(l)), "16 QR links x 2 (with and without slash), each a 302 to tagged home page", qr.length);
+  ok(lines.includes("/go/card-tim /?utm_source=business-card&utm_medium=qr&utm_campaign=business-cards&utm_content=tim 302"), "card-tim goes where Tim's list says");
+  ok(lines.indexOf("/go/* / 302") === lines.length - 1, "unknown /go/ links land on the home page, checked last");
+  ok(lines.includes("/project/ /projects/ 301") && lines.includes("/project /projects/ 301"), "old WordPress links still 301"); }
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
