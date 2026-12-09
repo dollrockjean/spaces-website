@@ -187,6 +187,18 @@ const VOICES = {
 };
 
 /* Background videos for the top of the home page (cut from Spaces' own drone footage). */
+/* A one-line hello for visitors who scan one of our QR codes, picked by where the code was printed
+   (the utm_source in tools/redirects.json). Shown once per visit, then it tucks itself away. */
+const QR_WELCOME = {
+  'business-card': 'Thanks for scanning. Have a look around, and call us anytime.',
+  'home-show': 'Great to meet you at the show. Here’s more of our work.',
+  'yard-sign': 'That home is one of ours. Here’s what else we’ve built.',
+  'truck-wrap': 'You spotted our truck. Welcome to Spaces.',
+  'trailer-wrap': 'You spotted our trailer. Welcome to Spaces.',
+  'office-sign': 'Welcome to Spaces. Have a look around.',
+  default: 'Welcome to Spaces. Have a look around.',
+};
+
 const VIDEOS = {
   'drone-holland': { name: 'Holland home', place: ['Lakeside home', 'Holland, Michigan'], note: 'Circles a lakeside home and its patio' },
   'holland-lake': { name: 'Holland lakeshore', place: ['Lakeshore flyover', 'Holland, Michigan'], note: 'A slow flight along the water' },

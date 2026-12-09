@@ -66,5 +66,14 @@ function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1
   ok(lines.indexOf("/go/* / 302") === lines.length - 1, "unknown /go/ links land on the home page, checked last");
   ok(lines.includes("/project/ /projects/ 301") && lines.includes("/project /projects/ 301"), "old WordPress links still 301"); }
 
+{ // QR hello (delight touch): a scanned code gets a one-line welcome matched to where it was printed, once per visit
+  const v = visit({ urlPath: "/?utm_source=business-card&utm_medium=qr&utm_campaign=business-cards&x=" });
+  const n = v.w.document.querySelector(".qr-hello");
+  ok(!!n && /Thanks for scanning/.test(n.textContent) && n.getAttribute("role") === "status", "QR visitor from a business card gets the business-card welcome", n && n.textContent);
+  n.querySelector("button").click(); ok(!n.classList.contains("show"), "the close button tucks it away");
+  const y = visit({ urlPath: "/?utm_source=yard-sign&utm_medium=qr&x=" }); ok(/one of ours/.test(y.w.document.querySelector(".qr-hello")?.textContent || ""), "yard sign visitor gets the yard-sign line");
+  ok(!visit().w.document.querySelector(".qr-hello"), "ordinary visitor: no welcome note");
+  ok(!visit({ team: true, urlPath: "/?utm_medium=qr&x=" }).w.document.querySelector(".qr-hello"), "team editor: no welcome note"); }
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
