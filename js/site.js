@@ -302,10 +302,10 @@ function footer() {
     <div class="ftr-top">
       <div class="ftr-brand">${logo('footer')}<p>${E('footer.blurb')}</p></div>
       <div class="ftr-cols">
-        <div><h3>Build</h3><ul><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
-        <div><h3>Explore</h3><ul><li>${link('projects', 'Our Projects')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'Questions')}</li></ul></div>
-        <div><h3>About</h3><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li>${T('team').map(m => `<li>${link('team/' + m.id, esc(m.name))}</li>`).join('')}</ul></div>
-        <div><h3>Reach us</h3><ul class="reach">
+        <div><h2>Build</h2><ul><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
+        <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'Questions')}</li></ul></div>
+        <div><h2>About</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li>${T('team').map(m => `<li>${link('team/' + m.id, esc(m.name))}</li>`).join('')}</ul></div>
+        <div><h2>Reach us</h2><ul class="reach">
           <li><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${E('biz.phone')}</a></li>
           <li><a href="mailto:${esc(T('biz.email'))}">${E('biz.email')}</a></li>
           <li><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${E('biz.street')}<br>${E('biz.city')}</a></li>
@@ -409,7 +409,8 @@ function droneVideo() {
 
 const SECTION_RENDER = {
   trust() {
-    return `<section class="sec trust" data-sec="trust" data-label="Why families choose us">
+    return `<section class="sec trust" data-sec="trust" data-label="Why families choose us" aria-labelledby="trust-h">
+      <h2 class="sr" id="trust-h">Why families choose Spaces</h2>
       <ul class="trust-list">${T('trust.items').map((t, i) => `<li>${drawing(DRAW[t.icon] ? t.icon : 'home')}<div><h3 data-edit="content.trust.items.${i}.title">${esc(t.title)}</h3><p data-edit="content.trust.items.${i}.text">${esc(t.text)}</p></div></li>`).join('')}</ul>
     </section>`;
   },
