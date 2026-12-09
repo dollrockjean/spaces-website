@@ -61,3 +61,6 @@ The Privacy policy and Terms of use are legal pages. Do not reword them without 
 
 ## If you are unsure
 Do the smaller, reversible thing, tell Tim in plain words what you did and what you left alone, and let Rocco know on the pull request.
+
+## Tracking (decided Dec 9, 2026, Shari call)
+HubSpot is the only tracker and the cookie banner is HubSpot's (set in HubSpot). Keep `ga4Id` and `clarityId` empty in `tools/site.config.json`, so our own notice in `js/analytics.js` never shows next to HubSpot's. Contact forms are moving to HubSpot embeds that Shari sends.
