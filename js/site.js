@@ -200,7 +200,12 @@ const App = {
 const T = p => getPath(App.state.content, p);
 const E = (p, tag = 'span', cls = '') => `<${tag}${cls ? ` class="${cls}"` : ''} data-edit="content.${p}">${esc(T(p))}</${tag}>`;
 const srcOf = v => (!v ? '' : v.startsWith('data:') || v.includes('/') ? v : photoSrc(v));
-const altOf = v => { const p = photo(v); return p ? `${ROOMS[p.cat] || 'Photo'} in ${projName(p)}, ${p.town}, built by Spaces Designer Homes` : 'Photo of a Spaces Designer Homes project'; };
+const altOf = v => {
+  const p = photo(v); if (!p) return 'Photo of a Spaces Designer Homes project';
+  if (p.project === 'studio') return `Design selections at the Spaces Designer Homes studio, ${p.town}`;
+  const name = projName(p);   // a photo with no project name used to read "More in , Grand Rapids"
+  return name ? `${ROOMS[p.cat] || 'Photo'} in ${name}, ${p.town}, built by Spaces Designer Homes` : `Home by Spaces Designer Homes, ${p.town}`;
+};
 /* Library photos load at the right size for the screen, over a tiny blurred preview,
    so nothing ever flashes white while a photo loads. Uploaded photos are used as is. */
 const SIZES = {
@@ -377,8 +382,19 @@ const firstClipIndex = () => {
 };
 const firstClip = () => Object.keys(VIDEOS)[firstClipIndex()];
 // The hero crops the video to fill the screen (object-fit: cover), so a tall phone screen blows a 16:9 clip up a lot.
-// Pick the file from the pixels it really has to cover, so phones and sharp screens get the 1080 file.
-const clipSize = () => { const site = $('#site'), hero = $('.hero', site); const w = site.clientWidth || innerWidth, h = (hero && hero.clientHeight) || innerHeight; const need = Math.max(w, h * 16 / 9) * (devicePixelRatio || 1); return need <= 960 ? 540 : need <= 1440 ? 720 : 1080; };
+// Pick the file from the pixels it really has to cover, so sharp big screens get the 1080 file.
+// Phones top out at the 720 file: the 1080 one (about 9 MB a clip) stalls on a weak cell signal,
+// and on a phone's small screen the difference is hard to see. A slow connection gets the 540 file.
+const clipSize = () => {
+  const site = $('#site'), hero = $('.hero', site);
+  const w = site.clientWidth || innerWidth, h = (hero && hero.clientHeight) || innerHeight;
+  const need = Math.max(w, h * 16 / 9) * (devicePixelRatio || 1);
+  const size = need <= 960 ? 540 : need <= 1440 ? 720 : 1080;
+  const net = navigator.connection && navigator.connection.effectiveType;
+  if (net && /2g|3g/.test(net)) return 540;
+  const phone = Math.min(screen.width || innerWidth, screen.height || innerHeight) < 768;
+  return phone ? Math.min(size, 720) : size;
+};
 const clipSrc = id => `assets/video/${id}-${clipSize()}.mp4`;
 function droneVideo() {
   const pick = clipId();
@@ -480,10 +496,10 @@ const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post
 const KIND_CHOICES = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];
 const HEARD_CHOICES = ['A friend, family or past client', 'Google search', 'Facebook or Instagram', 'Houzz', 'Drove by a Spaces project', 'Builder or trade referral', 'Other'];
 
-function contactBlock() {
+function contactBlock(head = 'h2') {   // the Contact page passes h1: it is that page's main heading
   const tel = T('biz.phone').replace(/\D/g, '');
   return `<section class="sec contact" id="contact" data-sec="contact" data-label="Contact us">
-    <div class="contact-text">${EV('contactTitle', 'h2', 'h-lg')}${EV('contactBody', 'p', 'lede')}
+    <div class="contact-text">${EV('contactTitle', head, 'h-lg')}${EV('contactBody', 'p', 'lede')}
       <ul class="contact-ways">
         <li><span>Call us</span><a href="tel:${tel}">${esc(T('biz.phone'))}</a></li>
         <li><span>Email</span><a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a></li>
@@ -629,7 +645,8 @@ function initProjects() {
     const run = () => {
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       const hits = houses().filter(h => (!kind || h.kind === kind) && words.every(w => houseHay(h).includes(w)));
-      grid.innerHTML = hits.map(h => houseCard(h, words)).join('');
+      // realLinks: the cards are written as "#/projects/..."; without it a tap went to the home page.
+      grid.innerHTML = realLinks(hits.map(h => houseCard(h, words)).join(''));
       count.innerHTML = hits.length ? `${hits.length} home${hits.length > 1 ? 's' : ''}`
         : `Nothing matches that yet. Try “kitchen”, “lake” or “Holland”. <button type="button" class="linkish clear-search">Show all homes</button>`;
     };
@@ -832,7 +849,7 @@ const PAGES = {
   awards: { title: () => 'Awards', render: awardsPage, desc: () => `${T('awards.award')}, ${T('awards.awardDetail')}. Spaces Designer Homes is rated 4.4 on Google and 5.0 on Houzz.` },
   faq: { title: () => 'Questions', render: faqPage },
   university: { title: () => 'Spaces University', render: universityPage },
-  contact: { title: () => 'Contact Us', render: () => `<div class="contact-page">${contactBlock()}</div>` },
+  contact: { title: () => 'Contact Us', render: () => `<div class="contact-page">${contactBlock('h1')}</div>` },
   'privacy-policy': { title: () => 'Privacy Policy', render: privacyPage, desc: () => T('privacy.intro') },
   terms: { title: () => 'Terms of Use', render: termsPage, desc: () => T('terms.intro') },
   'not-found': { title: () => 'Page not found', render: notFoundPage },
@@ -907,6 +924,8 @@ function afterRender() {
     vid.addEventListener('playing', () => vid.classList.add('playing'), { once: true });
     vid.play().catch(() => {});
     if ($('.hero-video.mix', site)) playInTurn(vid, $('.hero-video video.b', site));
+    // One clip on a loop: if it freezes, load it again from the start.
+    else keepPlaying(() => vid, v => { v.load(); v.play().catch(() => {}); });
   }
   // Reviews
   const revs = $$('.review', site);
@@ -918,15 +937,17 @@ function afterRender() {
   updateHeader();
 }
 
-/* "Play them all": when one clip ends, the other video (already loaded) fades in with the next one. */
+/* "Play them all": when one clip ends, the other video fades in with the next one,
+   but only once that clip has loaded enough to play. Phones often don't load a hidden video ahead,
+   and switching to one that isn't ready left the top of the page frozen. */
 function playInTurn(a, b) {
   const ids = Object.keys(VIDEOS);
-  let i = firstClipIndex(), cur = a, nxt = b;
+  let i = firstClipIndex(), cur = a, nxt = b, waiting = null;
   const cap = $('#site .hero-cap');
   const label = id => `<b>${esc(VIDEOS[id].place[0])}</b> ${esc(VIDEOS[id].place[1])}`;
   const queue = () => { nxt.src = clipSrc(ids[(i + 1) % ids.length]); nxt.load(); };
   queue();
-  const advance = () => {
+  const swap = () => {
     i = (i + 1) % ids.length;
     nxt.currentTime = 0;
     nxt.play().catch(() => {});
@@ -936,8 +957,54 @@ function playInTurn(a, b) {
     [cur, nxt] = [nxt, cur];
     setTimeout(queue, 1200);
   };
+  const advance = () => {
+    if (waiting) return;
+    if (nxt.readyState >= 3) return swap();   // 3 = enough loaded to start playing
+    // Not ready yet: wait for it a few seconds. If it still isn't ready, play this clip again
+    // and try the next one when this one ends, so the video never just stops.
+    const go = () => { clearTimeout(waiting.t); nxt.removeEventListener('canplay', go); waiting = null; swap(); };
+    waiting = { t: setTimeout(() => { nxt.removeEventListener('canplay', go); waiting = null; cur.currentTime = 0; cur.play().catch(() => {}); }, 6000) };
+    nxt.addEventListener('canplay', go);
+    if (nxt.preload !== 'auto' || nxt.networkState === 3) nxt.load();   // 3 = no source loaded
+  };
   a.addEventListener('ended', advance);
   b.addEventListener('ended', advance);
+  // A clip frozen in the middle (lost signal, or the phone paused it) moves on to the next one.
+  keepPlaying(() => cur, advance);
+}
+
+/* Phones pause videos on their own: when you switch apps, lock the screen, scroll away,
+   or the signal drops mid-clip. Nothing started them again, so the video sat on one frame.
+   This checks every 2 seconds while the top of the page is on screen: a paused clip gets
+   play() again, and a clip still frozen after about 8 seconds is handed to onStuck. */
+let stopKeepPlaying = null;
+function keepPlaying(current, onStuck) {
+  if (stopKeepPlaying) stopKeepPlaying();
+  let last = -1, frozen = 0;
+  const inView = v => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  const kick = () => { const v = current(); if (!document.hidden && v.isConnected && v.paused && !v.ended && inView(v)) v.play().catch(() => {}); };
+  const check = () => {
+    const v = current();
+    if (!v.isConnected) return stopKeepPlaying();
+    if (document.hidden || v.ended || !inView(v)) { frozen = 0; return; }
+    if (v.currentTime !== last) { last = v.currentTime; frozen = 0; return; }
+    frozen += 2;
+    if (frozen === 2) kick();
+    // Only a clip that has really played counts as frozen. If the phone won't start video at all
+    // (Low Power Mode on an iPhone, for one), the still photo simply stays, which looks fine.
+    else if (frozen >= 8 && v.played.length) { frozen = 0; last = -1; onStuck(v); }
+  };
+  const timer = setInterval(check, 2000);
+  document.addEventListener('visibilitychange', kick);
+  window.addEventListener('pageshow', kick);
+  window.addEventListener('scroll', kick, { passive: true });
+  stopKeepPlaying = () => {
+    clearInterval(timer);
+    document.removeEventListener('visibilitychange', kick);
+    window.removeEventListener('pageshow', kick);
+    window.removeEventListener('scroll', kick);
+    stopKeepPlaying = null;
+  };
 }
 
 /* Headline style (cog): "accent" sets the end of each section headline in gold italic,

@@ -31,7 +31,7 @@ const SDH_SEO = (() => {
     blog: { t: 'Building and Remodeling Blog' + SUF, name: 'Blog',
       d: 'Plain answers about building, remodeling and living well in West Michigan, from the Spaces Designer Homes team. Video posts are on the way.' },
     faq: { t: 'Custom Home Building FAQ' + SUF, name: 'Questions',
-      d: 'Straight answers on custom home cost, build time, pricing and process in West Michigan from Spaces Designer Homes. If yours is not here, just ask.' },
+      d: 'Straight answers on custom home cost, build time, pricing and process in West Michigan from Spaces Designer Homes. If yours is not here, ask us.' },
     university: { t: 'Spaces University' + SUF, name: 'Spaces University',
       d: 'Free classes and guides for anyone thinking about building or remodeling: how budgets really work, how to pick a lot, what to ask any builder, and more.' },
     contact: { t: 'Contact Spaces Designer Homes in Grand Rapids', name: 'Contact Us',

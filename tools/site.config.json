@@ -12,5 +12,8 @@
     "www.spacesdesignerhomes.com"
   ],
   "_help3": "contentSignal = the Content-Signal line in robots.txt at launch (contentsignals.org, read by Cloudflare): search = may appear in search results, ai-input = may be quoted in AI answers, ai-train = may train AI models. Flip a yes/no here and rebuild. Set to an empty string to leave the line out. SDH_CONFIG=other.json builds with a different settings file, to rehearse launch day.",
-  "_help2": "formEndpoint = the Google Sheet script address (contact-form/SETUP.md). ga4Id = G-XXXXXXX, clarityId = the Clarity project id, both from the Spaces Google account. Analytics only ever loads on analyticsHosts, after a visitor says Accept. Leave blank to keep it all off."
+  "_help2": "formEndpoint = the Google Sheet script address (contact-form/SETUP.md). ga4Id = G-XXXXXXX, clarityId = the Clarity project id, both from the Spaces Google account. Analytics only ever loads on analyticsHosts, after a visitor says Accept. Leave blank to keep it all off.",
+  "hubspotId": "245324294",
+  "hubspotHost": "js-na2.hs-scripts.com",
+  "_help4": "hubspotId + hubspotHost = the HubSpot tracking code (Tim's, Dec 2026; a public id). It loads for every visitor, but only on analyticsHosts (the real domain), never on the github.io preview or localhost. Leave hubspotId empty to turn it off."
 }

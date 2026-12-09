@@ -78,7 +78,7 @@ Not spending enough time with the plans and picturing how they will actually liv
 
 **Can I visit the job site?**
 
-Yes, and we encourage it. We just ask that visits be scheduled with our construction team for safety.
+Yes, and we encourage it. We ask that visits be scheduled with our construction team for safety.
 
 **What happens after I move in?**
 

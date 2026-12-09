@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { ROOT, config, page, routes, siteData } from './lib.mjs';
+import { ROOT, config, page, routes, siteData, redirectLines } from './lib.mjs';
 import { execFileSync } from 'node:child_process';
 import { schemaFor } from './schema.mjs';
 import { toMarkdown } from './markdown.mjs';
@@ -176,12 +176,8 @@ write('.nojekyll', '');
 
 /* Cloudflare Pages reads these two files (GitHub Pages ignores them). Written only for the real domain. */
 if (cfg.base === '/') {
-  const pairs = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/redirects.json'), 'utf8')).redirects;
-  const lines = pairs.flatMap(([from, to]) => {
-    const bare = from.length > 1 ? from.replace(/\/$/, '') : from;
-    return from === bare ? [`${from} ${to} 301`] : [`${from} ${to} 301`, `${bare} ${to} 301`];
-  });
-  write('_redirects', `# Old WordPress addresses to the new pages (made by tools/build.mjs from tools/redirects.json)\n${lines.join('\n')}\n`);
+  const lines = redirectLines(JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/redirects.json'), 'utf8')));
+  write('_redirects', `# Old WordPress addresses to the new pages, then the QR code short links (made by tools/build.mjs from tools/redirects.json)\n${lines.join('\n')}\n`);
   write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n\n/assets/*\n  Cache-Control: public, max-age=604800\n`);
 }
 if (cfg.index && cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);   // proves to IndexNow the site is ours

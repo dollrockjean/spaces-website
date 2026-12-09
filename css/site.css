@@ -220,6 +220,8 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .site[data-motion="full"] .path img { transition: transform .7s cubic-bezier(.2,.7,.2,1); }
 .site[data-motion="full"] .path:hover img { transform: scale(1.03); }
 .site[data-motion="none"] *, .site[data-motion="none"] *::before, .site[data-motion="none"] *::after { transition: none !important; animation: none !important; }
+/* A visitor whose phone or computer asks for less motion gets no drifting photos or page fades, whatever the motion setting. */
+@media (prefers-reduced-motion: reduce) { .site .drift img, .site.page-in main, .site .slide.on img { animation: none !important; } }
 @keyframes fadein { from { opacity: 0; } }
 @keyframes slowzoom { from { transform: scale(1); } to { transform: scale(1.05); } }
 @keyframes drift { from { transform: scale(1.15) translate(-3%, -1.5%); } to { transform: scale(1.15) translate(3%, 1.5%); } }
