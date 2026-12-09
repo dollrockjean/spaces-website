@@ -15,5 +15,6 @@
   "_help2": "formEndpoint = the Google Sheet script address (contact-form/SETUP.md). ga4Id = G-XXXXXXX, clarityId = the Clarity project id, both from the Spaces Google account. Analytics only ever loads on analyticsHosts, after a visitor says Accept. Leave blank to keep it all off.",
   "hubspotId": "245324294",
   "hubspotHost": "js-na2.hs-scripts.com",
-  "_help4": "hubspotId + hubspotHost = the HubSpot tracking code (Tim's, Dec 2026; a public id). It loads for every visitor, but only on analyticsHosts (the real domain), never on the github.io preview or localhost. Leave hubspotId empty to turn it off."
+  "_help4": "hubspotId + hubspotHost = the HubSpot tracking code (Tim's, Dec 2026; a public id). It loads for every visitor, but only on analyticsHosts (the real domain), never on the github.io preview or localhost. Leave hubspotId empty to turn it off.",
+  "indexNowKey": "4de1392b5a2f20ab769cb59e200deb34"
 }
