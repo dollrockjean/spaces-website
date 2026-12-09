@@ -686,3 +686,19 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 .consent-btns button:focus-visible { outline: 3px solid #A98A4E; outline-offset: 2px; }
 @media (min-width: 700px) { .consent { left: 24px; right: auto; bottom: 24px; margin: 0; } }
 .video:has(.video-grid.solo) .sec-title { text-align: center; }
+
+/* ---------- small delights ---------- */
+/* Blog posts: a thin Antique Gold reading line under the top bar. It follows the scroll, so it moves only when you do. */
+.read-bar { position: fixed; left: 0; right: 0; top: calc(var(--hdr) + var(--hdr-top)); height: 3px; z-index: 49; pointer-events: none; }
+.read-bar i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: left; }
+/* QR hello: a small white note with a gold edge, rising in from the bottom for visitors who scanned a code. */
+.qr-hello { position: fixed; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 60; max-width: 420px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: start; padding: 14px 10px 16px 18px; background: var(--bg); color: var(--ink); border-left: 3px solid var(--accent); border-radius: calc(var(--r) + 8px); box-shadow: 0 14px 40px rgba(0,25,40,.22); opacity: 0; transform: translateY(16px); transition: opacity .4s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+.qr-hello.up { bottom: auto; top: calc(var(--hdr) + var(--hdr-top) + 12px); transform: translateY(-16px); }
+.qr-hello.show { opacity: 1; transform: none; }
+.qr-hello-eyebrow { grid-column: 1; font-size: .72em; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-ink); }
+.qr-hello p { grid-column: 1; margin: 0; font-size: 1em; line-height: 1.4; }
+.qr-hello-x { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 0; color: inherit; cursor: pointer; border-radius: 50%; }
+.qr-hello-x svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.qr-hello-x:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+@media (prefers-reduced-motion: reduce) { .qr-hello { transition: opacity .2s; transform: none; } }
+.site[data-motion="none"] .qr-hello { transition: none; transform: none; }

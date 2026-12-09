@@ -734,7 +734,7 @@ function blogPage(id) {
     const i = posts.findIndex(p => p.id === id);
     if (i >= 0) {
       const p = posts[i];
-      return `<article class="sec post" data-sec="post" data-label="Blog post">
+      return `<div class="read-bar" aria-hidden="true"><i></i></div><article class="sec post" data-sec="post" data-label="Blog post">
         <p class="crumb">${link('blog', 'All posts')}</p>
         <p class="post-date">${fmtDate(p.date)}</p>${E(`posts.${i}.title`, 'h1', 'h-lg')}
         <figure class="post-photo">${I(`content.posts.${i}.photo`, '', true, '(min-width: 860px) 820px, 100vw')}</figure>
@@ -1268,6 +1268,13 @@ function updateHeader() {
   const solid = y > 40 || !hero;
   h.classList.toggle('solid', solid);
   h.classList.toggle('on-photo', !solid);
+  // Blog posts: a thin gold line under the top bar fills up as you read.
+  const read = $('#site .read-bar i'), post = $('#site article.post');
+  if (read && post) {
+    const vh = inFrame() ? $('#site').clientHeight : innerHeight;
+    const done = (y + vh * 0.6 - post.offsetTop) / Math.max(post.offsetHeight, 1);
+    read.style.transform = `scaleX(${Math.min(1, Math.max(0, done)).toFixed(3)})`;
+  }
   const bar = $('#site .sticky-cta');
   if (bar) {
     const vh = inFrame() ? $('#site').clientHeight : innerHeight;
@@ -1309,6 +1316,25 @@ function toast(msg) {
 bindSite();
 App.init();
 if (EDITOR_ON) startEditor();
+else qrWelcome();
+
+/* A warm hello for someone who just scanned one of our QR codes (business card, yard sign, show booth, truck).
+   Once per visit, closes itself after 9 seconds, and never for the team editor. Words: QR_WELCOME in js/data.js. */
+function qrWelcome() {
+  const q = new URLSearchParams(location.search);
+  if (q.get('utm_medium') !== 'qr' || typeof QR_WELCOME === 'undefined') return;
+  try { if (sessionStorage.getItem('sdh-qr-hello')) return; sessionStorage.setItem('sdh-qr-hello', '1'); } catch (e) { /* storage blocked: still say hello */ }
+  const site = $('#site');
+  const el = document.createElement('div');
+  el.className = 'qr-hello' + (document.querySelector('.consent') ? ' up' : '');   // the cookie notice owns the bottom edge
+  el.setAttribute('role', 'status');
+  el.innerHTML = `<span class="qr-hello-eyebrow">Welcome</span><p>${esc(QR_WELCOME[q.get('utm_source')] || QR_WELCOME.default)}</p><button type="button" class="qr-hello-x" aria-label="Close this note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>`;
+  site.appendChild(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('show')));
+  const close = () => { el.classList.remove('show'); setTimeout(() => el.remove(), 500); };
+  el.querySelector('button').addEventListener('click', close);
+  setTimeout(close, 9000);
+}
 
 /* Adds the cog and loads the editor, only for the team (see EDITOR_ON). */
 function startEditor() {
