@@ -6,6 +6,8 @@ You've pictured this home for years. We'll help you build it, from the first ske
 
 [Start your home](https://dollrockjean.github.io/spaces-website/contact/)[See our homes](https://dollrockjean.github.io/spaces-website/projects/)
 
+## Why families choose Spaces
+
 - One team, start to finish The people who design your home are the people who build it.
 - Real numbers first Your price reflects decisions you made, not assumptions someone buried.
 - Built on referrals Spaces since 2017, led by a builder working in West Michigan since 2010. We grow mostly by word of mouth.

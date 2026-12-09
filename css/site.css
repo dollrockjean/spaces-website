@@ -400,7 +400,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .ftr .logo-logo-icon { height: 60px; }
 .ftr-brand p { margin-top: 20px; max-width: 24em; opacity: .82; font-size: .95em; }
 .ftr-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 34px 24px; }
-.ftr h3 { font-weight: 600; font-size: .84em; opacity: .6; margin: 0 0 10px; }
+.ftr h2, .ftr h3 { font-family: var(--f-body); font-weight: 600; font-size: .84em; line-height: 1.35; opacity: .6; margin: 0 0 10px; }
 .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; }
 .ftr li a { display: inline-block; padding: 5px 0; text-decoration: none; font-size: .95em; }
 .ftr li a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
