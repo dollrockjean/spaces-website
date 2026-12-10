@@ -1315,11 +1315,14 @@ if (EDITOR_ON) startEditor();
 
 /* Adds the cog and loads the editor, only for the team (see EDITOR_ON). */
 function startEditor() {
+  const v = (document.querySelector('script[src*="site.js"]').src.split('?')[1] || '');
+  const css = document.createElement('link');   // the editor's styles load only for the team, never for visitors
+  css.rel = 'stylesheet'; css.href = 'css/editor.css' + (v ? '?' + v : '');
+  document.head.appendChild(css);
   document.body.insertAdjacentHTML('beforeend', `<button id="cog" type="button" aria-label="Customize this website" aria-expanded="false" aria-controls="editor">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
     <span class="cog-tip">Customize</span></button><aside id="editor" aria-label="Customize panel" hidden></aside>`);
   document.body.classList.add('has-editor');
-  const v = (document.querySelector('script[src*="site.js"]').src.split('?')[1] || '');
   const sc = document.createElement('script');
   sc.src = 'js/editor.js' + (v ? '?' + v : '');
   document.body.appendChild(sc);
