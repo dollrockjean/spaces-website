@@ -1073,10 +1073,11 @@ async function postLead(data) {
 
 /* When sending fails we say so, keep everything they typed, and hand them two other ways in,
    including an email already filled in with what they wrote. */
-function failureNote(data) {
+function failureNote(data, formOff = false) {
   const email = T('biz.email'), phone = T('biz.phone');
   const body = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n').slice(0, 1500);
   const mail = `mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(body)}`;
+  if (formOff) return `Sorry, the form is not working right now, but nothing you typed is lost. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a> or <a href="${esc(mail)}">email us this message</a> (it opens your email with what you wrote).`;
   return `We could not send that just now, and nothing has been lost: what you typed is still here. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a>, <a href="${esc(mail)}">email us this message</a>, or press Send again in a minute.`;
 }
 
@@ -1099,7 +1100,7 @@ async function sendForm(form, msg) {
   if (!FORM_ENDPOINT) {
     // No form address yet: never pretend a message was sent. Local testing keeps the old pretend-success so the form can be tried.
     if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { msg.textContent = 'Thanks! This is a local test, so nothing was sent.'; form.reset(); }
-    else msg.textContent = 'Sorry, the form is not working right now. Please call us at 616-682-7119 or email info@spacesdesignerhomes.com.';
+    else msg.innerHTML = failureNote(data, true);   // until the form address is set: one tap opens an email with what they typed
     return;
   }
   const btn = form.querySelector('button[type="submit"]');
