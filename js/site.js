@@ -792,7 +792,7 @@ function awardsPage() {
   </section>
   ${photos.length ? `<section class="sec gallery-sec" data-sec="award-photos" data-label="Award photos">
     <div class="sec-head">${E('awards.photosTitle', 'h2', 'h-md')}${E('awards.photosNote', 'p')}</div>
-    <div class="award-photos">${photos.map((ph, i) => `<button type="button" class="mo" data-lb="${i}"><img src="${IMG}awards/${esc(ph.src)}" alt="${esc(ph.alt || T('awards.award'))}" loading="lazy"></button>`).join('')}</div>
+    <div class="award-photos">${photos.map((ph, i) => `<button type="button" class="mo" data-lb="${i}"><img src="${IMG}awards/${esc(ph.sm || ph.src)}"${ph.sm ? ` srcset="${IMG}awards/${esc(ph.sm)} 640w, ${IMG}awards/${esc(ph.src)} 1600w" sizes="50vw" data-full="${IMG}awards/${esc(ph.src)}"` : ''} alt="${esc(ph.alt || T('awards.award'))}" loading="lazy" decoding="async"></button>`).join('')}</div>
   </section>` : ''}
   <section class="sec awards-proof" data-sec="awards-proof" data-label="Ratings and memberships">
     ${E('awards.proofTitle', 'h2', 'h-md')}${proofList()}
