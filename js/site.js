@@ -327,7 +327,7 @@ const thumbSrc = p => `${IMG}sm/${p.src}`;
 
 /* Small contact bar on phones: home page only, after the top video, gone again near the contact form. */
 const stickyBar = () => (App.route.name === '' && App.state.settings.stickyContact !== 'off'
-  ? `<div class="sticky-cta"><span>Ready to talk about your home?</span><a class="btn btn-solid" href="#/contact">Contact us</a></div>` : '');
+  ? `<aside class="sticky-cta" aria-label="Contact us" inert><span>Ready to talk about your home?</span><a class="btn btn-solid" href="#/contact">Contact us</a></aside>` : '');
 
 const lightboxShell = () => `<div class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top"><span class="lb-count"></span><button type="button" class="lb-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Close</button></div>
@@ -1274,7 +1274,9 @@ function updateHeader() {
     const vh = inFrame() ? $('#site').clientHeight : innerHeight;
     const form = $('#site #contact');
     const nearForm = form && y + vh > form.offsetTop + 120;
-    bar.classList.toggle('show', !!hero && y > hero.offsetHeight * 0.8 && !nearForm);
+    const show = !!hero && y > hero.offsetHeight * 0.8 && !nearForm;
+    bar.classList.toggle('show', show);
+    bar.inert = !show;   // while it is out of sight, keyboard and screen readers skip it
   }
 }
 
