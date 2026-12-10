@@ -69,7 +69,7 @@ function drawPanel() {
   const ed = $('#editor');
   ed.innerHTML = `
     <div class="ed-top">
-      <div class="ed-name"><img src="assets/logo/logo-icon-navy.svg?v=2" alt=""><div><b>Customize</b><span>Changes save by themselves</span></div></div>
+      <div class="ed-name"><img src="assets/logo/logo-icon-navy.svg?v=2" width="157" height="103" alt=""><div><b>Customize</b><span>Changes save by themselves</span></div></div>
       <div class="ed-row"><button type="button" class="ed-reset" data-act="reset" title="Put the whole site back to how it started">Reset all</button>
       <button type="button" class="ed-close" aria-label="Close the customize panel">×</button></div>
     </div>
@@ -120,7 +120,7 @@ const PANELS = {
         <span class="font-sample" style="font-family:${f.head}">Your Vision</span><span class="font-body" style="font-family:${f.body}">Our Masterpiece. Easy to read.</span>
         <b>${f.name}</b><small>${f.note}</small></button>`).join('')}</div></section>
     <section><h3>Logo at the top</h3><div class="ed-logos">${Object.entries(LOGOS).map(([k, l]) => `
-      <button type="button" data-set="logo" data-val="${k}" aria-pressed="${s().logo === k}"><img src="assets/logo/${l.file === 'badge' ? 'badge' : l.file + '-navy'}.svg?v=2" alt=""><span>${l.name}</span></button>`).join('')}</div></section>
+      <button type="button" data-set="logo" data-val="${k}" aria-pressed="${s().logo === k}"><img src="assets/logo/${l.file === 'badge' ? 'badge' : l.file + '-navy'}.svg?v=2" ${logoBox(l.file)} alt=""><span>${l.name}</span></button>`).join('')}</div></section>
     <section><h3>Text size</h3><p class="ed-help">Bigger text is easier to read for everyone.</p>${seg('textSize', [['normal', 'Normal'], ['large', 'Large'], ['xl', 'Extra large']])}</section>
     <section><h3>Corners</h3>${seg('corners', [['square', 'Sharp'], ['soft', 'Soft rounded']])}</section>
     <section><h3>Headline style</h3><p class="ed-help">Gives section headlines some character. Gold accent sets the end of each headline in gold italic, like the tagline. On photos puts the intro and beliefs over their pictures.</p>

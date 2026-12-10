@@ -8,6 +8,8 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #DCD6CB; color: #20385A; }
 img { display: block; max-width: 100%; }
+/* Pictures carry their real width and height so the page reserves their space (no jump as they load); this keeps them scaling with their box. */
+:where(img[width][height]) { height: auto; }
 button { font: inherit; color: inherit; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 300; background: #20385A; color: #fff; padding: 10px 16px; }
 .skip:focus { left: 8px; }
@@ -26,6 +28,7 @@ button { font: inherit; color: inherit; }
   container: site / inline-size;
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;   /* not taller than the visible screen on phones */
   background: var(--bg);
   color: var(--ink);
   font-family: var(--f-body);
