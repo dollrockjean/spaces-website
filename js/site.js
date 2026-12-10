@@ -1164,7 +1164,7 @@ function bindSite() {
       const box = play.closest('.video-box');
       const url = play.dataset.video;
       if (!url) { $('.video-cap', box).textContent = 'The client video will play here once it is added.'; return; }
-      box.innerHTML = heroVideo(url, '').replace('mute=1', 'mute=0').replace('controls=0', 'controls=1').replace('background=1', 'background=0').replace('muted', '') ;
+      box.innerHTML = heroVideo(url, '').replace('mute=1', 'mute=0').replace('controls=0', 'controls=1').replace('background=1', 'background=0').replace('muted', '').replace(' tabindex="-1"', '');
       box.classList.add('playing');
       return;
     }
