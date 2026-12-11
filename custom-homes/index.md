@@ -1,6 +1,6 @@
 Source: https://dollrockjean.github.io/spaces-website/custom-homes/
 
-# Custom Homes in Grand Rapids
+# Custom Homes in Grand Rapids and West Michigan
 
 A home built around you, not a plan you have to squeeze into.
 

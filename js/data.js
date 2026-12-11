@@ -380,7 +380,7 @@ const DEFAULT_CONTENT = {
        body = the one-sentence answer at the top. sections = short headed blocks. faq = the page's own questions
        (also sent to search engines as questions and answers, so keep them word for word what the page shows). */
     custom: {
-      title: 'Custom Homes in Grand Rapids', lead: 'A home built around you, not a plan you have to squeeze into.',
+      title: 'Custom Homes in Grand Rapids and West Michigan', lead: 'A home built around you, not a plan you have to squeeze into.',
       photo: 'farm-front',
       body: 'Spaces Designer Homes is a custom design-build home builder in Grand Rapids, Michigan. One in-house team designs your home, prices it and builds it, from Grand Rapids to the lakeshore.',
       more: 'Whether you have a few saved photos or a full plan, our in-house design team turns it into 2D and 3D models, so you can walk through your home before a single board is cut. You choose every finish with our in-house Design Consultant at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no hidden fees.',
@@ -400,7 +400,7 @@ const DEFAULT_CONTENT = {
       gallery: ['fennville-island', 'farm-living', 'lowell-kitchen', 'southhaven-loft', 'farm-bath', 'muskegon-living'],
     },
     additions: {
-      title: 'Home Additions in Grand Rapids', lead: 'Love where you live, just need more of it?',
+      title: 'Home Additions in Grand Rapids and West Michigan', lead: 'Love where you live, just need more of it?',
       photo: 'pool-wide',
       body: 'Spaces Designer Homes designs and builds home additions across Grand Rapids and the West Michigan lakeshore: sunrooms, primary suites, bigger kitchens, bathrooms, garages, porches and pool houses, made to look like they were always there.',
       more: 'We design additions that match your rooflines, materials and the feel of your home. Our in-house designers show you the addition in 2D and 3D before anything is built, and the same team that designs it builds it. That is design-build, and it means no surprises between the drawing and the job site.',
@@ -420,7 +420,7 @@ const DEFAULT_CONTENT = {
       gallery: ['pool-house', 'pool-living', 'sunroom', 'pool-deck', 'fennville-porch', 'lowell-porch'],
     },
     remodel: {
-      title: 'Remodeling in Grand Rapids', lead: 'Life changes. Your home can change with it.',
+      title: 'Remodeling in Grand Rapids and West Michigan', lead: 'Life changes. Your home can change with it.',
       photo: 'remodel-kitchen',
       body: 'Spaces Designer Homes is a design-build remodeling company in Grand Rapids. We plan, design and build kitchens, baths, basements and whole-home renovations start to finish, with our in-house Design Consultant for every selection.',
       more: 'From one bathroom to a whole home, we plan and build remodels start to finish. Our in-house Design Consultant helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.',
