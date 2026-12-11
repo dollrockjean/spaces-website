@@ -1,6 +1,6 @@
 Source: https://dollrockjean.github.io/spaces-website/remodeling/
 
-# Remodeling in Grand Rapids
+# Remodeling in Grand Rapids and West Michigan
 
 Life changes. Your home can change with it.
 

@@ -1,6 +1,6 @@
 Source: https://dollrockjean.github.io/spaces-website/additions/
 
-# Home Additions in Grand Rapids
+# Home Additions in Grand Rapids and West Michigan
 
 Love where you live, just need more of it?
 

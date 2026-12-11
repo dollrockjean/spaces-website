@@ -174,7 +174,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 
 /* ---------- hero ---------- */
 .hero { position: relative; min-height: var(--screen-h); display: flex; flex-direction: column; justify-content: flex-end; color: #fff; overflow: hidden; isolation: isolate; background: #24313d; }
-.hero-page { min-height: calc(var(--screen-h) * .58); }
+.hero-page { min-height: calc(var(--screen-h) * .66); }
 .slides, .slide, .hero-video { position: absolute; inset: 0; margin: 0; z-index: -2; }
 .slide { opacity: 0; transition: opacity 1.4s ease; }
 .slide.on { opacity: 1; }
@@ -195,7 +195,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .hero-home .hero-title::before, .slogan::before { content: "\201C"; }
 .hero-home .hero-title em::after, .hero-home .hero-title.one::after, .slogan::after { content: "\201D"; }
 .slogan { font-style: italic; }
-.hero-page .hero-title { font-size: clamp(2.4em, 7.4cqi, 4.4em); margin-bottom: 12px; }
+.hero-page .hero-title { font-size: clamp(2.2em, 5.6cqi, 3.6em); margin-bottom: 12px; max-width: 15em; }
 .hero-sub { font-size: 1.06em; font-weight: 500; line-height: 1.55; max-width: 30em; margin: 0 0 30px; color: rgba(255,255,255,.94); text-shadow: 0 1px 14px rgba(0,0,0,.35); }
 .hero-page .hero-sub { margin: 0; }
 .hero-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
