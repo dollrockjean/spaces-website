@@ -6,7 +6,7 @@ A home built around you, not a plan you have to squeeze into.
 
 Spaces Designer Homes is a custom design-build home builder in Grand Rapids, Michigan. One in-house team listens to your vision, designs your home to your specifications, prices it and builds it, from Grand Rapids to the lakeshore.
 
-Whether you have ideas in your head, a few saved photos or a full plan, our in-house team turns it into a masterpiece you can see, so you can see your vision come to life before a single board is cut. You choose every finish with our in-house Design Consultant at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no surprise fees.
+Whether you have ideas in your head, a few saved photos or a full plan, our in-house team turns it into 2D and 3D drawings, so you can see your vision come to life before a single board is cut. You choose every finish with our in-house Design Consultant at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no surprise fees.
 
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 
@@ -17,7 +17,7 @@ Whether you have ideas in your head, a few saved photos or a full plan, our in-h
 
 ## What does a custom home cost in West Michigan?
 
-A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, not including the lot. That covers design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.
+A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.
 
 ## How long does it take to build?
 
