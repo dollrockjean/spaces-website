@@ -55,7 +55,7 @@ Warm, confident, direct, occasionally witty. Plain words. No builder jargon. Say
 - Keep AI out of anything visitors or Spaces staff read. Call the site an option alongside the current one, never a replacement.
 
 ## No invented facts
-Never make up a price, date, number, award, name, license, review or promise. Use only what is already on the site or what Tim tells you. Confirmed facts include: about $750,000 all-in for a 3,000 sq ft custom home, no per-square-foot pricing, design selections included, no minimum budget; Spaces since 2017, led by a builder working since 2010; 6 to 8 months from groundbreaking to move-in; 12-month warranty plus the Keyholder Program; BBB Accredited, Home Builders Association member, fully insured; 2026 BBB Torch Award for Ethics winner (Category II, BBB Serving Western Michigan); about 4.4 stars on Google. If a fact is missing, leave a clear `TODO ask Tim` and say so in your summary.
+Never make up a price, date, number, award, name, license, review or promise. Use only what is already on the site or what Tim tells you. Confirmed facts include: about $750,000 all-in for a 3,000 sq ft custom home (not including the lot), no per-square-foot pricing, design selections included, no minimum budget; Spaces since 2017, led by a builder working since 2010; 6 to 8 months from groundbreaking to move-in; 12-month warranty plus the Keyholder Program; BBB Accredited, Home Builders Association member, fully insured; 2026 BBB Torch Award for Ethics winner (Category II, BBB Serving Western Michigan); about 4.4 stars on Google. If a fact is missing, leave a clear `TODO ask Tim` and say so in your summary.
 
 The Privacy policy and Terms of use are legal pages. Do not reword them without Tim and Tracy reading the result first.
 
