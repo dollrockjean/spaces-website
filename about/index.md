@@ -16,8 +16,8 @@ We listen with patience, design with purpose and build with conviction. We walk 
 
 [![The BBB torch logo from the 2026 BBB Torch Awards for Ethics](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-badge.jpg)**2026 BBB Torch Award for Ethics winner**Category II, BBB Serving Western Michigan](https://dollrockjean.github.io/spaces-website/awards/)
 
-- 4.4stars on Google
 - 5.0stars on Houzz
+- 4.4stars on Google
 - BBBAccredited member
 - HBAHome Builders Association member
 

@@ -534,8 +534,8 @@ const DEFAULT_CONTENT = {
     ],
     proofTitle: 'Ratings and memberships',
     proof: [
-      { big: '4.4', label: 'stars on Google' },
       { big: '5.0', label: 'stars on Houzz' },
+      { big: '4.4', label: 'stars on Google' },
       { big: 'BBB', label: 'Accredited member' },
       { big: 'HBA', label: 'Home Builders Association member' },
     ],
