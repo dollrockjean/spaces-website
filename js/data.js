@@ -455,7 +455,7 @@ const DEFAULT_CONTENT = {
           'One team to the keys and after. The Keyholder Program keeps the people who built your home a phone call away for as long as you own it.',
         ] },
         { h: 'Who is on your team', list: [
-          'The owner, personally involved in every home from the first design meeting to the final walkthrough',
+          'Tracy Anderson, Founder and Owner, personally involved in every project',
           'A Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote',
           'A Design Selections Coordinator: every finish in the Design Studio',
           'Permits and Inspections: the paperwork right so your build keeps moving',

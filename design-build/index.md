@@ -24,7 +24,7 @@ In the traditional route, you hire a designer to draw plans, then send those pla
 
 ## Who is on your team
 
-- The owner, personally involved in every home from the first design meeting to the final walkthrough
+- Tracy Anderson, Founder and Owner, personally involved in every project
 - A Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote
 - A Design Selections Coordinator: every finish in the Design Studio
 - Permits and Inspections: the paperwork right so your build keeps moving
