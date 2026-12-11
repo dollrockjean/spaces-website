@@ -413,6 +413,7 @@ const DEFAULT_CONTENT = {
       faq: [
         { q: 'Do you build standalone buildings?', a: 'Yes. We have built a standalone pool house, and we design it to match the main home.' },
         { q: 'Will the addition match my house?', a: 'That is the goal of every addition we design: the same rooflines, materials and feel, so it looks like it was always there.' },
+        { q: 'Can we live at home during the addition?', a: 'It depends on the size of the addition. We walk you through it before we start, so you know which rooms are affected and for how long.' },
         { q: 'Do you handle the permits?', a: 'Yes. Permits and inspections are handled for you.' },
       ],
       galleryTitle: 'Additions we have built', galleryNote: 'Pool houses, sunrooms and porches made to match the home.',
@@ -445,7 +446,7 @@ const DEFAULT_CONTENT = {
       title: 'Why families choose Spaces',
       items: [
         '2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan',
-        'BBB Accredited Business and a member of the Home Builders Association',
+        'BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association',
         'Rated 4.4 stars on Google and 5.0 stars on Houzz',
         'Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels',
       ],
