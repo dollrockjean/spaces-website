@@ -12,7 +12,7 @@ We design additions that match your rooflines, materials and the feel of your ho
 
 - Designs that match your home
 - Sunrooms, suites, garages, bathrooms and pool houses
-- If possible, a clear plan for living at home during the build
+- Depending on magnitude and complexity, a clear plan for living at home during the build
 - Permits and inspections handled for you
 
 ## What does a home addition cost?
