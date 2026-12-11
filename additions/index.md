@@ -21,7 +21,7 @@ Most home additions run above $80,000, but the range is wide and depends on the 
 
 ## Living at home during the build
 
-We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.
+We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. We handle permits and inspections, and a typical permit takes about 30 days.
 
 ## What we add on
 

@@ -407,7 +407,7 @@ const DEFAULT_CONTENT = {
       points: ['Designs that match your home', 'Sunrooms, suites, garages and pool houses', 'Clear plan for living at home during the build', 'Permits and inspections handled for you'],
       sections: [
         { h: 'What does a home addition cost?', p: 'Most home additions run above $80,000, but the range is wide and depends on the size, structure and finishes. There is no minimum budget. You get real numbers before you commit, and you approve every selection and its price before we order it.' },
-        { h: 'Living at home during the build', p: 'We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.' },
+        { h: 'Living at home during the build', p: 'We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. We handle permits and inspections, and a typical permit takes about 30 days.' },
         { h: 'What we add on', list: ['Sunrooms and porches', 'Primary suites', 'Kitchen expansions', 'Garages', 'Pool houses, including a standalone pool house'] },
       ],
       faq: [
@@ -450,16 +450,16 @@ const DEFAULT_CONTENT = {
       sections: [
         { h: 'Why it works for custom homes, additions and remodels', list: [
           'No handoff gap. The people who draw your home talk to the people who build it every week.',
-          'Real numbers while you design. Your project is priced as it takes shape, so there are no surprises at the end.',
-          'Selections in one place. You choose cabinets, counters, floors, tile and lighting with your own designer, and approve every choice and its price before we order a thing.',
+          'Real numbers while you design. A Project Developer puts your project together, from where the house sits on your lot to the blueprint, and gets it ready for a clear quote.',
+          'Selections in one place. You choose cabinets, counters, floors, tile and lighting with your own designer at our Grand Rapids Design Studio, and approve every choice and its price before we order a thing.',
           'One team to the keys and after. The Keyholder Program keeps the people who built your home a phone call away for as long as you own it.',
         ] },
         { h: 'Who is on your team', list: [
-          'Tracy Anderson, Founder and Owner, personally involved in every home from the first design meeting to the final walkthrough',
-          'Doug Wickens, Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote',
-          'Beth Buskard, Design Selections Coordinator: every finish in the Design Studio',
-          'Victoria Willis, Permits and Inspections: the paperwork right so your build keeps moving',
-          'Bill Jarman, Construction Superintendent: on schedule, on budget and right behind the walls',
+          'The owner, personally involved in every home from the first design meeting to the final walkthrough',
+          'A Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote',
+          'A Design Selections Coordinator: every finish in the Design Studio',
+          'Permits and Inspections: the paperwork right so your build keeps moving',
+          'A Construction Superintendent: on schedule, on budget and right behind the walls',
         ] },
         { h: 'What it costs', p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, including design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted job by job.' },
         { h: 'Only need plans?', p: 'If you only want plans, our design-only blueprints are priced per square foot based on the size of the home, with two revisions included. Need an architect’s stamped drawings? We arrange it for you.' },
