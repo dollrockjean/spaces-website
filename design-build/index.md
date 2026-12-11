@@ -4,9 +4,9 @@ Source: https://dollrockjean.github.io/spaces-website/design-build/
 
 One team designs your home and builds it.
 
-Design-build means one team designs your home and builds it. At Spaces Designer Homes, our design team, a Project Developer and our construction team work together from the first meeting, so the plan, the price and the build line up before we break ground.
+Design-build means one team designs your home and builds it. At Spaces Designer Homes, a Project Developer, our Design Consultant and our construction team work together, so the plan, the price and the build line up before we break ground.
 
-In the traditional route, you hire a designer to draw plans, then send those plans out to builders for bids. If the bids come in over budget, the plans go back to the drawing board. With design-build, one company handles both design and construction, under one agreement. You have one team responsible for the whole home, and the price is checked against the design as it takes shape, not after.
+In the traditional route, you hire a draftsman or architect to draw plans, then send those plans out to builders for bids. If the bids come in over budget, the plans go back to the drawing board. With design-build, one company handles both design and construction, under one agreement. You have one team responsible for the whole home, and the price is checked against the design as it takes shape, not after.
 
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 
@@ -19,25 +19,25 @@ In the traditional route, you hire a designer to draw plans, then send those pla
 
 - No handoff gap. The people who draw your home talk to the people who build it every week.
 - Real numbers while you design. A Project Developer puts your project together, from where the house sits on your lot to the blueprint, and gets it ready for a clear quote.
-- Selections in one place. You choose cabinets, counters, floors, tile and lighting with our in-house Design Consultant, or your own designer if you prefer, at our Grand Rapids Design Studio, and approve every choice and its price before we order a thing.
+- Selections in one place. You choose cabinets, counters, floors, tile and lighting with our in-house Design Consultant (included with each project), or your own designer if you prefer, at our Grand Rapids Design Studio, and approve every choice and its price before we order a thing.
 - One team to the keys and after. The Keyholder Program keeps the people who built your home a phone call away for as long as you own it.
 
 ## Who is on your team
 
-- Tracy Anderson, Founder and Owner, personally involved in every project
-- Tim Lamson, Sales & Marketing: your first conversation, and glad to answer your questions about building with us
-- A Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote
-- Beth Buskard, Design Consultant: every finish in the Design Studio
-- Victoria Willis, Permits and Inspections: the paperwork right so your build keeps moving
-- Bill Jarman, Construction Superintendent: on schedule, on budget and right behind the walls
+- Founder and Owner: personally involved in every project
+- Sales & Marketing: your first conversation, and glad to answer your questions about building with us
+- Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote
+- Design Consultant: every finish in the Design Studio
+- Permits and Inspections: the paperwork right so your build keeps moving
+- Construction Superintendent: on schedule, on budget and right behind the walls
 
 ## What it costs
 
-A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, not including the lot. That covers design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted job by job.
+A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted by the project.
 
 ## Only need plans?
 
-If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange it for you.
+If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We even arrange that for you, too.
 
 ## Why families choose Spaces
 
@@ -92,7 +92,7 @@ Five steps, one team. Before we break ground, you'll know what your home will lo
 
 **Do I need to hire my own designer?**
 
-No. Our in-house design team draws your plans and builds 2D and 3D models so you can see your home before a board is cut. Already have plans? Bring them, and we will price and build from them.
+Each project includes an in-house Design Consultant, but we’ll gladly work with the Interior Designer of your choice, as well.
 
 **Is design and construction one agreement?**
 
