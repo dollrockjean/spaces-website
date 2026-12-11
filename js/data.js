@@ -480,7 +480,7 @@ const DEFAULT_CONTENT = {
       items: [
         '2026 Winner of the BBB Torch Award for Ethics by the BBB of West Michigan',
         'BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association',
-        'Rated 4.4 stars on Google and 5.0 stars on Houzz',
+        'Rated 5.0 stars on Houzz and 4.4 stars on Google',
         'Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels',
       ],
     },
