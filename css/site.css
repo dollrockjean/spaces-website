@@ -739,3 +739,5 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 .town-list li { background: var(--alt); border-radius: max(var(--r), 4px); padding: 6px 12px; font-size: .95em; }
 .svc-steps { padding-left: 1.3em; display: grid; gap: 8px; }
 .svc-faq > a { display: inline-block; margin-top: 16px; text-decoration: underline; text-underline-offset: 4px; }
+/* Build overview has four pages: four across on wide screens instead of three and one left over. */
+@container site (min-width: 1000px) { .site .hub-grid:has(> .path:nth-child(4):last-child) .path:nth-child(n) { grid-column: span 3; } }

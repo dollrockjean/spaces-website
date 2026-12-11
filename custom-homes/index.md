@@ -96,7 +96,7 @@ No. We quote each home on what your family needs and break it down in plain numb
 
 [More questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
 
-[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

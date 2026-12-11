@@ -88,7 +88,7 @@ Yes. Tell us what you want to handle and we will plan around it.
 
 [More questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
 
-[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

@@ -441,6 +441,38 @@ const DEFAULT_CONTENT = {
       galleryTitle: 'Recent remodels', galleryNote: 'Kitchens, baths, mudrooms and more.',
       gallery: ['remodel-kitchen', 'remodel-bath', 'remodel-shower', 'remodel-mud', 'remodel-laundry', 'remodel-pantry'],
     },
+    designbuild: {
+      title: 'Custom Design-Build in Grand Rapids', lead: 'One team designs your home and builds it.',
+      photo: 'lowell-front',
+      body: 'Design-build means one team designs your home and builds it. At Spaces Designer Homes, your designer, your project developer and your construction team work together from the first meeting, so the plan, the price and the build line up before we break ground.',
+      more: 'In the traditional route, you hire a designer to draw plans, then send those plans out to builders for bids. If the bids come in over budget, the plans go back to the drawing board. With design-build, one company handles both design and construction, under one agreement. You have one team responsible for the whole home, and the price is checked against the design as it takes shape, not after.',
+      points: ['One agreement for design and construction', 'Real numbers while you design', 'Selections in our own Design Studio', 'One team to the keys and after'],
+      sections: [
+        { h: 'Why it works for custom homes, additions and remodels', list: [
+          'No handoff gap. The people who draw your home talk to the people who build it every week.',
+          'Real numbers while you design. Your project is priced as it takes shape, so there are no surprises at the end.',
+          'Selections in one place. You choose cabinets, counters, floors, tile and lighting with your own designer, and approve every choice and its price before we order a thing.',
+          'One team to the keys and after. The Keyholder Program keeps the people who built your home a phone call away for as long as you own it.',
+        ] },
+        { h: 'Who is on your team', list: [
+          'Tracy Anderson, Founder and Owner, personally involved in every home from the first design meeting to the final walkthrough',
+          'Doug Wickens, Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote',
+          'Beth Buskard, Design Selections Coordinator: every finish in the Design Studio',
+          'Victoria Willis, Permits and Inspections: the paperwork right so your build keeps moving',
+          'Bill Jarman, Construction Superintendent: on schedule, on budget and right behind the walls',
+        ] },
+        { h: 'What it costs', p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, including design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted job by job.' },
+        { h: 'Only need plans?', p: 'If you only want plans, our design-only blueprints are priced per square foot based on the size of the home, with two revisions included. Need an architect’s stamped drawings? We arrange it for you.' },
+      ],
+      faq: [
+        { q: 'Do I need to hire my own designer?', a: 'No. Our in-house design team draws your plans and builds 2D and 3D models so you can see your home before a board is cut. Already have plans? Bring them, and we will price and build from them.' },
+        { q: 'Is design and construction one agreement?', a: 'Yes. One agreement covers the design and the build, with one team responsible for both.' },
+        { q: 'How is design-build different from hiring a general contractor?', a: 'A general contractor usually builds from plans someone else drew. A design-build firm like Spaces designs the home and builds it, so one team answers for both.' },
+        { q: 'How long does it take?', a: 'About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus time up front for design and selections.' },
+      ],
+      galleryTitle: 'Designed and built by Spaces', galleryNote: 'Homes our team drew, priced and built.',
+      gallery: ['farm-living', 'fennville-island', 'lowell-kitchen', 'pool-house', 'remodel-kitchen', 'southhaven-loft'],
+    },
     /* Shared blocks on every service page: proof (written out in words so AI tools can quote it) and the towns we build in. */
     serviceProof: {
       title: 'Why families choose Spaces',

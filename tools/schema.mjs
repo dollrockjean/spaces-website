@@ -67,8 +67,8 @@ export function schemaFor(path, d, SITE, pages) {
         image: photos.slice(0, 12).map(p => SITE + d.IMG + p.src),
       });
     }
-  } else if (['custom-homes', 'additions', 'remodeling'].includes(top)) {
-    const pg = C.pages[{ 'custom-homes': 'custom', additions: 'additions', remodeling: 'remodel' }[top]];
+  } else if (['design-build', 'custom-homes', 'additions', 'remodeling'].includes(top)) {
+    const pg = C.pages[{ 'design-build': 'designbuild', 'custom-homes': 'custom', additions: 'additions', remodeling: 'remodel' }[top]];
     out.push({
       '@type': 'Service', name: pg.title, serviceType: pg.title, description: pg.body,
       url: url(path), image: img(pg.photo), provider: biz,

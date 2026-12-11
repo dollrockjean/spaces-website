@@ -14,6 +14,7 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 
 ## Main pages
 
+- [Design-Build](https://dollrockjean.github.io/spaces-website/design-build/index.md): What design-build means and how we do it: one team designs, prices and builds your custom home, addition or remodel serving Grand Rapids and West Michigan.
 - [Custom Homes](https://dollrockjean.github.io/spaces-website/custom-homes/index.md): Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One in-house team designs, prices and builds. About $750K all-in for 3,000 sq ft.
 - [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team serving Grand Rapids and West Michigan.
 - [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes. Your own designer for every selection and reliable numbers before we start.

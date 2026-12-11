@@ -265,7 +265,7 @@ function logo(where) {
 /* ---------- header, footer, floating bar ---------- */
 const NAV = [
   { label: 'Home', route: '' },
-  { label: 'Build', hub: 'build', kids: [['custom-homes', 'Custom Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
+  { label: 'Build', hub: 'build', kids: [['design-build', 'Design-Build'], ['custom-homes', 'Custom Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
   { label: 'Our Projects', route: 'projects' },
   { label: 'Design Studio', route: 'studio' },
   { label: 'About', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Our Team'], ['awards', 'Awards']] },
@@ -305,7 +305,7 @@ function footer() {
     <div class="ftr-top">
       <div class="ftr-brand">${logo('footer')}<p>${E('footer.blurb')}</p></div>
       <div class="ftr-cols">
-        <div><h2>Build</h2><ul><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
+        <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
         <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
         <div><h2>About</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li>${T('team').map(m => `<li>${link('team/' + m.id, esc(m.name))}</li>`).join('')}</ul></div>
         <div><h2>Reach us</h2><ul class="reach">
@@ -543,9 +543,9 @@ function photoGroup(key) {
 }
 
 /* Plain-worded links to the service pages, so search engines see what each page is about (Elite Strategies review, 2026-12-11). */
-const SERVICE_LINKS = [['custom-homes', 'Custom home builder in Grand Rapids'], ['additions', 'Home additions'], ['remodeling', 'Home remodeling'], ['studio', 'Home design and the Design Studio']];
+const SERVICE_LINKS = [['design-build', 'Design-build in Grand Rapids'], ['custom-homes', 'Custom home builder in Grand Rapids'], ['additions', 'Home additions'], ['remodeling', 'Home remodeling'], ['studio', 'Home design and the Design Studio']];
 const serviceLinks = (skip = '') => `<p class="intro-links">${SERVICE_LINKS.filter(([r]) => r !== skip).map(([r, l]) => link(r, l)).join('')}</p>`;
-const SERVICE_ROUTE = { custom: 'custom-homes', additions: 'additions', remodel: 'remodeling' };
+const SERVICE_ROUTE = { designbuild: 'design-build', custom: 'custom-homes', additions: 'additions', remodel: 'remodeling' };
 
 /* Ratings written out in words with links to the profiles themselves, so people and AI tools can check them. */
 function serviceProof() {
@@ -872,7 +872,7 @@ function universityPage() {
 
 /* Overview pages for the Build and About menu headings. */
 const HUB_ART = {
-  'custom-homes': ['farm-front', 'Built from your ideas, start to finish'], additions: ['pool-house', 'More room, without moving'], remodeling: ['remodel-kitchen', 'Kitchens, baths and whole homes'],
+  'design-build': ['lowell-front', 'One team designs and builds'], 'custom-homes': ['farm-front', 'Built from your ideas, start to finish'], additions: ['pool-house', 'More room, without moving'], remodeling: ['remodel-kitchen', 'Kitchens, baths and whole homes'],
   about: ['wooded-drive', 'How Spaces started and what we stand for'], team: ['farm-entry', 'The people who will build with you'], awards: ['saugatuck-front', '2026 BBB Torch Award for Ethics winner'], faq: ['fennville-living', 'Straight answers about cost and timing'],
 };
 function hubPage(key) {
@@ -890,6 +890,7 @@ const PAGES = {
     const s = App.state.settings;
     return heroHome() + s.homeOrder.filter(k => !s.homeHidden.includes(k) && SECTION_RENDER[k]).map(k => SECTION_RENDER[k]()).join('');
   } },
+  'design-build': { title: () => 'Design-Build', render: () => servicePage('designbuild') },
   'custom-homes': { title: () => 'Custom Homes', render: () => servicePage('custom') },
   additions: { title: () => 'Home Additions', render: () => servicePage('additions') },
   remodeling: { title: () => 'Remodeling', render: () => servicePage('remodel') },
