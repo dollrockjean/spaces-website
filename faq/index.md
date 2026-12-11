@@ -22,7 +22,7 @@ Yes. Kitchens, baths, additions and whole-home renovations, at all price points.
 
 **Is design included in the price?**
 
-Yes. Design selections are included in the build price. Your Design Selections Coordinator walks you through every finish at our Grand Rapids Design Studio.
+Yes. Design selections are included in the build price. Your Design Consultant walks you through every finish at our Grand Rapids Design Studio.
 
 **What warranty comes with a Spaces home?**
 

@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/team/beth/
 
 # Beth Buskard
 
-Design Selections Coordinator
+Design Consultant
 
 Beth helps homeowners choose every finish in the Design Studio. Clients call her “so incredibly helpful and inspiring.”
 
