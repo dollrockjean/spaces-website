@@ -456,6 +456,7 @@ const DEFAULT_CONTENT = {
         ] },
         { h: 'Who is on your team', list: [
           'Tracy Anderson, Founder and Owner, personally involved in every project',
+          'Tim Lamson, Sales & Marketing: your first conversation, and glad to answer your questions about building with us',
           'A Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote',
           'Beth Buskard, Design Consultant: every finish in the Design Studio',
           'Permits and Inspections: the paperwork right so your build keeps moving',
