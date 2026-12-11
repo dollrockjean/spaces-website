@@ -37,7 +37,7 @@ A nicely appointed 3,000 square foot custom home in West Michigan runs about $75
 
 ## Only need plans?
 
-If you only want plans, our design-only blueprints are priced per square foot based on the size of the home, with two revisions included. Need an architect’s stamped drawings? We arrange it for you.
+If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange it for you.
 
 ## Why families choose Spaces
 
