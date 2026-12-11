@@ -8,6 +8,8 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #DCD6CB; color: #20385A; }
 img { display: block; max-width: 100%; }
+/* Pictures carry their real width and height so the page reserves their space (no jump as they load); this keeps them scaling with their box. */
+:where(img[width][height]) { height: auto; }
 button { font: inherit; color: inherit; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 300; background: #20385A; color: #fff; padding: 10px 16px; }
 .skip:focus { left: 8px; }
@@ -17,7 +19,7 @@ button { font: inherit; color: inherit; }
 .site {
   --hdr: 76px;
   --hdr-top: env(safe-area-inset-top, 0px);
-  --pad: 20px;
+  --pad: max(20px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));   /* side space; also clears a phone's notch when turned sideways */
   --max: 1240px;
   --r: 2px;
   --screen-h: 100svh;
@@ -26,6 +28,7 @@ button { font: inherit; color: inherit; }
   container: site / inline-size;
   position: relative;
   min-height: 100vh;
+  min-height: 100dvh;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--f-body);
@@ -41,7 +44,7 @@ button { font: inherit; color: inherit; }
 .site :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .site img { background-size: cover; background-position: center; }
 #main:focus { outline: none; }
-@container site (min-width: 760px) { .site { --pad: 40px; } }
+@container site (min-width: 760px) { .site { --pad: max(40px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); } }
 
 /* ---------- type ---------- */
 .h-lg, .h-md, .hero-title { font-family: var(--f-head); font-weight: 400; line-height: 1.06; letter-spacing: -0.012em; margin: 0 0 0.5em; text-wrap: balance; font-optical-sizing: auto; }
@@ -113,7 +116,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .hdr > .brand, .hdr > .menu-btn, .hdr > .call-btn { position: relative; z-index: 2; }
 .m-scrim { position: fixed; inset: 0; z-index: 0; background: rgba(8,12,16,.5); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
 .menu-open .m-scrim { opacity: 1; visibility: visible; transition: opacity .45s ease; }
-.mmenu { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1; width: min(86vw, 400px); display: flex; flex-direction: column; background: var(--deep); color: var(--on-deep); overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--hdr) + var(--hdr-top)) 30px calc(28px + env(safe-area-inset-bottom, 0px)); box-shadow: -30px 0 60px rgba(0,0,0,.28); border-left: 1px solid rgba(183,148,47,.35); transform: translateX(102%); visibility: hidden; transition: transform .55s cubic-bezier(.22,1,.36,1), visibility 0s linear .55s; }
+.mmenu { position: fixed; top: 0; right: 0; bottom: 0; z-index: 1; width: min(86vw, 400px); display: flex; flex-direction: column; background: var(--deep); color: var(--on-deep); overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--hdr) + var(--hdr-top)) calc(30px + env(safe-area-inset-right, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)) 30px; box-shadow: -30px 0 60px rgba(0,0,0,.28); border-left: 1px solid rgba(183,148,47,.35); transform: translateX(102%); visibility: hidden; transition: transform .55s cubic-bezier(.22,1,.36,1), visibility 0s linear .55s; }
 .menu-open .mmenu { transform: none; visibility: visible; transition: transform .55s cubic-bezier(.22,1,.36,1); }
 .mmenu ul { list-style: none; margin: 0; padding: 0; }
 .mmenu > ul > li, .m-reach { opacity: 0; transform: translateX(22px); transition: opacity .3s ease, transform .3s ease; }
@@ -209,6 +212,31 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
   .hero-btns .link-light { margin: 0 auto; }
   .hero-meta { padding-bottom: 18px; justify-content: center; }
   .hero-dots { display: none; }
+}
+
+/* ---------- phone held sideways ----------
+   A phone turned on its side is only about 320 to 430 px tall. The big stacked logo (190 px) and the
+   large headline then sit on top of each other and the buttons fall off the screen. So on short
+   landscape screens: a smaller logo, a headline sized from the screen height, buttons side by side,
+   and everything stays inside the screen. The video itself still fills the whole hero. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .site[data-logo="stacked"] { --hdr: 72px; }
+  .hdr .brand { margin-top: calc(var(--hdr-top) + 8px); }
+  .hdr.on-photo .logo-logo-stacked { height: 68px; }
+  .hdr.solid .logo-logo-stacked { height: 52px; }
+  .hdr.on-photo > .call-btn, .hdr.on-photo > .menu-btn, .hdr.on-photo .nav, .hdr.on-photo .btn-hdr { margin-top: calc(var(--hdr-top) + 14px); }
+  .hero { min-height: 100vh; min-height: 100svh; }
+  .hero-page { min-height: calc(100svh - 24px); }
+  .hero-inner, .hero-page .hero-inner { padding-bottom: 64px; }
+  .hero-title, .hero-page .hero-title { font-size: clamp(1.7em, 10svh, 3em); line-height: 1.04; margin: 0 0 10px; max-width: none; }
+  .hero-sub { font-size: .98em; line-height: 1.45; margin: 0 0 14px; max-width: 34em; }
+  .hero-page .hero-sub { margin: 0; }
+  .hero-btns { gap: 6px 20px; }
+  .hero-btns .btn { flex: 0 1 auto; min-height: 44px; }
+  .hero-btns .link-light { margin: 0; min-height: 44px; }
+  .hero-meta { padding-bottom: 12px; justify-content: space-between; }
+  .hero-dots { display: flex; }
+  .hub, .not-found, .team, .faq, .awards, .blog-list, .uni, .person, .post, .proj-head, .legal { padding-top: calc(var(--hdr) + var(--hdr-top) + 20px); }
 }
 
 /* ---------- motion ----------
@@ -465,7 +493,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 @container site (min-width: 900px) { .masonry { columns: 3 240px; column-gap: 18px; } .tile { margin-bottom: 18px; } }
 
 /* Photo viewer: big labeled Close, photo count, large arrows, swipe on phones */
-.lb { position: fixed; inset: 0; z-index: 90; background: rgba(6,18,28,.96); display: grid; grid-template-rows: auto 1fr auto; color: #fff; padding: calc(10px + var(--hdr-top)) 12px calc(14px + env(safe-area-inset-bottom, 0px)); }
+.lb { position: fixed; inset: 0; z-index: 90; background: rgba(6,18,28,.96); display: grid; grid-template-rows: auto 1fr auto; color: #fff; padding: calc(10px + var(--hdr-top)) max(12px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
 .lb[hidden] { display: none; }
 .lb-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .lb-count { font-size: .92em; font-weight: 500; opacity: .85; padding-left: 6px; }
@@ -573,7 +601,7 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 .site[data-headings="photo"] .intro-links a { text-decoration-color: var(--gold-light); }
 
 /* ---------- phone contact bar (cog: on/off) ---------- */
-.sticky-cta { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 7px 7px 18px; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: calc(var(--r) + 10px); box-shadow: 0 10px 34px rgba(0,25,40,.2); transform: translateY(calc(100% + 28px)); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
+.sticky-cta { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 7px 7px 18px; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: calc(var(--r) + 10px); box-shadow: 0 10px 34px rgba(0,25,40,.2); transform: translateY(calc(100% + 28px)); opacity: 0; pointer-events: none; transition: transform .45s cubic-bezier(.2,.7,.2,1), opacity .3s; }
 .sticky-cta.show { transform: none; opacity: 1; pointer-events: auto; }
 .sticky-cta span { font-weight: 600; font-size: .9em; line-height: 1.25; }
 .sticky-cta .btn { min-height: 44px; padding: 0 18px; flex: none; }
@@ -686,3 +714,8 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 .consent-btns button:focus-visible { outline: 3px solid #A98A4E; outline-offset: 2px; }
 @media (min-width: 700px) { .consent { left: 24px; right: auto; bottom: 24px; margin: 0; } }
 .video:has(.video-grid.solo) .sec-title { text-align: center; }
+
+/* phone held sideways: keep the two hero buttons side by side (the button-style links setting above would stretch the second one full width) */
+@media (orientation: landscape) and (max-height: 520px) {
+  .site[data-links="buttons"] .hero-btns .link-light { flex: 0 1 auto; }
+}
