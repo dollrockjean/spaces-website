@@ -1,17 +1,64 @@
 Source: https://dollrockjean.github.io/spaces-website/remodeling/
 
-# Remodeling
+# Remodeling in Grand Rapids
 
 Life changes. Your home can change with it.
 
-From one bathroom to a whole home, we plan and build remodels start to finish. Your personal designer helps you choose every material, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.
+Spaces Designer Homes is a design-build remodeling company in Grand Rapids. We plan, design and build kitchens, baths, basements and whole-home renovations start to finish, with your own designer for every selection.
+
+From one bathroom to a whole home, we plan and build remodels start to finish. Your personal designer helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.
 
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 
 - Kitchens and baths
+- Basements and fireplaces
 - Laundry rooms, mudrooms and pantries
 - Whole-home renovations
 - Your own designer for every selection
+
+## What do remodels cost?
+
+Every job is quoted on its own, but recent projects give a feel: a fireplace remodel about $23,000, a primary bath and mudroom about $69,000, basement remodels from about $64,000 to $133,000, and a full kitchen and main floor renovation about $200,000. There is no minimum budget, and we remodel at all price points.
+
+## How a Spaces remodel works
+
+1. **Bring your ideas.** Saved photos, a Pinterest board or just a feeling.
+2. **See it in 3D.** Walk through a model of your rooms before anything is torn out.
+3. **Hold the real thing.** Cabinets, counters, floors, tile and lighting, all in one room at the Design Studio.
+4. **Sign off with confidence.** You approve every choice and its price before we order a thing.
+
+## Why families choose Spaces
+
+- 2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan
+- BBB Accredited Business and a member of the Home Builders Association
+- Rated 4.4 stars on Google and 5.0 stars on Houzz
+- Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
+
+Read the reviews: [Google](https://maps.app.goo.gl/6L4rK53EBBLegyEdA) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
+
+## Where we build
+
+Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns with a link have a finished Spaces home you can walk through.
+
+- Grand Rapids
+- East Grand Rapids
+- Ada
+- Caledonia
+- [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
+- [Holland](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
+- [Saugatuck](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
+- Douglas
+- [Fennville](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
+- Grand Haven
+- [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
+- Norton Shores
+- [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
+- Pentwater
+- Ludington
+- Manistee
+
+We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 
 ## Recent remodels
 
@@ -28,6 +75,20 @@ Five steps, one team. Before we break ground, you'll know what your home will lo
 3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
 4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
 5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
+
+## Questions
+
+**Is there a minimum budget?**
+
+No. We take on kitchens, baths and whole-home renovations at all price points.
+
+**Can I do some of the work myself?**
+
+Yes. Tell us what you want to handle and we will plan around it.
+
+[More questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+
+[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

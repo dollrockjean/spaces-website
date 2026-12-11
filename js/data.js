@@ -235,9 +235,13 @@ const DEFAULT_CONTENT = {
     name: 'Spaces Designer Homes', phone: '616-682-7119', email: 'info@spacesdesignerhomes.com',
     street: '3624 29th St SE, #A', city: 'Grand Rapids, Michigan 49512',
     facebook: 'https://www.facebook.com/SpacesDesignerHomes', instagram: 'https://instagram.com/spacesdesignerhomes',
+    /* Review profiles, from Tim (2026-12-11). Linked in the footer and on service pages, and listed in the business data (sameAs). */
+    google: 'https://maps.app.goo.gl/6L4rK53EBBLegyEdA',
+    houzz: 'https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244',
+    bbb: 'https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655',
   },
   hero: {
-    kicker: 'Custom homes, additions and remodels in West Michigan',
+    kicker: 'Custom design-build homes, additions and remodels in West Michigan',
     title: 'Your Vision. Our Masterpiece.',
     button: 'Start your home',
     button2: 'See our homes',
@@ -368,34 +372,89 @@ const DEFAULT_CONTENT = {
     button: 'Send message',
   },
   footer: {
-    blurb: 'Boutique custom homes, additions and remodels across Grand Rapids and the West Michigan lakeshore.',
+    blurb: 'Custom design-build homes, additions and remodels across Grand Rapids and the West Michigan lakeshore.',
     tagline: 'Your Vision. Our Masterpiece.',
   },
   pages: {
+    /* Service pages (rewritten 2026-12-11 from the Elite Strategies review, with Tim).
+       body = the one-sentence answer at the top. sections = short headed blocks. faq = the page's own questions
+       (also sent to search engines as questions and answers, so keep them word for word what the page shows). */
     custom: {
-      title: 'Custom Homes', lead: 'A home built around you, not a plan you have to squeeze into.',
+      title: 'Custom Homes in Grand Rapids', lead: 'A home built around you, not a plan you have to squeeze into.',
       photo: 'farm-front',
-      body: 'Whether you have a few saved photos or a full plan, our in-house design team builds a fully custom 2D and 3D model of your home, so you can see it before a single board is cut. One team stays with you from contract to completion, and our direct-source pricing means no middleman markups and no hidden fees.',
+      body: 'Spaces Designer Homes is a custom design-build home builder in Grand Rapids, Michigan. One in-house team designs your home, prices it and builds it, from Grand Rapids to the lakeshore.',
+      more: 'Whether you have a few saved photos or a full plan, our in-house design team turns it into 2D and 3D models, so you can walk through your home before a single board is cut. You choose every finish with your own designer at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no hidden fees.',
       points: ['In-house design with 2D and 3D models', 'Real pricing before you commit', 'One team from first meeting to move-in', 'Keyholder care for as long as you own the home'],
+      sections: [
+        { h: 'What does a custom home cost in West Michigan?', p: 'A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, including design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.' },
+        { h: 'How long does it take to build?', p: 'About 6 to 8 months from groundbreaking to move-in, plus time up front for design and selections. A typical permit takes about 30 days. Extra large homes take longer.' },
+        { h: 'Have a lot, or still looking?', p: 'We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.' },
+        { h: 'After you move in', p: 'Every new Spaces home comes with a 12-month warranty. Our Keyholder Program adds seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home, for as long as you own it.' },
+      ],
+      faq: [
+        { q: 'Can you build on a lot I already own?', a: 'Yes. We will walk it with you and tell you what it means for the design and the budget.' },
+        { q: 'Can I bring my own plans?', a: 'Yes. Bring saved photos, a sketch or a full plan, and we will build from where you are.' },
+        { q: 'Do you charge by the square foot?', a: 'No. We quote each home on what your family needs and break it down in plain numbers.' },
+      ],
       galleryTitle: 'Inside our custom homes', galleryNote: 'A few rooms from homes we designed and built.',
       gallery: ['fennville-island', 'farm-living', 'lowell-kitchen', 'southhaven-loft', 'farm-bath', 'muskegon-living'],
     },
     additions: {
-      title: 'Additions', lead: 'Love where you live, just need more of it?',
+      title: 'Home Additions in Grand Rapids', lead: 'Love where you live, just need more of it?',
       photo: 'pool-wide',
-      body: 'A sunroom, a primary suite, a bigger kitchen or a pool house. We design additions that look like they were always there, matching rooflines, materials and the feel of your home, and we plan the build around your family’s life.',
+      body: 'Spaces Designer Homes designs and builds home additions across Grand Rapids and the West Michigan lakeshore: sunrooms, primary suites, bigger kitchens, garages, porches and pool houses, made to look like they were always there.',
+      more: 'We design additions that match your rooflines, materials and the feel of your home. Our in-house designers show you the addition in 2D and 3D before anything is built, and the same team that designs it builds it. That is design-build, and it means no surprises between the drawing and the job site.',
       points: ['Designs that match your home', 'Sunrooms, suites, garages and pool houses', 'Clear plan for living at home during the build', 'Permits and inspections handled for you'],
+      sections: [
+        { h: 'What does a home addition cost?', p: 'Most home additions run above $80,000, but the range is wide and depends on the size, structure and finishes. There is no minimum budget. You get real numbers before you commit, and you approve every selection and its price before we order it.' },
+        { h: 'Living at home during the build', p: 'We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.' },
+        { h: 'What we add on', list: ['Sunrooms and porches', 'Primary suites', 'Kitchen expansions', 'Garages', 'Pool houses, including a standalone pool house'] },
+      ],
+      faq: [
+        { q: 'Do you build standalone buildings?', a: 'Yes. We have built a standalone pool house, and we design it to match the main home.' },
+        { q: 'Will the addition match my house?', a: 'That is the goal of every addition we design: the same rooflines, materials and feel, so it looks like it was always there.' },
+        { q: 'Do you handle the permits?', a: 'Yes. Permits and inspections are handled for you.' },
+      ],
       galleryTitle: 'Additions we have built', galleryNote: 'Pool houses, sunrooms and porches made to match the home.',
       gallery: ['pool-house', 'pool-living', 'sunroom', 'pool-deck', 'fennville-porch', 'lowell-porch'],
     },
     remodel: {
-      title: 'Remodeling', lead: 'Life changes. Your home can change with it.',
+      title: 'Remodeling in Grand Rapids', lead: 'Life changes. Your home can change with it.',
       photo: 'remodel-kitchen',
-      body: 'From one bathroom to a whole home, we plan and build remodels start to finish. Your personal designer helps you choose every material, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.',
-      points: ['Kitchens and baths', 'Laundry rooms, mudrooms and pantries', 'Whole-home renovations', 'Your own designer for every selection'],
+      body: 'Spaces Designer Homes is a design-build remodeling company in Grand Rapids. We plan, design and build kitchens, baths, basements and whole-home renovations start to finish, with your own designer for every selection.',
+      more: 'From one bathroom to a whole home, we plan and build remodels start to finish. Your personal designer helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.',
+      points: ['Kitchens and baths', 'Basements and fireplaces', 'Laundry rooms, mudrooms and pantries', 'Whole-home renovations', 'Your own designer for every selection'],
+      sections: [
+        { h: 'What do remodels cost?', p: 'Every job is quoted on its own, but recent projects give a feel: a fireplace remodel about $23,000, a primary bath and mudroom about $69,000, basement remodels from about $64,000 to $133,000, and a full kitchen and main floor renovation about $200,000. There is no minimum budget, and we remodel at all price points.' },
+        { h: 'How a Spaces remodel works', steps: [
+          { t: 'Bring your ideas.', p: 'Saved photos, a Pinterest board or just a feeling.' },
+          { t: 'See it in 3D.', p: 'Walk through a model of your rooms before anything is torn out.' },
+          { t: 'Hold the real thing.', p: 'Cabinets, counters, floors, tile and lighting, all in one room at the Design Studio.' },
+          { t: 'Sign off with confidence.', p: 'You approve every choice and its price before we order a thing.' },
+        ] },
+      ],
+      faq: [
+        { q: 'Is there a minimum budget?', a: 'No. We take on kitchens, baths and whole-home renovations at all price points.' },
+        { q: 'Can I do some of the work myself?', a: 'Yes. Tell us what you want to handle and we will plan around it.' },
+      ],
       galleryTitle: 'Recent remodels', galleryNote: 'Kitchens, baths, mudrooms and more.',
       gallery: ['remodel-kitchen', 'remodel-bath', 'remodel-shower', 'remodel-mud', 'remodel-laundry', 'remodel-pantry'],
     },
+    /* Shared blocks on every service page: proof (written out in words so AI tools can quote it) and the towns we build in. */
+    serviceProof: {
+      title: 'Why families choose Spaces',
+      items: [
+        '2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan',
+        'BBB Accredited Business and a member of the Home Builders Association',
+        'Rated 4.4 stars on Google and 5.0 stars on Houzz',
+        'Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels',
+      ],
+    },
+    whereTitle: 'Where we build',
+    /* Towns: our project towns plus the Google Business Profile service area (from Tim, 2026-12-11). */
+    serviceTowns: ['Grand Rapids', 'East Grand Rapids', 'Ada', 'Caledonia', 'Lowell', 'Holland', 'Saugatuck', 'Douglas', 'Fennville', 'South Haven', 'Grand Haven', 'Spring Lake', 'Norton Shores', 'Muskegon', 'Pentwater', 'Ludington', 'Manistee'],
+    serviceCounties: 'Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.',
+    whereNote: 'Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns with a link have a finished Spaces home you can walk through.',
     studio: {
       title: 'Design Studio', lead: 'Where your home stops being an idea.',
       photo: 'studio-samples',
@@ -406,6 +465,8 @@ const DEFAULT_CONTENT = {
         { title: 'Hold the real thing', text: 'Cabinets, hardware, floors, lighting, counters and tile, all in one room.' },
         { title: 'Sign off with confidence', text: 'You approve every choice and its price before we order a thing.' },
       ],
+      designTitle: 'Home design, done in-house',
+      designBody: 'Our in-house design team draws your home and builds 2D and 3D models, so you can see it before a single board is cut. If you only want plans, our design-only blueprints are priced per square foot based on the size of the home, with two revisions included. Need an architect’s stamped drawings? We arrange it for you.',
       materials: ['Cabinetry', 'Hardware', 'Flooring', 'Lighting', 'Countertops', 'Tile & backsplash', 'Plumbing fixtures', 'Paint & trim'],
       galleryTitle: 'Finishes from homes we built', galleryNote: 'Cabinets, tile, lighting and counters, the kind of choices you make in the studio.',
       gallery: ['studio-samples', 'farm-island', 'fennville-bath', 'springlake-shower', 'fennville-kitchen', 'farm-mudroom'],

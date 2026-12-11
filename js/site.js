@@ -268,7 +268,8 @@ const NAV = [
   { label: 'Build', hub: 'build', kids: [['custom-homes', 'Custom Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
   { label: 'Our Projects', route: 'projects' },
   { label: 'Design Studio', route: 'studio' },
-  { label: 'About', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Our Team'], ['awards', 'Awards'], ['faq', 'Questions']] },
+  { label: 'About', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Our Team'], ['awards', 'Awards']] },
+  { label: 'FAQ', route: 'faq' },
   { label: 'Blog', route: 'blog' },
   { label: 'University', route: 'university', soon: true },
 ];
@@ -305,13 +306,14 @@ function footer() {
       <div class="ftr-brand">${logo('footer')}<p>${E('footer.blurb')}</p></div>
       <div class="ftr-cols">
         <div><h2>Build</h2><ul><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
-        <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'Questions')}</li></ul></div>
+        <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
         <div><h2>About</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li>${T('team').map(m => `<li>${link('team/' + m.id, esc(m.name))}</li>`).join('')}</ul></div>
         <div><h2>Reach us</h2><ul class="reach">
           <li><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${E('biz.phone')}</a></li>
           <li><a href="mailto:${esc(T('biz.email'))}">${E('biz.email')}</a></li>
           <li><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${E('biz.street')}<br>${E('biz.city')}</a></li>
           <li class="social"><a href="${esc(safeUrl(T('biz.facebook')))}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="${esc(safeUrl(T('biz.instagram')))}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li class="social">${[['google', 'Google reviews'], ['houzz', 'Houzz'], ['bbb', 'BBB']].filter(([k]) => T(`biz.${k}`)).map(([k, l]) => `<a href="${esc(safeUrl(T(`biz.${k}`)))}" target="_blank" rel="noopener noreferrer">${l}</a>`).join('')}</li>
         </ul></div>
       </div>
     </div>
@@ -540,17 +542,63 @@ function photoGroup(key) {
     <div class="mosaic">${pg.gallery.map((id, i) => `<button type="button" class="mo" data-lb="${i}">${I(`content.pages.${key}.gallery.${i}`, '', false, i ? SIZES.third : SIZES.half)}</button>`).join('')}</div>`;
 }
 
+/* Plain-worded links to the service pages, so search engines see what each page is about (Elite Strategies review, 2026-12-11). */
+const SERVICE_LINKS = [['custom-homes', 'Custom home builder in Grand Rapids'], ['additions', 'Home additions'], ['remodeling', 'Home remodeling'], ['studio', 'Home design and the Design Studio']];
+const serviceLinks = (skip = '') => `<p class="intro-links">${SERVICE_LINKS.filter(([r]) => r !== skip).map(([r, l]) => link(r, l)).join('')}</p>`;
+const SERVICE_ROUTE = { custom: 'custom-homes', additions: 'additions', remodel: 'remodeling' };
+
+/* Ratings written out in words with links to the profiles themselves, so people and AI tools can check them. */
+function serviceProof() {
+  const pr = T('pages.serviceProof');
+  const ext = (k, label) => T(`biz.${k}`) ? `<a href="${esc(safeUrl(T(`biz.${k}`)))}" target="_blank" rel="noopener">${label}</a>` : '';
+  return `<div class="svc-block svc-proof">${E('pages.serviceProof.title', 'h2', 'h-sm')}
+      <ul class="checks">${pr.items.map((x, i) => `<li data-edit="content.pages.serviceProof.items.${i}">${esc(x)}</li>`).join('')}</ul>
+      <p class="svc-reviews">Read the reviews: ${[ext('google', 'Google'), ext('houzz', 'Houzz'), ext('bbb', 'BBB')].filter(Boolean).join(' · ')} · ${link('awards', 'Our awards')}</p>
+    </div>`;
+}
+
+/* The towns we build in. A town links to a finished Spaces home there when we have one. */
+function serviceTowns() {
+  const towns = T('pages.serviceTowns') || [];
+  const home = t => PROJECTS.find(h => h.town === t && photosOf(h.id).length);
+  return `<div class="svc-block svc-where">${E('pages.whereTitle', 'h2', 'h-sm')}${E('pages.whereNote', 'p')}
+      <ul class="town-list">${towns.map(t => { const h = home(t); return `<li>${h ? `<a href="#/projects/${h.id}">${esc(t)}</a>` : esc(t)}</li>`; }).join('')}</ul>
+      ${T('pages.serviceCounties') ? `<p class="svc-counties">We also build across ${E('pages.serviceCounties')}</p>` : ''}
+    </div>`;
+}
+
+function serviceBlock(key, x, i) {
+  const p = `content.pages.${key}.sections.${i}`;
+  return `<div class="svc-block"><h2 class="h-sm" data-edit="${p}.h">${esc(x.h)}</h2>
+      ${x.p ? `<p data-edit="${p}.p">${esc(x.p)}</p>` : ''}
+      ${x.list ? `<ul class="checks">${x.list.map((l, k) => `<li data-edit="${p}.list.${k}">${esc(l)}</li>`).join('')}</ul>` : ''}
+      ${x.steps ? `<ol class="svc-steps">${x.steps.map((st, k) => `<li><strong data-edit="${p}.steps.${k}.t">${esc(st.t)}</strong> <span data-edit="${p}.steps.${k}.p">${esc(st.p)}</span></li>`).join('')}</ol>` : ''}
+    </div>`;
+}
+
 function servicePage(key) {
   const pg = T(`pages.${key}`);
+  const faq = pg.faq || [];
   return pageHero(key) + `
   <section class="sec svc" data-sec="svc-intro" data-label="Page intro">
-    <div class="svc-body">${E(`pages.${key}.body`, 'p', 'lede')}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
+    <div class="svc-body">${E(`pages.${key}.body`, 'p', 'lede svc-answer')}${pg.more ? E(`pages.${key}.more`, 'p') : ''}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
     <ul class="checks">${pg.points.map((p, i) => `<li data-edit="content.pages.${key}.points.${i}">${esc(p)}</li>`).join('')}</ul>
+  </section>
+  <section class="sec svc-more" data-sec="svc-details" data-label="Cost, timing and details">
+    ${(pg.sections || []).map((x, i) => serviceBlock(key, x, i)).join('')}
+    ${serviceProof()}
+    ${serviceTowns()}
   </section>
   <section class="sec gallery-sec" data-sec="svc-gallery" data-label="Page photos">
     ${photoGroup(key)}
     <p class="sec-more">${link('projects', 'See every project', 'btn btn-line')}</p>
-  </section>` + SECTION_RENDER.process() + contactBlock();
+  </section>` + SECTION_RENDER.process() + (faq.length ? `
+  <section class="sec faq svc-faq" data-sec="svc-faq" data-label="Questions">
+    <h2 class="h-md">Questions</h2>
+    <div class="faq-list">${faq.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary data-edit="content.pages.${key}.faq.${i}.q">${esc(f.q)}</summary><p data-edit="content.pages.${key}.faq.${i}.a">${esc(f.a)}</p></details>`).join('')}</div>
+    ${link('faq', 'More questions and answers')}
+    ${serviceLinks(SERVICE_ROUTE[key])}
+  </section>` : '') + contactBlock();
 }
 
 /* Our Projects: houses first, then a house's rooms, then a room's photos.
@@ -742,6 +790,7 @@ function blogPage(id) {
         <p class="post-date">${fmtDate(p.date)}</p>${E(`posts.${i}.title`, 'h1', 'h-lg')}
         <figure class="post-photo">${I(`content.posts.${i}.photo`, '', true, '(min-width: 860px) 820px, 100vw')}</figure>
         <div class="post-body" data-edit="content.posts.${i}.body">${esc(p.body)}</div>
+        ${serviceLinks()}
       </article>` + contactBlock();
     }
   }
@@ -762,6 +811,9 @@ function studioPage() {
     <div class="svc-body">${E('pages.studio.body', 'p', 'lede')}<a class="btn btn-solid" href="#/contact">Book a studio visit</a></div>
     <div class="materials"><h2 class="h-sm">What you will choose here</h2><ul>${pg.materials.map((m, i) => `<li data-edit="content.pages.studio.materials.${i}">${esc(m)}</li>`).join('')}</ul></div>
   </section>
+  ${pg.designTitle ? `<section class="sec svc-more" data-sec="studio-design" data-label="Home design">
+    <div class="svc-block">${E('pages.studio.designTitle', 'h2', 'h-sm')}${E('pages.studio.designBody', 'p')}</div>
+  </section>` : ''}
   <section class="sec process" data-sec="studio-steps" data-label="Studio steps">
     <div class="sec-head"><h2 class="h-md">A visit, step by step</h2></div>
     <ol class="steps four">${pg.steps.map((st, i) => `<li>${drawing(['vision', 'plan', 'swatch', 'sign'][i] || 'plan')}<span class="step-n">Step ${i + 1}</span><h3 data-edit="content.pages.studio.steps.${i}.title">${esc(st.title)}</h3><p data-edit="content.pages.studio.steps.${i}.text">${esc(st.text)}</p></li>`).join('')}</ol>
@@ -806,6 +858,7 @@ function faqPage() {
   return `<section class="sec faq" data-sec="faq" data-label="Questions">
     <h1 class="h-lg">Common questions</h1><p class="lede">Straight answers. If yours is not here, just ask.</p>
     <div class="faq-list">${T('faq').map((f, i) => `<details${i === 0 ? ' open' : ''}><summary data-edit="content.faq.${i}.q">${esc(f.q)}</summary><p data-edit="content.faq.${i}.a">${esc(f.a)}</p></details>`).join('')}</div>
+    ${serviceLinks()}
   </section>` + contactBlock();
 }
 

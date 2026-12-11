@@ -72,6 +72,12 @@ export function schemaFor(path, d, SITE, pages) {
     out.push({
       '@type': 'Service', name: pg.title, serviceType: pg.title, description: pg.body,
       url: url(path), image: img(pg.photo), provider: biz,
+      areaServed: (C.pages.serviceTowns || []).map(t => ({ '@type': 'City', name: `${t}, Michigan` })),
+    });
+    // The page's own questions, word for word as shown on the page.
+    if (pg.faq && pg.faq.length) out.push({
+      '@type': 'FAQPage', url: url(path),
+      mainEntity: pg.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     });
   } else if (top === 'awards') {
     out.push({ '@type': 'AboutPage', name: (here.name || clean(here.title)), description: here.desc, url: url(path), about: biz });

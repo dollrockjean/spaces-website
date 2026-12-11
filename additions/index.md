@@ -1,10 +1,12 @@
 Source: https://dollrockjean.github.io/spaces-website/additions/
 
-# Additions
+# Home Additions in Grand Rapids
 
 Love where you live, just need more of it?
 
-A sunroom, a primary suite, a bigger kitchen or a pool house. We design additions that look like they were always there, matching rooflines, materials and the feel of your home, and we plan the build around your family’s life.
+Spaces Designer Homes designs and builds home additions across Grand Rapids and the West Michigan lakeshore: sunrooms, primary suites, bigger kitchens, garages, porches and pool houses, made to look like they were always there.
+
+We design additions that match your rooflines, materials and the feel of your home. Our in-house designers show you the addition in 2D and 3D before anything is built, and the same team that designs it builds it. That is design-build, and it means no surprises between the drawing and the job site.
 
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 
@@ -12,6 +14,55 @@ A sunroom, a primary suite, a bigger kitchen or a pool house. We design addition
 - Sunrooms, suites, garages and pool houses
 - Clear plan for living at home during the build
 - Permits and inspections handled for you
+
+## What does a home addition cost?
+
+Most home additions run above $80,000, but the range is wide and depends on the size, structure and finishes. There is no minimum budget. You get real numbers before you commit, and you approve every selection and its price before we order it.
+
+## Living at home during the build
+
+We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.
+
+## What we add on
+
+- Sunrooms and porches
+- Primary suites
+- Kitchen expansions
+- Garages
+- Pool houses, including a standalone pool house
+
+## Why families choose Spaces
+
+- 2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan
+- BBB Accredited Business and a member of the Home Builders Association
+- Rated 4.4 stars on Google and 5.0 stars on Houzz
+- Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
+
+Read the reviews: [Google](https://maps.app.goo.gl/6L4rK53EBBLegyEdA) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
+
+## Where we build
+
+Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns with a link have a finished Spaces home you can walk through.
+
+- Grand Rapids
+- East Grand Rapids
+- Ada
+- Caledonia
+- [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
+- [Holland](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
+- [Saugatuck](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
+- Douglas
+- [Fennville](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
+- Grand Haven
+- [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
+- Norton Shores
+- [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
+- Pentwater
+- Ludington
+- Manistee
+
+We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 
 ## Additions we *have built*
 
@@ -28,6 +79,24 @@ Five steps, one team. Before we break ground, you'll know what your home will lo
 3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
 4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
 5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
+
+## Questions
+
+**Do you build standalone buildings?**
+
+Yes. We have built a standalone pool house, and we design it to match the main home.
+
+**Will the addition match my house?**
+
+That is the goal of every addition we design: the same rooflines, materials and feel, so it looks like it was always there.
+
+**Do you handle the permits?**
+
+Yes. Permits and inspections are handled for you.
+
+[More questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+
+[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 
