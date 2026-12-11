@@ -26,7 +26,7 @@ In the traditional route, you hire a designer to draw plans, then send those pla
 
 - Tracy Anderson, Founder and Owner, personally involved in every project
 - A Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote
-- A Design Selections Coordinator: every finish in the Design Studio
+- Beth Buskard, Design Consultant: every finish in the Design Studio
 - Permits and Inspections: the paperwork right so your build keeps moving
 - A Construction Superintendent: on schedule, on budget and right behind the walls
 
