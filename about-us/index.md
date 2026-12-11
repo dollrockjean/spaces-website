@@ -1,6 +1,6 @@
 Source: https://dollrockjean.github.io/spaces-website/about-us/
 
-# About Spaces
+# Why Spaces
 
 [Our StoryHow Spaces started and what we stand for](https://dollrockjean.github.io/spaces-website/about/)[Our TeamThe people who will build with you](https://dollrockjean.github.io/spaces-website/team/)[Awards2026 BBB Torch Award for Ethics winner](https://dollrockjean.github.io/spaces-website/awards/)
 

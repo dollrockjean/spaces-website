@@ -11,7 +11,7 @@ const SDH_SEO = (() => {
       d: 'Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.' },
     build: { t: 'What We Build' + SUF, name: 'What we build',
       d: 'Custom homes, additions and remodels across Grand Rapids and the West Michigan lakeshore, designed and built by one in-house Spaces Designer Homes team.' },
-    'about-us': { t: 'About Spaces Designer Homes', name: 'About Spaces',
+    'about-us': { t: 'Why Spaces Designer Homes', name: 'Why Spaces',
       d: 'Meet Spaces Designer Homes, a boutique builder serving Grand Rapids and West Michigan. One team designs and builds your home, from first idea to keys.' },
     'design-build': { t: 'Design-Build in Grand Rapids, MI' + SUF, name: 'Design-Build',
       d: 'What design-build means and how we do it: one team designs, prices and builds your custom home, addition or remodel serving Grand Rapids and West Michigan.' },

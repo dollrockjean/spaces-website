@@ -268,7 +268,7 @@ const NAV = [
   { label: 'Build', hub: 'build', kids: [['design-build', 'Design-Build'], ['custom-homes', 'Custom Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
   { label: 'Our Projects', route: 'projects' },
   { label: 'Design Studio', route: 'studio' },
-  { label: 'About', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Our Team'], ['awards', 'Awards']] },
+  { label: 'Why Spaces', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Our Team'], ['awards', 'Awards']] },
   { label: 'FAQ', route: 'faq' },
   { label: 'Blog', route: 'blog' },
   { label: 'University', route: 'university', soon: true },
@@ -281,7 +281,7 @@ function header() {
   const target = n => (App.state.settings.navClick === 'first' ? n.kids[0][0] : n.hub);
   const items = NAV.map(n => n.kids
     ? `<li class="has-kids"><a class="nav-top" href="#/${target(n)}"${active(n)}>${n.label}</a><button type="button" class="nav-caret" aria-expanded="false" aria-label="Show ${n.label} pages"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-        <ul class="sub">${n.kids.map(k => `<li><a href="#/${k[0]}">${k[1]}</a></li>`).join('')}${n.label === 'About' ? T('team').map(m => `<li class="sub-person"><a href="#/team/${m.id}">${esc(m.name)}</a></li>`).join('') : ''}</ul></li>`
+        <ul class="sub">${n.kids.map(k => `<li><a href="#/${k[0]}">${k[1]}</a></li>`).join('')}${n.hub === 'about-us' ? T('team').map(m => `<li class="sub-person"><a href="#/team/${m.id}">${esc(m.name)}</a></li>`).join('') : ''}</ul></li>`
     : `<li><a class="nav-top" href="#/${n.route}"${active(n)}>${n.label}${n.soon ? ' <small>soon</small>' : ''}</a></li>`).join('');
   const mobile = NAV.map((n, i) => n.kids
     ? `<li style="--i:${i}"><a class="m-group" href="#/${target(n)}">${n.label}</a><ul>${n.kids.map(k => `<li><a href="#/${k[0]}"${k[0] === r ? ' aria-current="page"' : ''}>${k[1]}</a></li>`).join('')}</ul></li>`
@@ -307,7 +307,7 @@ function footer() {
       <div class="ftr-cols">
         <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
         <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
-        <div><h2>About</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li>${T('team').map(m => `<li>${link('team/' + m.id, esc(m.name))}</li>`).join('')}</ul></div>
+        <div><h2>Why Spaces</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li>${T('team').map(m => `<li>${link('team/' + m.id, esc(m.name))}</li>`).join('')}</ul></div>
         <div><h2>Reach us</h2><ul class="reach">
           <li><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${E('biz.phone')}</a></li>
           <li><a href="mailto:${esc(T('biz.email'))}">${E('biz.email')}</a></li>
@@ -870,7 +870,7 @@ function universityPage() {
   </section>`;
 }
 
-/* Overview pages for the Build and About menu headings. */
+/* Overview pages for the Build and Why Spaces menu headings. */
 const HUB_ART = {
   'design-build': ['lowell-front', 'One team designs and builds'], 'custom-homes': ['farm-front', 'Built from your ideas, start to finish'], additions: ['pool-house', 'More room, without moving'], remodeling: ['remodel-kitchen', 'Kitchens, baths and whole homes'],
   about: ['wooded-drive', 'How Spaces started and what we stand for'], team: ['farm-entry', 'The people who will build with you'], awards: ['saugatuck-front', '2026 BBB Torch Award for Ethics winner'], faq: ['fennville-living', 'Straight answers about cost and timing'],
@@ -878,14 +878,14 @@ const HUB_ART = {
 function hubPage(key) {
   const n = NAV.find(x => x.hub === key);
   return `<section class="sec hub" data-sec="hub" data-label="${n.label} overview">
-    <h1 class="h-lg">${key === 'build' ? 'What we build' : 'About Spaces'}</h1>
+    <h1 class="h-lg">${key === 'build' ? 'What we build' : 'Why Spaces'}</h1>
     <div class="path-grid hub-grid">${n.kids.map(([r, l]) => { const [ph, txt] = HUB_ART[r]; return `<a class="path" href="#/${r}"><img ${imgAttrs(ph, SIZES.third)} alt="" loading="lazy"><span class="path-txt"><span class="path-label">${l}</span><span class="path-sub">${txt}</span></span></a>`; }).join('')}</div>
   </section>` + contactBlock();
 }
 
 const PAGES = {
   build: { title: () => 'What we build', render: () => hubPage('build') },
-  'about-us': { title: () => 'About Spaces', render: () => hubPage('about-us') },
+  'about-us': { title: () => 'Why Spaces', render: () => hubPage('about-us') },
   '': { title: () => 'Custom Home Builder in Grand Rapids, MI | Spaces Designer Homes', render: () => {
     const s = App.state.settings;
     return heroHome() + s.homeOrder.filter(k => !s.homeHidden.includes(k) && SECTION_RENDER[k]).map(k => SECTION_RENDER[k]()).join('');
