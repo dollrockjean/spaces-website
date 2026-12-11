@@ -14,7 +14,7 @@ Construction takes about 6 to 8 months from groundbreaking to move-in for a full
 
 **Do you charge by the square foot?**
 
-No. We quote each home on what your family needs, not by the square foot, and break it down in plain numbers.
+No. A resale home can be priced by the square foot because everything in it is already built and chosen. A new custom home is not, until you make your selections, so a per-square-foot number would only be a guess. We quote each home on what your family needs and break it down in plain numbers.
 
 **Do you do additions and remodels too?**
 

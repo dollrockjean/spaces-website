@@ -394,7 +394,7 @@ const DEFAULT_CONTENT = {
       faq: [
         { q: 'Can you build on a lot I already own?', a: 'Yes. We will walk it with you and tell you what it means for the design and the budget.' },
         { q: 'Can I bring my own plans?', a: 'Yes. Bring saved photos, a sketch or a full plan, and we will build from where you are.' },
-        { q: 'Do you charge by the square foot?', a: 'No. We quote each home on what your family needs and break it down in plain numbers.' },
+        { q: 'Do you charge by the square foot?', a: 'No. A resale home can be priced by the square foot because everything in it is already built and chosen. A new custom home is not, until you make your selections, so a per-square-foot number would only be a guess. We quote each home on what your family needs and break it down in plain numbers.' },
       ],
       galleryTitle: 'Inside our custom homes', galleryNote: 'A few rooms from homes we designed and built.',
       gallery: ['fennville-island', 'farm-living', 'lowell-kitchen', 'southhaven-loft', 'farm-bath', 'muskegon-living'],
@@ -519,7 +519,7 @@ const DEFAULT_CONTENT = {
   faq: [
     { q: 'How much does a custom home cost in West Michigan?', a: 'A nicely appointed 3,000 square foot custom home typically runs around $750,000 all-in, not including the lot. That covers design, site costs and finishes. We give you a clear picture of where your budget goes before you commit to anything.' },
     { q: 'How long does it take to build?', a: 'Construction takes about 6 to 8 months from groundbreaking to move-in for a fully custom home in West Michigan. Design and selections add time up front, depending on how quickly decisions come together.' },
-    { q: 'Do you charge by the square foot?', a: 'No. We quote each home on what your family needs, not by the square foot, and break it down in plain numbers.' },
+    { q: 'Do you charge by the square foot?', a: 'No. A resale home can be priced by the square foot because everything in it is already built and chosen. A new custom home is not, until you make your selections, so a per-square-foot number would only be a guess. We quote each home on what your family needs and break it down in plain numbers.' },
     { q: 'Do you do additions and remodels too?', a: 'Yes. Kitchens, baths, additions and whole-home renovations, at all price points. There is no minimum budget. Most home additions run above $80,000, but the range is wide and depends on the size, structure and finishes. We have even built a standalone pool house.' },
     { q: 'Is design included in the price?', a: 'Yes. Design selections are included in the build price. Your Design Consultant walks you through every finish at our Grand Rapids Design Studio.' },
     { q: 'What warranty comes with a Spaces home?', a: 'Every new Spaces home comes with a 12-month warranty. After that, our Keyholder Program keeps us in touch for as long as you own the home.' },
