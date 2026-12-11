@@ -361,7 +361,7 @@ const DEFAULT_CONTENT = {
   },
   studio: {
     title: 'The Spaces Design Studio',
-    body: 'Our Grand Rapids studio is where your home stops being an idea. Sit down with your own designer, touch real samples and choose cabinets, counters, floors, tile and lighting, often in a single day.',
+    body: 'Our Grand Rapids studio is where your home stops being an idea. Sit down with our in-house Design Consultant, touch real samples and choose cabinets, counters, floors, tile and lighting, often in a single day.',
     button: 'Visit the studio',
     photo: 'studio-samples',
   },
@@ -383,7 +383,7 @@ const DEFAULT_CONTENT = {
       title: 'Custom Homes in Grand Rapids', lead: 'A home built around you, not a plan you have to squeeze into.',
       photo: 'farm-front',
       body: 'Spaces Designer Homes is a custom design-build home builder in Grand Rapids, Michigan. One in-house team designs your home, prices it and builds it, from Grand Rapids to the lakeshore.',
-      more: 'Whether you have a few saved photos or a full plan, our in-house design team turns it into 2D and 3D models, so you can walk through your home before a single board is cut. You choose every finish with your own designer at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no hidden fees.',
+      more: 'Whether you have a few saved photos or a full plan, our in-house design team turns it into 2D and 3D models, so you can walk through your home before a single board is cut. You choose every finish with our in-house Design Consultant at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no hidden fees.',
       points: ['In-house design with 2D and 3D models', 'Real pricing before you commit', 'One team from first meeting to move-in', 'Keyholder care for as long as you own the home'],
       sections: [
         { h: 'What does a custom home cost in West Michigan?', p: 'A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, including design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.' },
@@ -422,9 +422,9 @@ const DEFAULT_CONTENT = {
     remodel: {
       title: 'Remodeling in Grand Rapids', lead: 'Life changes. Your home can change with it.',
       photo: 'remodel-kitchen',
-      body: 'Spaces Designer Homes is a design-build remodeling company in Grand Rapids. We plan, design and build kitchens, baths, basements and whole-home renovations start to finish, with your own designer for every selection.',
-      more: 'From one bathroom to a whole home, we plan and build remodels start to finish. Your personal designer helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.',
-      points: ['Kitchens and baths', 'Basements and fireplaces', 'Laundry rooms, mudrooms and pantries', 'Whole-home renovations', 'Your own designer for every selection'],
+      body: 'Spaces Designer Homes is a design-build remodeling company in Grand Rapids. We plan, design and build kitchens, baths, basements and whole-home renovations start to finish, with our in-house Design Consultant for every selection.',
+      more: 'From one bathroom to a whole home, we plan and build remodels start to finish. Our in-house Design Consultant helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.',
+      points: ['Kitchens and baths', 'Basements and fireplaces', 'Laundry rooms, mudrooms and pantries', 'Whole-home renovations', 'Our in-house Design Consultant for every selection'],
       sections: [
         { h: 'What do remodels cost?', p: 'Every job is quoted on its own, but recent projects give a feel: a fireplace remodel about $23,000, a primary bath and mudroom about $69,000, basement remodels from about $64,000 to $133,000, and a full kitchen and main floor renovation about $200,000. There is no minimum budget, and we remodel at all price points.' },
         { h: 'How a Spaces remodel works', steps: [
@@ -491,7 +491,7 @@ const DEFAULT_CONTENT = {
     studio: {
       title: 'Design Studio', lead: 'Where your home stops being an idea.',
       photo: 'studio-samples',
-      body: 'Picking materials at big-box stores is overwhelming. At the Spaces Design Studio you sit down with your own designer, see your home in 3D and hold the real samples in your hands. Many clients choose everything in one visit. Others take it room by room. Either way, nothing is ordered until you sign off.',
+      body: 'Picking materials at big-box stores is overwhelming. At the Spaces Design Studio you sit down with our in-house Design Consultant, see your home in 3D and hold the real samples in your hands. Many clients choose everything in one visit. Others take it room by room. Either way, nothing is ordered until you sign off.',
       steps: [
         { title: 'Bring your ideas', text: 'Saved photos, a Pinterest board or just a feeling. Every starting point works.' },
         { title: 'See it in 3D', text: 'Walk through a model of your rooms before anything is built.' },
