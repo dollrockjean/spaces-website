@@ -66,7 +66,7 @@ Usually not much. It depends on the lot and the design, and some lots need less 
 
 **Can I buy just the design or blueprints?**
 
-Yes. Design-only blueprints are priced per square foot, based on the size of the home, and include two revisions. Extra revisions are billed at the draftsman's hourly rate.
+Yes. Design-only blueprints are priced per project, based on size and complexity, and include two revisions. Extra revisions are billed at the draftsman's hourly rate.
 
 **What do remodels cost?**
 
