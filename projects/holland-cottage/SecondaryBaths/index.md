@@ -1,0 +1,15 @@
+Source: https://dollrockjean.github.io/spaces-website/projects/holland-cottage/SecondaryBaths/
+
+[Back to Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
+
+# Bathrooms
+
+Holland Cottage1 photo
+
+Tap a photo to see it bigger.
+
+## Other rooms in Holland Cottage
+
+[Front](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/FullFront/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Kitchen/)[Mudroom & laundry](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Mudroom/)[Bedrooms](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Bedrooms/)
+
+[Back to Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
