@@ -14,9 +14,9 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 
 ## Main pages
 
-- [Custom Homes](https://dollrockjean.github.io/spaces-website/custom-homes/index.md): Custom design-build homes in Grand Rapids, Holland, Saugatuck and the lakeshore. One in-house team designs, prices and builds.
-- [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Sunrooms, primary suites, bigger kitchens and pool houses built to match your home. Design-build additions in Grand Rapids, Holland and the lakeshore.
-- [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Design-build remodeling in Grand Rapids and West Michigan: kitchens, baths, basements and whole homes, with your own designer and honest numbers up front.
+- [Custom Homes](https://dollrockjean.github.io/spaces-website/custom-homes/index.md): Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One in-house team designs, prices and builds. About $750K all-in for 3,000 sq ft.
+- [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team serving Grand Rapids and West Michigan.
+- [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes. Your own designer for every selection and reliable numbers before we start.
 - [Design Studio](https://dollrockjean.github.io/spaces-website/studio/index.md): Home design and selections at the Spaces Design Studio in Grand Rapids: 2D and 3D models, real samples, and cabinets, counters, floors, tile and lighting.
 - [Our Projects](https://dollrockjean.github.io/spaces-website/projects/index.md): See real Spaces homes in Saugatuck, Fennville, Holland, Lowell, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.
 - [Our Story](https://dollrockjean.github.io/spaces-website/about/index.md): Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors. Read how one team designs and builds your home.
