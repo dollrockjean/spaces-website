@@ -86,6 +86,10 @@ No. We take on kitchens, baths and whole-home renovations at all price points.
 
 Yes. Tell us what you want to handle and we will plan around it.
 
+**Do you remodel homes you did not build?**
+
+Yes. Most of our remodels are in homes built by someone else.
+
 [More questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
 
 [Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
