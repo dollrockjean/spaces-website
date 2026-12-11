@@ -437,6 +437,7 @@ const DEFAULT_CONTENT = {
       faq: [
         { q: 'Is there a minimum budget?', a: 'No. We take on kitchens, baths and whole-home renovations at all price points.' },
         { q: 'Can I do some of the work myself?', a: 'Yes. Tell us what you want to handle and we will plan around it.' },
+        { q: 'Do you remodel homes you did not build?', a: 'Yes. Most of our remodels are in homes built by someone else.' },
       ],
       galleryTitle: 'Recent remodels', galleryNote: 'Kitchens, baths, mudrooms and more.',
       gallery: ['remodel-kitchen', 'remodel-bath', 'remodel-shower', 'remodel-mud', 'remodel-laundry', 'remodel-pantry'],
