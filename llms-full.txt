@@ -266,14 +266,14 @@ Source: https://dollrockjean.github.io/spaces-website/additions/
 
 Love where you live, just need more of it?
 
-Spaces Designer Homes designs and builds home additions across Grand Rapids and the West Michigan lakeshore: sunrooms, primary suites, bigger kitchens, garages, porches and pool houses, made to look like they were always there.
+Spaces Designer Homes designs and builds home additions across Grand Rapids and the West Michigan lakeshore: sunrooms, primary suites, bigger kitchens, bathrooms, garages, porches and pool houses, made to look like they were always there.
 
 We design additions that match your rooflines, materials and the feel of your home. Our in-house designers show you the addition in 2D and 3D before anything is built, and the same team that designs it builds it. That is design-build, and it means no surprises between the drawing and the job site.
 
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 
 - Designs that match your home
-- Sunrooms, suites, garages and pool houses
+- Sunrooms, suites, garages, bathrooms and pool houses
 - Clear plan for living at home during the build
 - Permits and inspections handled for you
 
@@ -290,6 +290,7 @@ We plan the build around your family’s life and walk you through it before we 
 - Sunrooms and porches
 - Primary suites
 - Kitchen expansions
+- Bathrooms
 - Garages
 - Pool houses, including a standalone pool house
 
