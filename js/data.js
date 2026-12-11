@@ -382,8 +382,8 @@ const DEFAULT_CONTENT = {
     custom: {
       title: 'Custom Homes in Grand Rapids and West Michigan', lead: 'A home built around you, not a plan you have to squeeze into.',
       photo: 'farm-front',
-      body: 'Spaces Designer Homes is a custom design-build home builder in Grand Rapids, Michigan. One in-house team designs your home, prices it and builds it, from Grand Rapids to the lakeshore.',
-      more: 'Whether you have a few saved photos or a full plan, our in-house design team turns it into 2D and 3D models, so you can walk through your home before a single board is cut. You choose every finish with our in-house Design Consultant at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no hidden fees.',
+      body: 'Spaces Designer Homes is a custom design-build home builder in Grand Rapids, Michigan. One in-house team listens to your vision, designs your home to your specifications, prices it and builds it, from Grand Rapids to the lakeshore.',
+      more: 'Whether you have ideas in your head, a few saved photos or a full plan, our in-house team turns it into a masterpiece you can see, so you can see your vision come to life before a single board is cut. You choose every finish with our in-house Design Consultant at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no surprise fees.',
       points: ['In-house design with 2D and 3D models', 'Real pricing before you commit', 'One team from first meeting to move-in', 'Keyholder care for as long as you own the home'],
       sections: [
         { h: 'What does a custom home cost in West Michigan?', p: 'A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, not including the lot. That covers design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.' },
@@ -501,7 +501,7 @@ const DEFAULT_CONTENT = {
         { title: 'Sign off with confidence', text: 'You approve every choice and its price before we order a thing.' },
       ],
       designTitle: 'Home design, done in-house',
-      designBody: 'Our in-house design team draws your home and builds 2D and 3D models, so you can see it before a single board is cut. If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange it for you.',
+      designBody: 'Our in-house design team draws your home and builds 2D and 3D models, so you can see it before a single board is cut. If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We even arrange that for you, too.',
       materials: ['Cabinetry', 'Hardware', 'Flooring', 'Lighting', 'Countertops', 'Tile & backsplash', 'Plumbing fixtures', 'Paint & trim'],
       galleryTitle: 'Finishes from homes we built', galleryNote: 'Cabinets, tile, lighting and counters, the kind of choices you make in the studio.',
       gallery: ['studio-samples', 'farm-island', 'fennville-bath', 'springlake-shower', 'fennville-kitchen', 'farm-mudroom'],
