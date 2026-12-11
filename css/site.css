@@ -719,3 +719,9 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 @media (orientation: landscape) and (max-height: 520px) {
   .site[data-links="buttons"] .hero-btns .link-light { flex: 0 1 auto; }
 }
+
+/* Pieces the public site uses that used to come from editor.css (which now loads only with the cog). */
+#stage { min-height: 100vh; transition: margin-right .3s; }
+.linkish { background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); min-height: 36px; }
+#toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 300; max-width: min(520px, calc(100vw - 32px)); background: #20385A; color: #fff; font: 500 15px/1.4 'Montserrat', system-ui, sans-serif; padding: 14px 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,25,40,.3); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
