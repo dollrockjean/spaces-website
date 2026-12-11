@@ -1,0 +1,42 @@
+TIM'S CLAUDE: HOW YOU PUBLISH THE SPACES WEBSITE (written 2026-12-09)
+
+Copy this whole file into your Claude chat as your first message, or just say:
+"Read CLAUDE.md and TIM-CLAUDE-SETUP.txt in the spaces-website folder, then help me with the website."
+
+WHAT YOU CAN DO
+You and Rocco have the same say. You can change the site and publish it yourself.
+Nothing you do needs a password, a key or a Cloudflare login. The publish key lives inside GitHub, set up once by Rocco.
+
+THE TWO ADDRESSES
+- Preview (safe to play with): https://dollrockjean.github.io/spaces-website/  (updates from the "main" branch)
+- Live (what customers see): https://spacesdesignerhomes.com  (updates from the "live" branch)
+
+THE USUAL WAY (a change, then publish)
+1. Ask your Claude for the change, in plain words. It edits the files, builds, runs the checks, and pushes to "main".
+2. Look at the preview link. Read the page out loud. Check it on your phone.
+3. Say "publish it". Your Claude opens a pull request from main into live ("Ready to publish: ...") and you say yes to merging it.
+4. The "Publish the live site" Action runs by itself (about 1 to 2 minutes): it builds, runs all the checks, puts the site on Cloudflare, then visits the live site to make sure it answers. A plain-English line (who, when, worked or failed) is saved on the run's Summary page.
+5. Your Claude checks https://spacesdesignerhomes.com afterwards and tells you what it saw.
+
+THE BUTTON (no change, just publish again)
+GitHub > spaces-website > Actions > "Publish the live site" > Run workflow. It publishes whatever is on the "live" branch right now.
+
+IF A CHECK FAILS
+Nothing goes live. The run turns red and the live site stays exactly as it was. Tell your Claude "the publish failed" and it reads the log, fixes it and tries again. Rocco can help if it is stuck.
+
+GOING BACK
+Every publish is kept in Cloudflare, and the "live" branch has a dated tag for each one. Rocco can restore any earlier version in minutes. Tell him the date.
+
+WHEN TO LET ROCCO LOOK FIRST (your choice, never required)
+Words, photos and look: publish straight away. Behind the scenes (the contact form, tracking and HubSpot, QR short links, privacy page, build tools, domain or email): your Claude will recommend Rocco looks first. Leave the pull request open and GitHub emails him.
+
+STAYS THE SAME
+- Never put keys, passwords or private links into the repo (it is public).
+- Never run Cloudflare, Wrangler or GoDaddy commands. The Action does that part.
+- Privacy policy and Terms: do not reword without Tim and Tracy reading it first.
+- No invented facts: prices, dates, awards, reviews. If a fact is missing, ask Tim.
+
+FIRST TIME ON A NEW COMPUTER
+- Sign in to GitHub as TJL-Command-Center (gh auth login) and clone dollrockjean/spaces-website.
+- Run: npm install --prefix tools
+- Then ask your Claude for the first change.

@@ -224,7 +224,7 @@ function imgAttrs(v, sizes = SIZES.full) {
   const at = n => Math.round(m[0] * Math.min(1, n / long));
   const set = [`${IMG}sm/${f} ${at(640)}w`, `${IMG}md/${f} ${at(1280)}w`];
   if (long > 1280) set.push(`${IMG}${f} ${m[0]}w`);
-  return `src="${IMG}md/${f}" srcset="${set.join(', ')}" sizes="${sizes}" data-full="${IMG + f}" style="background-image:url(data:image/png;base64,${m[2]})"`;
+  return `src="${IMG}md/${f}" width="${m[0]}" height="${m[1]}" srcset="${set.join(', ')}" sizes="${sizes}" data-full="${IMG + f}" style="background-image:url(data:image/png;base64,${m[2]})"`;
 }
 const I = (full, cls = '', eager = false, sizes = SIZES.full) => {
   const v = App.get(full);
@@ -253,11 +253,13 @@ const paras = s => esc(s).split(/\n\s*\n/).map(x => `<p>${x}</p>`).join('');
 const initials = n => n.split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 const fmtDate = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
 
+const LOGO_BOX = { 'logo-horizontal': [272, 59], 'logo-stacked': [180, 169], 'logo-icon': [157, 103], badge: [256, 256] };
+const logoBox = f => { const [w, h] = LOGO_BOX[f]; return `width="${w}" height="${h}"`; };
 function logo(where) {
   const L = LOGOS[App.state.settings.logo] || LOGOS.horizontal;
-  if (L.file === 'badge') return `<img class="logo logo-badge" src="assets/logo/badge.svg?v=2" alt="Spaces Designer Homes">`;
+  if (L.file === 'badge') return `<img class="logo logo-badge" src="assets/logo/badge.svg?v=2" ${logoBox('badge')} alt="Spaces Designer Homes">`;
   const file = where === 'footer' && L.file !== 'logo-icon' ? 'logo-stacked' : L.file;
-  return `<img class="logo logo-${L.file} logo-light" src="assets/logo/${file}-light.svg?v=2" alt="Spaces Designer Homes"><img class="logo logo-${L.file} logo-dark" src="assets/logo/${file}-navy.svg?v=2" alt="" aria-hidden="true">`;
+  return `<img class="logo logo-${L.file} logo-light" src="assets/logo/${file}-light.svg?v=2" ${logoBox(file)} alt="Spaces Designer Homes"><img class="logo logo-${L.file} logo-dark" src="assets/logo/${file}-navy.svg?v=2" ${logoBox(file)} alt="" aria-hidden="true">`;
 }
 
 /* ---------- header, footer, floating bar ---------- */
@@ -331,7 +333,7 @@ const stickyBar = () => (App.route.name === '' && App.state.settings.stickyConta
 
 const lightboxShell = () => `<div class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top"><span class="lb-count"></span><button type="button" class="lb-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Close</button></div>
-  <figure><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption></figcaption></figure>
+  <figure><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption></figcaption></figure>
   <div class="lb-nav"><button type="button" class="lb-prev" aria-label="Previous photo">${chevron(-1)}</button><button type="button" class="lb-next" aria-label="Next photo">${chevron(1)}</button></div></div>`;
 
 /* ---------- home page sections ---------- */
@@ -403,7 +405,7 @@ function droneVideo() {
   const poster = `assets/video/${id}-poster.jpg`;
   const v = (cls, src, loop) => `<video class="${cls}" src="${src}" muted ${loop ? 'loop ' : ''}playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>`;
   // "Play them all" keeps a second video ready underneath and crossfades to it when one ends.
-  return `<div class="hero-video drone${pick === 'mix' ? ' mix' : ''}"><img class="poster" src="${poster}" alt="Drone view of a Spaces Designer Homes home in ${esc(VIDEOS[id].place[1])}">${still ? ''
+  return `<div class="hero-video drone${pick === 'mix' ? ' mix' : ''}"><img class="poster" src="${poster}" width="1280" height="720" alt="Drone view of a Spaces Designer Homes home in ${esc(VIDEOS[id].place[1])}">${still ? ''
     : pick === 'mix' ? v('a', clipSrc(id), false) + v('b', '', false) : v('a', clipSrc(id), true)}</div>`;
 }
 
@@ -705,8 +707,8 @@ function initProjects() {
 function teamPage(id) {
   const team = T('team');
   const tabs = `<nav class="tabs" aria-label="Team members"><a href="#/team"${!id ? ' aria-current="page"' : ''}>Everyone</a>${team.map(m => `<a href="#/team/${m.id}"${m.id === id ? ' aria-current="page"' : ''}>${esc(m.name)}</a>`).join('')}</nav>`;
-  const head = m => m.photo ? `<img data-img="content.team.${team.indexOf(m)}.photo" src="${esc(srcOf(m.photo))}" alt="${esc(m.name)}, ${esc(m.role)} at Spaces Designer Homes">`
-    : `<span class="mono" data-img="content.team.${team.indexOf(m)}.photo" role="img" aria-label="${esc(m.name)}"><img src="assets/logo/logo-icon-light.svg?v=2" alt=""><b>${initials(m.name)}</b></span>`;
+  const head = m => m.photo ? `<img data-img="content.team.${team.indexOf(m)}.photo" src="${esc(srcOf(m.photo))}" width="800" height="1000" alt="${esc(m.name)}, ${esc(m.role)} at Spaces Designer Homes">`
+    : `<span class="mono" data-img="content.team.${team.indexOf(m)}.photo" role="img" aria-label="${esc(m.name)}"><img src="assets/logo/logo-icon-light.svg?v=2" ${logoBox('logo-icon')} alt=""><b>${initials(m.name)}</b></span>`;
   if (id) {
     const i = team.findIndex(m => m.id === id);
     if (i < 0) return teamPage('');
@@ -792,7 +794,7 @@ function awardsPage() {
   </section>
   ${photos.length ? `<section class="sec gallery-sec" data-sec="award-photos" data-label="Award photos">
     <div class="sec-head">${E('awards.photosTitle', 'h2', 'h-md')}${E('awards.photosNote', 'p')}</div>
-    <div class="award-photos">${photos.map((ph, i) => `<button type="button" class="mo" data-lb="${i}"><img src="${IMG}awards/${esc(ph.src)}" alt="${esc(ph.alt || T('awards.award'))}" loading="lazy"></button>`).join('')}</div>
+    <div class="award-photos">${photos.map((ph, i) => `<button type="button" class="mo" data-lb="${i}"><img src="${IMG}awards/${esc(ph.src)}" width="${ph.w || 1600}" height="${ph.h || 1200}" alt="${esc(ph.alt || T('awards.award'))}" loading="lazy"></button>`).join('')}</div>
   </section>` : ''}
   <section class="sec awards-proof" data-sec="awards-proof" data-label="Ratings and memberships">
     ${E('awards.proofTitle', 'h2', 'h-md')}${proofList()}
@@ -809,7 +811,7 @@ function faqPage() {
 
 function universityPage() {
   return `<section class="sec uni" data-sec="university" data-label="Spaces University">
-    <img class="uni-badge" src="assets/logo/badge-university.svg?v=2" alt="Spaces University badge">
+    <img class="uni-badge" src="assets/logo/badge-university.svg?v=2" width="256" height="257" alt="Spaces University badge">
     ${E('pages.university.title', 'h1', 'h-lg')}<p class="soon-tag">${E('pages.university.lead')}</p>${E('pages.university.body', 'p', 'lede')}
     <form class="notify" novalidate data-clarity-mask="True" data-t="${Date.now()}"><label><span class="sr">Your email</span><input name="email" type="email" placeholder="Your email" required maxlength="150"></label><label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label><button class="btn btn-solid" type="submit">Tell me when it opens</button><p class="form-msg" role="status"></p></form>
   </section>`;
@@ -1036,7 +1038,9 @@ function showLb() {
   const lb = $('#site .lb');
   const p = lbList[(lbAt + lbList.length) % lbList.length];
   lbAt = (lbAt + lbList.length) % lbList.length;
-  $('img', lb).src = p.src; $('img', lb).alt = p.alt;
+  const pic = $('img', lb);
+  pic.removeAttribute('width'); pic.removeAttribute('height');   // the 1-pixel stand-in's size must not stick to the real photo
+  pic.src = p.src; pic.alt = p.alt;
   $('figcaption', lb).textContent = p.caption;
   $('.lb-count', lb).textContent = lbList.length > 1 ? `Photo ${lbAt + 1} of ${lbList.length}` : '';
   $('.lb-nav', lb).hidden = lbList.length < 2;

@@ -2,20 +2,29 @@
 
 You are helping Tim Lamson (Sales & Marketing, Spaces Designer Homes) change the website. Read this whole file first. It is short on purpose.
 
-## The one rule that matters most
-**You never publish the live site.** Tim edits and previews. Rocco Doll publishes, because Rocco holds the Cloudflare, GoDaddy and Google sign-ins and permissions. This is about who holds the keys, not trust.
+## Who decides what goes live
+**Tim and Rocco have the same say.** Tim can publish his own changes, or ask Rocco to look first. Both are fine. It is Tim's call, not yours.
 
 - The **preview** is the GitHub Pages link: https://dollrockjean.github.io/spaces-website/ (it updates from the `main` branch a minute or two after a push, and it is hidden from search engines).
-- The **live site** is https://spacesdesignerhomes.com. It only changes when Rocco publishes the `live` branch. Pushing to `main` never changes it.
-- Never push to `live`. Never run a Cloudflare, Wrangler or GoDaddy command. Never add keys, passwords or private links to this repo (it is public).
+- The **live site** is https://spacesdesignerhomes.com. It changes when the `live` branch changes: a merge into `live` publishes it automatically within a few minutes (GitHub Actions, "Publish the live site"). Pushing to `main` never changes it.
+- Never run a Cloudflare, Wrangler or GoDaddy command yourself, and never add keys, passwords or private links to this repo (it is public).
 
-## How Tim's changes reach the live site
+## How a change reaches the live site
 1. Make the change, build and check it (below).
 2. Commit with a plain-English message and push to `main`. Look at the preview link.
-3. When Tim says it is ready to go live, open (or update) a pull request from `main` into `live`. Title it `Ready to publish: <what changed>` and list the changes in plain words. GitHub emails Rocco automatically. That email is the "please publish" signal.
-4. Rocco merges it and publishes. Tim does not merge it.
+3. Open (or update) a pull request from `main` into `live`. Title it `Ready to publish: <what changed>` and list the changes in plain words.
+4. Then ask Tim which he wants, in one plain question:
+   - **Publish it now:** Tim (or you, if Tim says so) merges the pull request. The site updates by itself. Check the live site afterwards.
+   - **Have Rocco look first:** leave the pull request open. GitHub emails Rocco, and he reviews and merges it.
 
-If something goes wrong, nothing live is affected. Say so and stop. Rocco can restore any earlier version (backups exist, see below).
+### When to recommend Rocco's review (recommend, never force)
+For look, words and photos, publishing straight away is normal. For **behind-the-scenes changes**, say once that you recommend Rocco looks first, explain why in one line, and then do what Tim decides. Behind-the-scenes means:
+- the contact form or anything that sends or stores visitor info (`contact-form/`, form code in `js/site.js`)
+- tracking, HubSpot, cookies or the privacy page (`js/analytics.js`, `tools/site.config.json`, privacy text in `js/data.js`)
+- QR and short links (`tools/redirects.json`), security headers, `robots.txt`, the sitemap
+- the build and its tools (`tools/`, `.github/`), and anything about the domain or email
+
+If something goes wrong after publishing, say so plainly and stop. Any earlier version can be restored: every publish is kept in Cloudflare, and `live` has a dated tag for each one.
 
 ## Open the cog (the point-and-click editor)
 Open https://dollrockjean.github.io/spaces-website/?team=sdh-preview once in a browser and a cog appears top right (`?team=off` hides it again). It lets you try colors, fonts, words, photos, section order and leave notes. **It only changes what that one browser shows.** To keep a version, use Save & Send and send the `.json` file to Rocco. Changes that should be permanent are made in the files below.
@@ -60,7 +69,7 @@ The Privacy policy and Terms of use are legal pages. Do not reword them without 
 - Mobile first: check every change at phone width.
 
 ## If you are unsure
-Do the smaller, reversible thing, tell Tim in plain words what you did and what you left alone, and let Rocco know on the pull request.
+Do the smaller, reversible thing, tell Tim in plain words what you did and what you left alone, and mention it on the pull request so Rocco sees it too.
 
 ## Tracking (decided Dec 9, 2026, Shari call)
 HubSpot is the only tracker and the cookie banner is HubSpot's (set in HubSpot). Keep `ga4Id` and `clarityId` empty in `tools/site.config.json`, so our own notice in `js/analytics.js` never shows next to HubSpot's. Contact forms are moving to HubSpot embeds that Shari sends.

@@ -49,6 +49,6 @@ In the cog panel, open **Save & Send**, then **Open a version file**, and pick t
 
 ## Preview vs live, and who publishes (added 2026-12-08)
 - `main` is the preview (GitHub Pages, hidden from search). Tim and Rocco can push to it freely; nothing live changes.
-- `live` is what is published at https://spacesdesignerhomes.com. Only Rocco merges or pushes it (the branch needs a pull request). Tim opens a pull request `main` into `live` titled "Ready to publish: ..." and GitHub emails Rocco.
-- Each time Rocco publishes he tags the live version (`live-YYYY-MM-DD`) so any earlier version can be restored. A full bundle backup of the repo is kept outside GitHub.
+- `live` is what is published at https://spacesdesignerhomes.com. It changes only through a pull request from `main` titled "Ready to publish: ...". Tim or Rocco can merge it, and merging publishes the site automatically (GitHub Actions "Publish the live site"). Tim can also leave it open for Rocco to review first. For behind-the-scenes changes (forms, tracking, links, build tools) a review is recommended, not required. Updated 2026-12-09.
+- After each publish, tag the live version (`live-YYYY-MM-DD`) so any earlier version can be restored. A full bundle backup of the repo is kept outside GitHub.
 - `CLAUDE.md` holds the rules and sound of the site for any AI helper working in this repo.
