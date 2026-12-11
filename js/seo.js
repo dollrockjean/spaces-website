@@ -44,7 +44,7 @@ const SDH_SEO = (() => {
   // Blog posts: the post's own wording, with a shorter title and a description built from the post itself.
   const POSTS = {
     'what-does-it-cost': { t: 'Custom Home Cost in West Michigan' + SUF,
-      d: 'A nicely appointed 3,000 sq ft custom home in West Michigan runs around $750,000 all-in, not including the lot. See the three things that move the price most.' },
+      d: 'A nicely appointed 3,000 sq ft custom home in West Michigan runs around $750,000 all-in, plus your lot. See the three things that move the price most.' },
     'behind-the-walls': { t: 'What Is Behind the Walls Matters' + SUF,
       d: 'Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.' },
     'five-steps': { t: 'Our Five Steps, From Idea to Keys' + SUF,

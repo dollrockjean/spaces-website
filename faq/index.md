@@ -6,7 +6,7 @@ Straight answers. If yours is not here, just ask.
 
 **How much does a custom home cost in West Michigan?**
 
-A nicely appointed 3,000 square foot custom home typically runs around $750,000 all-in, not including the lot. That covers design, site costs and finishes. We give you a clear picture of where your budget goes before you commit to anything.
+A nicely appointed 3,000 square foot custom home typically runs around $750,000 all-in, plus whatever lot you ultimately select. That covers design, site costs and finishes. We give you a clear picture of where your budget goes before you commit to anything.
 
 **How long does it take to build?**
 
