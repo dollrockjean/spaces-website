@@ -329,7 +329,7 @@ const thumbSrc = p => `${IMG}sm/${p.src}`;
 
 /* Small contact bar on phones: home page only, after the top video, gone again near the contact form. */
 const stickyBar = () => (App.route.name === '' && App.state.settings.stickyContact !== 'off'
-  ? `<div class="sticky-cta"><span>Ready to talk about your home?</span><a class="btn btn-solid" href="#/contact">Contact us</a></div>` : '');
+  ? `<aside class="sticky-cta" aria-label="Contact us" inert><span>Ready to talk about your home?</span><a class="btn btn-solid" href="#/contact">Contact us</a></aside>` : '');
 
 const lightboxShell = () => `<div class="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
   <div class="lb-top"><span class="lb-count"></span><button type="button" class="lb-x"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>Close</button></div>
@@ -794,7 +794,7 @@ function awardsPage() {
   </section>
   ${photos.length ? `<section class="sec gallery-sec" data-sec="award-photos" data-label="Award photos">
     <div class="sec-head">${E('awards.photosTitle', 'h2', 'h-md')}${E('awards.photosNote', 'p')}</div>
-    <div class="award-photos">${photos.map((ph, i) => `<button type="button" class="mo" data-lb="${i}"><img src="${IMG}awards/${esc(ph.src)}" width="${ph.w || 1600}" height="${ph.h || 1200}" alt="${esc(ph.alt || T('awards.award'))}" loading="lazy"></button>`).join('')}</div>
+    <div class="award-photos">${photos.map((ph, i) => `<button type="button" class="mo" data-lb="${i}"><img src="${IMG}awards/${esc(ph.sm || ph.src)}"${ph.sm ? ` srcset="${IMG}awards/${esc(ph.sm)} 640w, ${IMG}awards/${esc(ph.src)} 1600w" sizes="50vw" data-full="${IMG}awards/${esc(ph.src)}"` : ''} width="${ph.w || 1600}" height="${ph.h || 1200}" alt="${esc(ph.alt || T('awards.award'))}" loading="lazy" decoding="async"></button>`).join('')}</div>
   </section>` : ''}
   <section class="sec awards-proof" data-sec="awards-proof" data-label="Ratings and memberships">
     ${E('awards.proofTitle', 'h2', 'h-md')}${proofList()}
@@ -1077,10 +1077,11 @@ async function postLead(data) {
 
 /* When sending fails we say so, keep everything they typed, and hand them two other ways in,
    including an email already filled in with what they wrote. */
-function failureNote(data) {
+function failureNote(data, formOff = false) {
   const email = T('biz.email'), phone = T('biz.phone');
   const body = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n').slice(0, 1500);
   const mail = `mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(body)}`;
+  if (formOff) return `Sorry, the form is not working right now, but nothing you typed is lost. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a> or <a href="${esc(mail)}">email us this message</a> (it opens your email with what you wrote).`;
   return `We could not send that just now, and nothing has been lost: what you typed is still here. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a>, <a href="${esc(mail)}">email us this message</a>, or press Send again in a minute.`;
 }
 
@@ -1103,7 +1104,7 @@ async function sendForm(form, msg) {
   if (!FORM_ENDPOINT) {
     // No form address yet: never pretend a message was sent. Local testing keeps the old pretend-success so the form can be tried.
     if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { msg.textContent = 'Thanks! This is a local test, so nothing was sent.'; form.reset(); }
-    else msg.textContent = 'Sorry, the form is not working right now. Please call us at 616-682-7119 or email info@spacesdesignerhomes.com.';
+    else msg.innerHTML = failureNote(data, true);   // until the form address is set: one tap opens an email with what they typed
     return;
   }
   const btn = form.querySelector('button[type="submit"]');
@@ -1168,7 +1169,7 @@ function bindSite() {
       const box = play.closest('.video-box');
       const url = play.dataset.video;
       if (!url) { $('.video-cap', box).textContent = 'The client video will play here once it is added.'; return; }
-      box.innerHTML = heroVideo(url, '').replace('mute=1', 'mute=0').replace('controls=0', 'controls=1').replace('background=1', 'background=0').replace('muted', '') ;
+      box.innerHTML = heroVideo(url, '').replace('mute=1', 'mute=0').replace('controls=0', 'controls=1').replace('background=1', 'background=0').replace('muted', '').replace(' tabindex="-1"', '');
       box.classList.add('playing');
       return;
     }
@@ -1278,7 +1279,9 @@ function updateHeader() {
     const vh = inFrame() ? $('#site').clientHeight : innerHeight;
     const form = $('#site #contact');
     const nearForm = form && y + vh > form.offsetTop + 120;
-    bar.classList.toggle('show', !!hero && y > hero.offsetHeight * 0.8 && !nearForm);
+    const show = !!hero && y > hero.offsetHeight * 0.8 && !nearForm;
+    bar.classList.toggle('show', show);
+    bar.inert = !show;   // while it is out of sight, keyboard and screen readers skip it
   }
 }
 
@@ -1317,11 +1320,14 @@ if (EDITOR_ON) startEditor();
 
 /* Adds the cog and loads the editor, only for the team (see EDITOR_ON). */
 function startEditor() {
+  const v = (document.querySelector('script[src*="site.js"]').src.split('?')[1] || '');
+  const css = document.createElement('link');   // the editor's styles load only for the team, never for visitors
+  css.rel = 'stylesheet'; css.href = 'css/editor.css' + (v ? '?' + v : '');
+  document.head.appendChild(css);
   document.body.insertAdjacentHTML('beforeend', `<button id="cog" type="button" aria-label="Customize this website" aria-expanded="false" aria-controls="editor">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7.6 7.6 0 0 0-1.7-1l-.4-2.6h-4l-.4 2.6a7.6 7.6 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.5 7.5 0 0 0 0 2l-2 1.6 2 3.4 2.4-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.4 1 2-3.4-2-1.6ZM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7Z"/></svg>
     <span class="cog-tip">Customize</span></button><aside id="editor" aria-label="Customize panel" hidden></aside>`);
   document.body.classList.add('has-editor');
-  const v = (document.querySelector('script[src*="site.js"]').src.split('?')[1] || '');
   const sc = document.createElement('script');
   sc.src = 'js/editor.js' + (v ? '?' + v : '');
   document.body.appendChild(sc);

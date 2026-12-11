@@ -30,12 +30,14 @@
 <style>
   /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
   html { background: #FFFFFF; }
-  #site { opacity: 0; }
-  html.site-ready #site { opacity: 1; transition: opacity .7s ease; }
+  /* Safety net: if the scripts are slow or never run, the page fades in by itself after 3 seconds. */
+  #site { opacity: 0; animation: site-in .7s ease 3s forwards; }
+  @keyframes site-in { to { opacity: 1; } }
+  html.site-ready #site { opacity: 1; animation: none; transition: opacity .7s ease; }
   html.site-ready #site[data-motion="none"] { transition: none; }
 </style>
+<noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
 <link rel="stylesheet" href="css/site.css?v={{V}}">
-<link rel="stylesheet" href="css/editor.css?v={{V}}">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">

@@ -165,6 +165,8 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
   const f = w.document.querySelector('.contact-form'); for (const [k, v] of Object.entries({ name: 'A', email: 'a@b.co', place: 'X', kind: 'A remodel' })) f.elements[k].value = v;
   f.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 30));
   ok(/not working right now.*616-682-7119/.test(f.querySelector('.form-msg').textContent), 'with no form address set the page says to call or email (never claims delivery)');
+  const mailLink = f.querySelector('.form-msg a[href^="mailto:"]');
+  ok(!!mailLink && decodeURIComponent(mailLink.getAttribute('href')).includes('Name: A') && f.elements.name.value === 'A', 'with no form address set it offers a ready-made email with what was typed, and keeps the form filled in');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
