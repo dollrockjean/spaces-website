@@ -33,7 +33,7 @@ We plan the build around your family’s life and walk you through it before we 
 
 ## Why families choose Spaces
 
-- 2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan
+- 2026 Winner of the BBB Torch Award for Ethics by the BBB of West Michigan
 - BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association
 - Rated 4.4 stars on Google and 5.0 stars on Houzz
 - Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
