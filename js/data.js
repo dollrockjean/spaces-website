@@ -432,9 +432,9 @@ const DEFAULT_CONTENT = {
     photosTitle: 'From the awards',
     photosNote: 'Photos from the 2026 BBB Torch Awards for Ethics.',
     photos: [
-      { src: 'bbb-torch-2026-1.jpg', w: 1600, h: 1198, alt: 'A Spaces Designer Homes team member holding the 2026 BBB Torch Award for Ethics in front of the Better Business Bureau of Michigan backdrop' },
-      { src: 'bbb-torch-2026-2.jpg', w: 1600, h: 1069, alt: 'Two women smiling at the Better Business Bureau of Michigan backdrop, one holding the Torch Award for Ethics' },
-      { src: 'bbb-torch-2026-3.jpg', w: 1600, h: 1357, alt: 'Two women posing with the Torch Award for Ethics trophy between Better Business Bureau banners at the awards dinner' },
+      { src: 'bbb-torch-2026-1.jpg', sm: 'sm/bbb-torch-2026-1.jpg', w: 1600, h: 1198, alt: 'A Spaces Designer Homes team member holding the 2026 BBB Torch Award for Ethics in front of the Better Business Bureau of Michigan backdrop' },
+      { src: 'bbb-torch-2026-2.jpg', sm: 'sm/bbb-torch-2026-2.jpg', w: 1600, h: 1069, alt: 'Two women smiling at the Better Business Bureau of Michigan backdrop, one holding the Torch Award for Ethics' },
+      { src: 'bbb-torch-2026-3.jpg', sm: 'sm/bbb-torch-2026-3.jpg', w: 1600, h: 1357, alt: 'Two women posing with the Torch Award for Ethics trophy between Better Business Bureau banners at the awards dinner' },
     ],
     proofTitle: 'Ratings and memberships',
     proof: [
