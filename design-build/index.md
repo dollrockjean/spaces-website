@@ -33,7 +33,7 @@ In the traditional route, you hire a designer to draw plans, then send those pla
 
 ## What it costs
 
-A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, including design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted job by job.
+A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, not including the lot. That covers design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted job by job.
 
 ## Only need plans?
 

@@ -16,7 +16,7 @@ const SDH_SEO = (() => {
     'design-build': { t: 'Design-Build in Grand Rapids, MI' + SUF, name: 'Design-Build',
       d: 'What design-build means and how we do it: one team designs, prices and builds your custom home, addition or remodel serving Grand Rapids and West Michigan.' },
     'custom-homes': { t: 'Custom Homes in Grand Rapids, MI' + SUF, name: 'Custom Homes',
-      d: 'Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One in-house team designs, prices and builds. About $750K all-in for 3,000 sq ft.' },
+      d: 'Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One team designs, prices and builds. About $750K for 3,000 sq ft, plus your lot.' },
     additions: { t: 'Home Additions in Grand Rapids, MI' + SUF, name: 'Home Additions',
       d: 'Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team serving Grand Rapids and West Michigan.' },
     remodeling: { t: 'Home Remodeling in Grand Rapids, MI' + SUF, name: 'Remodeling',
@@ -46,7 +46,7 @@ const SDH_SEO = (() => {
   // Blog posts: the post's own wording, with a shorter title and a description built from the post itself.
   const POSTS = {
     'what-does-it-cost': { t: 'Custom Home Cost in West Michigan' + SUF,
-      d: 'A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in. See the three things that move the price most.' },
+      d: 'A nicely appointed 3,000 sq ft custom home in West Michigan runs around $750,000 all-in, not including the lot. See the three things that move the price most.' },
     'behind-the-walls': { t: 'What Is Behind the Walls Matters' + SUF,
       d: 'Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.' },
     'five-steps': { t: 'Our Five Steps, From Idea to Keys' + SUF,
