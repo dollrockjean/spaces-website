@@ -426,7 +426,7 @@ const DEFAULT_CONTENT = {
       more: 'From one bathroom to a whole home, we plan and build remodels start to finish. Our in-house Design Consultant helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.',
       points: ['Kitchens and baths', 'Basements and fireplaces', 'Laundry rooms, mudrooms and pantries', 'Whole-home renovations', 'Our in-house Design Consultant for every selection'],
       sections: [
-        { h: 'What do remodels cost?', p: 'Every job is quoted on its own, but recent projects give a feel: a fireplace remodel about $23,000, a primary bath and mudroom about $69,000, basement remodels from about $64,000 to $133,000, and a full kitchen and main floor renovation about $200,000. There is no minimum budget, and we remodel at all price points.' },
+        { h: 'What do remodels cost?', p: 'Every job is quoted on its own, because no two homes or wish lists are alike. You get clear numbers before we start, and you approve every choice and its price before we order it. There is no minimum budget, and we remodel at all price points.' },
         { h: 'How a Spaces remodel works', steps: [
           { t: 'Bring your ideas.', p: 'Saved photos, a Pinterest board or just a feeling.' },
           { t: 'See it in 3D.', p: 'Walk through a model of your rooms before anything is torn out.' },
