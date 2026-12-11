@@ -1,10 +1,10 @@
 Source: https://dollrockjean.github.io/spaces-website/design-build/
 
-# Custom Design-Build in Grand Rapids
+# Custom Design-Build in Grand Rapids and West Michigan
 
 One team designs your home and builds it.
 
-Design-build means one team designs your home and builds it. At Spaces Designer Homes, your designer, your project developer and your construction team work together from the first meeting, so the plan, the price and the build line up before we break ground.
+Design-build means one team designs your home and builds it. At Spaces Designer Homes, our design team, a Project Developer and our construction team work together from the first meeting, so the plan, the price and the build line up before we break ground.
 
 In the traditional route, you hire a designer to draw plans, then send those plans out to builders for bids. If the bids come in over budget, the plans go back to the drawing board. With design-build, one company handles both design and construction, under one agreement. You have one team responsible for the whole home, and the price is checked against the design as it takes shape, not after.
 
