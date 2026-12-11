@@ -451,7 +451,7 @@ const DEFAULT_CONTENT = {
         { h: 'Why it works for custom homes, additions and remodels', list: [
           'No handoff gap. The people who draw your home talk to the people who build it every week.',
           'Real numbers while you design. A Project Developer puts your project together, from where the house sits on your lot to the blueprint, and gets it ready for a clear quote.',
-          'Selections in one place. You choose cabinets, counters, floors, tile and lighting with your own designer at our Grand Rapids Design Studio, and approve every choice and its price before we order a thing.',
+          'Selections in one place. You choose cabinets, counters, floors, tile and lighting with our in-house Design Consultant, or your own designer if you prefer, at our Grand Rapids Design Studio, and approve every choice and its price before we order a thing.',
           'One team to the keys and after. The Keyholder Program keeps the people who built your home a phone call away for as long as you own it.',
         ] },
         { h: 'Who is on your team', list: [
