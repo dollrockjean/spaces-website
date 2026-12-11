@@ -6,7 +6,7 @@ A home built around you, not a plan you have to squeeze into.
 
 Spaces Designer Homes is a custom design-build home builder in Grand Rapids, Michigan. One in-house team designs your home, prices it and builds it, from Grand Rapids to the lakeshore.
 
-Whether you have a few saved photos or a full plan, our in-house design team turns it into 2D and 3D models, so you can walk through your home before a single board is cut. You choose every finish with your own designer at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no hidden fees.
+Whether you have a few saved photos or a full plan, our in-house design team turns it into 2D and 3D models, so you can walk through your home before a single board is cut. You choose every finish with our in-house Design Consultant at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no hidden fees.
 
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 

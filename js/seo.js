@@ -18,7 +18,7 @@ const SDH_SEO = (() => {
     additions: { t: 'Home Additions in Grand Rapids, MI' + SUF, name: 'Home Additions',
       d: 'Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team serving Grand Rapids and West Michigan.' },
     remodeling: { t: 'Home Remodeling in Grand Rapids, MI' + SUF, name: 'Remodeling',
-      d: 'Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes. Your own designer for every selection and reliable numbers before we start.' },
+      d: 'Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and reliable numbers before we start.' },
     projects: { t: 'Custom Home Projects and Photos' + SUF, name: 'Our Projects',
       d: 'See real Spaces homes in Saugatuck, Fennville, Holland, Lowell, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.' },
     studio: { t: 'Home Design Studio in Grand Rapids' + SUF, name: 'Design Studio',

@@ -4,9 +4,9 @@ Source: https://dollrockjean.github.io/spaces-website/remodeling/
 
 Life changes. Your home can change with it.
 
-Spaces Designer Homes is a design-build remodeling company in Grand Rapids. We plan, design and build kitchens, baths, basements and whole-home renovations start to finish, with your own designer for every selection.
+Spaces Designer Homes is a design-build remodeling company in Grand Rapids. We plan, design and build kitchens, baths, basements and whole-home renovations start to finish, with our in-house Design Consultant for every selection.
 
-From one bathroom to a whole home, we plan and build remodels start to finish. Your personal designer helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.
+From one bathroom to a whole home, we plan and build remodels start to finish. Our in-house Design Consultant helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.
 
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 
@@ -14,7 +14,7 @@ From one bathroom to a whole home, we plan and build remodels start to finish. Y
 - Basements and fireplaces
 - Laundry rooms, mudrooms and pantries
 - Whole-home renovations
-- Your own designer for every selection
+- Our in-house Design Consultant for every selection
 
 ## What do remodels cost?
 

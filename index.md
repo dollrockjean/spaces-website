@@ -92,7 +92,7 @@ StewardshipA home is one of the biggest trusts a family can give. We treat it th
 
 ## The Spaces *Design Studio*
 
-Our Grand Rapids studio is where your home stops being an idea. Sit down with your own designer, touch real samples and choose cabinets, counters, floors, tile and lighting, often in a single day.
+Our Grand Rapids studio is where your home stops being an idea. Sit down with our in-house Design Consultant, touch real samples and choose cabinets, counters, floors, tile and lighting, often in a single day.
 
 [Visit the studio](https://dollrockjean.github.io/spaces-website/studio/)
 
