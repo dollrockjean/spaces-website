@@ -1155,7 +1155,9 @@ async function postLead(data) {
    including an email already filled in with what they wrote. */
 function failureNote(data, formOff = false) {
   const email = T('biz.email'), phone = T('biz.phone');
-  const full = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n');
+  // A lone half of an emoji would make encodeURIComponent throw and empty the email, so swap it for "?".
+  const full = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n')
+    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '?');
   const chars = Array.from(full);
   const body = chars.length > 1500 ? chars.slice(0, 1500).join('') + '\n\n(shortened)' : full;
   let mail;
