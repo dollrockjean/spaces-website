@@ -31,6 +31,7 @@ Open https://dollrockjean.github.io/spaces-website/?team=sdh-preview once in a b
 
 ## Where things live
 - `js/data.js`: all the words, photos, color themes, font pairs, FAQ, team, blog posts, privacy and terms text.
+- Blog posts (`posts` in `js/data.js`) can also carry `author` and `reviewer` (team ids, such as `'tracy'` and `'tim'`), `updated` (a date) and `faq` (a list of `{ q, a }`). The author shows as "Answered by", and the questions show on the page and go into the search data word for word.
 - `js/site.js`: builds every page from that data. `css/site.css`: the look. `js/seo.js`: the search title and description for each page.
 - `tools/template.html`: the page shell. `tools/site.config.json`: where the site lives (leave it alone).
 - The page folders at the top level (`team/`, `blog/`, `custom-homes/`, `index.html` ...) are **generated** by the build. Do not edit them by hand.
