@@ -436,7 +436,7 @@ const SECTION_RENDER = {
   },
   paths() {
     return `<section class="sec paths" data-sec="paths" data-label="Big photo buttons">
-      ${EV('pathsTitle', 'h2', 'h-md sec-title').replace('<h2', '<h2 data-accent="1"')}
+      ${EV('pathsTitle', 'h2', 'h-md sec-title').replace('<h2', '<h2 data-accent-word="you" data-accent-caps="1"')}
       <div class="path-grid">${T('paths.items').map((it, i) => `<a class="path" href="#/${it.route}">
         ${I(`content.paths.items.${i}.photo`, '', false, i < 2 ? SIZES.half : SIZES.third)}
         <span class="path-txt"><span class="path-label" data-edit="content.paths.items.${i}.label">${esc(it.label)}</span><span class="path-sub" data-edit="content.paths.items.${i}.text">${esc(it.text)}</span></span></a>`).join('')}</div>
@@ -1074,8 +1074,15 @@ function styleHeadings(site) {
     if (words.length < 3) return;
     // Split at a comma if there is one, otherwise accent roughly the last 40% of the words.
     const comma = words.findIndex((w, i) => i > 0 && i < words.length - 1 && /,$/.test(w));
-    // A heading can set how many closing words to accent with data-accent (Tim: only "envisioning?" in gold).
-    const k = +h.dataset.accent || (comma > 0 ? words.length - comma - 1 : Math.max(2, Math.round(words.length * 0.4)));
+    // A heading can accent one chosen word instead (Tim: "What are YOU envisioning?", YOU in gold italic capitals).
+    const aw = (h.dataset.accentWord || '').toLowerCase();
+    const at = aw ? words.findIndex(w => w.toLowerCase() === aw) : -1;
+    if (at >= 0) {
+      const cls = h.dataset.accentCaps ? 'hl hl-caps' : 'hl';
+      h.innerHTML = words.map((w, i) => i === at ? `<em class="${cls}">${esc(w)}</em>` : esc(w)).join(' ');
+      return;
+    }
+    const k = comma > 0 ? words.length - comma - 1 : Math.max(2, Math.round(words.length * 0.4));
     h.innerHTML = `${esc(words.slice(0, -k).join(' '))} <em class="hl">${esc(words.slice(-k).join(' '))}</em>`;
   });
 }

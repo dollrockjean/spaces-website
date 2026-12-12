@@ -588,6 +588,7 @@ body.editing-words p.edit-only { display: block !important; }
 
 /* ---------- headline style (cog) ---------- */
 em.hl { font-style: italic; color: var(--accent-ink); }
+em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
 .site.dark em.hl, .video em.hl, .site[data-headings="photo"] .intro em.hl, .site[data-headings="photo"] .convictions em.hl { color: var(--gold-light); }
 /* "On photo": the intro and beliefs sit over their photo with dark shading. */
 .site[data-headings="photo"] .intro, .site[data-headings="photo"] .convictions { position: relative; isolation: isolate; color: #fff; max-width: none; grid-template-columns: 1fr; min-height: min(86vh, 860px); align-content: end;
