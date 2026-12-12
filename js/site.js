@@ -185,6 +185,7 @@ const App = {
     const site = $('#site');
     const page = PAGES[this.route.name];
     stopHero();
+    lbReturn = null;   // route change replaces the whole page, including the photo viewer
     site.classList.remove('menu-open'); document.documentElement.style.overflow = '';
     site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${page.render(this.route.param, this.route.sub)}</main>` + footer() + stickyBar() + lightboxShell());
     const own = page.title(this.route.param, this.route.sub) + (this.route.name ? ' | Spaces Designer Homes' : '');
@@ -358,7 +359,7 @@ function heroHome() {
       <div class="hero-btns"><a class="btn btn-light" href="#/contact">${EV('button')}</a><a class="link-light" href="#/projects">${E('hero.button2')}</a></div>
     </div>
     ${s.heroMode === 'video' && !s.heroVideo ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p></div>`; })() : ''}
-    ${s.heroMode !== 'video' ? `<div class="hero-meta"><p class="hero-cap" aria-live="polite">${cap(ids[0])}</p>
+    ${s.heroMode !== 'video' ? `<div class="hero-meta"><p class="hero-cap">${cap(ids[0])}</p>
       <div class="hero-dots">${ids.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div></div>` : ''}
   </section>`;
 }
@@ -921,7 +922,7 @@ function afterRender() {
         if (im && im.complete && im.naturalWidth) return show(n);
       }
     };
-    const restart = () => { stopHero(); if (motion !== 'none') heroTimer = setInterval(next, 6500); };
+    const restart = () => { stopHero(); if (motion !== 'none' && !matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = setInterval(next, 6500); };
     setTimeout(() => $$('img', site).forEach(im => { if (im.closest('.slide')) im.loading = 'eager'; }), 1200);
     restart();
   }
@@ -1031,9 +1032,17 @@ function styleHeadings(site) {
 
 /* Lightbox for any grid of photos */
 let lbList = [], lbAt = 0;
+let lbReturn = null;
+function closeLightbox() {
+  const lb = $('#site .lb');
+  if (lb) lb.hidden = true;
+  const back = lbReturn; lbReturn = null;
+  if (back && document.contains(back) && typeof back.focus === 'function') back.focus();
+}
 function openLightbox(list, at) {
   const lb = $('#site .lb');
   lbList = list; lbAt = at;
+  lbReturn = document.activeElement;
   lb.hidden = false;
   showLb();
   $('.lb-x', lb).focus();
@@ -1104,7 +1113,9 @@ async function sendForm(form, msg) {
     const missing = !data.name ? 'name' : !data.place ? 'place' : !KIND_CHOICES.includes(data.kind) ? 'kind' : '';
     if (missing) { msg.textContent = { name: 'Please add your name.', place: 'Please tell us the city or township of your property or lot.', kind: 'Please choose what you are planning.' }[missing]; form.elements[missing].focus(); return; }
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { msg.textContent = 'Please check your email address.'; return; }
+  const emailField = form.elements.email;
+  if (emailField) emailField.removeAttribute('aria-invalid');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { msg.textContent = 'Please check your email address.'; if (emailField) { emailField.setAttribute('aria-invalid', 'true'); emailField.focus(); } return; }
   if (!FORM_ENDPOINT) {
     // No form address yet: never pretend a message was sent. Local testing keeps the old pretend-success so the form can be tried.
     if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { msg.textContent = 'Thanks! This is a local test, so nothing was sent.'; form.reset(); }
@@ -1164,7 +1175,7 @@ function bindSite() {
       openLightbox(list, +tile.dataset.lb);
       return;
     }
-    if (t.closest('.lb-x') || t.classList.contains('lb') || t.tagName === 'FIGURE') { $('.lb', site).hidden = true; return; }
+    if (t.closest('.lb-x') || t.classList.contains('lb') || t.tagName === 'FIGURE') { closeLightbox(); return; }
     if (t.closest('.lb-prev')) { lbAt--; showLb(); return; }
     if (t.closest('.lb-next')) { lbAt++; showLb(); return; }
     // Client video
@@ -1197,7 +1208,15 @@ function bindSite() {
   document.addEventListener('keydown', e => {
     const lb = $('#site .lb');
     if (!lb || lb.hidden) return;
-    if (e.key === 'Escape') lb.hidden = true;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Tab') {
+      const f = [...lb.querySelectorAll('button')].filter(b => !b.disabled && b.offsetParent !== null);
+      if (!f.length) { e.preventDefault(); return; }
+      const first = f[0], last = f[f.length - 1];
+      if (!lb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
     if (e.key === 'ArrowLeft') { lbAt--; showLb(); }
     if (e.key === 'ArrowRight') { lbAt++; showLb(); }
   });
