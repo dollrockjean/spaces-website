@@ -135,7 +135,7 @@ const lastmod = file => {
   return d;
 };
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const photosOf = r => { const [top, id] = r.path.split('/'); return top === 'projects' && id ? data.PHOTOS.filter(p => p.project === id) : []; };
+const photosOf = r => { const [top, id, room] = r.path.split('/'); return top === 'projects' && id ? data.PHOTOS.filter(p => p.project === id && (!room || p.cat === room)) : []; };   // a room page lists only that room's photos
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${list.map(r => `  <url><loc>${SITE}${r.path ? r.path + '/' : ''}</loc><lastmod>${lastmod(r.path ? `${r.path}/index.html` : 'index.html')}</lastmod>${photosOf(r).map(p => `<image:image><image:loc>${esc(SITE + data.IMG + p.src)}</image:loc></image:image>`).join('')}</url>`).join('\n')}

@@ -49,7 +49,7 @@ const saveVisit = () => { try { sessionStorage.setItem('sdh-visit', JSON.stringi
 const BASE = new URL(document.baseURI).pathname.replace(/[^/]*$/, '');
 const cleanPath = p => String(p || '').replace(/^#?\/?/, '').replace(/[?#].*$/, '').replace(/index\.html$/, '').replace(/\/+$/, '');
 const pageUrl = p => { const c = cleanPath(p); return BASE + (c ? c + '/' : ''); };
-const safeDecode = p => { try { return decodeURI(p); } catch (e) { return 'not-found'; } };   // a malformed address like /team/%E0%A4 must not stop the page
+const safeDecode = p => { try { return decodeURI(p); } catch (e) { try { return decodeURI(p.replace(/%[0-9a-fA-F]?$/, '')); } catch (e2) { return 'not-found'; } } };   // a malformed address like /team/%E0%A4 must not stop the page; a stray % on the end of a real address (chat apps add one) is dropped
 const currentPath = () => (location.pathname.startsWith(BASE) ? cleanPath(safeDecode(location.pathname.slice(BASE.length))) : '');
 const routeHash = () => '#/' + currentPath();   // how notes remember which page they are on
 // Remember where the visitor is (scroll, search text, filter chip) in the current history entry, so Back and Forward can return there.

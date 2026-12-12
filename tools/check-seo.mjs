@@ -146,7 +146,7 @@ for (const r of list) {
     const x = read('sitemap.xml');
     const locs = [...x.matchAll(/<(?:image:)?loc>([^<]+)<\/(?:image:)?loc>/g)].map(m => m[1]);
     const pageLocs = locs.filter(u => u.endsWith('/'));
-    const want = indexable.map(r => SITE + files(r));
+    const want = list.map(r => SITE + files(r));   // every page, room-by-room pages included (each has its own title, description and canonical)
     want.filter(u => !pageLocs.includes(u)).forEach(u => fail('sitemap', `missing ${u}`));
     pageLocs.filter(u => !want.includes(u)).forEach(u => fail('sitemap', `lists ${u} but no such page was built`));
     if (new Set(pageLocs).size !== pageLocs.length) fail('sitemap', 'duplicate addresses');

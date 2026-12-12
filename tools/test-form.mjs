@@ -209,6 +209,16 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
   s.w.dispatchEvent(new s.w.Event('popstate'));
   await new Promise(r => setTimeout(r, 30));
   ok(errors.length === 0, 'malformed address like /team/%E0%A4 does not throw', errors.join(' | '));
+  ok(!!s.w.document.querySelector('.not-found') && /Page not found/.test(s.w.document.title), 'malformed address like /team/%E0%A4 shows the not-found page', s.w.document.title);
+}
+{ // a stray % on the end of a real address (chat apps add one) still shows that page
+  for (const [path, want] of [['/contact%', '.contact-form'], ['/contact/%', '.contact-form'], ['/contact/%4', '.contact-form']]) {
+    const s = openContact(answer(pretendGoogle()));
+    s.w.history.pushState({}, '', path);
+    s.w.dispatchEvent(new s.w.Event('popstate'));
+    await new Promise(r => setTimeout(r, 30));
+    ok(!!s.w.document.querySelector(want) && !s.w.document.querySelector('.not-found'), `stray percent: ${path} shows the Contact page`, s.w.document.title);
+  }
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
