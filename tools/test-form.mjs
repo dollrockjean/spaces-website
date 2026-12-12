@@ -78,7 +78,7 @@ function openContact(net) {
   w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   const calls = [];
   w.fetch = async (url, opts) => { calls.push({ url, body: JSON.parse(opts.body) }); return net(JSON.parse(opts.body), calls.length); };
-  w.eval(scripts + '\n;window.__t = { FORM_TIMING, sendForm, T };');
+  w.eval(scripts + '\n;window.__t = { FORM_TIMING, sendForm, T, failureNote };');
   w.__t.FORM_TIMING.minMs = 0; w.__t.FORM_TIMING.retryMs = 5;
   const form = w.document.querySelector('.contact-form'), msg = form.querySelector('.form-msg');
   const fill = (v = {}) => { const d = { name: 'Pat Example', email: 'pat@example.com', phone: '616-555-0100', place: 'Holland', kind: 'A remodel', msg: 'We want a new kitchen.', heard: 'Google search', ...v }; for (const [k, val] of Object.entries(d)) form.elements[k].value = val; };
@@ -196,8 +196,11 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
   ok(/\(shortened\)$/.test(long) && !long.includes('x'.repeat(1900)), 'long message (over 1500 characters): fallback email is cut and ends with "(shortened)"');
   ok(short.includes('A short message.') && !short.includes('(shortened)'), 'short message: fallback email has no "(shortened)" note');
   // half of an emoji (a lone surrogate) used to make the email come out with no body at all
-  const broken = await mailBody('Deck plans \uD83D here');
-  ok(broken.includes('Name: ') && broken.includes('Deck plans ? here'), 'message with a broken emoji half: fallback email still carries what was typed', broken.slice(0, 120));
+  // (called directly: the form itself already swaps a stray half for a replacement mark, so this guard is a backstop)
+  const s2 = openContact(answer(pretendGoogle())), box = s2.w.document.createElement('div');
+  box.innerHTML = s2.w.__t.failureNote({ name: 'Pat', email: 'p@e.co', message: 'Deck plans \uD83D here 😀' });
+  const link = box.querySelector('a[href^="mailto:"]'), broken = link ? decodeURIComponent(link.getAttribute('href')) : '';
+  ok(broken.includes('Name: Pat') && broken.includes('Deck plans ? here 😀'), 'message with a broken emoji half: fallback email still carries what was typed, whole emoji kept', broken.slice(0, 160));
 }
 { // a malformed address must not stop the page
   const s = openContact(answer(pretendGoogle())); const errors = [];
