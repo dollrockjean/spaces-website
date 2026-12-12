@@ -82,7 +82,7 @@ const SDH_SEO = (() => {
       const m = ((typeof DEFAULT_CONTENT !== 'undefined' && DEFAULT_CONTENT.team) || []).find(x => x.id === id);
       if (!m) return {};
       const full = `${m.name}, ${m.role}${SUF}`;
-      return { t: full.length > 60 ? `${m.name}, ${m.role} | Spaces` : full, d: (d => d.length >= 120 ? d : `${m.name}, ${m.role} at Spaces Designer Homes. ${m.bio || ''}`)(fit([`${m.name}, ${m.role} at Spaces Designer Homes.`, ...(m.bio || '').split(/(?<=[.!?])\s+/)])) };
+      return { t: full.length > 60 ? `${m.name}, ${m.role} | Spaces` : full, d: (d => d.length >= 120 ? d : `${m.name}, ${m.role} at Spaces Designer Homes. ${m.bio || ''}`)(fit([`${m.name}, ${m.role} at Spaces Designer Homes.`, ...(m.bio || '').replace(/([.!?])\s+/g, '$1\u0000').split('\u0000')])) };   // sentence split without a regex lookbehind (old iPhones cannot read one)
     }
     return PAGES[name || ''] || {};
   }

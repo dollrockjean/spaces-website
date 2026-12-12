@@ -399,7 +399,8 @@ const lightboxShell = () => `<div class="lb" hidden role="dialog" aria-modal="tr
 function heroHome() {
   const s = App.state.settings;
   const ids = s.heroPhotos.length ? s.heroPhotos : DEFAULT_SETTINGS.heroPhotos;
-  const [a, b] = T('hero.title').split(/(?<=\.)\s+/);
+  // Split after each full stop. Written without a regex "lookbehind", which iPhones on iOS 16.3 or older cannot read (it stops the whole script there).
+  const [a, b] = T('hero.title').replace(/\.\s+/g, '.\u0000').split('\u0000');
   let media;
   if (s.heroMode === 'video') {
     media = heroVideo(s.heroVideo, ids[0]);
@@ -1157,7 +1158,7 @@ function failureNote(data, formOff = false) {
   const email = T('biz.email'), phone = T('biz.phone');
   // A lone half of an emoji would make encodeURIComponent throw and empty the email, so swap it for "?".
   const full = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n')
-    .replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '?');
+    .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, m => (m.length === 2 ? m : '?'));   // whole emoji kept, a stray half becomes "?"
   const chars = Array.from(full);
   const body = chars.length > 1500 ? chars.slice(0, 1500).join('') + '\n\n(shortened)' : full;
   let mail;
