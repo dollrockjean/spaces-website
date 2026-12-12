@@ -476,7 +476,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .search input { width: 100%; font: inherit; font-size: 1.08em; padding: 14px 18px 14px 50px; min-height: 56px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; box-shadow: 0 6px 24px rgba(0,25,40,.05); }
 .search input:focus { border-color: var(--ink); outline: none; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-.chip { min-height: 40px; padding: 0 16px; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; cursor: pointer; font-size: .88em; font-weight: 500; color: var(--ink); }
+.chip { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; cursor: pointer; font-size: .88em; font-weight: 500; color: var(--ink); }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .homes { margin-top: 12px; }
@@ -510,8 +510,9 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 
 /* Team */
 .team, .faq, .awards, .blog-list, .uni, .person, .post { padding-top: calc(var(--hdr) + var(--hdr-top) + 48px); }
-.tabs { display: flex; gap: 8px; overflow-x: auto; margin: 26px 0 36px; padding-bottom: 4px; scrollbar-width: none; }
-.tabs a { white-space: nowrap; padding: 0 16px; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; font-size: .9em; font-weight: 500; border-radius: 999px; border: 1px solid var(--line); }
+/* Names wrap onto a second line on phones instead of hiding off the right edge. */
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 36px; padding-bottom: 4px; }
+.tabs a { white-space: nowrap; padding: 0 16px; min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: .9em; font-weight: 500; border-radius: 999px; border: 1px solid var(--line); }
 .tabs a:hover { border-color: var(--ink); }
 .tabs a[aria-current] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .team-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 16px; }

@@ -707,14 +707,18 @@ function initProjects() {
 function teamPage(id) {
   const team = T('team');
   const tabs = `<nav class="tabs" aria-label="Team members"><a href="#/team"${!id ? ' aria-current="page"' : ''}>Everyone</a>${team.map(m => `<a href="#/team/${m.id}"${m.id === id ? ' aria-current="page"' : ''}>${esc(m.name)}</a>`).join('')}</nav>`;
-  const head = m => m.photo ? `<img data-img="content.team.${team.indexOf(m)}.photo" src="${esc(srcOf(m.photo))}" width="800" height="1000" alt="${esc(m.name)}, ${esc(m.role)} at Spaces Designer Homes">`
+  // photoSm = a 400px copy of the same headshot, so the team grid does not download the 800px one.
+  // Only used while photo is still that same file (a photo swapped in the cog has no small copy).
+  const smSet = (m, sizes) => m.photoSm && m.photo && m.photoSm.split('/').pop() === m.photo.split('/').pop()
+    ? ` srcset="${esc(m.photoSm)} 400w, ${esc(srcOf(m.photo))} 800w" sizes="${sizes}"` : '';
+  const head = (m, sizes = '(min-width: 1100px) 280px, (min-width: 760px) 33vw, 50vw') => m.photo ? `<img data-img="content.team.${team.indexOf(m)}.photo" src="${esc(srcOf(m.photo))}"${smSet(m, sizes)} width="800" height="1000" alt="${esc(m.name)}, ${esc(m.role)} at Spaces Designer Homes">`
     : `<span class="mono" data-img="content.team.${team.indexOf(m)}.photo" role="img" aria-label="${esc(m.name)}"><img src="assets/logo/logo-icon-light.svg?v=2" ${logoBox('logo-icon')} alt=""><b>${initials(m.name)}</b></span>`;
   if (id) {
     const i = team.findIndex(m => m.id === id);
     if (i < 0) return teamPage('');
     const m = team[i];
     return `<section class="sec person" data-sec="person" data-label="Team member page">${tabs}
-      <div class="person-grid"><figure class="headshot big">${head(m)}</figure>
+      <div class="person-grid"><figure class="headshot big">${head(m, '(min-width: 760px) 40vw, 100vw')}</figure>
       <div>${E(`team.${i}.name`, 'h1', 'h-lg')}${E(`team.${i}.role`, 'p', 'role')}${E(`team.${i}.bio`, 'p', 'lede')}
       <p><a class="btn btn-solid" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Hello ' + m.name)}">Email ${esc(m.name.split(' ')[0])}</a></p>
       <p class="edit-only"><button type="button" class="btn btn-line" data-remove-member="${i}">Remove this person</button></p></div></div>
