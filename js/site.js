@@ -176,18 +176,25 @@ const App = {
     const known = PAGES[name] && name !== 'not-found' ? name : 'not-found';
     const changing = this.route.name !== known || this.route.param !== param || this.route.sub !== sub;
     this.route = { name: known, param, sub };
+    this.drawn = false;
     try { this.render(); }
     catch (err) {
       console.error(err);
+      // The page body was already drawn: keep it rather than reloading over a small late error.
+      if (this.drawn) { /* keep the drawn page */ } else {
       // Moving between pages: a full load of the real address is the safest way out.
-      if (this.booted) { location.assign(location.href); return; }
+      if (this.booted) { location.reload(); return; }
       // First load: show the not-found page instead of a blank one.
       this.route = { name: 'not-found', param: '', sub: '' };
       try { this.render(); } catch (err2) { console.error(err2); }
+      }
     }
     scrollSiteTop();
     // After moving to another page, keyboard and screen-reader users land on the new page.
-    if (this.booted) { const m = $('#main'); if (m) m.focus({ preventScroll: true }); }
+    if (this.booted) {
+      const ae = document.activeElement;
+      if (!ae || ae === document.body || $('#site').contains(ae)) { const m = $('#main'); if (m) m.focus({ preventScroll: true }); }
+    }
     // A soft fade when moving to another page, so it doesn't jump.
     if (changing && this.ready) {
       const site = $('#site');
@@ -201,6 +208,7 @@ const App = {
     lbReturn = null;   // route change replaces the whole page, including the photo viewer
     site.classList.remove('menu-open'); document.documentElement.style.overflow = '';
     site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${page.render(this.route.param, this.route.sub)}</main>` + footer() + stickyBar() + lightboxShell());
+    this.drawn = true;
     const own = page.title(this.route.param, this.route.sub) + (this.route.name ? ' | Spaces Designer Homes' : '');
     document.title = SDH_SEO.title(this.route, own);   // js/seo.js has the search titles
     setMeta();
@@ -921,7 +929,7 @@ function afterRender() {
       slides[cur].classList.remove('on');
       cur = (n + slides.length) % slides.length;
       slides[cur].classList.add('on');
-      $$('.hero-dots button', site).forEach((b, i) => b.toggleAttribute('aria-current', i === cur));
+      $$('.hero-dots button', site).forEach((b, i) => (i === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
       const p = photo(App.get('settings.heroPhotos.' + cur) || ids[cur]);
       const cap = $('.hero-cap', site);
       if (cap && p) cap.innerHTML = `<b>${esc(projName(p))}</b> ${esc(p.town)}${p.town === 'West Michigan' ? '' : ', Michigan'}`;
@@ -1107,8 +1115,11 @@ async function postLead(data) {
 function failureNote(data, formOff = false) {
   const email = T('biz.email'), phone = T('biz.phone');
   const full = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n');
-  const body = full.length > 1500 ? full.slice(0, 1500) + '\n\n(shortened)' : full;
-  const mail = `mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(body)}`;
+  const chars = Array.from(full);
+  const body = chars.length > 1500 ? chars.slice(0, 1500).join('') + '\n\n(shortened)' : full;
+  let mail;
+  try { mail = `mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(body)}`; }
+  catch (e) { mail = `mailto:${email}?subject=Website%20inquiry`; }
   if (formOff) return `Sorry, the form is not working right now, but nothing you typed is lost. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a> or <a href="${esc(mail)}">email us this message</a> (it opens your email with what you wrote).`;
   return `We could not send that just now, and nothing has been lost: what you typed is still here. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a>, <a href="${esc(mail)}">email us this message</a>, or press Send again in a minute.`;
 }

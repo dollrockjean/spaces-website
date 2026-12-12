@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; }
 .site[data-logo="stacked"] { --hdr: 96px; }
 .site a { color: inherit; }
 .site :focus-visible { outline: 2px solid var(--accent-ink, var(--accent)); outline-offset: 3px; }
-.site .hdr :focus-visible, .site .hero :focus-visible, .site .ftr :focus-visible, .site .mmenu :focus-visible, .site .lb :focus-visible { outline-color: var(--gold-light); }
+.site .hdr :focus-visible, .site .hero :focus-visible, .site .ftr :focus-visible, .site .mmenu :focus-visible, .site .lb :focus-visible, .site .video :focus-visible, .site .path:focus-visible, .site .room-tile:focus-visible, .site[data-headings="photo"] .intro :focus-visible, .site[data-headings="photo"] .convictions :focus-visible { outline-color: var(--gold-light); }
 .site img { background-size: cover; background-position: center; }
 #main:focus { outline: none; }
 @container site (min-width: 760px) { .site { --pad: max(40px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); } }
@@ -133,7 +133,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .mmenu a.m-contact { margin-top: 26px; padding: 0; display: flex; align-items: center; justify-content: center; min-height: 52px; border-radius: var(--r); background: var(--gold-light); color: var(--deep); font-family: var(--f-body); font-weight: 600; font-size: .95em; letter-spacing: .04em; }
 .mmenu a.m-contact:hover { background: #fff; color: var(--deep); }
 .m-reach { display: grid; gap: 2px; margin: auto 0 0; padding-top: 30px; }
-.m-reach a { font-family: var(--f-body); font-size: .95em; padding: 6px 0; margin: -1px 0; opacity: .78; }
+.m-reach a { font-family: var(--f-body); font-size: .95em; padding: 5px 0; opacity: .78; }
 .m-reach a:hover { opacity: 1; color: inherit; }
 
 @container site (min-width: 1140px) {
@@ -726,6 +726,6 @@ em.hl { font-style: italic; color: var(--accent-ink); }
 
 /* Pieces the public site uses that used to come from editor.css (which now loads only with the cog). */
 #stage { min-height: 100vh; transition: margin-right .3s; }
-.linkish { background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); min-height: 44px; }
+.linkish { display: inline-flex; align-items: center; background: none; border: 0; padding: 6px 0; text-decoration: underline; text-underline-offset: 3px; color: var(--ink); min-height: 44px; }
 #toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); z-index: 300; max-width: min(520px, calc(100vw - 32px)); background: #20385A; color: #fff; font: 500 15px/1.4 'Montserrat', system-ui, sans-serif; padding: 14px 20px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,25,40,.3); opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
