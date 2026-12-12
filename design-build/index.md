@@ -92,7 +92,7 @@ Five steps, one team. Before we break ground, you'll know what your home will lo
 
 **Do I need to hire my own designer?**
 
-Each project includes our in-house Design Consultant, and we gladly work with your own interior designer.
+Each project includes our in-house Design Consultant, but we’ll gladly work with the Interior Designer of your choice, as well.
 
 **Are design and construction under one agreement?**
 

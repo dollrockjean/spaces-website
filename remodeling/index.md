@@ -88,7 +88,7 @@ Yes. Tell us what you want to handle and we will plan around it.
 
 **Do you remodel homes you did not build?**
 
-Yes. We remodel homes no matter who built them.
+Yes. Most of our remodels are in homes built by someone else.
 
 [More questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
 
