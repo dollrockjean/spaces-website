@@ -25,6 +25,9 @@ Run `node tools/build.mjs` (first time on a computer: `npm install --prefix tool
 ## Taking in a client's version
 In the cog panel, open **Save & Send**, then **Open a version file**, and pick the `.json` file they sent. Their notes show in the **Notes** tab, with pins on the page.
 
+## Link-preview pictures (added 2026-12-12)
+- WhatsApp and some other apps show no preview when the share picture is over about 300 KB. A page's share picture is its main photo. For every photo over 300 KB, keep a 1200x630 copy under 300 KB in `assets/share/og/` with the **same file name**; the build points the share tags at that copy, and `node tools/check-seo.mjs` fails if a page still shares a picture over 300 KB. The full-size photo stays as it is (the photo viewer uses it).
+
 ## Awards page
 - `/awards/` (About menu, footer, and a strip on the home and Our Story pages). Words and ratings: `awards` in `js/data.js`.
 - Award photos: copy them into `assets/img/awards/` (hidden data stripped, no client names in file names), then list each in `awards.photos` as `{ src: 'file.jpg', alt: 'what it shows' }` and run the build. The photo section stays hidden until at least one photo is listed.

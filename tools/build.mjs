@@ -38,6 +38,14 @@ function render(route, { noindex = false } = {}) {
   // The top video is picked in the visitor's browser (random start, file sized to their screen), so the saved page
   // only shows the still frame and does not start downloading a clip the page is about to swap out.
   doc.querySelectorAll('.hero-video video').forEach(v => { v.removeAttribute('src'); v.setAttribute('preload', 'none'); });
+  // Link previews (WhatsApp, iMessage, Facebook) skip a picture over about 300 KB. A big photo has a 1200x630 copy in
+  // assets/share/og/ with the same file name (made once, see README); the share tags point at that copy when it exists.
+  doc.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]').forEach(m => {
+    const u = m.getAttribute('content') || '';
+    if (!u.startsWith(`${SITE}assets/img/`)) return;
+    const copy = `assets/share/og/${u.slice(`${SITE}assets/img/`.length)}`;
+    if (fs.existsSync(path.join(ROOT, copy))) m.setAttribute('content', SITE + copy);
+  });
   if (!noindex) mdOf[route] = toMarkdown(doc.querySelector('main'), `${SITE}${route ? route + '/' : ''}`, SITE);
   // data-t is the moment the form was drawn (a spam check made fresh on every visit); saving it would
   // make every page look changed on every build.

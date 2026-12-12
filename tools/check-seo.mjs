@@ -63,6 +63,10 @@ for (const r of list) {
   if (meta('meta[property="og:description"]') !== desc) fail(id, 'og:description is not the page description');
   if (meta('meta[property="og:url"]') !== url) fail(id, 'og:url is not the page address');
   if (!meta('meta[property="og:image"]').startsWith(SITE)) fail(id, 'og:image missing or not on this site');
+  { // WhatsApp and others show no link preview when the picture is over about 300 KB
+    const og = meta('meta[property="og:image"]');
+    if (og.startsWith(SITE)) { const f = path.join(ROOT, og.slice(SITE.length)); if (fs.existsSync(f) && fs.statSync(f).size > 300000) fail(id, `share image ${og.slice(SITE.length)} is ${Math.round(fs.statSync(f).size / 1000)} KB (link previews need under 300 KB: add a 1200x630 copy in assets/share/og/ with the same file name)`); }
+  }
   if (meta('meta[name="twitter:card"]') !== 'summary_large_image') fail(id, 'twitter:card missing');
   if (meta('meta[name="twitter:title"]') !== title) fail(id, 'twitter:title is not the page title');
   if (meta('meta[name="twitter:description"]') !== desc) fail(id, 'twitter:description is not the page description');
