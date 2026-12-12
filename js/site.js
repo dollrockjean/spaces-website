@@ -339,7 +339,7 @@ function header() {
   const target = n => (App.state.settings.navClick === 'first' ? n.kids[0][0] : n.hub);
   const items = NAV.map(n => n.kids
     ? `<li class="has-kids"><a class="nav-top" href="#/${target(n)}"${active(n)}>${n.label}</a><button type="button" class="nav-caret" aria-expanded="false" aria-label="Show ${n.label} pages"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-        <ul class="sub">${n.kids.map(k => `<li><a href="#/${k[0]}">${k[1]}</a></li>`).join('')}${n.label === 'About' ? T('team').map(m => `<li class="sub-person"><a href="#/team/${m.id}">${esc(m.name)}</a></li>`).join('') : ''}</ul></li>`
+        <ul class="sub">${n.kids.map(k => `<li><a href="#/${k[0]}">${k[1]}</a></li>`).join('')}${n.label === 'About' ? T('team').map(m => `<li class="sub-person"><a href="#/team/${esc(m.id)}">${esc(m.name)}</a></li>`).join('') : ''}</ul></li>`
     : `<li><a class="nav-top" href="#/${n.route}"${active(n)}>${n.label}${n.soon ? ' <small>soon</small>' : ''}</a></li>`).join('');
   const mobile = NAV.map((n, i) => n.kids
     ? `<li style="--i:${i}"><a class="m-group" href="#/${target(n)}">${n.label}</a><ul>${n.kids.map(k => `<li><a href="#/${k[0]}"${k[0] === r ? ' aria-current="page"' : ''}>${k[1]}</a></li>`).join('')}</ul></li>`
@@ -768,7 +768,7 @@ function initProjects() {
 
 function teamPage(id) {
   const team = T('team');
-  const tabs = `<nav class="tabs" aria-label="Team members"><a href="#/team"${!id ? ' aria-current="page"' : ''}>Everyone</a>${team.map(m => `<a href="#/team/${m.id}"${m.id === id ? ' aria-current="page"' : ''}>${esc(m.name)}</a>`).join('')}</nav>`;
+  const tabs = `<nav class="tabs" aria-label="Team members"><a href="#/team"${!id ? ' aria-current="page"' : ''}>Everyone</a>${team.map(m => `<a href="#/team/${esc(m.id)}"${m.id === id ? ' aria-current="page"' : ''}>${esc(m.name)}</a>`).join('')}</nav>`;
   // photoSm = a 400px copy of the same headshot, so the team grid does not download the 800px one.
   // Only used while photo is still that same file (a photo swapped in the cog has no small copy).
   const smSet = (m, sizes) => m.photoSm && m.photo && m.photoSm.split('/').pop() === m.photo.split('/').pop()
@@ -789,7 +789,7 @@ function teamPage(id) {
   return `<section class="sec team" data-sec="team" data-label="Team page">
     <h1 class="h-lg">Our Team</h1><p class="lede">One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.</p>
     ${tabs}
-    <div class="team-grid">${team.map((m, i) => `<a class="member" href="#/team/${m.id}"><figure class="headshot">${head(m)}</figure>
+    <div class="team-grid">${team.map((m, i) => `<a class="member" href="#/team/${esc(m.id)}"><figure class="headshot">${head(m)}</figure>
       <span class="m-name" data-edit="content.team.${i}.name">${esc(m.name)}</span><span class="m-role" data-edit="content.team.${i}.role">${esc(m.role)}</span></a>`).join('')}
       <button type="button" class="member add-member edit-only"><span>+</span>Add a team member</button></div>
   </section>` + contactBlock();
