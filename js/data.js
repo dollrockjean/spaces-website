@@ -236,7 +236,7 @@ const DEFAULT_CONTENT = {
     street: '3624 29th St SE, #A', city: 'Grand Rapids, Michigan 49512',
     facebook: 'https://www.facebook.com/SpacesDesignerHomes', instagram: 'https://instagram.com/spacesdesignerhomes',
     /* Review profiles, from Tim (2026-12-11). Linked in the footer and on service pages, and listed in the business data (sameAs). */
-    google: 'https://maps.app.goo.gl/6L4rK53EBBLegyEdA',
+    google: 'https://maps.google.com/?cid=7262610446934616855',
     houzz: 'https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244',
     bbb: 'https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655',
   },
@@ -404,7 +404,7 @@ const DEFAULT_CONTENT = {
       photo: 'pool-wide',
       body: 'Spaces Designer Homes designs and builds home additions across Grand Rapids and the West Michigan lakeshore: sunrooms, primary suites, bigger kitchens, bathrooms, garages, porches and pool houses, made to look like they were always there.',
       more: 'We design additions that match your rooflines, materials and the feel of your home. Our in-house designers show you the addition in 2D and 3D before anything is built, and the same team that designs it builds it. That is design-build, and it means no surprises between the drawing and the job site.',
-      points: ['Designs that match your home', 'Sunrooms, suites, garages, bathrooms and pool houses', 'Depending on magnitude and complexity, a clear plan for living at home during the build', 'Permits and inspections handled for you'],
+      points: ['Designs that match your home', 'Sunrooms, suites, garages, bathrooms and pool houses', 'A clear plan for living at home during the build', 'Permits and inspections handled for you'],
       sections: [
         { h: 'What does a home addition cost?', p: 'Every addition is quoted on its own, because cost depends on the size, structure and finishes. There is no minimum budget. You get real numbers before you commit, and you approve every selection and its price before we order it.' },
         { h: 'Living at home during the build', p: 'We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.' },
@@ -437,7 +437,7 @@ const DEFAULT_CONTENT = {
       faq: [
         { q: 'Is there a minimum budget?', a: 'No. We take on kitchens, baths and whole-home renovations at all price points.' },
         { q: 'Can I do some of the work myself?', a: 'Yes. Tell us what you want to handle and we will plan around it.' },
-        { q: 'Do you remodel homes you did not build?', a: 'Yes. Most of our remodels are in homes built by someone else.' },
+        { q: 'Do you remodel homes you did not build?', a: 'Yes. We remodel homes no matter who built them.' },
       ],
       galleryTitle: 'Recent remodels', galleryNote: 'Kitchens, baths, mudrooms and more.',
       gallery: ['remodel-kitchen', 'remodel-bath', 'remodel-shower', 'remodel-mud', 'remodel-laundry', 'remodel-pantry'],
@@ -445,12 +445,12 @@ const DEFAULT_CONTENT = {
     designbuild: {
       title: 'Custom Design-Build in Grand Rapids and West Michigan', lead: 'One team designs your home and builds it.',
       photo: 'lowell-front',
-      body: 'Design-build means one team designs your home and builds it. At Spaces Designer Homes, a Project Developer, our Design Consultant and our construction team work together, so the plan, the price and the build line up before we break ground.',
+      body: 'Spaces Designer Homes is a design-build company in Grand Rapids, Michigan: one team designs your home and builds it. A Project Developer, our Design Consultant and our construction team work together, so the plan, the price and the build line up before we break ground.',
       more: 'In the traditional route, you hire a draftsman or architect to draw plans, then send those plans out to builders for bids. If the bids come in over budget, the plans go back to the drawing board. With design-build, one company handles both design and construction, under one agreement. You have one team responsible for the whole home, and the price is checked against the design as it takes shape, not after.',
       points: ['One agreement for design and construction', 'Real numbers while you design', 'Selections in our own Design Studio', 'One team to the keys and after'],
       sections: [
         { h: 'Why it works for custom homes, additions and remodels', list: [
-          'No handoff gap. The people who draw your home talk to the people who build it every week.',
+          'No handoff gap. The people who draw your home work side by side with the people who build it.',
           'Real numbers while you design. A Project Developer puts your project together, from where the house sits on your lot to the blueprint, and gets it ready for a clear quote.',
           'Selections in one place. You choose cabinets, counters, floors, tile and lighting with our in-house Design Consultant (included with each project), or your own designer if you prefer, at our Grand Rapids Design Studio, and approve every choice and its price before we order a thing.',
           'One team to the keys and after. The Keyholder Program keeps the people who built your home a phone call away for as long as you own it.',
@@ -464,11 +464,11 @@ const DEFAULT_CONTENT = {
           'Construction Superintendent: on schedule, on budget and right behind the walls',
         ] },
         { h: 'What it costs', p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted by the project.' },
-        { h: 'Only need plans?', p: 'If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We even arrange that for you, too.' },
+        { h: 'Only need plans?', p: 'If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.' },
       ],
       faq: [
-        { q: 'Do I need to hire my own designer?', a: 'Each project includes an in-house Design Consultant, but we’ll gladly work with the Interior Designer of your choice, as well.' },
-        { q: 'Is design and construction one agreement?', a: 'Yes. One agreement covers the design and the build, with one team responsible for both.' },
+        { q: 'Do I need to hire my own designer?', a: 'Each project includes our in-house Design Consultant, and we gladly work with your own interior designer.' },
+        { q: 'Are design and construction under one agreement?', a: 'Yes. One agreement covers the design and the build, with one team responsible for both.' },
         { q: 'How is design-build different from hiring a general contractor?', a: 'A general contractor usually builds from plans someone else drew. A design-build firm like Spaces designs the home and builds it, so one team answers for both.' },
         { q: 'How long does it take?', a: 'About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus time up front for design and selections.' },
       ],
@@ -479,7 +479,7 @@ const DEFAULT_CONTENT = {
     serviceProof: {
       title: 'Why families choose Spaces',
       items: [
-        '2026 Winner of the BBB Torch Award for Ethics by the BBB of West Michigan',
+        '2026 BBB Torch Award for Ethics winner (Category II, BBB Serving Western Michigan)',
         'BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association',
         'Rated 5.0 stars on Houzz and 4.4 stars on Google',
         'Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels',
@@ -501,7 +501,7 @@ const DEFAULT_CONTENT = {
         { title: 'Sign off with confidence', text: 'You approve every choice and its price before we order a thing.' },
       ],
       designTitle: 'Home design, done in-house',
-      designBody: 'Our in-house design team draws your home and builds 2D and 3D models, so you can see it before a single board is cut. If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We even arrange that for you, too.',
+      designBody: 'Our in-house design team draws your home and builds 2D and 3D models, so you can see it before a single board is cut. If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.',
       materials: ['Cabinetry', 'Hardware', 'Flooring', 'Lighting', 'Countertops', 'Tile & backsplash', 'Plumbing fixtures', 'Paint & trim'],
       galleryTitle: 'Finishes from homes we built', galleryNote: 'Cabinets, tile, lighting and counters, the kind of choices you make in the studio.',
       gallery: ['studio-samples', 'farm-island', 'fennville-bath', 'springlake-shower', 'fennville-kitchen', 'farm-mudroom'],

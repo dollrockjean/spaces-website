@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/design-build/
 
 One team designs your home and builds it.
 
-Design-build means one team designs your home and builds it. At Spaces Designer Homes, a Project Developer, our Design Consultant and our construction team work together, so the plan, the price and the build line up before we break ground.
+Spaces Designer Homes is a design-build company in Grand Rapids, Michigan: one team designs your home and builds it. A Project Developer, our Design Consultant and our construction team work together, so the plan, the price and the build line up before we break ground.
 
 In the traditional route, you hire a draftsman or architect to draw plans, then send those plans out to builders for bids. If the bids come in over budget, the plans go back to the drawing board. With design-build, one company handles both design and construction, under one agreement. You have one team responsible for the whole home, and the price is checked against the design as it takes shape, not after.
 
@@ -17,7 +17,7 @@ In the traditional route, you hire a draftsman or architect to draw plans, then 
 
 ## Why it works for custom homes, additions and remodels
 
-- No handoff gap. The people who draw your home talk to the people who build it every week.
+- No handoff gap. The people who draw your home work side by side with the people who build it.
 - Real numbers while you design. A Project Developer puts your project together, from where the house sits on your lot to the blueprint, and gets it ready for a clear quote.
 - Selections in one place. You choose cabinets, counters, floors, tile and lighting with our in-house Design Consultant (included with each project), or your own designer if you prefer, at our Grand Rapids Design Studio, and approve every choice and its price before we order a thing.
 - One team to the keys and after. The Keyholder Program keeps the people who built your home a phone call away for as long as you own it.
@@ -37,16 +37,16 @@ A nicely appointed 3,000 square foot custom home in West Michigan runs about $75
 
 ## Only need plans?
 
-If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We even arrange that for you, too.
+If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.
 
 ## Why families choose Spaces
 
-- 2026 Winner of the BBB Torch Award for Ethics by the BBB of West Michigan
+- 2026 BBB Torch Award for Ethics winner (Category II, BBB Serving Western Michigan)
 - BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association
 - Rated 5.0 stars on Houzz and 4.4 stars on Google
 - Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
 
-Read the reviews: [Google](https://maps.app.goo.gl/6L4rK53EBBLegyEdA) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
+Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
 
 ## Where we build
 
@@ -92,9 +92,9 @@ Five steps, one team. Before we break ground, you'll know what your home will lo
 
 **Do I need to hire my own designer?**
 
-Each project includes an in-house Design Consultant, but we’ll gladly work with the Interior Designer of your choice, as well.
+Each project includes our in-house Design Consultant, and we gladly work with your own interior designer.
 
-**Is design and construction one agreement?**
+**Are design and construction under one agreement?**
 
 Yes. One agreement covers the design and the build, with one team responsible for both.
 

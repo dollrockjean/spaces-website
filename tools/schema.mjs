@@ -70,7 +70,7 @@ export function schemaFor(path, d, SITE, pages) {
   } else if (['design-build', 'custom-homes', 'additions', 'remodeling'].includes(top)) {
     const pg = C.pages[{ 'design-build': 'designbuild', 'custom-homes': 'custom', additions: 'additions', remodeling: 'remodel' }[top]];
     out.push({
-      '@type': 'Service', name: pg.title, serviceType: pg.title, description: pg.body,
+      '@type': 'Service', name: pg.title, serviceType: { 'design-build': 'Design-build construction', 'custom-homes': 'Custom home building', additions: 'Home additions', remodeling: 'Home remodeling' }[top], description: pg.body,
       url: url(path), image: img(pg.photo), provider: biz,
       areaServed: (C.pages.serviceTowns || []).map(t => ({ '@type': 'City', name: `${t}, Michigan` })),
     });
