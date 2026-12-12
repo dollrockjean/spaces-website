@@ -460,7 +460,9 @@ const clipSrc = id => `assets/video/${id}-${clipSize()}.mp4`;
 function droneVideo() {
   const pick = clipId();
   const id = firstClip();
-  const still = (navigator.connection && navigator.connection.saveData) || $('#site').dataset.motion === 'none';
+  // Data saver, motion off in the cog, or the visitor's own 'reduce motion' setting: show the still photo instead of the moving video.
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const still = (navigator.connection && navigator.connection.saveData) || $('#site').dataset.motion === 'none' || reduce;
   const poster = `assets/video/${id}-poster.jpg`;
   const v = (cls, src, loop) => `<video class="${cls}" src="${src}" muted ${loop ? 'loop ' : ''}playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>`;
   // "Play them all" keeps a second video ready underneath and crossfades to it when one ends.
