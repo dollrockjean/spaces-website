@@ -129,7 +129,7 @@ write('robots.txt', cfg.index
 /* A plain-text map of the site for AI tools (llmstxt.org). Built only from the site's own words. */
 const line = r => `- [${pages[r].name}](${SITE}${r ? r + '/' : ''}index.md): ${pages[r].desc}`;
 const group = pre => list.filter(r => !r.room && r.path.startsWith(pre + '/')).map(r => line(r.path)).join('\n');
-const MAIN = ['custom-homes', 'additions', 'remodeling', 'studio', 'projects', 'about', 'team', 'awards', 'faq', 'blog', 'contact'];
+const MAIN = ['design-build', 'custom-homes', 'additions', 'remodeling', 'studio', 'projects', 'about', 'team', 'awards', 'faq', 'blog', 'contact'];
 write('llms.txt', `# ${C.biz.name}
 
 > ${C.footer.blurb}
@@ -141,6 +141,7 @@ ${C.voice.facts.introBody.replace(/\s*Every photo on this page[^.]*\./, '')}
 - Studio: ${C.biz.street}, ${C.biz.city}
 - Award: ${C.awards.award}, ${C.awards.awardDetail}
 - Ratings: ${C.awards.proof.slice(0, 2).map(x => `${x.big} ${x.label}`).join(', ')}
+- Service area: ${C.pages.serviceTowns.join(', ')}. Counties: ${C.pages.serviceCounties}
 - Every page below is a clean Markdown copy of the page on the site. The same pages as normal web pages: ${SITE}
 - All of it in one file: ${SITE}llms-full.txt
 
@@ -150,7 +151,7 @@ ${MAIN.map(line).join('\n')}
 
 ## Common questions
 
-${C.faq.map(f => `### ${f.q}\n\n${f.a}`).join('\n\n')}
+${[...C.faq, ...(C.pages.designbuild.faq || [])].map(f => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
 ## Blog
 

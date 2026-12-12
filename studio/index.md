@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/studio/
 
 Where your home stops being an idea.
 
-Picking materials at big-box stores is overwhelming. At the Spaces Design Studio you sit down with your own designer, see your home in 3D and hold the real samples in your hands. Many clients choose everything in one visit. Others take it room by room. Either way, nothing is ordered until you sign off.
+Picking materials at big-box stores is overwhelming. At the Spaces Design Studio you sit down with our in-house Design Consultant, see your home in 3D and hold the real samples in your hands. Many clients choose everything in one visit. Others take it room by room. Either way, nothing is ordered until you sign off.
 
 [Book a studio visit](https://dollrockjean.github.io/spaces-website/contact/)
 
@@ -18,6 +18,10 @@ Picking materials at big-box stores is overwhelming. At the Spaces Design Studio
 - Tile & backsplash
 - Plumbing fixtures
 - Paint & trim
+
+## Home design, done in-house
+
+Our in-house design team draws your home and builds 2D and 3D models, so you can see it before a single board is cut. If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.
 
 ## A visit, *step by step*
 
