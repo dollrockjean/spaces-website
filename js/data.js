@@ -253,7 +253,7 @@ const DEFAULT_CONTENT = {
       button: 'Start your home',
       introTitle: 'We build your home around the way you actually live.',
       introBody: "You bring the vision: the saved photos, the someday list, the way your family really uses a kitchen. We bring one team that listens first, puts real numbers on every choice, and stays with you long after move-in. You don't need to be a building expert. You just need to be well informed—and we make sure you always are.",
-      pathsTitle: 'What are you dreaming about?',
+      pathsTitle: 'What are you envisioning?',
       processTitle: "Here's how we'll build it together",
       processBody: "Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.",
       contactTitle: 'Tell us about your home',
