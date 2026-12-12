@@ -55,7 +55,7 @@ const routeHash = () => '#/' + currentPath();   // how notes remember which page
 // Remember where the visitor is (scroll, search text, filter chip) in the current history entry, so Back and Forward can return there.
 function saveView() {
   try {
-    if (!App.booted || location.pathname !== App.shownPath) return;   // the address already moved on but the old page is still drawn
+    if (!App.booted || App.restoring || location.pathname !== App.shownPath) return;   // never save while a restore is still settling   // the address already moved on but the old page is still drawn
     const site = $('#site'); if (!site) return;
     const input = $('#psearch', site) || $('#bsearch', site);
     const chip = $('.chip[aria-pressed="true"][data-kind], .chip[aria-pressed="true"][data-topic]', site);
@@ -108,7 +108,9 @@ const App = {
     // The show fallback is set first, so a page that fails to draw still becomes visible.
     const show = () => { if (this.ready) return; this.ready = true; document.documentElement.classList.add('site-ready'); };
     setTimeout(show, 1800);
-    try { this.go(); } catch (err) { console.error(err); show(); }
+    // A reload (or coming back from a phone/email link) returns to the saved spot, as the browser used to.
+    const st = history.state && history.state.scroll ? history.state : undefined;
+    try { this.go(st, true); } catch (err) { console.error(err); show(); }
     this.booted = true;
     // Show the page once, gently, after the fonts and the first photo are ready,
     // instead of letting each piece pop in on its own.
@@ -196,13 +198,14 @@ const App = {
       if (chip) chip.click();
     }
     const apply = () => { site.scrollTop = v.scroll.s || 0; if (!inFrame()) window.scrollTo(0, v.scroll.w || 0); };
+    this.restoring = true;
     apply();
-    requestAnimationFrame(() => { apply(); requestAnimationFrame(() => { apply(); setTimeout(apply, 250); }); });
+    requestAnimationFrame(() => { apply(); requestAnimationFrame(() => { apply(); setTimeout(() => { apply(); this.restoring = false; }, 250); }); });
   },
   on(fn) { this.listeners.push(fn); },
   emit(type) { this.listeners.forEach(fn => fn(type)); },
 
-  go(saved) {
+  go(saved, first) {
     const [name = '', param = '', sub = ''] = currentPath().split('/');
     const known = PAGES[name] && name !== 'not-found' ? name : 'not-found';
     const changing = this.route.name !== known || this.route.param !== param || this.route.sub !== sub;
@@ -221,8 +224,9 @@ const App = {
       try { this.render(); } catch (err2) { console.error(err2); }
       }
     }
-    const restore = this.booted && saved && saved.scroll ? saved : null;
-    if (restore) this.restoreView(restore); else scrollSiteTop();
+    const restore = (this.booted || first) && saved && saved.scroll ? saved : null;
+    try { if (restore) this.restoreView(restore); else scrollSiteTop(); }
+    catch (err) { console.error(err); this.restoring = false; scrollSiteTop(); }
     // After moving to another page, keyboard and screen-reader users land on the new page.
     if (this.booted) {
       const ae = document.activeElement;
