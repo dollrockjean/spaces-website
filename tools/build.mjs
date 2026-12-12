@@ -7,6 +7,7 @@ import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { ROOT, config, page, routes, siteData, redirectLines } from './lib.mjs';
 import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import { schemaFor } from './schema.mjs';
 import { toMarkdown } from './markdown.mjs';
 
@@ -109,7 +110,18 @@ write('404.html', render('page-not-found', { noindex: true }).replace(/<link rel
 /* Sitemap. lastmod is the day the page file last changed in git (today if it has unsaved changes). Project pages list their photos. */
 const git = (...a) => { try { return execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
 const today = new Date().toISOString().slice(0, 10);
-const lastmod = file => (git('status', '--porcelain', '--', file) ? '' : git('log', '-1', '--format=%cs', '--', file)) || today;
+/* lastmod = the day the page's own words or markup last changed. The ?v= cache-busting stamp (it changes on every page whenever any
+   code file changes) is ignored, so a style tweak no longer re-dates all pages. Kept in tools/lastmod.json (commit it with the build). */
+const LM_FILE = path.join(ROOT, 'tools', 'lastmod.json');
+const lm = fs.existsSync(LM_FILE) ? JSON.parse(fs.readFileSync(LM_FILE, 'utf8')) : {};
+const lmNext = {};
+const lastmod = file => {
+  const html = fs.readFileSync(path.join(ROOT, file), 'utf8').replace(/\?v=[0-9a-f]{8}/g, '');
+  const h = crypto.createHash('sha1').update(html).digest('hex').slice(0, 12);
+  const prev = lm[file];
+  lmNext[file] = prev && prev.h === h ? prev : { h, d: prev ? today : (git('log', '-1', '--format=%cs', '--', file) || today) };
+  return lmNext[file].d;
+};
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const photosOf = r => { const [top, id] = r.path.split('/'); return top === 'projects' && id ? data.PHOTOS.filter(p => p.project === id) : []; };
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
@@ -117,6 +129,7 @@ write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${list.filter(r => !r.room).map(r => `  <url><loc>${SITE}${r.path ? r.path + '/' : ''}</loc><lastmod>${lastmod(r.path ? `${r.path}/index.html` : 'index.html')}</lastmod>${photosOf(r).map(p => `<image:image><image:loc>${esc(SITE + data.IMG + p.src)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `);
+fs.writeFileSync(LM_FILE, JSON.stringify(lmNext, null, 1) + '\n');
 // Answer-engine crawlers are named on purpose, so a later "block bots" setting at the host cannot silently catch them.
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
 // Content Signals (contentsignals.org, read by Cloudflare): what the page may be used for. Flip it in tools/site.config.json ("contentSignal").
