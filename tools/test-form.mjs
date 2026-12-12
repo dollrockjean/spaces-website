@@ -195,6 +195,9 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
   const long = await mailBody('x'.repeat(1900)), short = await mailBody('A short message.');
   ok(/\(shortened\)$/.test(long) && !long.includes('x'.repeat(1900)), 'long message (over 1500 characters): fallback email is cut and ends with "(shortened)"');
   ok(short.includes('A short message.') && !short.includes('(shortened)'), 'short message: fallback email has no "(shortened)" note');
+  // half of an emoji (a lone surrogate) used to make the email come out with no body at all
+  const broken = await mailBody('Deck plans \uD83D here');
+  ok(broken.includes('Name: ') && broken.includes('Deck plans ? here'), 'message with a broken emoji half: fallback email still carries what was typed', broken.slice(0, 120));
 }
 { // a malformed address must not stop the page
   const s = openContact(answer(pretendGoogle())); const errors = [];
