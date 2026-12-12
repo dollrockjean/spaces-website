@@ -465,7 +465,7 @@ const SECTION_RENDER = {
   featured() {
     return `<section class="sec featured" data-sec="featured" data-label="Featured homes">
       <div class="sec-head">${E('featured.title', 'h2', 'h-md')}${E('featured.body', 'p')}</div>
-      <div class="rail" tabindex="0" aria-label="Featured homes, scroll sideways">${T('featured.items').map((id, i) => {
+      <div class="rail" tabindex="0" role="region" aria-label="Featured homes, scroll sideways">${T('featured.items').map((id, i) => {
         const p = photo(App.get(`content.featured.items.${i}`)) || {};
         return `<a class="card" href="#/projects/${p.project || ''}">${I(`content.featured.items.${i}`, '', false, SIZES.card)}<span class="card-name">${esc(projName(p) || 'Spaces home')}</span><span class="card-town">${esc(p.town || '')}</span></a>`;
       }).join('')}</div>
