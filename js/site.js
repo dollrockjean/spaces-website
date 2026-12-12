@@ -49,7 +49,7 @@ const saveVisit = () => { try { sessionStorage.setItem('sdh-visit', JSON.stringi
 const BASE = new URL(document.baseURI).pathname.replace(/[^/]*$/, '');
 const cleanPath = p => String(p || '').replace(/^#?\/?/, '').replace(/[?#].*$/, '').replace(/index\.html$/, '').replace(/\/+$/, '');
 const pageUrl = p => { const c = cleanPath(p); return BASE + (c ? c + '/' : ''); };
-const safeDecode = p => { try { return decodeURI(p); } catch (e) { return p; } };   // a malformed address like /team/%E0%A4 must not stop the page
+const safeDecode = p => { try { return decodeURI(p); } catch (e) { return 'not-found'; } };   // a malformed address like /team/%E0%A4 must not stop the page
 const currentPath = () => (location.pathname.startsWith(BASE) ? cleanPath(safeDecode(location.pathname.slice(BASE.length))) : '');
 const routeHash = () => '#/' + currentPath();   // how notes remember which page they are on
 // Remember where the visitor is (scroll, search text, filter chip) in the current history entry, so Back and Forward can return there.
@@ -247,8 +247,10 @@ const App = {
     site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${page.render(this.route.param, this.route.sub)}</main>` + footer() + stickyBar() + lightboxShell());
     this.drawn = true;
     const own = page.title(this.route.param, this.route.sub) + (this.route.name ? ' | Spaces Designer Homes' : '');
-    document.title = SDH_SEO.title(this.route, own);   // js/seo.js has the search titles
-    setMeta();
+    try {
+      document.title = SDH_SEO.title(this.route, own);   // js/seo.js has the search titles
+      setMeta();
+    } catch (e) { console.error(e); }   // a title problem must not stop the page being set up
     afterRender();
     VISIT.pages++; saveVisit();
     this.emit('render');
@@ -960,6 +962,8 @@ function stopHero() { clearInterval(heroTimer); heroTimer = null; }
 function afterRender() {
   const site = $('#site');
   const motion = site.dataset.motion;
+  // Each step is on its own, so one that fails (say the slideshow) cannot stop the ones after it (search, filters, header).
+  try {
   // Hero slideshow
   const slides = $$('.hero-home .slide', site);
   if (slides.length > 1) {
@@ -987,6 +991,8 @@ function afterRender() {
     setTimeout(() => $$('img', site).forEach(im => { if (im.closest('.slide')) im.loading = 'eager'; }), 1200);
     restart();
   }
+  } catch (e) { console.error(e); }
+  try {
   // Drone video: fade in over the still frame once it is really playing.
   const vid = $('.hero-video video.a', site);
   if (vid) {
@@ -996,14 +1002,17 @@ function afterRender() {
     // One clip on a loop: if it freezes, load it again from the start.
     else keepPlaying(() => vid, v => { v.load(); v.play().catch(() => {}); });
   }
+  } catch (e) { console.error(e); }
+  try {
   // Reviews
   const revs = $$('.review', site);
   let rv = 0;
   const showRev = n => { revs[rv].classList.remove('on'); rv = (n + revs.length) % revs.length; revs[rv].classList.add('on'); $('.rev-count', site).textContent = `${rv + 1} / ${revs.length}`; };
   if (revs.length) { $('.rev-prev', site).onclick = () => showRev(rv - 1); $('.rev-next', site).onclick = () => showRev(rv + 1); }
-  if (App.route.name === 'projects' || App.route.name === 'blog') initProjects();
-  styleHeadings(site);
-  updateHeader();
+  } catch (e) { console.error(e); }
+  try { if (App.route.name === 'projects' || App.route.name === 'blog') initProjects(); } catch (e) { console.error(e); }
+  try { styleHeadings(site); } catch (e) { console.error(e); }
+  try { updateHeader(); } catch (e) { console.error(e); }
 }
 
 /* "Play them all": when one clip ends, the other video fades in with the next one,
