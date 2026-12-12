@@ -116,7 +116,7 @@ write('404.html', render('page-not-found', { noindex: true }).replace(/<link rel
 
 /* Sitemap. lastmod is the day a page's own words or photos last changed, not the day of the last build: tools/lastmod.json keeps
    a fingerprint and a date per page, and a page's date moves to today only when its fingerprint changes. The fingerprint ignores
-   the cache-busting ?v= numbers, the site address and the preview/live base folder, so a CSS tweak or a preview-vs-live build
+   the cache-busting ?v= numbers, the site address, the preview/live base folder, the search-hiding tag, the security-policy tag and the HubSpot snippet (live only), so a CSS tweak or a preview-vs-live build
    does not make every page look new. Commit tools/lastmod.json with the build. Project pages list their photos. */
 const today = new Date().toISOString().slice(0, 10);
 const lmFile = path.join(ROOT, 'tools/lastmod.json');
@@ -125,7 +125,7 @@ const lmNew = {};
 const fingerprint = html => {
   let t = html.replace(/\?v=[0-9a-f]{8}/g, '').split(SITE).join('@SITE@');
   if (cfg.base !== '/') t = t.split(cfg.base).join('/');
-  return crypto.createHash('sha1').update(t.replace(/<meta name="robots"[^>]*>\n?/g, '')).digest('hex').slice(0, 12);
+  return crypto.createHash('sha1').update(t.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/g, '').replace(/<!-- Start of HubSpot Embed Code -->[\s\S]*?<!-- End of HubSpot Embed Code -->\n?/g, '').replace(/<meta name="robots"[^>]*>\n?/g, '')).digest('hex').slice(0, 12);
 };
 const lastmod = file => {
   const h = fingerprint(fs.readFileSync(path.join(ROOT, file), 'utf8'));
