@@ -404,7 +404,7 @@ const DEFAULT_CONTENT = {
       photo: 'pool-wide',
       body: 'Spaces Designer Homes designs and builds home additions across Grand Rapids and the West Michigan lakeshore: sunrooms, primary suites, bigger kitchens, bathrooms, garages, porches and pool houses, made to look like they were always there.',
       more: 'We design additions that match your rooflines, materials and the feel of your home. Our in-house designers show you the addition in 2D and 3D before anything is built, and the same team that designs it builds it. That is design-build, and it means no surprises between the drawing and the job site.',
-      points: ['Designs that match your home', 'Sunrooms, suites, garages, bathrooms and pool houses', 'A clear plan for living at home during the build', 'Permits and inspections handled for you'],
+      points: ['Designs that match your home', 'Sunrooms, suites, garages, bathrooms and pool houses', 'Depending on magnitude and complexity, a clear plan for living at home during the build', 'Permits and inspections handled for you'],
       sections: [
         { h: 'What does a home addition cost?', p: 'Every addition is quoted on its own, because cost depends on the size, structure and finishes. There is no minimum budget. You get real numbers before you commit, and you approve every selection and its price before we order it.' },
         { h: 'Living at home during the build', p: 'We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.' },
@@ -437,7 +437,7 @@ const DEFAULT_CONTENT = {
       faq: [
         { q: 'Is there a minimum budget?', a: 'No. We take on kitchens, baths and whole-home renovations at all price points.' },
         { q: 'Can I do some of the work myself?', a: 'Yes. Tell us what you want to handle and we will plan around it.' },
-        { q: 'Do you remodel homes you did not build?', a: 'Yes. We remodel homes no matter who built them.' },
+        { q: 'Do you remodel homes you did not build?', a: 'Yes. Most of our remodels are in homes built by someone else, and we remodel homes no matter who built them.' },
       ],
       galleryTitle: 'Recent remodels', galleryNote: 'Kitchens, baths, mudrooms and more.',
       gallery: ['remodel-kitchen', 'remodel-bath', 'remodel-shower', 'remodel-mud', 'remodel-laundry', 'remodel-pantry'],
@@ -467,7 +467,7 @@ const DEFAULT_CONTENT = {
         { h: 'Only need plans?', p: 'If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.' },
       ],
       faq: [
-        { q: 'Do I need to hire my own designer?', a: 'Each project includes our in-house Design Consultant, and we gladly work with your own interior designer.' },
+        { q: 'Do I need to hire my own designer?', a: 'Each project includes our in-house Design Consultant, but we’ll gladly work with the Interior Designer of your choice, as well.' },
         { q: 'Are design and construction under one agreement?', a: 'Yes. One agreement covers the design and the build, with one team responsible for both.' },
         { q: 'How is design-build different from hiring a general contractor?', a: 'A general contractor usually builds from plans someone else drew. A design-build firm like Spaces designs the home and builds it, so one team answers for both.' },
         { q: 'How long does it take?', a: 'About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus time up front for design and selections.' },
