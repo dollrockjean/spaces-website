@@ -49,7 +49,8 @@ const saveVisit = () => { try { sessionStorage.setItem('sdh-visit', JSON.stringi
 const BASE = new URL(document.baseURI).pathname.replace(/[^/]*$/, '');
 const cleanPath = p => String(p || '').replace(/^#?\/?/, '').replace(/[?#].*$/, '').replace(/index\.html$/, '').replace(/\/+$/, '');
 const pageUrl = p => { const c = cleanPath(p); return BASE + (c ? c + '/' : ''); };
-const currentPath = () => (location.pathname.startsWith(BASE) ? cleanPath(decodeURI(location.pathname.slice(BASE.length))) : '');
+const safeDecode = p => { try { return decodeURI(p); } catch (e) { return p; } };   // a malformed address like /team/%E0%A4 must not stop the page
+const currentPath = () => (location.pathname.startsWith(BASE) ? cleanPath(safeDecode(location.pathname.slice(BASE.length))) : '');
 const routeHash = () => '#/' + currentPath();   // how notes remember which page they are on
 function navigate(p) {
   const url = pageUrl(p);
@@ -86,14 +87,16 @@ const App = {
     fromHash();
     window.addEventListener('hashchange', () => { if (fromHash()) this.go(); });
     window.addEventListener('popstate', () => this.go());
-    this.go();
+    // The show fallback is set first, so a page that fails to draw still becomes visible.
+    const show = () => { if (this.ready) return; this.ready = true; document.documentElement.classList.add('site-ready'); };
+    setTimeout(show, 1800);
+    try { this.go(); } catch (err) { console.error(err); show(); }
+    this.booted = true;
     // Show the page once, gently, after the fonts and the first photo are ready,
     // instead of letting each piece pop in on its own.
     const first = $('#site .slide.on img, #site .hero img');
     const waits = [document.fonts ? document.fonts.ready : null, first && first.decode ? first.decode().catch(() => {}) : null].filter(Boolean);
-    const show = () => { if (this.ready) return; this.ready = true; document.documentElement.classList.add('site-ready'); };
-    Promise.all(waits).then(show);
-    setTimeout(show, 1800);
+    Promise.all(waits).then(show, show);
   },
   fresh() {
     return { settings: deepCopy(DEFAULT_SETTINGS), content: deepCopy(DEFAULT_CONTENT), notes: [], author: '' };
@@ -173,8 +176,18 @@ const App = {
     const known = PAGES[name] && name !== 'not-found' ? name : 'not-found';
     const changing = this.route.name !== known || this.route.param !== param || this.route.sub !== sub;
     this.route = { name: known, param, sub };
-    this.render();
+    try { this.render(); }
+    catch (err) {
+      console.error(err);
+      // Moving between pages: a full load of the real address is the safest way out.
+      if (this.booted) { location.assign(location.href); return; }
+      // First load: show the not-found page instead of a blank one.
+      this.route = { name: 'not-found', param: '', sub: '' };
+      try { this.render(); } catch (err2) { console.error(err2); }
+    }
     scrollSiteTop();
+    // After moving to another page, keyboard and screen-reader users land on the new page.
+    if (this.booted) { const m = $('#main'); if (m) m.focus({ preventScroll: true }); }
     // A soft fade when moving to another page, so it doesn't jump.
     if (changing && this.ready) {
       const site = $('#site');
@@ -953,9 +966,10 @@ function playInTurn(a, b) {
   let i = firstClipIndex(), cur = a, nxt = b, waiting = null;
   const cap = $('#site .hero-cap');
   const label = id => `<b>${esc(VIDEOS[id].place[0])}</b> ${esc(VIDEOS[id].place[1])}`;
-  const queue = () => { nxt.src = clipSrc(ids[(i + 1) % ids.length]); nxt.load(); };
+  const queue = () => { if (!nxt.isConnected) return; nxt.src = clipSrc(ids[(i + 1) % ids.length]); nxt.load(); };
   queue();
   const swap = () => {
+    if (!nxt.isConnected) return;
     i = (i + 1) % ids.length;
     nxt.currentTime = 0;
     nxt.play().catch(() => {});
@@ -966,7 +980,7 @@ function playInTurn(a, b) {
     setTimeout(queue, 1200);
   };
   const advance = () => {
-    if (waiting) return;
+    if (waiting || !nxt.isConnected) return;
     if (nxt.readyState >= 3) return swap();   // 3 = enough loaded to start playing
     // Not ready yet: wait for it a few seconds. If it still isn't ready, play this clip again
     // and try the next one when this one ends, so the video never just stops.
@@ -1092,7 +1106,8 @@ async function postLead(data) {
    including an email already filled in with what they wrote. */
 function failureNote(data, formOff = false) {
   const email = T('biz.email'), phone = T('biz.phone');
-  const body = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n').slice(0, 1500);
+  const full = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n');
+  const body = full.length > 1500 ? full.slice(0, 1500) + '\n\n(shortened)' : full;
   const mail = `mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(body)}`;
   if (formOff) return `Sorry, the form is not working right now, but nothing you typed is lost. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a> or <a href="${esc(mail)}">email us this message</a> (it opens your email with what you wrote).`;
   return `We could not send that just now, and nothing has been lost: what you typed is still here. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a>, <a href="${esc(mail)}">email us this message</a>, or press Send again in a minute.`;
@@ -1102,7 +1117,8 @@ async function sendForm(form, msg) {
   const f = new FormData(form);
   const quiet = text => { msg.textContent = text || 'Thanks! We got your message and will be in touch soon.'; form.reset(); };
   if (f.get('website')) return quiet();                                     // a bot filled the hidden trap: pretend it worked
-  let last = 0; try { last = +localStorage.getItem('spaces-form-sent') || 0; } catch (e) { /* storage blocked */ }
+  const sentKey = form.classList.contains('notify') ? 'spaces-notify-sent' : 'spaces-form-sent';   // each form has its own one-minute guard
+  let last = 0; try { last = +localStorage.getItem(sentKey) || 0; } catch (e) { /* storage blocked */ }
   if (Date.now() - last < 60000) { msg.textContent = 'Thanks, we already have your message. Please wait a minute before sending another.'; return; }
   const data = {
     name: clean(f.get('name'), 100), email: clean(f.get('email'), 150).toLowerCase(), phone: clean(f.get('phone'), 30).replace(/[^0-9+()\-. ]/g, ''),
@@ -1140,7 +1156,7 @@ async function sendForm(form, msg) {
     if (out && !out.ok && out.error === 'wait' && retried) out = { ok: true };
     if (!out) { msg.innerHTML = failureNote(data); return; }
     if (out.ok) {
-      try { localStorage.setItem('spaces-form-sent', String(Date.now())); } catch (e) { /* fine */ }
+      try { localStorage.setItem(sentKey, String(Date.now())); } catch (e) { /* fine */ }
       quiet(data.form === 'university' ? 'Thanks! We will email you when Spaces University opens.' : '');
       window.dispatchEvent(new CustomEvent('sdh:lead', { detail: { form: data.form, kind: data.kind } }));
       return;
@@ -1203,7 +1219,12 @@ function bindSite() {
       msg.textContent = bad.type === 'email' && bad.value ? 'Please check your email address.' : `Please fill in “${bad.closest('label').innerText.split('\n')[0].trim()}” so we can reply.`;
       form.reportValidity(); return;
     }
-    sendForm(form, msg);
+    sendForm(form, msg).catch(err => {
+      console.error(err);
+      form.removeAttribute('aria-busy');
+      const g = k => clean(form.elements[k] && form.elements[k].value, 2000);
+      msg.innerHTML = failureNote({ name: g('name'), email: g('email'), phone: g('phone'), place: g('place'), kind: g('kind'), message: g('msg') });
+    });
   });
   document.addEventListener('keydown', e => {
     const lb = $('#site .lb');
