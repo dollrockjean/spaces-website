@@ -33,12 +33,12 @@ Every new Spaces home comes with a 12-month warranty. Our Keyholder Program adds
 
 ## Why families choose Spaces
 
-- 2026 Winner of the BBB Torch Award for Ethics by the BBB of West Michigan
+- 2026 BBB Torch Award for Ethics winner (Category II, BBB Serving Western Michigan)
 - BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association
 - Rated 5.0 stars on Houzz and 4.4 stars on Google
 - Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
 
-Read the reviews: [Google](https://maps.app.goo.gl/6L4rK53EBBLegyEdA) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
+Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
 
 ## Where we build
 

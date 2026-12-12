@@ -141,6 +141,7 @@ ${C.voice.facts.introBody.replace(/\s*Every photo on this page[^.]*\./, '')}
 - Studio: ${C.biz.street}, ${C.biz.city}
 - Award: ${C.awards.award}, ${C.awards.awardDetail}
 - Ratings: ${C.awards.proof.slice(0, 2).map(x => `${x.big} ${x.label}`).join(', ')}
+- Service area: ${C.pages.serviceTowns.join(', ')}. Counties: ${C.pages.serviceCounties}
 - Every page below is a clean Markdown copy of the page on the site. The same pages as normal web pages: ${SITE}
 - All of it in one file: ${SITE}llms-full.txt
 
@@ -150,7 +151,7 @@ ${MAIN.map(line).join('\n')}
 
 ## Common questions
 
-${C.faq.map(f => `### ${f.q}\n\n${f.a}`).join('\n\n')}
+${[...C.faq, ...(C.pages.designbuild.faq || [])].map(f => `### ${f.q}\n\n${f.a}`).join('\n\n')}
 
 ## Blog
 

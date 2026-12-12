@@ -1,8 +1,8 @@
 Source: https://dollrockjean.github.io/spaces-website/faq/
 
-# Common questions
+# Frequently *asked questions*
 
-Straight answers. If yours is not here, just ask.
+Straight answers. If yours is not here, ask us.
 
 **How much does a custom home cost in West Michigan?**
 

@@ -28,7 +28,7 @@ Modern Farmhouse kitchen, built by Spaces
 
 You bring the vision: the saved photos, the someday list, the way your family really uses a kitchen. We bring one team that listens first, puts real numbers on every choice, and stays with you long after move-in. You don't need to be a building expert. You just need to be well informed—and we make sure you always are.
 
-[Read our story](https://dollrockjean.github.io/spaces-website/about/)[Meet the team](https://dollrockjean.github.io/spaces-website/team/)
+[Custom homes in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Read our story](https://dollrockjean.github.io/spaces-website/about/)[Meet the team](https://dollrockjean.github.io/spaces-website/team/)
 
 ## What are you *dreaming about?*
 

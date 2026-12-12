@@ -21,7 +21,7 @@ Picking materials at big-box stores is overwhelming. At the Spaces Design Studio
 
 ## Home design, done in-house
 
-Our in-house design team draws your home and builds 2D and 3D models, so you can see it before a single board is cut. If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We even arrange that for you, too.
+Our in-house design team draws your home and builds 2D and 3D models, so you can see it before a single board is cut. If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.
 
 ## A visit, *step by step*
 

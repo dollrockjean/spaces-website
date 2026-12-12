@@ -430,7 +430,7 @@ const SECTION_RENDER = {
       <div class="intro-text">
         ${EV('introTitle', 'h2', 'h-lg')}
         ${EV('introBody', 'p', 'lede')}
-        <p class="intro-links">${link('about', 'Read our story')}${link('team', 'Meet the team')}</p>
+        <p class="intro-links">${link('custom-homes', 'Custom homes in Grand Rapids')}${link('about', 'Read our story')}${link('team', 'Meet the team')}</p>
       </div>
     </section>`;
   },
@@ -855,8 +855,8 @@ function awardsPage() {
 }
 
 function faqPage() {
-  return `<section class="sec faq" data-sec="faq" data-label="Questions">
-    <h1 class="h-lg">Common questions</h1><p class="lede">Straight answers. If yours is not here, just ask.</p>
+  return `<section class="sec faq" data-sec="faq" data-label="FAQ">
+    <h1 class="h-lg">Frequently asked questions</h1><p class="lede">Straight answers. If yours is not here, ask us.</p>
     <div class="faq-list">${T('faq').map((f, i) => `<details${i === 0 ? ' open' : ''}><summary data-edit="content.faq.${i}.q">${esc(f.q)}</summary><p data-edit="content.faq.${i}.a">${esc(f.a)}</p></details>`).join('')}</div>
     ${serviceLinks()}
   </section>` + contactBlock();
@@ -904,7 +904,7 @@ const PAGES = {
     desc: id => { const m = T('team').find(x => x.id === id); return m ? `${m.name}, ${m.role} at Spaces Designer Homes. ${m.bio}` : ''; } },
   blog: { title: id => (T('posts').find(p => p.id === id) || {}).title || 'Blog', render: blogPage, desc: id => (T('posts').find(p => p.id === id) || {}).excerpt },
   awards: { title: () => 'Awards', render: awardsPage, desc: () => `${T('awards.award')}, ${T('awards.awardDetail')}. Spaces Designer Homes is rated 5.0 on Houzz and 4.4 on Google.` },
-  faq: { title: () => 'Questions', render: faqPage },
+  faq: { title: () => 'FAQ', render: faqPage },
   university: { title: () => 'Spaces University', render: universityPage },
   contact: { title: () => 'Contact Us', render: () => `<div class="contact-page">${contactBlock('h1')}</div>` },
   'privacy-policy': { title: () => 'Privacy Policy', render: privacyPage, desc: () => T('privacy.intro') },

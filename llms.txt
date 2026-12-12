@@ -9,12 +9,13 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 - Studio: 3624 29th St SE, #A, Grand Rapids, Michigan 49512
 - Award: 2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan
 - Ratings: 5.0 stars on Houzz, 4.4 stars on Google
+- Service area: Grand Rapids, East Grand Rapids, Ada, Caledonia, Lowell, Holland, Saugatuck, Douglas, Fennville, South Haven, Grand Haven, Spring Lake, Norton Shores, Muskegon, Pentwater, Ludington, Manistee. Counties: Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 - Every page below is a clean Markdown copy of the page on the site. The same pages as normal web pages: https://dollrockjean.github.io/spaces-website/
 - All of it in one file: https://dollrockjean.github.io/spaces-website/llms-full.txt
 
 ## Main pages
 
-- [Design-Build](https://dollrockjean.github.io/spaces-website/design-build/index.md): What design-build means and how we do it: one team designs, prices and builds your custom home, addition or remodel serving Grand Rapids and West Michigan.
+- [Design-Build](https://dollrockjean.github.io/spaces-website/design-build/index.md): Spaces Designer Homes is a design-build company in Grand Rapids, MI. One team designs, prices and builds your custom home, addition or remodel.
 - [Custom Homes](https://dollrockjean.github.io/spaces-website/custom-homes/index.md): Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One team designs, prices and builds. About $750K for 3,000 sq ft, plus your lot.
 - [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team serving Grand Rapids and West Michigan.
 - [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and reliable numbers before we start.
@@ -23,7 +24,7 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 - [Our Story](https://dollrockjean.github.io/spaces-website/about/index.md): Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors. Read how one team designs and builds your home.
 - [Our Team](https://dollrockjean.github.io/spaces-website/team/index.md): Meet the Spaces Designer Homes team. One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.
 - [Awards](https://dollrockjean.github.io/spaces-website/awards/index.md): 2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan. Spaces Designer Homes is rated 5.0 on Houzz and 4.4 on Google.
-- [Questions](https://dollrockjean.github.io/spaces-website/faq/index.md): Straight answers on custom home cost, build time, pricing and process in West Michigan from Spaces Designer Homes. If yours is not here, ask us.
+- [FAQ](https://dollrockjean.github.io/spaces-website/faq/index.md): Straight answers on custom home cost, build time, pricing and process in West Michigan from Spaces Designer Homes. If yours is not here, ask us.
 - [Blog](https://dollrockjean.github.io/spaces-website/blog/index.md): Plain answers about building, remodeling and living well in West Michigan, from the Spaces Designer Homes team. Video posts are on the way.
 - [Contact Us](https://dollrockjean.github.io/spaces-website/contact/index.md): Tell us about your project and we will reach out to set up a time to talk. Call 616-682-7119 or visit the studio at 3624 29th St SE, Grand Rapids.
 
@@ -108,6 +109,22 @@ Yes, and we encourage it. We ask that visits be scheduled with our construction 
 ### What happens after I move in?
 
 Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule for you, and a direct line to the people who built your home for as long as you own it.
+
+### Do I need to hire my own designer?
+
+Each project includes our in-house Design Consultant, and we gladly work with your own interior designer.
+
+### Are design and construction under one agreement?
+
+Yes. One agreement covers the design and the build, with one team responsible for both.
+
+### How is design-build different from hiring a general contractor?
+
+A general contractor usually builds from plans someone else drew. A design-build firm like Spaces designs the home and builds it, so one team answers for both.
+
+### How long does it take?
+
+About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus time up front for design and selections.
 
 ## Blog
 
