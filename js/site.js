@@ -52,9 +52,19 @@ const pageUrl = p => { const c = cleanPath(p); return BASE + (c ? c + '/' : '');
 const safeDecode = p => { try { return decodeURI(p); } catch (e) { return p; } };   // a malformed address like /team/%E0%A4 must not stop the page
 const currentPath = () => (location.pathname.startsWith(BASE) ? cleanPath(safeDecode(location.pathname.slice(BASE.length))) : '');
 const routeHash = () => '#/' + currentPath();   // how notes remember which page they are on
+// Remember where the visitor is (scroll, search text, filter chip) in the current history entry, so Back and Forward can return there.
+function saveView() {
+  try {
+    if (!App.booted || location.pathname !== App.shownPath) return;   // the address already moved on but the old page is still drawn
+    const site = $('#site'); if (!site) return;
+    const input = $('#psearch', site) || $('#bsearch', site);
+    const chip = $('.chip[aria-pressed="true"][data-kind], .chip[aria-pressed="true"][data-topic]', site);
+    history.replaceState({ ...(history.state || {}), scroll: { s: site.scrollTop, w: window.scrollY }, q: input ? input.value : '', filter: chip ? (chip.dataset.kind || chip.dataset.topic) : '' }, '');
+  } catch (e) { /* history can refuse in odd frames; never break navigation */ }
+}
 function navigate(p) {
   const url = pageUrl(p);
-  if (url !== location.pathname) history.pushState({}, '', url);
+  if (url !== location.pathname) { saveView(); history.pushState({}, '', url); }
   App.go();
 }
 const realLinks = html => html.replace(/href="#\/([^"]*)"/g, (m, p) => `href="${pageUrl(p)}"`);
@@ -86,7 +96,15 @@ const App = {
     const fromHash = () => { if (location.hash.startsWith('#/')) { history.replaceState({}, '', pageUrl(location.hash) + location.search); return true; } };
     fromHash();
     window.addEventListener('hashchange', () => { if (fromHash()) this.go(); });
-    window.addEventListener('popstate', () => this.go());
+    // The page is rebuilt on Back/Forward, so the browser's own scroll restore would act on the wrong content: we restore it ourselves.
+    try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
+    window.addEventListener('popstate', e => this.go(e.state));
+    // Keep the current entry up to date as the visitor scrolls, types or picks a chip (Forward needs the page we just left).
+    let saveT = 0;
+    const later = () => { clearTimeout(saveT); saveT = setTimeout(saveView, 150); };
+    document.addEventListener('scroll', later, { capture: true, passive: true });
+    document.addEventListener('input', later, true);
+    document.addEventListener('click', later, true);
     // The show fallback is set first, so a page that fails to draw still becomes visible.
     const show = () => { if (this.ready) return; this.ready = true; document.documentElement.classList.add('site-ready'); };
     setTimeout(show, 1800);
@@ -168,14 +186,28 @@ const App = {
     this.render();
     this.emit('change');
   },
+  // Back/Forward: put the search text and filter back (through the same handlers typing and clicking use), then scroll once laid out.
+  restoreView(v) {
+    const site = $('#site');
+    const input = $('#psearch', site) || $('#bsearch', site);
+    if (input && v.q) { input.value = v.q; input.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (v.filter) {
+      const chip = $$('.chip[data-kind], .chip[data-topic]', site).find(c => (c.dataset.kind || c.dataset.topic) === v.filter);
+      if (chip) chip.click();
+    }
+    const apply = () => { site.scrollTop = v.scroll.s || 0; if (!inFrame()) window.scrollTo(0, v.scroll.w || 0); };
+    apply();
+    requestAnimationFrame(() => { apply(); requestAnimationFrame(() => { apply(); setTimeout(apply, 250); }); });
+  },
   on(fn) { this.listeners.push(fn); },
   emit(type) { this.listeners.forEach(fn => fn(type)); },
 
-  go() {
+  go(saved) {
     const [name = '', param = '', sub = ''] = currentPath().split('/');
     const known = PAGES[name] && name !== 'not-found' ? name : 'not-found';
     const changing = this.route.name !== known || this.route.param !== param || this.route.sub !== sub;
     this.route = { name: known, param, sub };
+    this.shownPath = location.pathname;
     this.drawn = false;
     try { this.render(); }
     catch (err) {
@@ -189,7 +221,8 @@ const App = {
       try { this.render(); } catch (err2) { console.error(err2); }
       }
     }
-    scrollSiteTop();
+    const restore = this.booted && saved && saved.scroll ? saved : null;
+    if (restore) this.restoreView(restore); else scrollSiteTop();
     // After moving to another page, keyboard and screen-reader users land on the new page.
     if (this.booted) {
       const ae = document.activeElement;
