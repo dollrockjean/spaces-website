@@ -777,6 +777,14 @@ function teamPage(id) {
   </section>` + contactBlock();
 }
 
+// A post's "Answered by" line: the team member named in its author field (a team id), linked to their page.
+// No author: no line, and the business stays the author in the search data.
+const postByline = p => {
+  const m = p.author && T('team').find(x => x.id === p.author);
+  if (!m) return '';
+  const r = p.reviewer && p.reviewer !== p.author && T('team').find(x => x.id === p.reviewer);
+  return `<p class="post-byline">Answered by ${link('team/' + m.id, esc(m.name))}, ${esc(m.role)}${r ? ` · Reviewed by ${link('team/' + r.id, esc(r.name))}` : ''}</p>`;
+};
 const blogTopics = () => [...new Set(T('posts').map(p => p.topic).filter(Boolean))];
 
 function blogPage(id) {
@@ -787,9 +795,14 @@ function blogPage(id) {
       const p = posts[i];
       return `<article class="sec post" data-sec="post" data-label="Blog post">
         <p class="crumb">${link('blog', 'All posts')}</p>
-        <p class="post-date">${fmtDate(p.date)}</p>${E(`posts.${i}.title`, 'h1', 'h-lg')}
+        <p class="post-date">${fmtDate(p.date)}${p.updated && p.updated !== p.date ? ` · Updated ${fmtDate(p.updated)}` : ''}</p>${E(`posts.${i}.title`, 'h1', 'h-lg')}
+        ${postByline(p)}
         <figure class="post-photo">${I(`content.posts.${i}.photo`, '', true, '(min-width: 860px) 820px, 100vw')}</figure>
         <div class="post-body" data-edit="content.posts.${i}.body">${esc(p.body)}</div>
+        ${(p.faq || []).length ? `<section class="faq post-faq" aria-label="Questions">
+          <h2 class="h-md">Questions</h2>
+          <div class="faq-list">${p.faq.map((f, j) => `<details${j === 0 ? ' open' : ''}><summary data-edit="content.posts.${i}.faq.${j}.q">${esc(f.q)}</summary><p data-edit="content.posts.${i}.faq.${j}.a">${esc(f.a)}</p></details>`).join('')}</div>
+        </section>` : ''}
         ${serviceLinks()}
       </article>` + contactBlock();
     }
