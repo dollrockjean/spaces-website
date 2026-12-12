@@ -1112,6 +1112,8 @@ function showLb() {
   lbAt = (lbAt + lbList.length) % lbList.length;
   const pic = $('img', lb);
   pic.removeAttribute('width'); pic.removeAttribute('height');   // the 1-pixel stand-in's size must not stick to the real photo
+  // A photo that fails to load says so, instead of leaving the last photo or a blank on screen.
+  pic.onerror = () => { pic.onerror = null; pic.removeAttribute('src'); $('figcaption', lb).textContent = 'This photo could not load. Please try again in a moment.'; };
   pic.src = p.src; pic.alt = p.alt;
   $('figcaption', lb).textContent = p.caption;
   $('.lb-count', lb).textContent = lbList.length > 1 ? `Photo ${lbAt + 1} of ${lbList.length}` : '';
