@@ -18,8 +18,8 @@ Photos from the 2026 BBB Torch Awards for Ethics.
 
 ## Ratings *and memberships*
 
-- 4.4stars on Google
 - 5.0stars on Houzz
+- 4.4stars on Google
 - BBBAccredited member
 - HBAHome Builders Association member
 

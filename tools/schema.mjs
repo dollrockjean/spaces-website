@@ -11,6 +11,8 @@ export function schemaFor(path, d, SITE, pages) {
   const biz = { '@id': `${SITE}#business` };
   const url = p => SITE + (p ? p + '/' : '');
   const img = id => { const p = d.PHOTOS.find(x => x.id === id); return p ? SITE + d.IMG + p.src : undefined; };
+  // A team member named on a page, pointing to their own team page.
+  const personRef = id => { const m = id && C.team.find(x => x.id === id); return m ? { '@type': 'Person', '@id': `${url('team/' + m.id)}#person`, name: m.name, jobTitle: m.role, url: url('team/' + m.id) } : undefined; };
   const here = pages[path] || {};
   const out = [];
 
@@ -48,8 +50,15 @@ export function schemaFor(path, d, SITE, pages) {
     const p = C.posts.find(x => x.id === id);
     if (p) out.push({
       '@type': 'BlogPosting', headline: p.title, description: p.excerpt, datePublished: p.date,
+      ...(p.updated ? { dateModified: p.updated } : {}),
       articleSection: p.topic, image: img(p.photo), url: url(path), mainEntityOfPage: url(path),
-      author: biz, publisher: biz,
+      author: personRef(p.author) || biz, publisher: biz,
+      ...(personRef(p.reviewer) && p.reviewer !== p.author ? { contributor: personRef(p.reviewer) } : {}),
+    });
+    // The post's own questions, word for word as shown on the page.
+    if (p && p.faq && p.faq.length) out.push({
+      '@type': 'FAQPage', url: url(path),
+      mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     });
   } else if (top === 'blog') {
     out.push({
@@ -67,11 +76,17 @@ export function schemaFor(path, d, SITE, pages) {
         image: photos.slice(0, 12).map(p => SITE + d.IMG + p.src),
       });
     }
-  } else if (['custom-homes', 'additions', 'remodeling'].includes(top)) {
-    const pg = C.pages[{ 'custom-homes': 'custom', additions: 'additions', remodeling: 'remodel' }[top]];
+  } else if (['design-build', 'custom-homes', 'additions', 'remodeling'].includes(top)) {
+    const pg = C.pages[{ 'design-build': 'designbuild', 'custom-homes': 'custom', additions: 'additions', remodeling: 'remodel' }[top]];
     out.push({
-      '@type': 'Service', name: pg.title, serviceType: pg.title, description: pg.body,
+      '@type': 'Service', name: pg.title, serviceType: { 'design-build': 'Design-build construction', 'custom-homes': 'Custom home building', additions: 'Home additions', remodeling: 'Home remodeling' }[top], description: pg.body,
       url: url(path), image: img(pg.photo), provider: biz,
+      areaServed: (C.pages.serviceTowns || []).map(t => ({ '@type': 'City', name: `${t}, Michigan` })),
+    });
+    // The page's own questions, word for word as shown on the page.
+    if (pg.faq && pg.faq.length) out.push({
+      '@type': 'FAQPage', url: url(path),
+      mainEntity: pg.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     });
   } else if (top === 'awards') {
     out.push({ '@type': 'AboutPage', name: (here.name || clean(here.title)), description: here.desc, url: url(path), about: biz });

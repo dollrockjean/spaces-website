@@ -31,6 +31,7 @@ Open https://dollrockjean.github.io/spaces-website/?team=sdh-preview once in a b
 
 ## Where things live
 - `js/data.js`: all the words, photos, color themes, font pairs, FAQ, team, blog posts, privacy and terms text.
+- Blog posts (`posts` in `js/data.js`) can also carry `author` and `reviewer` (team ids, such as `'tracy'` and `'tim'`), `updated` (a date) and `faq` (a list of `{ q, a }`). The author shows as "Answered by", and the questions show on the page and go into the search data word for word.
 - `js/site.js`: builds every page from that data. `css/site.css`: the look. `js/seo.js`: the search title and description for each page.
 - `tools/template.html`: the page shell. `tools/site.config.json`: where the site lives (leave it alone).
 - The page folders at the top level (`team/`, `blog/`, `custom-homes/`, `index.html` ...) are **generated** by the build. Do not edit them by hand.
@@ -55,7 +56,7 @@ Warm, confident, direct, occasionally witty. Plain words. No builder jargon. Say
 - Keep AI out of anything visitors or Spaces staff read. Call the site an option alongside the current one, never a replacement.
 
 ## No invented facts
-Never make up a price, date, number, award, name, license, review or promise. Use only what is already on the site or what Tim tells you. Confirmed facts include: about $750,000 all-in for a 3,000 sq ft custom home, no per-square-foot pricing, design selections included, no minimum budget; Spaces since 2017, led by a builder working since 2010; 6 to 8 months from groundbreaking to move-in; 12-month warranty plus the Keyholder Program; BBB Accredited, Home Builders Association member, fully insured; 2026 BBB Torch Award for Ethics winner (Category II, BBB Serving Western Michigan); about 4.4 stars on Google. If a fact is missing, leave a clear `TODO ask Tim` and say so in your summary.
+Never make up a price, date, number, award, name, license, review or promise. Use only what is already on the site or what Tim tells you. Confirmed facts include: about $750,000 all-in for a 3,000 sq ft custom home (not including the lot), no per-square-foot pricing, design selections included, no minimum budget; Spaces since 2017, led by a builder working since 2010; 6 to 8 months from groundbreaking to move-in; 12-month warranty plus the Keyholder Program; BBB Accredited, Home Builders Association member, fully insured; 2026 BBB Torch Award for Ethics winner (Category II, BBB Serving Western Michigan); about 4.4 stars on Google. If a fact is missing, leave a clear `TODO ask Tim` and say so in your summary.
 
 The Privacy policy and Terms of use are legal pages. Do not reword them without Tim and Tracy reading the result first.
 

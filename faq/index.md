@@ -1,12 +1,12 @@
 Source: https://dollrockjean.github.io/spaces-website/faq/
 
-# Common questions
+# Frequently *asked questions*
 
-Straight answers. If yours is not here, just ask.
+Straight answers. If yours is not here, ask us.
 
 **How much does a custom home cost in West Michigan?**
 
-A nicely appointed 3,000 square foot custom home typically runs around $750,000 all-in, including design, site costs and finishes. We give you a clear picture of where your budget goes before you commit to anything.
+A nicely appointed 3,000 square foot custom home typically runs around $750,000 all-in, plus whatever lot you ultimately select. That covers design, site costs and finishes. We give you a clear picture of where your budget goes before you commit to anything.
 
 **How long does it take to build?**
 
@@ -14,15 +14,15 @@ Construction takes about 6 to 8 months from groundbreaking to move-in for a full
 
 **Do you charge by the square foot?**
 
-No. We quote each home on what your family needs, not by the square foot, and break it down in plain numbers.
+No. A resale home can be priced by the square foot because everything in it is already built and chosen. A new custom home is not, until you make your selections, so a per-square-foot number would only be a guess. We quote each home on what your family needs and break it down in plain numbers.
 
 **Do you do additions and remodels too?**
 
-Yes. Kitchens, baths, additions and whole-home renovations, at all price points. There is no minimum budget. Most home additions run above $80,000, but the range is wide and depends on the size, structure and finishes. We have even built a standalone pool house.
+Yes. Kitchens, baths, additions and whole-home renovations, at all price points. There is no minimum budget. Every addition and remodel is quoted on its own, because cost depends on the size, structure and finishes, and you get clear numbers before we start. We have even built a standalone pool house.
 
 **Is design included in the price?**
 
-Yes. Design selections are included in the build price. Your Design Selections Coordinator walks you through every finish at our Grand Rapids Design Studio.
+Yes. Design selections are included in the build price. Your Design Consultant walks you through every finish at our Grand Rapids Design Studio.
 
 **What warranty comes with a Spaces home?**
 
@@ -66,11 +66,11 @@ Usually not much. It depends on the lot and the design, and some lots need less 
 
 **Can I buy just the design or blueprints?**
 
-Yes. Design-only blueprints are priced per square foot, based on the size of the home, and include two revisions. Extra revisions are billed at the draftsman's hourly rate.
+Yes. Design-only blueprints are priced per project, based on size and complexity, and include two revisions. Extra revisions are billed at the draftsman's hourly rate.
 
 **What do remodels cost?**
 
-Every job is quoted on its own, but recent projects give a feel: a fireplace remodel about $23,000, a primary bath and mudroom about $69,000, basement remodels from about $64,000 to $133,000, and a full kitchen and main floor renovation about $200,000.
+Every job is quoted on its own, because no two homes or wish lists are alike. You get clear numbers before we start, and you approve every choice and its price before we order it. There is no minimum budget, and we remodel at all price points.
 
 **What planning mistake do families make most?**
 
@@ -83,6 +83,8 @@ Yes, and we encourage it. We ask that visits be scheduled with our construction 
 **What happens after I move in?**
 
 Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule for you, and a direct line to the people who built your home for as long as you own it.
+
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

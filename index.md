@@ -15,8 +15,8 @@ You've pictured this home for years. We'll help you build it, from the first ske
 
 [![The BBB torch logo from the 2026 BBB Torch Awards for Ethics](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-badge.jpg)**2026 BBB Torch Award for Ethics winner**Category II, BBB Serving Western Michigan](https://dollrockjean.github.io/spaces-website/awards/)
 
-- 4.4stars on Google
 - 5.0stars on Houzz
+- 4.4stars on Google
 - BBBAccredited member
 - HBAHome Builders Association member
 
@@ -28,9 +28,9 @@ Modern Farmhouse kitchen, built by Spaces
 
 You bring the vision: the saved photos, the someday list, the way your family really uses a kitchen. We bring one team that listens first, puts real numbers on every choice, and stays with you long after move-in. You don't need to be a building expert. You just need to be well informed—and we make sure you always are.
 
-[Read our story](https://dollrockjean.github.io/spaces-website/about/)[Meet the team](https://dollrockjean.github.io/spaces-website/team/)
+[Custom homes in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Read our story](https://dollrockjean.github.io/spaces-website/about/)[Meet the team](https://dollrockjean.github.io/spaces-website/team/)
 
-## What are you *dreaming about?*
+## What are *you* envisioning?
 
 [![Front in Modern Farmhouse, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Custom HomesBuilt from your ideas, start to finish](https://dollrockjean.github.io/spaces-website/custom-homes/)[![Front in Pool House, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-house.jpg) AdditionsMore room, without moving](https://dollrockjean.github.io/spaces-website/additions/)[![Kitchen in Remodel highlights, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/home8.jpg) RemodelingKitchens, baths and whole homes](https://dollrockjean.github.io/spaces-website/remodeling/)[![Living spaces in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-dining.jpg) Our ProjectsSearch every home we have shared](https://dollrockjean.github.io/spaces-website/projects/)[![Design selections at the Spaces Designer Homes studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg) Design StudioPick every finish in one place](https://dollrockjean.github.io/spaces-website/studio/)[![Entry in Modern Farmhouse, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-entry.jpg) Meet the TeamThe people who will build with you](https://dollrockjean.github.io/spaces-website/team/)
 
@@ -92,7 +92,7 @@ StewardshipA home is one of the biggest trusts a family can give. We treat it th
 
 ## The Spaces *Design Studio*
 
-Our Grand Rapids studio is where your home stops being an idea. Sit down with your own designer, touch real samples and choose cabinets, counters, floors, tile and lighting, often in a single day.
+Our Grand Rapids studio is where your home stops being an idea. Sit down with our in-house Design Consultant, touch real samples and choose cabinets, counters, floors, tile and lighting, often in a single day.
 
 [Visit the studio](https://dollrockjean.github.io/spaces-website/studio/)
 
