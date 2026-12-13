@@ -78,7 +78,7 @@ function openContact(net) {
   w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   const calls = [];
   w.fetch = async (url, opts) => { calls.push({ url, body: JSON.parse(opts.body) }); return net(JSON.parse(opts.body), calls.length); };
-  w.eval(scripts + '\n;window.__t = { FORM_TIMING, sendForm, T };');
+  w.eval(scripts + '\n;window.__t = { FORM_TIMING, sendForm, T, failureNote };');
   w.__t.FORM_TIMING.minMs = 0; w.__t.FORM_TIMING.retryMs = 5;
   const form = w.document.querySelector('.contact-form'), msg = form.querySelector('.form-msg');
   const fill = (v = {}) => { const d = { name: 'Pat Example', email: 'pat@example.com', phone: '616-555-0100', place: 'Holland', kind: 'A remodel', msg: 'We want a new kitchen.', heard: 'Google search', ...v }; for (const [k, val] of Object.entries(d)) form.elements[k].value = val; };
@@ -167,6 +167,58 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
   ok(/not working right now.*616-682-7119/.test(f.querySelector('.form-msg').textContent), 'with no form address set the page says to call or email (never claims delivery)');
   const mailLink = f.querySelector('.form-msg a[href^="mailto:"]');
   ok(!!mailLink && decodeURIComponent(mailLink.getAttribute('href')).includes('Name: A') && f.elements.name.value === 'A', 'with no form address set it offers a ready-made email with what was typed, and keeps the form filled in');
+}
+{ // each form has its own one-minute guard: a University signup must not block a real contact message
+  const g = pretendGoogle(), s = openContact(answer(g));
+  const nform = s.w.document.createElement('form'); nform.className = 'notify'; nform.dataset.t = String(Date.now());
+  nform.innerHTML = '<input name="email"><input name="website"><button type="submit">Tell me</button><p class="form-msg"></p>';
+  s.w.document.body.appendChild(nform);
+  nform.elements.email.value = 'uni@example.com';
+  await s.w.__t.sendForm(nform, nform.querySelector('.form-msg'));
+  ok(s.calls.length === 1 && s.calls[0].body.form === 'university' && /Spaces University opens/.test(nform.querySelector('.form-msg').textContent), 'University signup goes through', nform.querySelector('.form-msg').textContent);
+  ok(s.storage.getItem('spaces-notify-sent') !== null && s.storage.getItem('spaces-form-sent') === null, 'University signup uses its own one-minute key, not the contact form\'s');
+  s.fill({ email: 'real@example.com' }); await s.send();
+  ok(s.calls.length === 2 && s.calls[1].body.form === 'contact' && !/already have your message/.test(s.msg.textContent) && /Thanks! We got your message/.test(s.msg.textContent), 'contact message right after a University signup is NOT blocked', s.msg.textContent);
+  s.fill({ email: 'again@example.com' }); await s.send();
+  ok(s.calls.length === 2 && /wait a minute/.test(s.msg.textContent), 'a second contact message within a minute is still held back', s.msg.textContent);
+  nform.elements.email.value = 'uni2@example.com';
+  await s.w.__t.sendForm(nform, nform.querySelector('.form-msg'));
+  ok(s.calls.length === 2 && /wait a minute/.test(nform.querySelector('.form-msg').textContent), 'a second University signup within a minute is still held back');
+}
+{ // the "(shortened)" note appears only when the emailed copy was really cut
+  const mailBody = async message => {
+    const s = openContact(async () => { throw new Error('offline'); });
+    s.fill({ msg: message }); await s.send();
+    const a = s.msg.querySelector('a[href^="mailto:"]');
+    return a ? decodeURIComponent(a.getAttribute('href')) : '';
+  };
+  const long = await mailBody('x'.repeat(1900)), short = await mailBody('A short message.');
+  ok(/\(shortened\)$/.test(long) && !long.includes('x'.repeat(1900)), 'long message (over 1500 characters): fallback email is cut and ends with "(shortened)"');
+  ok(short.includes('A short message.') && !short.includes('(shortened)'), 'short message: fallback email has no "(shortened)" note');
+  // half of an emoji (a lone surrogate) used to make the email come out with no body at all
+  // (called directly: the form itself already swaps a stray half for a replacement mark, so this guard is a backstop)
+  const s2 = openContact(answer(pretendGoogle())), box = s2.w.document.createElement('div');
+  box.innerHTML = s2.w.__t.failureNote({ name: 'Pat', email: 'p@e.co', message: 'Deck plans \uD83D here 😀' });
+  const link = box.querySelector('a[href^="mailto:"]'), broken = link ? decodeURIComponent(link.getAttribute('href')) : '';
+  ok(broken.includes('Name: Pat') && broken.includes('Deck plans ? here 😀'), 'message with a broken emoji half: fallback email still carries what was typed, whole emoji kept', broken.slice(0, 160));
+}
+{ // a malformed address must not stop the page
+  const s = openContact(answer(pretendGoogle())); const errors = [];
+  s.w.addEventListener('error', e => errors.push(e.message || String(e.error)));
+  s.w.history.pushState({}, '', '/team/%E0%A4');
+  s.w.dispatchEvent(new s.w.Event('popstate'));
+  await new Promise(r => setTimeout(r, 30));
+  ok(errors.length === 0, 'malformed address like /team/%E0%A4 does not throw', errors.join(' | '));
+  ok(!!s.w.document.querySelector('.not-found') && /Page not found/.test(s.w.document.title), 'malformed address like /team/%E0%A4 shows the not-found page', s.w.document.title);
+}
+{ // a stray % on the end of a real address (chat apps add one) still shows that page
+  for (const [path, want] of [['/contact%', '.contact-form'], ['/contact/%', '.contact-form'], ['/contact/%4', '.contact-form']]) {
+    const s = openContact(answer(pretendGoogle()));
+    s.w.history.pushState({}, '', path);
+    s.w.dispatchEvent(new s.w.Event('popstate'));
+    await new Promise(r => setTimeout(r, 30));
+    ok(!!s.w.document.querySelector(want) && !s.w.document.querySelector('.not-found'), `stray percent: ${path} shows the Contact page`, s.w.document.title);
+  }
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

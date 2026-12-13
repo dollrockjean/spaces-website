@@ -10,7 +10,7 @@ const { base } = config();
 
 http.createServer((req, res) => {
   const url = new URL(req.url, `http://localhost:${port}`);
-  let p = decodeURIComponent(url.pathname);
+  let p; try { p = decodeURIComponent(url.pathname); } catch { p = url.pathname; }   // a stray % in an address must not stop the preview server
   if (!p.startsWith(base)) { res.writeHead(302, { Location: base }); return res.end(); }
   const rel = p.slice(base.length);
   if (path.extname(rel) && !rel.endsWith('.html')) {
