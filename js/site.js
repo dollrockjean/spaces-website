@@ -49,11 +49,22 @@ const saveVisit = () => { try { sessionStorage.setItem('sdh-visit', JSON.stringi
 const BASE = new URL(document.baseURI).pathname.replace(/[^/]*$/, '');
 const cleanPath = p => String(p || '').replace(/^#?\/?/, '').replace(/[?#].*$/, '').replace(/index\.html$/, '').replace(/\/+$/, '');
 const pageUrl = p => { const c = cleanPath(p); return BASE + (c ? c + '/' : ''); };
-const currentPath = () => (location.pathname.startsWith(BASE) ? cleanPath(decodeURI(location.pathname.slice(BASE.length))) : '');
+const safeDecode = p => { try { return decodeURI(p); } catch (e) { try { return decodeURI(p.replace(/%[0-9a-fA-F]?$/, '')); } catch (e2) { return 'not-found'; } } };   // a malformed address like /team/%E0%A4 must not stop the page; a stray % on the end of a real address (chat apps add one) is dropped
+const currentPath = () => (location.pathname.startsWith(BASE) ? cleanPath(safeDecode(location.pathname.slice(BASE.length))) : '');
 const routeHash = () => '#/' + currentPath();   // how notes remember which page they are on
+// Remember where the visitor is (scroll, search text, filter chip) in the current history entry, so Back and Forward can return there.
+function saveView() {
+  try {
+    if (!App.booted || App.restoring || location.pathname !== App.shownPath) return;   // never save while a restore is still settling   // the address already moved on but the old page is still drawn
+    const site = $('#site'); if (!site) return;
+    const input = $('#psearch', site) || $('#bsearch', site);
+    const chip = $('.chip[aria-pressed="true"][data-kind], .chip[aria-pressed="true"][data-topic]', site);
+    history.replaceState({ ...(history.state || {}), scroll: { s: site.scrollTop, w: window.scrollY }, q: input ? input.value : '', filter: chip ? (chip.dataset.kind || chip.dataset.topic) : '' }, '');
+  } catch (e) { /* history can refuse in odd frames; never break navigation */ }
+}
 function navigate(p) {
   const url = pageUrl(p);
-  if (url !== location.pathname) history.pushState({}, '', url);
+  if (url !== location.pathname) { saveView(); history.pushState({}, '', url); }
   App.go();
 }
 const realLinks = html => html.replace(/href="#\/([^"]*)"/g, (m, p) => `href="${pageUrl(p)}"`);
@@ -85,15 +96,27 @@ const App = {
     const fromHash = () => { if (location.hash.startsWith('#/')) { history.replaceState({}, '', pageUrl(location.hash) + location.search); return true; } };
     fromHash();
     window.addEventListener('hashchange', () => { if (fromHash()) this.go(); });
-    window.addEventListener('popstate', () => this.go());
-    this.go();
+    // The page is rebuilt on Back/Forward, so the browser's own scroll restore would act on the wrong content: we restore it ourselves.
+    try { history.scrollRestoration = 'manual'; } catch (e) { /* ignore */ }
+    window.addEventListener('popstate', e => this.go(e.state));
+    // Keep the current entry up to date as the visitor scrolls, types or picks a chip (Forward needs the page we just left).
+    let saveT = 0;
+    const later = () => { clearTimeout(saveT); saveT = setTimeout(saveView, 150); };
+    document.addEventListener('scroll', later, { capture: true, passive: true });
+    document.addEventListener('input', later, true);
+    document.addEventListener('click', later, true);
+    // The show fallback is set first, so a page that fails to draw still becomes visible.
+    const show = () => { if (this.ready) return; this.ready = true; document.documentElement.classList.add('site-ready'); };
+    setTimeout(show, 1800);
+    // A reload (or coming back from a phone/email link) returns to the saved spot, as the browser used to.
+    const st = history.state && history.state.scroll ? history.state : undefined;
+    try { this.go(st, true); } catch (err) { console.error(err); show(); }
+    this.booted = true;
     // Show the page once, gently, after the fonts and the first photo are ready,
     // instead of letting each piece pop in on its own.
     const first = $('#site .slide.on img, #site .hero img');
     const waits = [document.fonts ? document.fonts.ready : null, first && first.decode ? first.decode().catch(() => {}) : null].filter(Boolean);
-    const show = () => { if (this.ready) return; this.ready = true; document.documentElement.classList.add('site-ready'); };
-    Promise.all(waits).then(show);
-    setTimeout(show, 1800);
+    Promise.all(waits).then(show, show);
   },
   fresh() {
     return { settings: deepCopy(DEFAULT_SETTINGS), content: deepCopy(DEFAULT_CONTENT), notes: [], author: '' };
@@ -165,16 +188,50 @@ const App = {
     this.render();
     this.emit('change');
   },
+  // Back/Forward: put the search text and filter back (through the same handlers typing and clicking use), then scroll once laid out.
+  restoreView(v) {
+    const site = $('#site');
+    const input = $('#psearch', site) || $('#bsearch', site);
+    if (input && v.q) { input.value = v.q; input.dispatchEvent(new Event('input', { bubbles: true })); }
+    if (v.filter) {
+      const chip = $$('.chip[data-kind], .chip[data-topic]', site).find(c => (c.dataset.kind || c.dataset.topic) === v.filter);
+      if (chip) chip.click();
+    }
+    const apply = () => { site.scrollTop = v.scroll.s || 0; if (!inFrame()) window.scrollTo(0, v.scroll.w || 0); };
+    this.restoring = true;
+    apply();
+    requestAnimationFrame(() => { apply(); requestAnimationFrame(() => { apply(); setTimeout(() => { apply(); this.restoring = false; }, 250); }); });
+  },
   on(fn) { this.listeners.push(fn); },
   emit(type) { this.listeners.forEach(fn => fn(type)); },
 
-  go() {
+  go(saved, first) {
     const [name = '', param = '', sub = ''] = currentPath().split('/');
     const known = PAGES[name] && name !== 'not-found' ? name : 'not-found';
     const changing = this.route.name !== known || this.route.param !== param || this.route.sub !== sub;
     this.route = { name: known, param, sub };
-    this.render();
-    scrollSiteTop();
+    this.shownPath = location.pathname;
+    this.drawn = false;
+    try { this.render(); }
+    catch (err) {
+      console.error(err);
+      // The page body was already drawn: keep it rather than reloading over a small late error.
+      if (this.drawn) { /* keep the drawn page */ } else {
+      // Moving between pages: a full load of the real address is the safest way out.
+      if (this.booted) { location.reload(); return; }
+      // First load: show the not-found page instead of a blank one.
+      this.route = { name: 'not-found', param: '', sub: '' };
+      try { this.render(); } catch (err2) { console.error(err2); }
+      }
+    }
+    const restore = (this.booted || first) && saved && saved.scroll ? saved : null;
+    try { if (restore) this.restoreView(restore); else scrollSiteTop(); }
+    catch (err) { console.error(err); this.restoring = false; scrollSiteTop(); }
+    // After moving to another page, keyboard and screen-reader users land on the new page.
+    if (this.booted) {
+      const ae = document.activeElement;
+      if (!ae || ae === document.body || $('#site').contains(ae)) { const m = $('#main'); if (m) m.focus({ preventScroll: true }); }
+    }
     // A soft fade when moving to another page, so it doesn't jump.
     if (changing && this.ready) {
       const site = $('#site');
@@ -185,11 +242,15 @@ const App = {
     const site = $('#site');
     const page = PAGES[this.route.name];
     stopHero();
+    lbReturn = null;   // route change replaces the whole page, including the photo viewer
     site.classList.remove('menu-open'); document.documentElement.style.overflow = '';
     site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${page.render(this.route.param, this.route.sub)}</main>` + footer() + stickyBar() + lightboxShell());
+    this.drawn = true;
     const own = page.title(this.route.param, this.route.sub) + (this.route.name ? ' | Spaces Designer Homes' : '');
-    document.title = SDH_SEO.title(this.route, own);   // js/seo.js has the search titles
-    setMeta();
+    try {
+      document.title = SDH_SEO.title(this.route, own);   // js/seo.js has the search titles
+      setMeta();
+    } catch (e) { console.error(e); }   // a title problem must not stop the page being set up
     afterRender();
     VISIT.pages++; saveVisit();
     this.emit('render');
@@ -281,7 +342,7 @@ function header() {
   const target = n => (App.state.settings.navClick === 'first' ? n.kids[0][0] : n.hub);
   const items = NAV.map(n => n.kids
     ? `<li class="has-kids"><a class="nav-top" href="#/${target(n)}"${active(n)}>${n.label}</a><button type="button" class="nav-caret" aria-expanded="false" aria-label="Show ${n.label} pages"><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
-        <ul class="sub">${n.kids.map(k => `<li><a href="#/${k[0]}">${k[1]}</a></li>`).join('')}${n.hub === 'about-us' ? T('team').map(m => `<li class="sub-person"><a href="#/team/${m.id}">${esc(m.name)}</a></li>`).join('') : ''}</ul></li>`
+        <ul class="sub">${n.kids.map(k => `<li><a href="#/${k[0]}">${k[1]}</a></li>`).join('')}${n.hub === 'about-us' ? T('team').map(m => `<li class="sub-person"><a href="#/team/${esc(m.id)}">${esc(m.name)}</a></li>`).join('') : ''}</ul></li>`
     : `<li><a class="nav-top" href="#/${n.route}"${active(n)}>${n.label}${n.soon ? ' <small>soon</small>' : ''}</a></li>`).join('');
   const mobile = NAV.map((n, i) => n.kids
     ? `<li style="--i:${i}"><a class="m-group" href="#/${target(n)}">${n.label}</a><ul>${n.kids.map(k => `<li><a href="#/${k[0]}"${k[0] === r ? ' aria-current="page"' : ''}>${k[1]}</a></li>`).join('')}</ul></li>`
@@ -342,7 +403,8 @@ const lightboxShell = () => `<div class="lb" hidden role="dialog" aria-modal="tr
 function heroHome() {
   const s = App.state.settings;
   const ids = s.heroPhotos.length ? s.heroPhotos : DEFAULT_SETTINGS.heroPhotos;
-  const [a, b] = T('hero.title').split(/(?<=\.)\s+/);
+  // Split after each full stop. Written without a regex "lookbehind", which iPhones on iOS 16.3 or older cannot read (it stops the whole script there).
+  const [a, b] = T('hero.title').replace(/\.\s+/g, '.\u0000').split('\u0000');
   let media;
   if (s.heroMode === 'video') {
     media = heroVideo(s.heroVideo, ids[0]);
@@ -360,7 +422,7 @@ function heroHome() {
       <div class="hero-btns"><a class="btn btn-light" href="#/contact">${EV('button')}</a><a class="link-light" href="#/projects">${E('hero.button2')}</a></div>
     </div>
     ${s.heroMode === 'video' && !s.heroVideo ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p></div>`; })() : ''}
-    ${s.heroMode !== 'video' ? `<div class="hero-meta"><p class="hero-cap" aria-live="polite">${cap(ids[0])}</p>
+    ${s.heroMode !== 'video' ? `<div class="hero-meta"><p class="hero-cap">${cap(ids[0])}</p>
       <div class="hero-dots">${ids.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div></div>` : ''}
   </section>`;
 }
@@ -403,7 +465,9 @@ const clipSrc = id => `assets/video/${id}-${clipSize()}.mp4`;
 function droneVideo() {
   const pick = clipId();
   const id = firstClip();
-  const still = (navigator.connection && navigator.connection.saveData) || $('#site').dataset.motion === 'none';
+  // Data saver, motion off in the cog, or the visitor's own 'reduce motion' setting: show the still photo instead of the moving video.
+  const reduce = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const still = (navigator.connection && navigator.connection.saveData) || $('#site').dataset.motion === 'none' || reduce;
   const poster = `assets/video/${id}-poster.jpg`;
   const v = (cls, src, loop) => `<video class="${cls}" src="${src}" muted ${loop ? 'loop ' : ''}playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>`;
   // "Play them all" keeps a second video ready underneath and crossfades to it when one ends.
@@ -445,7 +509,7 @@ const SECTION_RENDER = {
   featured() {
     return `<section class="sec featured" data-sec="featured" data-label="Featured homes">
       <div class="sec-head">${E('featured.title', 'h2', 'h-md')}${E('featured.body', 'p')}</div>
-      <div class="rail" tabindex="0" aria-label="Featured homes, scroll sideways">${T('featured.items').map((id, i) => {
+      <div class="rail" tabindex="0" role="region" aria-label="Featured homes, scroll sideways">${T('featured.items').map((id, i) => {
         const p = photo(App.get(`content.featured.items.${i}`)) || {};
         return `<a class="card" href="#/projects/${p.project || ''}">${I(`content.featured.items.${i}`, '', false, SIZES.card)}<span class="card-name">${esc(projName(p) || 'Spaces home')}</span><span class="card-town">${esc(p.town || '')}</span></a>`;
       }).join('')}</div>
@@ -754,15 +818,19 @@ function initProjects() {
 
 function teamPage(id) {
   const team = T('team');
-  const tabs = `<nav class="tabs" aria-label="Team members"><a href="#/team"${!id ? ' aria-current="page"' : ''}>Everyone</a>${team.map(m => `<a href="#/team/${m.id}"${m.id === id ? ' aria-current="page"' : ''}>${esc(m.name)}</a>`).join('')}</nav>`;
-  const head = m => m.photo ? `<img data-img="content.team.${team.indexOf(m)}.photo" src="${esc(srcOf(m.photo))}" width="800" height="1000" alt="${esc(m.name)}, ${esc(m.role)} at Spaces Designer Homes">`
+  const tabs = `<nav class="tabs" aria-label="Team members"><a href="#/team"${!id ? ' aria-current="page"' : ''}>Everyone</a>${team.map(m => `<a href="#/team/${esc(m.id)}"${m.id === id ? ' aria-current="page"' : ''}>${esc(m.name)}</a>`).join('')}</nav>`;
+  // photoSm = a 400px copy of the same headshot, so the team grid does not download the 800px one.
+  // Only used while photo is still that same file (a photo swapped in the cog has no small copy).
+  const smSet = (m, sizes) => m.photoSm && m.photo && m.photoSm.split('/').pop() === m.photo.split('/').pop()
+    ? ` srcset="${esc(m.photoSm)} 400w, ${esc(srcOf(m.photo))} 800w" sizes="${sizes}"` : '';
+  const head = (m, sizes = '(min-width: 1100px) 280px, (min-width: 760px) 33vw, 50vw') => m.photo ? `<img data-img="content.team.${team.indexOf(m)}.photo" src="${esc(srcOf(m.photo))}"${smSet(m, sizes)} width="800" height="1000" alt="${esc(m.name)}, ${esc(m.role)} at Spaces Designer Homes">`
     : `<span class="mono" data-img="content.team.${team.indexOf(m)}.photo" role="img" aria-label="${esc(m.name)}"><img src="assets/logo/logo-icon-light.svg?v=2" ${logoBox('logo-icon')} alt=""><b>${initials(m.name)}</b></span>`;
   if (id) {
     const i = team.findIndex(m => m.id === id);
     if (i < 0) return teamPage('');
     const m = team[i];
     return `<section class="sec person" data-sec="person" data-label="Team member page">${tabs}
-      <div class="person-grid"><figure class="headshot big">${head(m)}</figure>
+      <div class="person-grid"><figure class="headshot big">${head(m, '(min-width: 760px) 40vw, 100vw')}</figure>
       <div>${E(`team.${i}.name`, 'h1', 'h-lg')}${E(`team.${i}.role`, 'p', 'role')}${E(`team.${i}.bio`, 'p', 'lede')}
       <p><a class="btn btn-solid" href="mailto:${esc(m.email)}?subject=${encodeURIComponent('Hello ' + m.name)}">Email ${esc(m.name.split(' ')[0])}</a></p>
       <p class="edit-only"><button type="button" class="btn btn-line" data-remove-member="${i}">Remove this person</button></p></div></div>
@@ -771,7 +839,7 @@ function teamPage(id) {
   return `<section class="sec team" data-sec="team" data-label="Team page">
     <h1 class="h-lg">Our Team</h1><p class="lede">One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.</p>
     ${tabs}
-    <div class="team-grid">${team.map((m, i) => `<a class="member" href="#/team/${m.id}"><figure class="headshot">${head(m)}</figure>
+    <div class="team-grid">${team.map((m, i) => `<a class="member" href="#/team/${esc(m.id)}"><figure class="headshot">${head(m)}</figure>
       <span class="m-name" data-edit="content.team.${i}.name">${esc(m.name)}</span><span class="m-role" data-edit="content.team.${i}.role">${esc(m.role)}</span></a>`).join('')}
       <button type="button" class="member add-member edit-only"><span>+</span>Add a team member</button></div>
   </section>` + contactBlock();
@@ -961,6 +1029,8 @@ function stopHero() { clearInterval(heroTimer); heroTimer = null; }
 function afterRender() {
   const site = $('#site');
   const motion = site.dataset.motion;
+  // Each step is on its own, so one that fails (say the slideshow) cannot stop the ones after it (search, filters, header).
+  try {
   // Hero slideshow
   const slides = $$('.hero-home .slide', site);
   if (slides.length > 1) {
@@ -970,7 +1040,7 @@ function afterRender() {
       slides[cur].classList.remove('on');
       cur = (n + slides.length) % slides.length;
       slides[cur].classList.add('on');
-      $$('.hero-dots button', site).forEach((b, i) => b.toggleAttribute('aria-current', i === cur));
+      $$('.hero-dots button', site).forEach((b, i) => (i === cur ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
       const p = photo(App.get('settings.heroPhotos.' + cur) || ids[cur]);
       const cap = $('.hero-cap', site);
       if (cap && p) cap.innerHTML = `<b>${esc(projName(p))}</b> ${esc(p.town)}${p.town === 'West Michigan' ? '' : ', Michigan'}`;
@@ -984,10 +1054,12 @@ function afterRender() {
         if (im && im.complete && im.naturalWidth) return show(n);
       }
     };
-    const restart = () => { stopHero(); if (motion !== 'none') heroTimer = setInterval(next, 6500); };
+    const restart = () => { stopHero(); if (motion !== 'none' && !matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = setInterval(next, 6500); };
     setTimeout(() => $$('img', site).forEach(im => { if (im.closest('.slide')) im.loading = 'eager'; }), 1200);
     restart();
   }
+  } catch (e) { console.error(e); }
+  try {
   // Drone video: fade in over the still frame once it is really playing.
   const vid = $('.hero-video video.a', site);
   if (vid) {
@@ -997,14 +1069,17 @@ function afterRender() {
     // One clip on a loop: if it freezes, load it again from the start.
     else keepPlaying(() => vid, v => { v.load(); v.play().catch(() => {}); });
   }
+  } catch (e) { console.error(e); }
+  try {
   // Reviews
   const revs = $$('.review', site);
   let rv = 0;
   const showRev = n => { revs[rv].classList.remove('on'); rv = (n + revs.length) % revs.length; revs[rv].classList.add('on'); $('.rev-count', site).textContent = `${rv + 1} / ${revs.length}`; };
   if (revs.length) { $('.rev-prev', site).onclick = () => showRev(rv - 1); $('.rev-next', site).onclick = () => showRev(rv + 1); }
-  if (App.route.name === 'projects' || App.route.name === 'blog') initProjects();
-  styleHeadings(site);
-  updateHeader();
+  } catch (e) { console.error(e); }
+  try { if (App.route.name === 'projects' || App.route.name === 'blog') initProjects(); } catch (e) { console.error(e); }
+  try { styleHeadings(site); } catch (e) { console.error(e); }
+  try { updateHeader(); } catch (e) { console.error(e); }
 }
 
 /* "Play them all": when one clip ends, the other video fades in with the next one,
@@ -1015,9 +1090,10 @@ function playInTurn(a, b) {
   let i = firstClipIndex(), cur = a, nxt = b, waiting = null;
   const cap = $('#site .hero-cap');
   const label = id => `<b>${esc(VIDEOS[id].place[0])}</b> ${esc(VIDEOS[id].place[1])}`;
-  const queue = () => { nxt.src = clipSrc(ids[(i + 1) % ids.length]); nxt.load(); };
+  const queue = () => { if (!nxt.isConnected) return; nxt.src = clipSrc(ids[(i + 1) % ids.length]); nxt.load(); };
   queue();
   const swap = () => {
+    if (!nxt.isConnected) return;
     i = (i + 1) % ids.length;
     nxt.currentTime = 0;
     nxt.play().catch(() => {});
@@ -1028,7 +1104,7 @@ function playInTurn(a, b) {
     setTimeout(queue, 1200);
   };
   const advance = () => {
-    if (waiting) return;
+    if (waiting || !nxt.isConnected) return;
     if (nxt.readyState >= 3) return swap();   // 3 = enough loaded to start playing
     // Not ready yet: wait for it a few seconds. If it still isn't ready, play this clip again
     // and try the next one when this one ends, so the video never just stops.
@@ -1102,9 +1178,17 @@ function styleHeadings(site) {
 
 /* Lightbox for any grid of photos */
 let lbList = [], lbAt = 0;
+let lbReturn = null;
+function closeLightbox() {
+  const lb = $('#site .lb');
+  if (lb) lb.hidden = true;
+  const back = lbReturn; lbReturn = null;
+  if (back && document.contains(back) && typeof back.focus === 'function') back.focus();
+}
 function openLightbox(list, at) {
   const lb = $('#site .lb');
   lbList = list; lbAt = at;
+  lbReturn = document.activeElement;
   lb.hidden = false;
   showLb();
   $('.lb-x', lb).focus();
@@ -1115,6 +1199,8 @@ function showLb() {
   lbAt = (lbAt + lbList.length) % lbList.length;
   const pic = $('img', lb);
   pic.removeAttribute('width'); pic.removeAttribute('height');   // the 1-pixel stand-in's size must not stick to the real photo
+  // A photo that fails to load says so, instead of leaving the last photo or a blank on screen.
+  pic.onerror = () => { pic.onerror = null; pic.removeAttribute('src'); $('figcaption', lb).textContent = 'This photo could not load. Please try again in a moment.'; };
   pic.src = p.src; pic.alt = p.alt;
   $('figcaption', lb).textContent = p.caption;
   $('.lb-count', lb).textContent = lbList.length > 1 ? `Photo ${lbAt + 1} of ${lbList.length}` : '';
@@ -1154,8 +1240,14 @@ async function postLead(data) {
    including an email already filled in with what they wrote. */
 function failureNote(data, formOff = false) {
   const email = T('biz.email'), phone = T('biz.phone');
-  const body = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n').slice(0, 1500);
-  const mail = `mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(body)}`;
+  // A lone half of an emoji would make encodeURIComponent throw and empty the email, so swap it for "?".
+  const full = ['Name: ' + data.name, 'Email: ' + data.email, 'Phone: ' + (data.phone || ''), 'Location: ' + (data.place || ''), 'Project: ' + (data.kind || ''), '', data.message || ''].join('\n')
+    .replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g, m => (m.length === 2 ? m : '?'));   // whole emoji kept, a stray half becomes "?"
+  const chars = Array.from(full);
+  const body = chars.length > 1500 ? chars.slice(0, 1500).join('') + '\n\n(shortened)' : full;
+  let mail;
+  try { mail = `mailto:${email}?subject=${encodeURIComponent('Website inquiry')}&body=${encodeURIComponent(body)}`; }
+  catch (e) { mail = `mailto:${email}?subject=Website%20inquiry`; }
   if (formOff) return `Sorry, the form is not working right now, but nothing you typed is lost. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a> or <a href="${esc(mail)}">email us this message</a> (it opens your email with what you wrote).`;
   return `We could not send that just now, and nothing has been lost: what you typed is still here. Please call <a href="tel:${phone.replace(/\D/g, '')}">${esc(phone)}</a>, <a href="${esc(mail)}">email us this message</a>, or press Send again in a minute.`;
 }
@@ -1164,7 +1256,8 @@ async function sendForm(form, msg) {
   const f = new FormData(form);
   const quiet = text => { msg.textContent = text || 'Thanks! We got your message and will be in touch soon.'; form.reset(); };
   if (f.get('website')) return quiet();                                     // a bot filled the hidden trap: pretend it worked
-  let last = 0; try { last = +localStorage.getItem('spaces-form-sent') || 0; } catch (e) { /* storage blocked */ }
+  const sentKey = form.classList.contains('notify') ? 'spaces-notify-sent' : 'spaces-form-sent';   // each form has its own one-minute guard
+  let last = 0; try { last = +localStorage.getItem(sentKey) || 0; } catch (e) { /* storage blocked */ }
   if (Date.now() - last < 60000) { msg.textContent = 'Thanks, we already have your message. Please wait a minute before sending another.'; return; }
   const data = {
     name: clean(f.get('name'), 100), email: clean(f.get('email'), 150).toLowerCase(), phone: clean(f.get('phone'), 30).replace(/[^0-9+()\-. ]/g, ''),
@@ -1175,7 +1268,9 @@ async function sendForm(form, msg) {
     const missing = !data.name ? 'name' : !data.place ? 'place' : !KIND_CHOICES.includes(data.kind) ? 'kind' : '';
     if (missing) { msg.textContent = { name: 'Please add your name.', place: 'Please tell us the city or township of your property or lot.', kind: 'Please choose what you are planning.' }[missing]; form.elements[missing].focus(); return; }
   }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { msg.textContent = 'Please check your email address.'; return; }
+  const emailField = form.elements.email;
+  if (emailField) emailField.removeAttribute('aria-invalid');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(data.email)) { msg.textContent = 'Please check your email address.'; if (emailField) { emailField.setAttribute('aria-invalid', 'true'); emailField.focus(); } return; }
   if (!FORM_ENDPOINT) {
     // No form address yet: never pretend a message was sent. Local testing keeps the old pretend-success so the form can be tried.
     if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) { msg.textContent = 'Thanks! This is a local test, so nothing was sent.'; form.reset(); }
@@ -1200,7 +1295,7 @@ async function sendForm(form, msg) {
     if (out && !out.ok && out.error === 'wait' && retried) out = { ok: true };
     if (!out) { msg.innerHTML = failureNote(data); return; }
     if (out.ok) {
-      try { localStorage.setItem('spaces-form-sent', String(Date.now())); } catch (e) { /* fine */ }
+      try { localStorage.setItem(sentKey, String(Date.now())); } catch (e) { /* fine */ }
       quiet(data.form === 'university' ? 'Thanks! We will email you when Spaces University opens.' : '');
       window.dispatchEvent(new CustomEvent('sdh:lead', { detail: { form: data.form, kind: data.kind } }));
       return;
@@ -1235,7 +1330,7 @@ function bindSite() {
       openLightbox(list, +tile.dataset.lb);
       return;
     }
-    if (t.closest('.lb-x') || t.classList.contains('lb') || t.tagName === 'FIGURE') { $('.lb', site).hidden = true; return; }
+    if (t.closest('.lb-x') || t.classList.contains('lb') || t.tagName === 'FIGURE') { closeLightbox(); return; }
     if (t.closest('.lb-prev')) { lbAt--; showLb(); return; }
     if (t.closest('.lb-next')) { lbAt++; showLb(); return; }
     // Client video
@@ -1263,12 +1358,25 @@ function bindSite() {
       msg.textContent = bad.type === 'email' && bad.value ? 'Please check your email address.' : `Please fill in “${bad.closest('label').innerText.split('\n')[0].trim()}” so we can reply.`;
       form.reportValidity(); return;
     }
-    sendForm(form, msg);
+    sendForm(form, msg).catch(err => {
+      console.error(err);
+      form.removeAttribute('aria-busy');
+      const g = k => clean(form.elements[k] && form.elements[k].value, 2000);
+      msg.innerHTML = failureNote({ name: g('name'), email: g('email'), phone: g('phone'), place: g('place'), kind: g('kind'), message: g('msg') });
+    });
   });
   document.addEventListener('keydown', e => {
     const lb = $('#site .lb');
     if (!lb || lb.hidden) return;
-    if (e.key === 'Escape') lb.hidden = true;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'Tab') {
+      const f = [...lb.querySelectorAll('button')].filter(b => !b.disabled && b.offsetParent !== null);
+      if (!f.length) { e.preventDefault(); return; }
+      const first = f[0], last = f[f.length - 1];
+      if (!lb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
     if (e.key === 'ArrowLeft') { lbAt--; showLb(); }
     if (e.key === 'ArrowRight') { lbAt++; showLb(); }
   });

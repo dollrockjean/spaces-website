@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { ROOT, config, page, routes, siteData, redirectLines } from './lib.mjs';
-import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
 import { schemaFor } from './schema.mjs';
 import { toMarkdown } from './markdown.mjs';
 
@@ -38,6 +38,14 @@ function render(route, { noindex = false } = {}) {
   // The top video is picked in the visitor's browser (random start, file sized to their screen), so the saved page
   // only shows the still frame and does not start downloading a clip the page is about to swap out.
   doc.querySelectorAll('.hero-video video').forEach(v => { v.removeAttribute('src'); v.setAttribute('preload', 'none'); });
+  // Link previews (WhatsApp, iMessage, Facebook) skip a picture over about 300 KB. A big photo has a 1200x630 copy in
+  // assets/share/og/ with the same file name (made once, see README); the share tags point at that copy when it exists.
+  doc.querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]').forEach(m => {
+    const u = m.getAttribute('content') || '';
+    if (!u.startsWith(`${SITE}assets/img/`)) return;
+    const copy = `assets/share/og/${u.slice(`${SITE}assets/img/`.length)}`;
+    if (fs.existsSync(path.join(ROOT, copy))) m.setAttribute('content', SITE + copy);
+  });
   if (!noindex) mdOf[route] = toMarkdown(doc.querySelector('main'), `${SITE}${route ? route + '/' : ''}`, SITE);
   // data-t is the moment the form was drawn (a spam check made fresh on every visit); saving it would
   // make every page look changed on every build.
@@ -106,17 +114,34 @@ list.forEach(r => write(r.path ? `${r.path}/index.md` : 'index.md', mdPage(r)));
 // Shown by GitHub Pages for any address that has no file. It still draws the right page if the address is real.
 write('404.html', render('page-not-found', { noindex: true }).replace(/<link rel="canonical"[^>]*>\n?/, ''));
 
-/* Sitemap. lastmod is the day the page file last changed in git (today if it has unsaved changes). Project pages list their photos. */
-const git = (...a) => { try { return execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } };
+/* Sitemap. lastmod is the day a page's own words or photos last changed, not the day of the last build: tools/lastmod.json keeps
+   a fingerprint and a date per page, and a page's date moves to today only when its fingerprint changes. The fingerprint ignores
+   the cache-busting ?v= numbers, the site address, the preview/live base folder, the search-hiding tag, the security-policy tag and the HubSpot snippet (live only), so a CSS tweak or a preview-vs-live build
+   does not make every page look new. Commit tools/lastmod.json with the build. Project pages list their photos. */
 const today = new Date().toISOString().slice(0, 10);
-const lastmod = file => (git('status', '--porcelain', '--', file) ? '' : git('log', '-1', '--format=%cs', '--', file)) || today;
+const lmFile = path.join(ROOT, 'tools/lastmod.json');
+const lmOld = fs.existsSync(lmFile) ? JSON.parse(fs.readFileSync(lmFile, 'utf8')) : {};
+const lmNew = {};
+const fingerprint = html => {
+  let t = html.replace(/\?v=[0-9a-f]{8}/g, '').split(SITE).join('@SITE@');
+  if (cfg.base !== '/') t = t.split(cfg.base).join('/');
+  return crypto.createHash('sha1').update(t.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/g, '').replace(/<!-- Start of HubSpot Embed Code -->[\s\S]*?<!-- End of HubSpot Embed Code -->\n?/g, '').replace(/<meta name="robots"[^>]*>\n?/g, '')).digest('hex').slice(0, 12);
+};
+const lastmod = file => {
+  const h = fingerprint(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+  const prev = lmOld[file];
+  const d = prev && prev.h === h ? prev.d : today;
+  lmNew[file] = { h, d };
+  return d;
+};
 const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const photosOf = r => { const [top, id] = r.path.split('/'); return top === 'projects' && id ? data.PHOTOS.filter(p => p.project === id) : []; };
+const photosOf = r => { const [top, id, room] = r.path.split('/'); return top === 'projects' && id ? data.PHOTOS.filter(p => p.project === id && (!room || p.cat === room)) : []; };   // a room page lists only that room's photos
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${list.filter(r => !r.room).map(r => `  <url><loc>${SITE}${r.path ? r.path + '/' : ''}</loc><lastmod>${lastmod(r.path ? `${r.path}/index.html` : 'index.html')}</lastmod>${photosOf(r).map(p => `<image:image><image:loc>${esc(SITE + data.IMG + p.src)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
+${list.map(r => `  <url><loc>${SITE}${r.path ? r.path + '/' : ''}</loc><lastmod>${lastmod(r.path ? `${r.path}/index.html` : 'index.html')}</lastmod>${photosOf(r).map(p => `<image:image><image:loc>${esc(SITE + data.IMG + p.src)}</image:loc></image:image>`).join('')}</url>`).join('\n')}
 </urlset>
 `);
+if (process.env.SDH_NO_LASTMOD_SAVE !== '1') fs.writeFileSync(lmFile, JSON.stringify(lmNew, null, 1) + '\n');   // so the next build can tell which pages really changed
 // Answer-engine crawlers are named on purpose, so a later "block bots" setting at the host cannot silently catch them.
 const AI_BOTS = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'Perplexity-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
 // Content Signals (contentsignals.org, read by Cloudflare): what the page may be used for. Flip it in tools/site.config.json ("contentSignal").
