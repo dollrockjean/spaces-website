@@ -263,6 +263,7 @@ const E = (p, tag = 'span', cls = '') => `<${tag}${cls ? ` class="${cls}"` : ''}
 const srcOf = v => (!v ? '' : v.startsWith('data:') || v.includes('/') ? v : photoSrc(v));
 const altOf = v => {
   const p = photo(v); if (!p) return 'Photo of a Spaces Designer Homes project';
+  if (p.alt) return p.alt;   // a photo that says what it is in its own words (e.g. a stock photo that is not our work)
   if (p.project === 'studio') return `Design selections at the Spaces Designer Homes studio, ${p.town}`;
   const name = projName(p);   // a photo with no project name used to read "More in , Grand Rapids"
   return name ? `${ROOMS[p.cat] || 'Photo'} in ${name}, ${p.town}, built by Spaces Designer Homes` : `Home by Spaces Designer Homes, ${p.town}`;
