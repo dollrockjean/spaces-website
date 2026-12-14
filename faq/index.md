@@ -62,7 +62,7 @@ A well typically costs about $8,000 to $10,000. A regular, non-engineered septic
 
 **Does a walkout lot cost more?**
 
-Usually not much. It depends on the lot and the design, and some lots need less excavation and framing than a poured wall.
+It can. A walkout may mean less digging, but the walkout wall is framing, siding, doors and windows instead of a poured concrete wall, and those materials drive the price.
 
 **Can I buy just the design or blueprints?**
 
