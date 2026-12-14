@@ -1401,7 +1401,10 @@ function bindSite() {
 function setMeta() {
   const main = $('#main');
   const meta = (sel, attr, val) => { const el = document.head.querySelector(sel); if (el && val) el.setAttribute(attr, val); };
-  const here = location.origin + pageUrl(currentPath());
+  /* Always name the site's one official address (the one the build wrote into the page), never the
+     address the visitor happened to type, such as www.spacesdesignerhomes.com. */
+  const site = (() => { try { return new URL(document.head.querySelector('link[rel="canonical"]').href).origin; } catch (e) { return location.origin; } })();
+  const here = site + pageUrl(currentPath());
   const pg = PAGES[App.route.name];
   const lede = $('.lede', main) || $('p', main);
   const own = ((pg.desc && pg.desc(App.route.param, App.route.sub)) || (lede ? lede.textContent : '')).trim().replace(/\s+/g, ' ');
