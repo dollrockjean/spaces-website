@@ -21,7 +21,7 @@ We listen with patience, design with purpose and build with conviction. We walk 
 - BBBAccredited member
 - HBAHome Builders Association member
 
-![Outside & back in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-porch.jpg)
+![Covered screened porch in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-porch.jpg)
 
 ## What *we believe*
 

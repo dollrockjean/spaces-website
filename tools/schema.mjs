@@ -88,6 +88,14 @@ export function schemaFor(path, d, SITE, pages) {
       '@type': 'FAQPage', url: url(path),
       mainEntity: pg.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     });
+  } else if (top === 'studio') {
+    // The Design Studio: home design and selections, in the page's own words.
+    const pg = C.pages.studio;
+    out.push({
+      '@type': 'Service', name: pg.title, serviceType: 'Home design and selections', description: [pg.body, pg.designBody].filter(Boolean).join(' '),
+      url: url(path), image: img(pg.photo), provider: biz,
+      areaServed: (C.pages.serviceTowns || []).map(t => ({ '@type': 'City', name: `${t}, Michigan` })),
+    });
   } else if (top === 'awards') {
     out.push({ '@type': 'AboutPage', name: (here.name || clean(here.title)), description: here.desc, url: url(path), about: biz });
   } else if (top === 'about' || top === 'about-us') {

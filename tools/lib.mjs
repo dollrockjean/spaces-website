@@ -22,7 +22,7 @@ const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 /* A short fingerprint of the code, so visitors always get the newest files (replaces bumping ?v= by hand). */
 export function version() {
   const h = crypto.createHash('sha1');
-  ['css/site.css', 'css/editor.css', 'js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js', 'js/analytics.js', 'js/editor.js'].forEach(f => h.update(read(f)));
+  ['css/site.css', 'css/editor.css', 'js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js', 'js/analytics.js', 'js/editor.js'].forEach(f => h.update(read(f).replace(/\r\n/g, '\n'))); // same code on Mac and Windows (CRLF checkouts)
   return h.digest('hex').slice(0, 8);
 }
 

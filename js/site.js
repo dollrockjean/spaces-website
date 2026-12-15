@@ -266,7 +266,9 @@ const altOf = v => {
   if (p.alt) return p.alt;   // a photo that says what it is in its own words (e.g. a stock photo that is not our work)
   if (p.project === 'studio') return `Design selections at the Spaces Designer Homes studio, ${p.town}`;
   const name = projName(p);   // a photo with no project name used to read "More in , Grand Rapids"
-  return name ? `${ROOMS[p.cat] || 'Photo'} in ${name}, ${p.town}, built by Spaces Designer Homes` : `Home by Spaces Designer Homes, ${p.town}`;
+  // desc = what this photo shows, in a few plain words (PHOTOS in data.js), so photos of one room do not all share one label.
+  const what = p.desc ? p.desc.charAt(0).toUpperCase() + p.desc.slice(1) : (ROOMS[p.cat] || 'Photo');
+  return name ? `${what} in ${name}, ${p.town}, built by Spaces Designer Homes` : `Home by Spaces Designer Homes, ${p.town}`;
 };
 /* Library photos load at the right size for the screen, over a tiny blurred preview,
    so nothing ever flashes white while a photo loads. Uploaded photos are used as is. */
@@ -671,7 +673,7 @@ function servicePage(key) {
 const houses = () => PROJECTS.filter(p => photosOf(p.id).length);
 const roomsOf = id => CATS.map(([k, label]) => ({ k, label, photos: photosOf(id).filter(p => p.cat === k) })).filter(r => r.photos.length);
 const houseHay = h => `${h.name} ${h.town} ${KINDS[h.kind] || ''} ${photosOf(h.id).map(p => `${ROOMS[p.cat]} ${p.tags}`).join(' ')}`.toLowerCase();
-const tileGrid = (list, labels = true) => `<div class="masonry" data-photos="${list.map(p => p.id).join(',')}">${list.map((p, i) => `<button type="button" class="tile" data-lb="${i}"><span class="tile-img" style="aspect-ratio:${(IMGMETA[p.src] || [4, 3])[0]}/${(IMGMETA[p.src] || [4, 3])[1]}"><img ${imgAttrs(p.id, SIZES.third)} alt="${esc(altOf(p.id))}" loading="lazy"></span>${labels ? `<span>${esc(ROOMS[p.cat])}</span>` : ''}</button>`).join('')}</div>`;
+const tileGrid = (list, labels = true, eagerFirst = false) => `<div class="masonry" data-photos="${list.map(p => p.id).join(',')}">${list.map((p, i) => `<button type="button" class="tile" data-lb="${i}"><span class="tile-img" style="aspect-ratio:${(IMGMETA[p.src] || [4, 3])[0]}/${(IMGMETA[p.src] || [4, 3])[1]}"><img ${imgAttrs(p.id, SIZES.third)} alt="${esc(altOf(p.id))}"${eagerFirst && i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></span>${labels ? `<span>${esc(ROOMS[p.cat])}</span>` : ''}</button>`).join('')}</div>`;
 
 function projectsPage(id, room) {
   const h = project(id);
@@ -705,6 +707,10 @@ function houseCard(h, words) {
 const backIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const backBar = (href, label) => `<div class="backbar"><a class="back-btn" href="${href}">${backIcon}<span>${label}</span></a></div>`;
 const townLine = h => `${esc(h.town)}${h.town === 'West Michigan' ? '' : ', Michigan'}`;
+// Every project page points to the service page for its kind of work, so visitors (and search engines) can go from
+// the photos to what it costs and how it works.
+const KIND_LINK = { custom: ['custom-homes', 'How we build custom homes'], addition: ['additions', 'How we build additions'], remodel: ['remodeling', 'How we handle remodeling'] };
+const kindLinks = h => { const k = KIND_LINK[h.kind]; return k ? `<p class="intro-links">${link(k[0], k[1])}${link('design-build', 'What design-build means')}</p>` : ''; };
 
 function moreHomes(h) {
   const others = houses().filter(x => x.id !== h.id);
@@ -733,21 +739,22 @@ function housePage(h) {
     <h1 class="h-lg">${esc(h.name)}</h1><p class="house-meta">${townLine(h)}<i aria-hidden="true"></i>${all.length} photos</p>
     <figure class="house-cover"><img ${imgAttrs(h.cover, SIZES.full)} alt="${esc(h.name)}, built by Spaces Designer Homes" fetchpriority="high"></figure>
   </section>
-  <section class="sec house-body" data-sec="house-rooms" data-label="Rooms">${video}${body}</section>` + moreHomes(h);
+  <section class="sec house-body" data-sec="house-rooms" data-label="Rooms">${video}${body}${kindLinks(h)}</section>` + moreHomes(h);
 }
 
 function roomPage(h, room) {
   const list = photosOf(h.id).filter(p => p.cat === room);
   const others = roomsOf(h.id).filter(r => r.k !== room);
   return backBar(`#/projects/${h.id}`, `Back to ${esc(h.name)}`) + `<section class="sec house-head" data-sec="room-top" data-label="Room title">
-    <h1 class="h-lg">${esc(ROOMS[room])}</h1><p class="house-meta">${esc(h.name)}<i aria-hidden="true"></i>${list.length} photo${list.length > 1 ? 's' : ''}</p>
+    <h1 class="h-lg">${esc(ROOMS[room])}<span class="sr"> in ${esc(h.name)}, ${townLine(h)}</span></h1><p class="house-meta">${esc(h.name)}<i aria-hidden="true"></i>${list.length} photo${list.length > 1 ? 's' : ''}</p>
   </section>
   <section class="sec house-body room-body" data-sec="room-photos" data-label="Room photos">
     <p class="hint">Tap a photo to see it bigger.</p>
-    ${tileGrid(list, false)}
+    ${tileGrid(list, false, true)}
     ${others.length ? `<h2 class="h-sm other-rooms-title">Other rooms in ${esc(h.name)}</h2>
     <div class="other-rooms">${others.map(r => `<a class="other-room" href="#/projects/${h.id}/${r.k}"><img ${imgAttrs(r.photos[0].id, SIZES.third)} alt="" loading="lazy"><span>${esc(r.label)}</span></a>`).join('')}</div>` : ''}
     <p class="big-actions"><a class="btn btn-solid" href="#/projects/${h.id}">${backIcon.replace('<svg', '<svg class="btn-ico"')} Back to ${esc(h.name)}</a><a class="btn btn-line" href="#/projects">See all homes</a></p>
+    ${kindLinks(h)}
   </section>`;
 }
 
@@ -854,6 +861,11 @@ const postByline = p => {
   const r = p.reviewer && p.reviewer !== p.author && T('team').find(x => x.id === p.reviewer);
   return `<p class="post-byline">Answered by ${link('team/' + m.id, esc(m.name))}, ${esc(m.role)}${r ? ` · Reviewed by ${link('team/' + r.id, esc(r.name))}` : ''}</p>`;
 };
+// Two more posts to read next: the same topic first, then the newest.
+const morePosts = p => {
+  const others = T('posts').filter(x => x.id !== p.id).sort((a, b) => (b.topic === p.topic) - (a.topic === p.topic) || (b.date || '').localeCompare(a.date || '')).slice(0, 2);
+  return others.length ? `<nav class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links">${others.map(x => link('blog/' + x.id, esc(x.title))).join('')}</p></nav>` : '';
+};
 const blogTopics = () => [...new Set(T('posts').map(p => p.topic).filter(Boolean))];
 
 function blogPage(id) {
@@ -872,6 +884,7 @@ function blogPage(id) {
           <h2 class="h-md">Questions</h2>
           <div class="faq-list">${p.faq.map((f, j) => `<details${j === 0 ? ' open' : ''}><summary data-edit="content.posts.${i}.faq.${j}.q">${esc(f.q)}</summary><p data-edit="content.posts.${i}.faq.${j}.a">${esc(f.a)}</p></details>`).join('')}</div>
         </section>` : ''}
+        ${morePosts(p)}
         ${serviceLinks()}
       </article>` + contactBlock();
     }
@@ -902,6 +915,7 @@ function studioPage() {
   </section>
   <section class="sec gallery-sec" data-sec="studio-gallery" data-label="Studio photos">
     ${photoGroup('studio')}
+    ${serviceLinks('studio')}
   </section>` + contactBlock();
 }
 
