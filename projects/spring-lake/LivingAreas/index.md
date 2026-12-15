@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/spring-lake/Livin
 
 [Back to Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
 
-# Living spaces in Spring Lake, Spring Lake, Michigan
+# Living spaces in Spring Lake, Michigan
 
 Spring Lake2 photos
 

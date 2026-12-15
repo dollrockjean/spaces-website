@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/spring-lake/FullF
 
 [Back to Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
 
-# Front in Spring Lake, Spring Lake, Michigan
+# Front in Spring Lake, Michigan
 
 Spring Lake1 photo
 

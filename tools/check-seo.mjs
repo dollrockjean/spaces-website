@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { JSDOM } from 'jsdom';
-import { ROOT, config, routes, siteData } from './lib.mjs';
+import { ROOT, config, routes, siteData, version } from './lib.mjs';
 
 const cfg = config();
 const SITE = cfg.origin + cfg.base;
@@ -38,6 +38,12 @@ list.forEach(r => {
 });
 
 const titles = new Map(), descs = new Map();
+const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+const pagesLd = {};     // page path -> its parsed JSON-LD blocks (for the @id check after the loop)
+const idRefs = [];      // [page, @id] for every own-site @id with a #fragment
+const mainLinks = (d, base) => [...d.querySelectorAll('main a[href]')].map(a => a.getAttribute('href')).filter(h => h.startsWith(base)).map(h => decodeURI(h.slice(base.length).split('#')[0].split('?')[0]));
+// Walks any JSON value and calls cb on every object in it.
+const walk = (v, cb) => { if (Array.isArray(v)) v.forEach(x => walk(x, cb)); else if (v && typeof v === 'object') { cb(v); Object.values(v).forEach(x => walk(x, cb)); } };
 const allText = Object.values(docs).map(d => d.body.textContent.replace(/\s+/g, ' ')).join(' ').toLowerCase() + ' ' + JSON.stringify(C).toLowerCase();
 
 for (const r of list) {
@@ -85,17 +91,51 @@ for (const r of list) {
   if (/aggregateRating|"Review"|"reviewRating"|ratingValue/.test(flat)) fail(id, 'review or rating markup (self-serving, not allowed)');
   ld.forEach(x => { if (x['@context'] !== 'https://schema.org') fail(id, 'JSON-LD without @context schema.org'); });
   const text = d.body.textContent.replace(/\s+/g, ' ');
-  ld.filter(x => x['@type'] === 'FAQPage').forEach(x => x.mainEntity.forEach(q => {
-    if (!text.includes(q.name)) fail(id, `FAQ question not visible on the page: ${q.name}`);
-    if (!text.includes(q.acceptedAnswer.text.slice(0, 60))) fail(id, `FAQ answer not visible on the page: ${q.name}`);
-  }));
+  ld.filter(x => x['@type'] === 'FAQPage').forEach(x => {
+    const visible = new Map([...d.querySelectorAll('.faq-list details')].map(el => [norm(el.querySelector('summary') && el.querySelector('summary').textContent), norm(el.querySelector('p') && el.querySelector('p').textContent)]));
+    if (x.mainEntity.length !== visible.size) fail(id, `FAQ markup has ${x.mainEntity.length} questions but the page shows ${visible.size}`);
+    x.mainEntity.forEach(q => {
+      if (!text.includes(q.name)) fail(id, `FAQ question not visible on the page: ${q.name}`);
+      else if (!visible.has(norm(q.name))) fail(id, `FAQ question is not in the page's question list: ${q.name}`);
+      else if (visible.get(norm(q.name)) !== norm(q.acceptedAnswer.text)) fail(id, `FAQ answer in the markup differs from the answer shown on the page: ${q.name}`);
+    });
+  });
   ld.filter(x => x['@type'] === 'BlogPosting').forEach(x => { if (!text.includes(x.headline)) fail(id, 'blog headline not visible'); });
   ld.filter(x => x['@type'] === 'Person').forEach(x => { if (!text.includes(x.name)) fail(id, 'person name not visible'); });
   ld.filter(x => x['@type'] === 'BreadcrumbList').forEach(x => x.itemListElement.forEach(it => { if (!it.item.startsWith(SITE)) fail(id, 'breadcrumb link off this site'); }));
-  ld.flatMap(x => JSON.stringify(x).match(/"@id":"[^"]+"/g) || []).forEach(m => {
-    const ref = m.slice(7, -1);
-    if (ref.startsWith(SITE) && ref.endsWith('#business') && !flat.includes(`"@id":"${ref}"`)) fail(id, `points to ${ref} but it is not defined`);
+  pagesLd[r.path] = ld;
+  walk(ld, o => { if (typeof o['@id'] === 'string' && o['@id'].startsWith(SITE) && o['@id'].includes('#')) idRefs.push([id, o['@id']]); });
+
+  // Project pages: every house and room page leads on to a service page and to design-build
+  if (/^projects\/[^/]+/.test(r.path)) {
+    const links = mainLinks(d, cfg.base);
+    if (!links.some(h => /^(custom-homes|additions|remodeling)\/?$/.test(h))) fail(id, 'no link to custom-homes/, additions/ or remodeling/ inside <main>');
+    if (!links.some(h => /^design-build\/?$/.test(h))) fail(id, 'no link to design-build/ inside <main>');
+  }
+  // Room pages: heading names the house, one eager hero picture
+  if (r.room) {
+    const house = (data.PROJECTS.find(h => h.id === r.path.split('/')[1]) || {}).name;
+    const h1 = d.querySelector('h1');
+    if (!house) fail(id, 'room page for a house that is not in PROJECTS');
+    else if (!h1 || !h1.textContent.includes(house)) fail(id, `h1 does not contain the house name "${house}": ${h1 ? norm(h1.textContent) : 'no h1'}`);
+    const hi = [...d.querySelectorAll('img[fetchpriority="high"]')];
+    if (hi.length !== 1) fail(id, `${hi.length} images with fetchpriority="high" (want exactly 1)`);
+    else if (hi[0].getAttribute('loading') === 'lazy') fail(id, 'the fetchpriority="high" image is also loading="lazy"');
+  }
+  // Gallery photos each have their own alt text
+  { const seen = new Map(); d.querySelectorAll('.masonry img').forEach(img => { const a = norm(img.getAttribute('alt')); if (!a) return; if (seen.has(a)) fail(id, `two gallery photos share the alt text "${a}"`); seen.set(a, 1); }); }
+  // Links inside <main> that point into the site go to a page or file that exists
+  [...d.querySelectorAll('main a[href]')].map(a => a.getAttribute('href')).filter(h => h.startsWith(cfg.base)).forEach(h => {
+    const rel = decodeURI(h.slice(cfg.base.length).split('#')[0].split('?')[0]);
+    const target = !rel || rel.endsWith('/') ? `${rel}index.html` : rel;
+    if (!exists(target) && !exists(`${rel}/index.html`)) fail(id, `link goes nowhere: ${h}`);
   });
+  // Blog posts end with two other posts to read
+  if (/^blog\/[^/]+$/.test(r.path) && C.posts.length >= 3) {
+    const mp = [...d.querySelectorAll('.more-posts a[href]')].map(a => a.getAttribute('href'));
+    if (mp.length !== 2) fail(id, `.more-posts has ${mp.length} links (want exactly 2)`);
+    if (mp.some(h => h.startsWith(cfg.base) && h.slice(cfg.base.length).replace(/\/$/, '') === r.path)) fail(id, '.more-posts links back to this same post');
+  }
 
   // 4. Images have alt text (an empty alt is fine for decoration: placeholders, or a photo inside a link that has its own words)
   d.querySelectorAll('img').forEach(img => {
@@ -137,6 +177,61 @@ for (const r of list) {
     [biz.logo, biz.image].forEach(u => { const f = fileFor(u); if (!f || !exists(f)) fail('home', `schema logo/image file missing: ${u}`); });
     if (!allText.includes('torch award')) fail('awards', 'schema award is not described on the Awards page');
   }
+}
+
+// Own-site @id references: the page they point to is built and defines that exact @id
+{
+  const defined = {};
+  Object.entries(pagesLd).forEach(([p, ld]) => { const set = defined[p] = new Set(); walk(ld, o => { if (typeof o['@id'] === 'string' && Object.keys(o).length > 1) set.add(o['@id']); }); });
+  const seen = new Set();
+  idRefs.forEach(([page, ref]) => {
+    if (seen.has(page + ref)) return; seen.add(page + ref);
+    const rel = ref.slice(SITE.length).split('#')[0];
+    const target = rel.replace(/\/$/, '');
+    if (!(target in docs)) fail(page, `@id ${ref} points to a page that was not built`);
+    else if (!defined[target] || !defined[target].has(ref)) fail(page, `@id ${ref} is used but the page it points to does not define it`);
+  });
+}
+
+// Blog Q&A shared with the FAQ page must match it word for word
+{
+  const faqA = new Map(C.faq.map(f => [f.q, f.a]));
+  C.posts.forEach(p => (p.faq || []).forEach(f => { if (faqA.has(f.q) && faqA.get(f.q) !== f.a) fail(`blog/${p.id}`, `answer to "${f.q}" differs from the FAQ page answer`); }));
+}
+
+// Photo descriptions: a house photo without its own alt text needs a desc to build one from
+data.PHOTOS.filter(p => p.project && p.project !== 'studio' && !p.alt && !(p.desc || '').trim()).forEach(p => fail('photos', `photo ${p.id} (${p.project}) has no alt and no desc`));
+
+// Design Studio page has its Service markup
+{
+  const svc = ((pagesLd.studio || []).find(x => x['@type'] === 'Service'));
+  if (!svc) fail('studio', 'no Service JSON-LD');
+  else {
+    if (!(svc.description || '').trim()) fail('studio', 'Service JSON-LD has no description');
+    if (!svc.provider || !String(svc.provider['@id'] || '').endsWith('#business')) fail('studio', 'Service provider @id does not end with #business');
+    if (!svc.areaServed || (Array.isArray(svc.areaServed) && !svc.areaServed.length)) fail('studio', 'Service JSON-LD has no areaServed');
+  }
+}
+
+// Fonts: self-hosted only, and every file exists
+{
+  Object.entries(docs).forEach(([p, d]) => {
+    if (d.querySelector('link[rel="stylesheet"][href*="fonts.googleapis.com"]')) fail(p || 'home', 'loads a stylesheet from fonts.googleapis.com');
+    const pre = d.querySelector('link[rel="preload"][as="font"]');
+    if (pre) { const h = pre.getAttribute('href'); const rel = h.startsWith(cfg.base) ? h.slice(cfg.base.length) : h; if (!exists(rel)) fail(p || 'home', `font preload file is missing: ${h}`); }
+  });
+  const css = read('css/site.css');
+  [...css.matchAll(/@font-face\s*\{[^}]*\}/g)].forEach(m => [...m[0].matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].forEach(u => {
+    if (!fs.existsSync(path.join(ROOT, 'css', u[1].split('?')[0]))) fail('css/site.css', `@font-face file is missing: ${u[1]}`);
+  }));
+}
+
+// Build fingerprint ignores line endings but notices real changes
+{
+  const crlf = f => read(f).replace(/\r?\n/g, '\r\n');
+  if (version() !== version(crlf)) fail('build', 'version() changes with CRLF line endings');
+  let n = 0;
+  if (version() === version(f => { const t = read(f); return n++ === 0 ? t + ' ' : t; })) fail('build', 'version() does not change when a file changes');
 }
 
 // Sitemap = the built pages (not the small room-by-room photo pages)

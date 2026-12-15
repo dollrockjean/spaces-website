@@ -1,7 +1,7 @@
 <!DOCTYPE html><!-- Page template. The build script (tools/build.mjs) fills the {{...}} parts and saves one file per page. Edit this, not index.html. --><html lang="en"><head>
 <meta charset="utf-8">
 <base href="/spaces-website/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="sdh-config" content="{&quot;form&quot;:&quot;&quot;,&quot;ga4&quot;:&quot;&quot;,&quot;clarity&quot;:&quot;&quot;,&quot;hosts&quot;:[&quot;spacesdesignerhomes.com&quot;,&quot;www.spacesdesignerhomes.com&quot;]}">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -22,9 +22,8 @@
 <meta name="twitter:image" content="https://dollrockjean.github.io/spaces-website/assets/share/spaces-share.jpg">
 <meta name="theme-color" content="#232A31">
 <link rel="icon" href="assets/logo/logo-icon-navy.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
   /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
   html { background: #FFFFFF; }
@@ -35,7 +34,7 @@
   html.site-ready #site[data-motion="none"] { transition: none; }
 </style>
 <noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=c5ac8164">
+<link rel="stylesheet" href="css/site.css?v=7265b4c2">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -95,14 +94,14 @@
       <p class="m-reach"><a href="tel:6166827119">616-682-7119</a><a href="mailto:info@spacesdesignerhomes.com">info@spacesdesignerhomes.com</a></p>
     </div>
   </header><main id="main" tabindex="-1"><section class="hero hero-home" data-sec="hero" data-label="Top photo &amp; headline">
-    <div class="hero-video drone mix"><img class="poster" src="assets/video/saugatuck-poster.jpg" width="1280" height="720" alt="Drone view of a Spaces Designer Homes home in Saugatuck, Michigan"><video class="a" muted="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video><video class="b" muted="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video></div>
+    <div class="hero-video drone mix"><img class="poster" src="assets/video/springlake-poster.jpg" width="1280" height="720" alt="Drone view of a Spaces Designer Homes home in Spring Lake, Michigan"><video class="a" muted="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video><video class="b" muted="" playsinline="" preload="none" aria-hidden="true" tabindex="-1"></video></div>
     <div class="hero-shade"></div>
     <div class="hero-inner">
       <h1 class="hero-title" data-edit="content.hero.title">Your Vision. <em>Our Masterpiece.</em></h1>
       <p class="hero-sub"><span data-edit="content.voice.you.sub">You've pictured this home for years. We'll help you build it, from the first sketch to the day you get your keys.</span></p>
       <div class="hero-btns"><a class="btn btn-light" href="/spaces-website/contact/"><span data-edit="content.voice.you.button">Start your home</span></a><a class="link-light" href="/spaces-website/projects/"><span data-edit="content.hero.button2">See our homes</span></a></div>
     </div>
-    <div class="hero-meta"><p class="hero-cap"><b>Stone and glass home</b> Saugatuck, Michigan</p></div>
+    <div class="hero-meta"><p class="hero-cap"><b>Family home</b> Spring Lake, Michigan</p></div>
     
   </section><section class="sec trust" data-sec="trust" data-label="Why families choose us" aria-labelledby="trust-h">
       <h2 class="sr" id="trust-h">Why families choose Spaces</h2>
@@ -124,7 +123,7 @@
         <span class="path-txt"><span class="path-label" data-edit="content.paths.items.0.label">Custom Homes</span><span class="path-sub" data-edit="content.paths.items.0.text">Built from your ideas, start to finish</span></span></a><a class="path" href="/spaces-website/additions/">
         <img data-img="content.paths.items.1.photo" src="assets/img/md/p-pool-house.jpg" width="2400" height="1600" srcset="assets/img/sm/p-pool-house.jpg 640w, assets/img/md/p-pool-house.jpg 1280w, assets/img/p-pool-house.jpg 2400w" sizes="(min-width: 900px) 50vw, 100vw" data-full="assets/img/p-pool-house.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+AF1vYWl6XGl7W2V9X11wU1NnUU9lWGOBfmR3bm99dmdrXpKQewBNW0dLWUZhbGFjb15mcV5aZVdSXVRjcWphZlZiaFtqb1x/fF8AOEQwOkUyUlZDXGJcW11WWV1VVVpSUVRIZF83ZW9EZ3RCXGU6ACc1KDNCLEdaTExcZDY7Ozg7OT9PWEddZl9tQYyPPoCBPHVzPwBLZDxUa0RXb1RSYGdMV1tPW2BOXmlVcH1me15ld0d1gEuQl1oAYnFWc4Fvo6+srrq+rbi8qre8qLW7qrnCssDJqbi3hZuGbohcALC7vsbP1MrT2MzV2dLZ3M3V2MrU2tDa4dPc5MvX4cPR3b3K0AC4w8y/yM/DzNHCzNLH1NvE0NfK1NrN1+DE0t7Az93Azty9y9uhBZG4ngYIFwAAAABJRU5ErkJggg==)" alt="Pool house from the backyard in Pool House, West Michigan, built by Spaces Designer Homes" loading="lazy" decoding="async">
         <span class="path-txt"><span class="path-label" data-edit="content.paths.items.1.label">Additions</span><span class="path-sub" data-edit="content.paths.items.1.text">More room, without moving</span></span></a><a class="path" href="/spaces-website/remodeling/">
-        <img data-img="content.paths.items.2.photo" src="assets/img/md/home8.jpg" width="1530" height="1800" srcset="assets/img/sm/home8.jpg 544w, assets/img/md/home8.jpg 1088w, assets/img/home8.jpg 1530w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/home8.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAIAAAA7y9DJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABo0lEQVR4nAGYAWf+ALvHx8XP0M3V19LZ2tTb3NXc3dbe3djf3tzj4dLa2c7W1QBpe35+kJKUo6Sms7GwvLqep6WxurfEzsvCzcm8yMSxv7sAMj1PLjpPNUNSYnV3dYWEZ3VzY3JxY3NyXWtsdISCoK+rAD9KWTA5TjlDUKy1sb7Es661maawmWBrbis1QDM9RqOtqQA5RFIyPE04QU2/xsHHx7qoq42KmWl6hYUrOEUyPUWuubYASlVfQkxZRVhkytHPxMi6k5uBgY9ngY2NPk5YS1RWu8XBAIeRjoKOin6UlszTz7S7sZmelJ2ilZagnHqDfF5jXbe/ugDAq5XCq5SwuLSXm5iHiYWbn52or620vbqwubeuuLSuurQAxM3NvsbGrra3Njs6LTAvo6ytvsnKtcHCs8G9usbCu8bCAMbS0sHLzLG4uT1AOzg5Nbe9vN/j4+Hk4eXn4+vq5vLu6wDBy8q4wsGaoZ1DQjg+PDFnam7U1dTs7eju7enx7+vy8OwAenlubmlYeG9Vi3xdk4VoLTA3Sk9X0tXR7e7p7e7p7/Dryh3uhz6aHG4AAAAASUVORK5CYII=)" alt="Remodeled kitchen with navy cabinets and tile in Remodel highlights, West Michigan, built by Spaces Designer Homes" loading="lazy" decoding="async">
+        <img data-img="content.paths.items.2.photo" src="assets/img/md/home8.jpg" width="1530" height="1800" srcset="assets/img/sm/home8.jpg 544w, assets/img/md/home8.jpg 1088w, assets/img/home8.jpg 1530w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/home8.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAIAAAA7y9DJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABo0lEQVR4nAGYAWf+ALvHx8XP0M3V19LZ2tTb3NXc3dbe3djf3tzj4dLa2c7W1QBpe35+kJKUo6Sms7GwvLqep6WxurfEzsvCzcm8yMSxv7sAMj1PLjpPNUNSYnV3dYWEZ3VzY3JxY3NyXWtsdISCoK+rAD9KWTA5TjlDUKy1sb7Es661maawmWBrbis1QDM9RqOtqQA5RFIyPE04QU2/xsHHx7qoq42KmWl6hYUrOEUyPUWuubYASlVfQkxZRVhkytHPxMi6k5uBgY9ngY2NPk5YS1RWu8XBAIeRjoKOin6UlszTz7S7sZmelJ2ilZagnHqDfF5jXbe/ugDAq5XCq5SwuLSXm5iHiYWbn52or620vbqwubeuuLSuurQAxM3NvsbGrra3Njs6LTAvo6ytvsnKtcHCs8G9usbCu8bCAMbS0sHLzLG4uT1AOzg5Nbe9vN/j4+Hk4eXn4+vq5vLu6wDBy8q4wsGaoZ1DQjg+PDFnam7U1dTs7eju7enx7+vy8OwAenlubmlYeG9Vi3xdk4VoLTA3Sk9X0tXR7e7p7e7p7/Dryh3uhz6aHG4AAAAASUVORK5CYII=)" alt="Remodeled kitchen with navy cabinets and tile by Spaces Designer Homes, West Michigan" loading="lazy" decoding="async">
         <span class="path-txt"><span class="path-label" data-edit="content.paths.items.2.label">Remodeling</span><span class="path-sub" data-edit="content.paths.items.2.text">Kitchens, baths and whole homes</span></span></a><a class="path" href="/spaces-website/projects/">
         <img data-img="content.paths.items.3.photo" src="assets/img/md/p-fennville-dining.jpg" width="1800" height="1200" srcset="assets/img/sm/p-fennville-dining.jpg 640w, assets/img/md/p-fennville-dining.jpg 1280w, assets/img/p-fennville-dining.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/p-fennville-dining.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABL0lEQVR4nA3K3U6CYAAA0O/h2rq1NddWrbXWcpbONZCZIuAME7BC5R8VSalpJaGxyp9CAk2N1SPVuT6gkC9Y5tPvaj60xUcTNlrJod35Xi2DIFgtF/OZP/N8IHEcgZ//p4Vv+54xGqu9HvNsddyP8afruI7jTqdAU1Ucy/8sZ4MHocYnZDF1Wc4Yt1rf6hVo5BTZbjQ50FDUHEEGX16/y+axjcPo+ubOWjIdZ1gyhoQOouuycg0knkdRYuE5k0GzQsVgKJJBYYYiJUU4y6UjJ1s1lQMlioEhZGh1u4bWVCsySxtK2dRlsymJHFukc229BvbCIRSKt4Wi1a6+3Et6Ba9gx9XU/s1FwqyzdwLVoLPgaDcsklCHx+1WadKtjnTyVcFGSua9TrxplCUX21fZPwWRqxYBqZUdAAAAAElFTkSuQmCC)" alt="Dining room with windows in Fennville Cottage, Fennville, built by Spaces Designer Homes" loading="lazy" decoding="async">
         <span class="path-txt"><span class="path-label" data-edit="content.paths.items.3.label">Our Projects</span><span class="path-sub" data-edit="content.paths.items.3.text">Search every home we have shared</span></span></a><a class="path" href="/spaces-website/studio/">
@@ -213,11 +212,11 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=c5ac8164"></script>
-<script src="js/data.js?v=c5ac8164"></script>
-<script src="js/seo.js?v=c5ac8164"></script>
-<script src="js/site.js?v=c5ac8164"></script>
-<script src="js/analytics.js?v=c5ac8164"></script>
+<script src="js/imgmeta.js?v=7265b4c2"></script>
+<script src="js/data.js?v=7265b4c2"></script>
+<script src="js/seo.js?v=7265b4c2"></script>
+<script src="js/site.js?v=7265b4c2"></script>
+<script src="js/analytics.js?v=7265b4c2"></script>
 
 
 </body></html>

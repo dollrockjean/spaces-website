@@ -268,7 +268,10 @@ const altOf = v => {
   const name = projName(p);   // a photo with no project name used to read "More in , Grand Rapids"
   // desc = what this photo shows, in a few plain words (PHOTOS in data.js), so photos of one room do not all share one label.
   const what = p.desc ? p.desc.charAt(0).toUpperCase() + p.desc.slice(1) : (ROOMS[p.cat] || 'Photo');
-  return name ? `${what} in ${name}, ${p.town}, built by Spaces Designer Homes` : `Home by Spaces Designer Homes, ${p.town}`;
+  if (!name) return `Home by Spaces Designer Homes, ${p.town}`;
+  // A group of homes (Remodel highlights, More Spaces homes) is not one place, so it is not named as one.
+  if ((project(p.project) || {}).group) return `${what} by Spaces Designer Homes, ${p.town}`;
+  return `${what} in ${name}${name === p.town ? '' : `, ${p.town}`}, built by Spaces Designer Homes`;
 };
 /* Library photos load at the right size for the screen, over a tiny blurred preview,
    so nothing ever flashes white while a photo loads. Uploaded photos are used as is. */
@@ -709,7 +712,7 @@ const backBar = (href, label) => `<div class="backbar"><a class="back-btn" href=
 const townLine = h => `${esc(h.town)}${h.town === 'West Michigan' ? '' : ', Michigan'}`;
 // Every project page points to the service page for its kind of work, so visitors (and search engines) can go from
 // the photos to what it costs and how it works.
-const KIND_LINK = { custom: ['custom-homes', 'How we build custom homes'], addition: ['additions', 'How we build additions'], remodel: ['remodeling', 'How we handle remodeling'] };
+const KIND_LINK = { custom: ['custom-homes', 'How we build custom homes'], addition: ['additions', 'How we build additions'], remodel: ['remodeling', 'How we remodel'] };
 const kindLinks = h => { const k = KIND_LINK[h.kind]; return k ? `<p class="intro-links">${link(k[0], k[1])}${link('design-build', 'What design-build means')}</p>` : ''; };
 
 function moreHomes(h) {
@@ -746,7 +749,7 @@ function roomPage(h, room) {
   const list = photosOf(h.id).filter(p => p.cat === room);
   const others = roomsOf(h.id).filter(r => r.k !== room);
   return backBar(`#/projects/${h.id}`, `Back to ${esc(h.name)}`) + `<section class="sec house-head" data-sec="room-top" data-label="Room title">
-    <h1 class="h-lg">${esc(ROOMS[room])}<span class="sr"> in ${esc(h.name)}, ${townLine(h)}</span></h1><p class="house-meta">${esc(h.name)}<i aria-hidden="true"></i>${list.length} photo${list.length > 1 ? 's' : ''}</p>
+    <h1 class="h-lg">${esc(ROOMS[room])}<span class="sr">${h.group ? `, ${esc(h.name)}` : ` in ${esc(h.name)}${h.name === h.town ? ', Michigan' : `, ${townLine(h)}`}`}</span></h1><p class="house-meta">${esc(h.name)}<i aria-hidden="true"></i>${list.length} photo${list.length > 1 ? 's' : ''}</p>
   </section>
   <section class="sec house-body room-body" data-sec="room-photos" data-label="Room photos">
     <p class="hint">Tap a photo to see it bigger.</p>
@@ -864,7 +867,7 @@ const postByline = p => {
 // Two more posts to read next: the same topic first, then the newest.
 const morePosts = p => {
   const others = T('posts').filter(x => x.id !== p.id).sort((a, b) => (b.topic === p.topic) - (a.topic === p.topic) || (b.date || '').localeCompare(a.date || '')).slice(0, 2);
-  return others.length ? `<nav class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links">${others.map(x => link('blog/' + x.id, esc(x.title))).join('')}</p></nav>` : '';
+  return others.length ? `<section class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links">${others.map(x => link('blog/' + x.id, esc(x.title))).join('')}</p></section>` : '';
 };
 const blogTopics = () => [...new Set(T('posts').map(p => p.topic).filter(Boolean))];
 
@@ -1502,9 +1505,13 @@ function applySettings() {
   site.dataset.links = s.linkStyle || 'buttons';
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   site.dataset.motion = s.motion === 'full' && reduce ? 'min' : s.motion;
-  const href = `https://fonts.googleapis.com/css2?family=${fp.load}&display=swap`;
-  const fl = $('#font-link');
-  if (fl.getAttribute('href') !== href) fl.setAttribute('href', href);
+  let fl = $('#font-link');
+  if (fp.local) { if (fl) fl.remove(); }   // Jost comes from assets/fonts (css/site.css)
+  else {
+    const href = `https://fonts.googleapis.com/css2?family=${fp.load}&display=swap`;
+    if (!fl) { fl = document.createElement('link'); fl.id = 'font-link'; fl.rel = 'stylesheet'; document.head.appendChild(fl); }
+    if (fl.getAttribute('href') !== href) fl.setAttribute('href', href);
+  }
   document.querySelector('meta[name=theme-color]').setAttribute('content', th.deep);
 }
 

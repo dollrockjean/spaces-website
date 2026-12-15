@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/spring-lake/Mudro
 
 [Back to Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
 
-# Mudroom & laundry in Spring Lake, Spring Lake, Michigan
+# Mudroom & laundry in Spring Lake, Michigan
 
 Spring Lake1 photo
 

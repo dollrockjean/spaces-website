@@ -46,6 +46,7 @@ function render(route, { noindex = false } = {}) {
     const copy = `assets/share/og/${u.slice(`${SITE}assets/img/`.length)}`;
     if (fs.existsSync(path.join(ROOT, copy))) m.setAttribute('content', SITE + copy);
   });
+  if (!doc.querySelector('main')) throw new Error(`${route || 'home'}: the page did not draw (no <main>). ${problems.slice(-3).join(' | ')}`);
   if (!noindex) mdOf[route] = toMarkdown(doc.querySelector('main'), `${SITE}${route ? route + '/' : ''}`, SITE);
   // data-t is the moment the form was drawn (a spam check made fresh on every visit); saving it would
   // make every page look changed on every build.
@@ -54,14 +55,7 @@ function render(route, { noindex = false } = {}) {
 
 /* Remove the page files the last build made, so a deleted page does not linger. */
 const manifestFile = path.join(ROOT, 'tools/generated.json');
-const old = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : [];
-old.forEach(f => {
-  const abs = path.join(ROOT, f);
-  if (abs.startsWith(ROOT + path.sep) && fs.existsSync(abs)) fs.rmSync(abs);
-  for (let d = path.dirname(abs); d !== ROOT && d.startsWith(ROOT); d = path.dirname(d)) {
-    try { fs.rmdirSync(d); } catch { break; }   // only removes folders that are now empty
-  }
-});
+// (Done after every page has rendered, below: a page that fails to draw must not leave the site with no pages.)
 
 const written = [];
 const write = (rel, text) => {
@@ -96,6 +90,15 @@ list.forEach(r => {
     name: nameOf(r.path) || title.replace(SUFFIX, ''),
     desc: unesc((html[r.path].match(/<meta name="description" content="([^"]*)"/) || [])[1] || ''),
   };
+});
+// Every page drew: now remove the last build's files, then write the new ones.
+const old = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : [];
+old.forEach(f => {
+  const abs = path.join(ROOT, f);
+  if (abs.startsWith(ROOT + path.sep) && fs.existsSync(abs)) fs.rmSync(abs);
+  for (let d = path.dirname(abs); d !== ROOT && d.startsWith(ROOT); d = path.dirname(d)) {
+    try { fs.rmdirSync(d); } catch { break; }   // only removes folders that are now empty
+  }
 });
 const mdUrl = p => `${SITE}${p ? p + '/' : ''}index.md`;
 // Page labels for answer engines and the Markdown copy's address go in last, once every page's title is known (breadcrumbs need the parents').

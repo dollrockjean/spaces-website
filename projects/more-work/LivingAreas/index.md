@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/more-work/LivingA
 
 [Back to More Spaces homes](https://dollrockjean.github.io/spaces-website/projects/more-work/)
 
-# Living spaces in More Spaces homes, West Michigan
+# Living spaces, More Spaces homes
 
 More Spaces homes2 photos
 

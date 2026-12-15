@@ -1,7 +1,7 @@
 <!DOCTYPE html><!-- Page template. The build script (tools/build.mjs) fills the {{...}} parts and saves one file per page. Edit this, not index.html. --><html lang="en"><head>
 <meta charset="utf-8">
 <base href="/spaces-website/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="sdh-config" content="{&quot;form&quot;:&quot;&quot;,&quot;ga4&quot;:&quot;&quot;,&quot;clarity&quot;:&quot;&quot;,&quot;hosts&quot;:[&quot;spacesdesignerhomes.com&quot;,&quot;www.spacesdesignerhomes.com&quot;]}">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -22,9 +22,8 @@
 <meta name="twitter:image" content="https://dollrockjean.github.io/spaces-website/assets/share/og/lake-michigan-dunes-grand-mere.jpg">
 <meta name="theme-color" content="#232A31">
 <link rel="icon" href="assets/logo/logo-icon-navy.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
   /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
   html { background: #FFFFFF; }
@@ -35,7 +34,7 @@
   html.site-ready #site[data-motion="none"] { transition: none; }
 </style>
 <noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=c5ac8164">
+<link rel="stylesheet" href="css/site.css?v=7265b4c2">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -207,7 +206,7 @@ Why families choose Spaces: 2026 BBB Torch Award for Ethics winner (Category II,
           <h2 class="h-md">Questions</h2>
           <div class="faq-list"><details open=""><summary data-edit="content.posts.0.faq.0.q">Can you look at a lot before I buy it?</summary><p data-edit="content.posts.0.faq.0.a">Yes. We walk a lot with you before you buy it, at no charge, and tell you what it means for your design and your budget.</p></details><details><summary data-edit="content.posts.0.faq.1.q">How much do a well and septic system cost in West Michigan?</summary><p data-edit="content.posts.0.faq.1.a">A well typically costs about $8,000 to $10,000. A traditional septic system runs about $12,000 to $15,000, and an engineered system costs more.</p></details><details><summary data-edit="content.posts.0.faq.2.q">Do I have to connect to city water and sewer?</summary><p data-edit="content.posts.0.faq.2.a">Yes, if they are available to your lot. The city decides whether they are available.</p></details><details><summary data-edit="content.posts.0.faq.3.q">What is a perc test?</summary><p data-edit="content.posts.0.faq.3.a">A soil test on vacant land that shows whether the ground can handle a septic system. Get one before you close.</p></details></div>
         </section>
-        <nav class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links"><a href="/spaces-website/blog/planning-guide/">Planning a custom home in West Michigan: budget, land, design and the build</a><a href="/spaces-website/blog/what-does-it-cost/">What does a custom home really cost in West Michigan?</a></p></nav>
+        <section class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links"><a href="/spaces-website/blog/planning-guide/">Planning a custom home in West Michigan: budget, land, design and the build</a><a href="/spaces-website/blog/what-does-it-cost/">What does a custom home really cost in West Michigan?</a></p></section>
         <p class="intro-links"><a href="/spaces-website/design-build/">Design-build in Grand Rapids</a><a href="/spaces-website/custom-homes/">Custom home builder in Grand Rapids</a><a href="/spaces-website/additions/">Home additions</a><a href="/spaces-website/remodeling/">Home remodeling</a><a href="/spaces-website/studio/">Home design and the Design Studio</a></p>
       </article><section class="sec contact" id="contact" data-sec="contact" data-label="Contact us">
     <div class="contact-text"><h2 class="h-lg" data-edit="content.voice.you.contactTitle">Tell us about <em class="hl">your home</em></h2><p class="lede" data-edit="content.voice.you.contactBody">A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.</p>
@@ -259,11 +258,11 @@ Why families choose Spaces: 2026 BBB Torch Award for Ethics winner (Category II,
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=c5ac8164"></script>
-<script src="js/data.js?v=c5ac8164"></script>
-<script src="js/seo.js?v=c5ac8164"></script>
-<script src="js/site.js?v=c5ac8164"></script>
-<script src="js/analytics.js?v=c5ac8164"></script>
+<script src="js/imgmeta.js?v=7265b4c2"></script>
+<script src="js/data.js?v=7265b4c2"></script>
+<script src="js/seo.js?v=7265b4c2"></script>
+<script src="js/site.js?v=7265b4c2"></script>
+<script src="js/analytics.js?v=7265b4c2"></script>
 
 
 </body></html>

@@ -6,7 +6,7 @@ September 30, 2026
 
 # What is behind the *walls matters most*
 
-![Staircase with railing in Spring Lake, Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/2025-11-img_3346-1.jpg)
+![Staircase with railing in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/2025-11-img_3346-1.jpg)
 
 A home has hundreds of details nobody will ever photograph. Framing. Waterproofing. Mechanicals. These are the places where builders quietly cut corners to save money, and where problems show up two years later. We treat that hidden work exactly like the work you can see. You should never have to wonder what is behind your walls.
 
@@ -16,13 +16,13 @@ A home has hundreds of details nobody will ever photograph. Framing. Waterproofi
 
 Every new Spaces home comes with a 12-month warranty. After that, our Keyholder Program keeps us in touch for as long as you own the home.
 
-**Are you insured and accredited?**
-
-Yes. Spaces is a licensed builder (license #2102218546), fully insured, a BBB Accredited member and a member of the Home Builders Association. We won the 2026 BBB Torch Award for Ethics, Category II, from BBB Serving Western Michigan.
-
 **Can I visit the job site?**
 
 Yes, and we encourage it. We ask that visits be scheduled with our construction team for safety.
+
+## Keep reading
+
+[How to tell if a lot is buildable in West Michigan](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[Planning a custom home in West Michigan: budget, land, design and the build](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)
 
 [Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 

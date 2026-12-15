@@ -1,30 +1,29 @@
 <!DOCTYPE html><!-- Page template. The build script (tools/build.mjs) fills the {{...}} parts and saves one file per page. Edit this, not index.html. --><html lang="en"><head>
 <meta charset="utf-8">
 <base href="/spaces-website/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="sdh-config" content="{&quot;form&quot;:&quot;&quot;,&quot;ga4&quot;:&quot;&quot;,&quot;clarity&quot;:&quot;&quot;,&quot;hosts&quot;:[&quot;spacesdesignerhomes.com&quot;,&quot;www.spacesdesignerhomes.com&quot;]}">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Planning a Custom Home in West Michigan | Spaces Designer Homes</title>
+<title>Plan a Custom Home in West Michigan | Spaces Designer Homes</title>
 <meta name="description" content="What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.">
 <link rel="canonical" href="https://dollrockjean.github.io/spaces-website/blog/planning-guide/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Spaces Designer Homes">
 <meta property="og:locale" content="en_US">
 <meta property="og:url" content="https://dollrockjean.github.io/spaces-website/blog/planning-guide/">
-<meta property="og:title" content="Planning a Custom Home in West Michigan | Spaces Designer Homes">
+<meta property="og:title" content="Plan a Custom Home in West Michigan | Spaces Designer Homes">
 <meta property="og:description" content="What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.">
 <meta property="og:image" content="https://dollrockjean.github.io/spaces-website/assets/share/og/saugatuck-living-drone-view.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Planning a Custom Home in West Michigan | Spaces Designer Homes">
+<meta name="twitter:title" content="Plan a Custom Home in West Michigan | Spaces Designer Homes">
 <meta name="twitter:description" content="What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.">
 <meta name="twitter:image" content="https://dollrockjean.github.io/spaces-website/assets/share/og/saugatuck-living-drone-view.jpg">
 <meta name="theme-color" content="#232A31">
 <link rel="icon" href="assets/logo/logo-icon-navy.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
   /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
   html { background: #FFFFFF; }
@@ -35,7 +34,7 @@
   html.site-ready #site[data-motion="none"] { transition: none; }
 </style>
 <noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=c5ac8164">
+<link rel="stylesheet" href="css/site.css?v=7265b4c2">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -108,6 +107,39 @@
  }
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://dollrockjean.github.io/spaces-website/blog/planning-guide/",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What planning mistake do families make most?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Not spending enough time with the plans and picturing how they will actually live in the home. That can lead to disappointment with how the home flows."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you charge to look at a lot before I buy it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. We will look at a lot with you before you buy it, at no charge."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How long do permits take?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A typical permit takes about 30 days. Lakefront, dune and wetland lots can take longer and cost more, because they involve protected areas."
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -155,8 +187,11 @@ The build. Construction takes about 6 to 8 months from groundbreaking to move-in
 After move-in. Every new Spaces home comes with a 12-month warranty. Our Keyholder Program adds seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home, for as long as you own it.
 
 Who we are. Spaces has built in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels. We are licensed, fully insured, a BBB Accredited member and a member of the Home Builders Association, and winners of the 2026 BBB Torch Award for Ethics, Category II, from BBB Serving Western Michigan.</div>
-        
-        <nav class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links"><a href="/spaces-website/blog/buildable-lots/">How to tell if a lot is buildable in West Michigan</a><a href="/spaces-website/blog/what-does-it-cost/">What does a custom home really cost in West Michigan?</a></p></nav>
+        <section class="faq post-faq" aria-label="Questions">
+          <h2 class="h-md">Questions</h2>
+          <div class="faq-list"><details open=""><summary data-edit="content.posts.1.faq.0.q">What planning mistake do families make most?</summary><p data-edit="content.posts.1.faq.0.a">Not spending enough time with the plans and picturing how they will actually live in the home. That can lead to disappointment with how the home flows.</p></details><details><summary data-edit="content.posts.1.faq.1.q">Do you charge to look at a lot before I buy it?</summary><p data-edit="content.posts.1.faq.1.a">No. We will look at a lot with you before you buy it, at no charge.</p></details><details><summary data-edit="content.posts.1.faq.2.q">How long do permits take?</summary><p data-edit="content.posts.1.faq.2.a">A typical permit takes about 30 days. Lakefront, dune and wetland lots can take longer and cost more, because they involve protected areas.</p></details></div>
+        </section>
+        <section class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links"><a href="/spaces-website/blog/buildable-lots/">How to tell if a lot is buildable in West Michigan</a><a href="/spaces-website/blog/what-does-it-cost/">What does a custom home really cost in West Michigan?</a></p></section>
         <p class="intro-links"><a href="/spaces-website/design-build/">Design-build in Grand Rapids</a><a href="/spaces-website/custom-homes/">Custom home builder in Grand Rapids</a><a href="/spaces-website/additions/">Home additions</a><a href="/spaces-website/remodeling/">Home remodeling</a><a href="/spaces-website/studio/">Home design and the Design Studio</a></p>
       </article><section class="sec contact" id="contact" data-sec="contact" data-label="Contact us">
     <div class="contact-text"><h2 class="h-lg" data-edit="content.voice.you.contactTitle">Tell us about <em class="hl">your home</em></h2><p class="lede" data-edit="content.voice.you.contactBody">A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.</p>
@@ -208,11 +243,11 @@ Who we are. Spaces has built in West Michigan since 2017, led by a builder worki
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=c5ac8164"></script>
-<script src="js/data.js?v=c5ac8164"></script>
-<script src="js/seo.js?v=c5ac8164"></script>
-<script src="js/site.js?v=c5ac8164"></script>
-<script src="js/analytics.js?v=c5ac8164"></script>
+<script src="js/imgmeta.js?v=7265b4c2"></script>
+<script src="js/data.js?v=7265b4c2"></script>
+<script src="js/seo.js?v=7265b4c2"></script>
+<script src="js/site.js?v=7265b4c2"></script>
+<script src="js/analytics.js?v=7265b4c2"></script>
 
 
 </body></html>

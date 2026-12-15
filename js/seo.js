@@ -6,6 +6,7 @@
    `name` is the short label used in breadcrumbs and llms.txt. */
 const SDH_SEO = (() => {
   const SUF = ' | Spaces Designer Homes';
+  const titled = t => (t + SUF).length > 60 ? t : t + SUF;   // a long room title drops the name suffix (search shows the site name anyway)
   const PAGES = {
     '': { t: 'Custom Home Builder, Grand Rapids' + SUF, name: 'Home',
       d: 'Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.' },
@@ -53,7 +54,7 @@ const SDH_SEO = (() => {
       d: 'Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.' },
     'five-steps': { t: 'Our Five Steps, From Idea to Keys' + SUF,
       d: 'Every Spaces home follows five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder, guided by one team from idea to keys.' },
-    'planning-guide': { t: 'Planning a Custom Home in West Michigan' + SUF,
+    'planning-guide': { t: 'Plan a Custom Home in West Michigan' + SUF,
       d: 'What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.' },
   };
   const project = id => (typeof PROJECTS !== 'undefined' ? PROJECTS : []).find(p => p.id === id);
@@ -74,7 +75,7 @@ const SDH_SEO = (() => {
       if (!h) return {};
       const n = photoCount(id);
       if (sub && room(sub)) return {
-        t: `${room(sub)}, ${h.name}${SUF}`,
+        t: titled(`${room(sub)}, ${h.name}`),
         d: `${room(sub)} photos from ${h.name}, a ${kindWord(h)} by Spaces Designer Homes in ${where(h)}. Open the project to walk through every room.`,
       };
       return {

@@ -12,7 +12,7 @@ Tap a room to see its photos.
 
 [**Kitchen**2 photos](https://dollrockjean.github.io/spaces-website/projects/remodels/Kitchen/)[**Mudroom & laundry**2 photos](https://dollrockjean.github.io/spaces-website/projects/remodels/Mudroom/)[**Bathrooms**2 photos](https://dollrockjean.github.io/spaces-website/projects/remodels/SecondaryBaths/)
 
-[How we handle remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
+[How we remodel](https://dollrockjean.github.io/spaces-website/remodeling/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
 
 ## More homes
 

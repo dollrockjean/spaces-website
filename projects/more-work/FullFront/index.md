@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/more-work/FullFro
 
 [Back to More Spaces homes](https://dollrockjean.github.io/spaces-website/projects/more-work/)
 
-# Front in More Spaces homes, West Michigan
+# Front, More Spaces homes
 
 More Spaces homes3 photos
 

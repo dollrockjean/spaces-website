@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/spring-lake/Secon
 
 [Back to Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
 
-# Bathrooms in Spring Lake, Spring Lake, Michigan
+# Bathrooms in Spring Lake, Michigan
 
 Spring Lake1 photo
 
