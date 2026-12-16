@@ -565,7 +565,7 @@ const SECTION_RENDER = {
   contact() { return contactBlock(); },
 };
 
-const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post="${i}">${I(`content.posts.${i}.photo`, '', false, SIZES.third)}<span class="post-date">${fmtDate(p.date)}${p.topic ? ` · ${esc(p.topic)}` : ''}</span><span class="post-title">${esc(p.title)}</span><span class="post-ex">${esc(p.excerpt)}</span></a>`;
+const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post="${i}">${I(`content.posts.${i}.photo`, '', false, SIZES.third)}<span class="post-date"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.topic ? ` · ${esc(p.topic)}` : ''}</span><span class="post-title">${esc(p.title)}</span><span class="post-ex">${esc(p.excerpt)}</span></a>`;
 
 /* The Sheet script only accepts these, so a bot that makes up its own answer is dropped. */
 const KIND_CHOICES = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];
@@ -879,7 +879,7 @@ function blogPage(id) {
       const p = posts[i];
       return `<article class="sec post" data-sec="post" data-label="Blog post">
         <p class="crumb">${link('blog', 'All posts')}</p>
-        <p class="post-date">${fmtDate(p.date)}${p.updated && p.updated !== p.date ? ` · Updated ${fmtDate(p.updated)}` : ''}</p>${E(`posts.${i}.title`, 'h1', 'h-lg')}
+        <p class="post-date"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.updated && p.updated !== p.date ? ` · Updated <time datetime="${p.updated}">${fmtDate(p.updated)}</time>` : ''}</p>${E(`posts.${i}.title`, 'h1', 'h-lg')}
         ${postByline(p)}
         <figure class="post-photo">${I(`content.posts.${i}.photo`, '', true, '(min-width: 860px) 820px, 100vw')}</figure>
         <div class="post-body" data-edit="content.posts.${i}.body">${esc(p.body)}</div>
