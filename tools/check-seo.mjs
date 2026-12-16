@@ -37,6 +37,17 @@ list.forEach(r => {
   docs[r.path] = new JSDOM(read(f)).window.document;
 });
 
+// Every page starts invisible and fades in (tools/template.html). Each saved page must carry the two safety nets, so it
+// shows by itself if the scripts are slow or never run, and must not be saved already marked ready (that skips the fade).
+// tools/test-pages.mjs tests the scripts' side.
+[...list.map(r => [r.path || 'home', `${files(r)}index.html`]), ['404', '404.html']].forEach(([id, f]) => {
+  if (!exists(f)) return;
+  const h = read(f);
+  if (!/#site \{ opacity: 0; animation: site-in [^;}]*forwards; \}/.test(h) || !/@keyframes site-in \{ to \{ opacity: 1; \} \}/.test(h)) fail(id, 'the fade-in safety net is missing, so the page could stay invisible when scripts are slow (tools/template.html)');
+  if (!/<noscript><style>#site \{ opacity: 1;/.test(h)) fail(id, 'the no-scripts fallback is missing, so the page stays invisible with scripts off (tools/template.html)');
+  if (/<html[^>]*\bclass="[^"]*\bsite-ready\b/.test(h)) fail(id, 'the page was saved already marked ready, so it would skip its fade-in (tools/build.mjs)');
+});
+
 const titles = new Map(), descs = new Map();
 const norm = t => (t || '').replace(/\s+/g, ' ').trim();
 const pagesLd = {};     // page path -> its parsed JSON-LD blocks (for the @id check after the loop)
