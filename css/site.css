@@ -18,6 +18,8 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: #DCD6CB; color: #20385A; }
 img { display: block; max-width: 100%; }
+/* A <picture> only offers the lighter WebP file; the <img> inside it does the layout, as if the wrapper weren't there. */
+picture { display: contents; }
 /* Pictures carry their real width and height so the page reserves their space (no jump as they load); this keeps them scaling with their box. */
 :where(img[width][height]) { height: auto; }
 button { font: inherit; color: inherit; }

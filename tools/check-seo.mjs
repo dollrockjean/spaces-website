@@ -37,6 +37,16 @@ list.forEach(r => {
   docs[r.path] = new JSDOM(read(f)).window.document;
 });
 
+// Every photo on the WebP list (js/imgmeta.js, written by tools/make-webp.py) must have all three WebP files,
+// or browsers would show a broken picture instead of falling back to the JPEG.
+{
+  const m = read('js/imgmeta.js').match(/const WEBP = (\[.*?\]);/);
+  (m ? JSON.parse(m[1]) : []).forEach(f => ['', 'md/', 'sm/'].forEach(sub => {
+    const w = `assets/img/${sub}${f.replace(/\.jpe?g$/i, '.webp')}`;
+    if (!exists(w)) fail('photos', `${w} is missing (run python3 tools/make-webp.py)`);
+  }));
+}
+
 // Every page starts invisible and fades in (tools/template.html). Each saved page must carry the two safety nets, so it
 // shows by itself if the scripts are slow or never run, and must not be saved already marked ready (that skips the fade).
 // tools/test-pages.mjs tests the scripts' side.
