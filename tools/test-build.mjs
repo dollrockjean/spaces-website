@@ -18,14 +18,20 @@ const started = Date.now();
 const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'sdh-test-build-'));
 const real = f => path.join(ROOT, f), tmp = f => path.join(TMP, f);
 const copy = (from, to) => fs.cpSync(from, to, { recursive: true, filter: s => !s.split(path.sep).includes('node_modules') });
-['js', 'css', 'tools'].forEach(d => copy(real(d), tmp(d)));
-if (fs.existsSync(real('assets/share/og'))) copy(real('assets/share/og'), tmp('assets/share/og'));   // the only part of assets/ the build reads (share images that exist)
-// The pages the last build made (tools/generated.json lists them), so "previous pages stay put" means something.
-JSON.parse(fs.readFileSync(real('tools/generated.json'), 'utf8')).forEach(f => { if (fs.existsSync(real(f))) { fs.mkdirSync(path.dirname(tmp(f)), { recursive: true }); fs.copyFileSync(real(f), tmp(f)); } });
-fs.symlinkSync(real('tools/node_modules'), tmp('tools/node_modules'), 'junction');
+let linked = false;
+// Runs inside the try below, so a failure while copying still removes the temp folder.
+const setup = () => {
+  ['js', 'css', 'tools'].forEach(d => copy(real(d), tmp(d)));
+  if (fs.existsSync(real('assets/share/og'))) copy(real('assets/share/og'), tmp('assets/share/og'));   // the only part of assets/ the build reads (share images that exist)
+  // The pages the last build made (tools/generated.json lists them), so "previous pages stay put" means something.
+  JSON.parse(fs.readFileSync(real('tools/generated.json'), 'utf8')).forEach(f => { if (fs.existsSync(real(f))) { fs.mkdirSync(path.dirname(tmp(f)), { recursive: true }); fs.copyFileSync(real(f), tmp(f)); } });
+  fs.symlinkSync(real('tools/node_modules'), tmp('tools/node_modules'), 'junction');   // a junction on Windows, a plain link on a Mac or Linux
+  linked = true;
+  [SITE_JS, DATA_JS].forEach(f => { pristine[f] = fs.readFileSync(tmp(f), 'utf8'); });
+};
 
 const SITE_JS = 'js/site.js', DATA_JS = 'js/data.js';
-const pristine = { [SITE_JS]: fs.readFileSync(tmp(SITE_JS), 'utf8'), [DATA_JS]: fs.readFileSync(tmp(DATA_JS), 'utf8') };
+const pristine = {};   // filled by setup()
 const restore = () => Object.entries(pristine).forEach(([f, t]) => fs.writeFileSync(tmp(f), t));
 const edit = (f, fn) => { const t = fn(pristine[f]); if (t === pristine[f]) throw new Error(`test setup: the edit to ${f} changed nothing`); fs.writeFileSync(tmp(f), t); };
 
@@ -53,17 +59,22 @@ const intact = (before, name) => {
 };
 
 try {
+  setup();
   // 1. Baseline
   let r = build();
   ok(r.code === 0, 'baseline: the build of an unchanged copy exits 0', r.out);
   const base = snapshot();
   ok(KEY.every(f => base[f]), 'baseline: index.html, faq, team and tools/generated.json exist');
+  // Nothing random in the built pages (the hero clip is picked per visit, not per build), so the sitemap dates stay honest.
+  r = build();
+  const changed = Object.keys(base).filter(f => snapshot()[f] !== base[f]);
+  ok(r.code === 0 && changed.length === 0, 'building twice gives byte-identical files', changed.slice(0, 5).join(', '));
 
   // 2. A page that throws while drawing
   restore(); edit(SITE_JS, t => t.replace('function faqPage() {', "function faqPage() { throw new Error('planted faq failure');"));
   r = build();
   ok(r.code !== 0, 'a page that throws while drawing: build exits non-zero', `exit ${r.code}`);
-  ok(/faq/.test(r.out) && /planted faq failure/.test(r.out), 'a page that throws: the output names the page and the error', r.out);
+  ok(/(^|\s)faq: console\.error:[^\n]*planted faq failure/.test(r.out), 'a page that throws: the output names the page ("faq: ...") and the error', r.out);   // not just /faq/, which the planted text itself contains
   ok(/drew as "page not found"/.test(r.out), 'a page that throws: the output says it drew as "page not found"', r.out);
   ok(/nothing was written/.test(r.out), 'a page that throws: the output says nothing was written', r.out);
   intact(base, 'a page that throws: every file is byte-identical to before');
@@ -102,7 +113,10 @@ try {
   // Remove only the folder this run made. The junction to node_modules goes first; if that fails, nothing is deleted
   // (a recursive delete must never be able to follow the link into the real tools/node_modules).
   try {
-    fs.rmdirSync(tmp('tools/node_modules'));
+    const link = tmp('tools/node_modules');
+    if (linked) { try { fs.unlinkSync(link); } catch { fs.rmdirSync(link); } }   // a plain link (Mac, Linux), or a Windows junction
+    let still = true; try { fs.lstatSync(link); } catch { still = false; }
+    if (still) throw new Error('the link is still there');
     if (path.basename(TMP).startsWith('sdh-test-build-') && path.dirname(TMP) === os.tmpdir()) fs.rmSync(TMP, { recursive: true, force: true });
   } catch (e) { failed++; console.log(`FAIL  cleanup: could not remove the link to node_modules, so ${TMP} was left in place (${e.message})`); }
 }

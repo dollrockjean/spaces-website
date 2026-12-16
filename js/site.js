@@ -1129,6 +1129,7 @@ function playInTurn(a, b) {
   };
   const advance = () => {
     if (waiting || !nxt.isConnected) return;
+    first();   // a clip that stalls or ends before the next one was queued: queue it now, so the video can still move on
     if (nxt.readyState >= 3) return swap();   // 3 = enough loaded to start playing
     // Not ready yet: wait for it a few seconds. If it still isn't ready, play this clip again
     // and try the next one when this one ends, so the video never just stops.

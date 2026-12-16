@@ -59,7 +59,7 @@ for (const r of list) {
   else if (title.length > 60) warn(id, `title is ${title.length} characters (aim under 60): ${title}`);
   if (!desc) fail(id, 'no meta description');
   else if (desc.length < 120 || desc.length > 160) fail(id, `description is ${desc.length} characters (want 120 to 160)`);
-  if (/…$/.test(desc)) (r.path.startsWith('team/') ? warn : fail)(id, 'description is cut off with an ellipsis' + (r.path.startsWith('team/') ? ' (long bio; fine)' : ''));
+  if (/…$/.test(desc)) fail(id, 'description is cut off with an ellipsis (end it at a whole sentence; team pages: js/seo.js)');
   if (titles.has(title)) fail(id, `same title as ${titles.get(title)}`); else titles.set(title, id);
   if (descs.has(desc)) fail(id, `same description as ${descs.get(desc)}`); else descs.set(desc, id);
   const canon = (d.querySelector('link[rel="canonical"]') || {}).href;

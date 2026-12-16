@@ -87,7 +87,11 @@ const SDH_SEO = (() => {
       const m = ((typeof DEFAULT_CONTENT !== 'undefined' && DEFAULT_CONTENT.team) || []).find(x => x.id === id);
       if (!m) return {};
       const full = `${m.name}, ${m.role}${SUF}`;
-      return { t: full.length > 60 ? `${m.name}, ${m.role} | Spaces` : full, d: (d => d.length >= 120 ? d : `${m.name}, ${m.role} at Spaces Designer Homes. ${m.bio || ''}`)(fit([`${m.name}, ${m.role} at Spaces Designer Homes.`, ...(m.bio || '').replace(/([.!?])\s+/g, '$1\u0000').split('\u0000')])) };   // sentence split without a regex lookbehind (old iPhones cannot read one)
+      const bio = (m.bio || '').replace(/([.!?])\s+/g, '$1\u0000').split('\u0000');   // sentence split without a regex lookbehind (old iPhones cannot read one)
+      // Whole sentences only: the long intro, then the short one, then the bio alone; the cut-off fallback is a last resort.
+      const d = [[`${m.name}, ${m.role} at Spaces Designer Homes.`, ...bio], [`${m.name}, ${m.role} at Spaces.`, ...bio], bio].map(fit).find(x => x.length >= 120)
+        || `${m.name}, ${m.role} at Spaces Designer Homes. ${m.bio || ''}`;
+      return { t: full.length > 60 ? `${m.name}, ${m.role} | Spaces` : full, d };
     }
     return PAGES[name || ''] || {};
   }

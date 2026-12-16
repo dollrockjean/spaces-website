@@ -32,6 +32,9 @@ function render(route, { noindex = false } = {}) {
   w.scrollTo = () => {};
   w.Element.prototype.scrollIntoView = () => {};
   w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  // The same page from every build: the hero's first clip is a random pick per visit, so the built page would show a new
+  // clip each time and the home page would claim "changed today" in the sitemap after every build. Visitors still get a random one.
+  w.Math.random = () => 0;
   // One run, like separate <script> tags sharing the page.
   try { w.eval(scripts.join('\n;\n') + '\n;window.__sdhRoute = () => (typeof App === "object" && App.route ? App.route.name : "");'); } catch (e) { problems.push(`${route || 'home'}: ${e.message}`); }
   const doc = w.document;

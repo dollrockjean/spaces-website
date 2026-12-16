@@ -7,13 +7,21 @@ import { JSDOM, VirtualConsole } from 'jsdom';
 import { ROOT, page, csp, hubspotTag, redirectLines } from './lib.mjs';
 
 let failed = 0, passed = 0;
+const scriptErrors = [];   // errors the site's own scripts raise during the visits below (jsdom's 'Not implemented' notes aside)
 const ok = (c, name, extra = '') => { c ? passed++ : failed++; console.log(`${c ? 'PASS' : 'FAIL'}  ${name}${c ? '' : '  ' + extra}`); };
 const code = ['js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js', 'js/analytics.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
+
+function quietButWatching() {
+  const vc = new VirtualConsole();
+  vc.on('jsdomError', e => { if (!/^Not implemented:/.test(e.message)) scriptErrors.push(e.message); });
+  vc.on('error', (...a) => scriptErrors.push(a.map(String).join(' ')));
+  return vc;
+}
 
 function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1234', consent = null, team = false, urlPath = '/' } = {}) {
   const cfg = { form: '', ga4: ga, clarity: cl, hosts: ['spacesdesignerhomes.com', 'www.spacesdesignerhomes.com'] };
   const html = page({ base: '/', site: `https://${host}/`, index: true }).replace(/<meta name="sdh-config"[^>]*>/, `<meta name="sdh-config" content="${JSON.stringify(cfg).replace(/"/g, '&quot;')}">`);
-  const dom = new JSDOM(html, { url: `https://${host}${urlPath}${team ? '' : '?team=off'}`, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: new VirtualConsole() });
+  const dom = new JSDOM(html, { url: `https://${host}${urlPath}${team ? '' : '?team=off'}`, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: quietButWatching() });
   const w = dom.window;
   w.HTMLMediaElement.prototype.play = () => Promise.resolve(); w.HTMLMediaElement.prototype.load = () => {};
   w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
@@ -49,7 +57,8 @@ function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1
 { // security policy only opens the doors when ids are set
   ok(!/googletagmanager|clarity/.test(csp({})), 'page rules allow no analytics sites when no ids are set');
   ok(/script-src 'self' https:\/\/www\.googletagmanager\.com https:\/\/www\.clarity\.ms https:\/\/scripts\.clarity\.ms/.test(csp({ ga4Id: 'G-1' })), 'page rules allow exactly the Google and Clarity script sites once ids are set');
-  ok(!/'unsafe-inline'[^;]*;?\s*font/.test(csp({ ga4Id: 'G-1' }).split('script-src')[1].split(';')[0]), 'scripts still cannot be inline'); }
+  const scriptSrc = c => (c.match(/(?:^|;\s*)script-src ([^;]*)/) || [])[1];
+  ok([csp({}), csp({ ga4Id: 'G-1', clarityId: 'c1' })].every(c => scriptSrc(c) && !/'unsafe-(inline|eval)'/.test(scriptSrc(c))), 'scripts still cannot be inline', scriptSrc(csp({ ga4Id: 'G-1' }))); }
 
 { // HubSpot (Tim, Dec 2026): every visitor on the real domain, never on the preview or localhost
   const live = { origin: "https://spacesdesignerhomes.com", analyticsHosts: ["spacesdesignerhomes.com", "www.spacesdesignerhomes.com"], hubspotId: "245324294", hubspotHost: "js-na2.hs-scripts.com" };
@@ -89,5 +98,31 @@ function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1
   pick('modern'); ok(links().length === 0, 'back to modern: the #font-link is removed');
   pick(a); ok(links().length === 1 && hrefOf().includes(`family=${FONTS[a].load}`), `font pair ${a} again: the #font-link comes back`, hrefOf()); }
 
+{ // hero video (js/site.js playInTurn): the second clip waits until the first can play through,
+  // and a first clip that freezes before that still queues the next one, so the video can move on
+  const v = visit();
+  const w = v.w, d = w.document;
+  const checks = []; w.setInterval = fn => { checks.push(fn); return checks.length; };   // keepPlaying's 2-second check, run by hand below
+  const clip = () => {
+    const el = d.createElement('video'); d.body.appendChild(el);
+    Object.defineProperty(el, 'readyState', { value: 0, configurable: true });
+    Object.defineProperty(el, 'played', { value: { length: 1 } });   // it has really played (keepPlaying ignores clips that never started)
+    el.getBoundingClientRect = () => ({ top: 0, bottom: 300 });      // on screen
+    return el;
+  };
+  const queued = el => /assets\/video\/[^/]+\.mp4$/.test(el.getAttribute('src') || '');
+  let a = clip(), b = clip();
+  w.playInTurn(a, b);
+  if (d.readyState !== 'complete') w.dispatchEvent(new w.Event('load'));   // the page finishes loading
+  ok(!queued(b), 'hero video: the second clip waits while the first is still loading', b.getAttribute('src'));
+  a.dispatchEvent(new w.Event('canplaythrough'));
+  ok(queued(b), 'hero video: the second clip is queued once the first can play through', b.getAttribute('src'));
+  a = clip(); b = clip();
+  w.playInTurn(a, b);
+  const n = checks.length;
+  for (let k = 0; k < 6; k++) checks[n - 1]();   // about 12 seconds of a frozen picture
+  ok(queued(b), 'hero video: a first clip that freezes early still queues the next clip', b.getAttribute('src')); }
+
+ok(scriptErrors.length === 0, 'the site\'s scripts raised no errors during the visits above', scriptErrors.slice(0, 5).join(' | '));
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);
