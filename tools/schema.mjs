@@ -58,7 +58,7 @@ export function schemaFor(path, d, SITE, pages) {
     const p = C.posts.find(x => x.id === id);
     if (p) out.push({
       '@type': 'BlogPosting', headline: p.title, description: p.excerpt, datePublished: p.date,
-      ...(p.updated ? { dateModified: p.updated } : {}),
+      dateModified: p.updated || p.date,   // a post never updated was last changed the day it was published
       articleSection: p.topic, image: img(p.photo), url: url(path), mainEntityOfPage: url(path),
       author: personRef(p.author) || biz, publisher: biz,
       ...(personRef(p.reviewer) && p.reviewer !== p.author ? { contributor: personRef(p.reviewer) } : {}),
@@ -71,7 +71,9 @@ export function schemaFor(path, d, SITE, pages) {
   } else if (top === 'blog') {
     out.push({
       '@type': 'Blog', name: (here.name || clean(here.title)), url: url(path), publisher: biz,
-      blogPost: C.posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.date, image: img(p.photo), url: url('blog/' + p.id) })),
+      // The same facts each post's own page gives, so the list and the posts agree.
+      blogPost: C.posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.date, dateModified: p.updated || p.date,
+        author: personRef(p.author) || biz, image: img(p.photo), url: url('blog/' + p.id) })),
     });
   } else if (top === 'projects' && id) {
     const h = d.PROJECTS.find(x => x.id === id);

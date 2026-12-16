@@ -44,6 +44,7 @@ list.forEach(r => {
   if (!exists(f)) return;
   const h = read(f);
   if (!/#site \{ opacity: 0; animation: site-in [^;}]*forwards; \}/.test(h) || !/@keyframes site-in \{ to \{ opacity: 1; \} \}/.test(h)) fail(id, 'the fade-in safety net is missing, so the page could stay invisible when scripts are slow (tools/template.html)');
+  if (!/html\.site-ready #site \{ opacity: 1; animation: none;/.test(h)) fail(id, 'the rule that shows the page once it is ready is missing, so every page waits for the 3-second safety net (tools/template.html)');
   if (!/<noscript><style>#site \{ opacity: 1;/.test(h)) fail(id, 'the no-scripts fallback is missing, so the page stays invisible with scripts off (tools/template.html)');
   if (/<html[^>]*\bclass="[^"]*\bsite-ready\b/.test(h)) fail(id, 'the page was saved already marked ready, so it would skip its fade-in (tools/build.mjs)');
 });
@@ -243,10 +244,17 @@ data.PHOTOS.filter(p => p.project && p.project !== 'studio' && !p.alt && !(p.des
     const types = [].concat(o['@type'] || []);
     if (types.includes('Service') && !o.image) fail(p || 'home', 'Service JSON-LD has no image');
     if (types.includes('BlogPosting') && !o.image) fail(p || 'home', 'BlogPosting JSON-LD has no image');
+    if (types.includes('BlogPosting') && (!o.author || !o.dateModified)) fail(p || 'home', `BlogPosting JSON-LD "${o.headline}" has no ${!o.author ? 'author' : 'dateModified'}`);
   }));
+  const listed = ((pagesLd.blog || []).find(x => x['@type'] === 'Blog') || {}).blogPost || [];
   C.posts.forEach(post => {
     const bp = (pagesLd[`blog/${post.id}`] || []).find(x => x['@type'] === 'BlogPosting');
     if (!bp) return fail(`blog/${post.id}`, 'no BlogPosting JSON-LD');
+    // The Blog page's list says the same as the post's own page.
+    const li = listed.find(x => x.headline === bp.headline);
+    const who = a => (a && (a['@id'] || a.name)) || '';
+    if (!li) fail('blog', `the Blog list has no entry for "${bp.headline}"`);
+    else if (li.datePublished !== bp.datePublished || li.dateModified !== bp.dateModified || who(li.author) !== who(bp.author)) fail('blog', `the Blog list's dates or author for "${bp.headline}" differ from the post's own page`);
     if (post.author) {
       const a = bp.author;
       if (!a || a['@type'] !== 'Person' || !String(a['@id'] || '').endsWith(`team/${post.author}/#person`)) fail(`blog/${post.id}`, `BlogPosting author should be the Person team/${post.author}/#person`);
