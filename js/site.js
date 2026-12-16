@@ -400,6 +400,14 @@ const lightboxShell = () => `<div class="lb" hidden role="dialog" aria-modal="tr
   <figure><img alt="" width="1" height="1" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><figcaption></figcaption></figure>
   <div class="lb-nav"><button type="button" class="lb-prev" aria-label="Previous photo">${chevron(-1)}</button><button type="button" class="lb-next" aria-label="Next photo">${chevron(1)}</button></div></div>`;
 
+/* Pause button for the moving top of the home page (the drone video or the photo slideshow).
+   Anything that moves by itself for more than five seconds needs a way to stop it (WCAG 2.2.2).
+   It shows only when the top really moves, and the choice holds for the rest of the visit. */
+let heroHeld = (() => { try { return sessionStorage.getItem('sdh-hero-held') === '1'; } catch (e) { return false; } })();
+const heroStill = () => !!((navigator.connection && navigator.connection.saveData) || $('#site').dataset.motion === 'none' || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches));
+const holdLabel = kind => `${heroHeld ? 'Play' : 'Pause'} the ${kind}`;
+const holdBtn = kind => heroStill() ? '' : `<button type="button" class="hero-hold${heroHeld ? ' held' : ''}" data-kind="${kind}" aria-label="${holdLabel(kind)}"><svg class="i-pause" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg><svg class="i-play" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3 1l8 5-8 5z"/></svg></button>`;
+
 /* ---------- home page sections ---------- */
 function heroHome() {
   const s = App.state.settings;
@@ -422,9 +430,9 @@ function heroHome() {
       <p class="hero-sub">${EV('sub')}</p>
       <div class="hero-btns"><a class="btn btn-light" href="#/contact">${EV('button')}</a><a class="link-light" href="#/projects">${E('hero.button2')}</a></div>
     </div>
-    ${s.heroMode === 'video' && !s.heroVideo ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p></div>`; })() : ''}
+    ${s.heroMode === 'video' && !s.heroVideo ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p>${holdBtn('video')}</div>`; })() : ''}
     ${s.heroMode !== 'video' ? `<div class="hero-meta"><p class="hero-cap">${cap(ids[0])}</p>
-      <div class="hero-dots">${ids.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div></div>` : ''}
+      <div class="hero-dots">${ids.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>${ids.length > 1 ? holdBtn('slideshow') : ''}</div>` : ''}
   </section>`;
 }
 
@@ -1024,8 +1032,19 @@ function notFoundPage() {
 }
 
 /* ---------- behaviour after each render ---------- */
-let heroTimer = null;
+let heroTimer = null, heroRestart = null;
 function stopHero() { clearInterval(heroTimer); heroTimer = null; }
+function setHeroHeld(on) {
+  const site = $('#site'), btn = $('.hero-hold', site);
+  heroHeld = on;
+  try { sessionStorage.setItem('sdh-hero-held', on ? '1' : '0'); } catch (e) { /* storage blocked: it still holds for this page */ }
+  if (btn) { btn.classList.toggle('held', on); btn.setAttribute('aria-label', holdLabel(btn.dataset.kind)); }
+  const vids = $$('.hero-video video', site);
+  if (on) { stopHero(); vids.forEach(v => v.pause()); return; }
+  if (heroRestart && $('.hero-home .slide', site)) heroRestart();
+  const v = $('.hero-video video.playing', site) || $('.hero-video video.a', site);
+  if (v) v.play().catch(() => {});
+}
 
 function afterRender() {
   const site = $('#site');
@@ -1055,7 +1074,8 @@ function afterRender() {
         if (im && im.complete && im.naturalWidth) return show(n);
       }
     };
-    const restart = () => { stopHero(); if (motion !== 'none' && !matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = setInterval(next, 6500); };
+    const restart = () => { stopHero(); if (motion !== 'none' && !heroHeld && !matchMedia('(prefers-reduced-motion: reduce)').matches) heroTimer = setInterval(next, 6500); };
+    heroRestart = restart;
     setTimeout(() => $$('img', site).forEach(im => { if (im.closest('.slide')) im.loading = 'eager'; }), 1200);
     restart();
   }
@@ -1065,11 +1085,15 @@ function afterRender() {
   const vid = $('.hero-video video.a', site);
   if (vid) {
     vid.addEventListener('playing', () => vid.classList.add('playing'), { once: true });
-    vid.play().catch(() => {});
+    // Paused with the button: nothing may start it again until the visitor presses play.
+    $$('.hero-video video', site).forEach(v => v.addEventListener('play', () => { if (heroHeld) v.pause(); }));
+    if (!heroHeld) vid.play().catch(() => {});
     if ($('.hero-video.mix', site)) playInTurn(vid, $('.hero-video video.b', site));
     // One clip on a loop: if it freezes, load it again from the start.
     else keepPlaying(() => vid, v => { v.load(); v.play().catch(() => {}); });
   }
+  const hold = $('.hero-hold', site);
+  if (hold) hold.addEventListener('click', () => setHeroHeld(!heroHeld));
   } catch (e) { console.error(e); }
   try {
   // Reviews
@@ -1129,11 +1153,11 @@ function keepPlaying(current, onStuck) {
   if (stopKeepPlaying) stopKeepPlaying();
   let last = -1, frozen = 0;
   const inView = v => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-  const kick = () => { const v = current(); if (!document.hidden && v.isConnected && v.paused && !v.ended && inView(v)) v.play().catch(() => {}); };
+  const kick = () => { const v = current(); if (!heroHeld && !document.hidden && v.isConnected && v.paused && !v.ended && inView(v)) v.play().catch(() => {}); };
   const check = () => {
     const v = current();
     if (!v.isConnected) return stopKeepPlaying();
-    if (document.hidden || v.ended || !inView(v)) { frozen = 0; return; }
+    if (heroHeld || document.hidden || v.ended || !inView(v)) { frozen = 0; return; }
     if (v.currentTime !== last) { last = v.currentTime; frozen = 0; return; }
     frozen += 2;
     if (frozen === 2) kick();
@@ -1425,11 +1449,15 @@ const inFrame = () => document.body.classList.contains('device-phone') || docume
 const scrollPos = () => (inFrame() ? $('#site').scrollTop : window.scrollY);
 function scrollSiteTop() { $('#site').scrollTop = 0; if (!inFrame()) window.scrollTo(0, 0); }
 /* Phone menu: slide-in panel. Locks page scroll while open; Escape or a tap outside closes it. */
+let menuBehind = [];
 function setMenu(open) {
   const site = $('#site'); const m = $('#mmenu', site); const mb = $('.menu-btn', site);
   if (!m || !mb) return;
   site.classList.toggle('menu-open', open);
   m.inert = !open;
+  // The page behind the open menu is covered: keyboard focus and screen readers stay in the menu (and its close button).
+  if (open) { menuBehind = $$('#site > main, #site > footer, #site > .sticky-cta').filter(el => !el.inert); menuBehind.forEach(el => { el.inert = true; }); }
+  else { menuBehind.forEach(el => { el.inert = false; }); menuBehind = []; }
   mb.setAttribute('aria-expanded', String(open));
   $('.sr', mb).textContent = open ? 'Close menu' : 'Menu';
   document.documentElement.style.overflow = open ? 'hidden' : '';

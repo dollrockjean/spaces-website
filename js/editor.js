@@ -366,6 +366,7 @@ function bindInlineEditing() {
   site.addEventListener('keydown', e => {
     const el = e.target.closest('[data-edit]');
     if (!Ed.editing || !el) return;
+    if (e.isComposing || e.keyCode === 229) return;   // typing with an input method (Chinese, Japanese, Korean...): Enter picks a word, not "done"
     const multi = el.matches('p, .post-body, blockquote p');
     if (e.key === 'Enter' && !multi) { e.preventDefault(); el.blur(); }
     if (e.key === 'Escape') { el.textContent = String(App.get(el.dataset.edit) ?? ''); el.blur(); }

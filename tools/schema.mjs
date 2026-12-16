@@ -40,7 +40,7 @@ export function schemaFor(path, d, SITE, pages) {
     });
   } else if (top === 'team' && id) {
     const m = C.team.find(x => x.id === id);
-    if (m) out.push({ '@type': 'Person', '@id': `${url(path)}#person`, name: m.name, jobTitle: m.role, description: m.bio, url: url(path), worksFor: biz });
+    if (m) out.push({ '@type': 'Person', '@id': `${url(path)}#person`, name: m.name, jobTitle: m.role, description: m.bio, url: url(path), ...(m.photo ? { image: SITE + m.photo } : {}), worksFor: biz });   // the photo shown on the page
   } else if (top === 'team') {
     out.push({
       '@type': 'ItemList', name: (here.name || clean(here.title)),

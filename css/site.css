@@ -209,6 +209,12 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .hero-dots button { width: 30px; height: 44px; margin: -7px 0; padding: 0; background: none; border: 0; cursor: pointer; position: relative; }
 .hero-dots button::after { content: ""; position: absolute; left: 7px; right: 7px; top: 21px; height: 2px; background: rgba(255,255,255,.4); }
 .hero-dots button[aria-current]::after { background: #fff; }
+/* Pause button for the moving top of the home page (video or slideshow). The negative margin keeps the caption row its usual height. */
+.hero-hold { flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: -6px 0; padding: 0; border-radius: 50%; border: 1px solid rgba(255,255,255,.45); background: rgba(var(--scrim), .3); color: #fff; cursor: pointer; transition: border-color .25s, background-color .25s; }
+.hero-hold:hover { border-color: #fff; background: rgba(var(--scrim), .5); }
+.hero-hold svg { width: 12px; height: 12px; fill: currentColor; }
+.hero-hold .i-play, .hero-hold.held .i-pause { display: none; }
+.hero-hold.held .i-play { display: block; }
 @container site (max-width: 759px) {
   .hero-inner { padding-bottom: 76px; }
   .hero-btns .btn { flex: 1 1 100%; }
@@ -412,7 +418,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .contact-form label { display: grid; gap: 6px; font-size: .9em; font-weight: 500; }
 .opt { font-weight: 400; color: var(--soft); }
 .contact-form input, .contact-form select, .contact-form textarea, .notify input { font: inherit; font-size: 1rem; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; min-height: 50px; width: 100%; }
-.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus, .notify input:focus { border-color: var(--ink); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+.contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus, .notify input:focus { border-color: var(--ink); outline: 2px solid transparent; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
 .form-note { margin: 0; font-size: .86em; color: var(--soft); }
 .form-note a { color: var(--ink); font-weight: 600; }
 .form-msg { margin: 0; color: var(--ink); font-weight: 500; }
@@ -479,7 +485,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .search { position: relative; display: block; max-width: 620px; margin: 26px 0 18px; }
 .search svg { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); width: 20px; fill: none; stroke: var(--soft); stroke-width: 2; }
 .search input { width: 100%; font: inherit; font-size: 1.08em; padding: 14px 18px 14px 50px; min-height: 56px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 999px; box-shadow: 0 6px 24px rgba(0,25,40,.05); }
-.search input:focus { border-color: var(--ink); outline: none; }
+.search input:focus { border-color: var(--ink); outline: 2px solid transparent; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
 .chip { min-height: 44px; padding: 0 16px; border: 1px solid var(--line); background: var(--bg); border-radius: 999px; cursor: pointer; font-size: .88em; font-weight: 500; color: var(--ink); }
 .chip:hover { border-color: var(--ink); }
