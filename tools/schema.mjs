@@ -10,9 +10,17 @@ export function schemaFor(path, d, SITE, pages) {
   const C = d.DEFAULT_CONTENT;
   const biz = { '@id': `${SITE}#business` };
   const url = p => SITE + (p ? p + '/' : '');
-  const img = id => { const p = d.PHOTOS.find(x => x.id === id); return p ? SITE + d.IMG + p.src : undefined; };
+  const img = id => {
+    if (!id) return undefined;
+    const p = d.PHOTOS.find(x => x.id === id);
+    if (!p) throw new Error(`schema: ${path || 'home'} names photo "${id}", which is not in PHOTOS`);
+    return SITE + d.IMG + p.src;
+  };
   // A team member named on a page, pointing to their own team page.
-  const personRef = id => { const m = id && C.team.find(x => x.id === id); return m ? { '@type': 'Person', '@id': `${url('team/' + m.id)}#person`, name: m.name, jobTitle: m.role, url: url('team/' + m.id) } : undefined; };
+  const personRef = id => {
+    const m = id && C.team.find(x => x.id === id);
+    if (id && !m) throw new Error(`schema: ${path || 'home'} names team member "${id}", who is not in the team list`);
+    return m ? { '@type': 'Person', '@id': `${url('team/' + m.id)}#person`, name: m.name, jobTitle: m.role, url: url('team/' + m.id) } : undefined; };
   const here = pages[path] || {};
   const out = [];
 
@@ -63,7 +71,7 @@ export function schemaFor(path, d, SITE, pages) {
   } else if (top === 'blog') {
     out.push({
       '@type': 'Blog', name: (here.name || clean(here.title)), url: url(path), publisher: biz,
-      blogPost: C.posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.date, url: url('blog/' + p.id) })),
+      blogPost: C.posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.date, image: img(p.photo), url: url('blog/' + p.id) })),
     });
   } else if (top === 'projects' && id) {
     const h = d.PROJECTS.find(x => x.id === id);

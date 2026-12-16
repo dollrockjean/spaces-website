@@ -1109,7 +1109,13 @@ function playInTurn(a, b) {
   const cap = $('#site .hero-cap');
   const label = id => `<b>${esc(VIDEOS[id].place[0])}</b> ${esc(VIDEOS[id].place[1])}`;
   const queue = () => { if (!nxt.isConnected) return; nxt.src = clipSrc(ids[(i + 1) % ids.length]); nxt.load(); };
-  queue();
+  // The next clip starts downloading once the page has loaded and this clip can play to its end, so on a phone the
+  // two clips don't fight each other (and the page) for the connection, and a quick visit never downloads both.
+  // If this clip ends first anyway, advance() waits for the next one as it always has.
+  let queued = false;
+  const first = () => { if (queued) return; queued = true; queue(); };
+  const afterLoad = () => { if (a.readyState >= 4) first(); else { a.addEventListener('canplaythrough', first, { once: true }); a.addEventListener('ended', first, { once: true }); } };
+  if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
   const swap = () => {
     if (!nxt.isConnected) return;
     i = (i + 1) % ids.length;

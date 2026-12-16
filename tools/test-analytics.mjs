@@ -20,7 +20,7 @@ function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1
   w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   if (consent) w.localStorage.setItem('sdh-consent', consent);
   if (team) w.localStorage.setItem('spaces-team', '1');
-  w.eval(code);
+  w.eval(code + '\n;window.__t = { App, FONTS };');   // site.js keeps App in a const, so hand it out for the font test
   const loaded = () => [...w.document.head.querySelectorAll('script[src]')].map(s => s.src).filter(s => /googletagmanager|clarity/.test(s));
   return { w, loaded, notice: () => w.document.querySelector('.consent'), events: () => (w.dataLayer || []).map(a => [...a]) };
 }
@@ -65,6 +65,29 @@ function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1
   ok(lines.includes("/go/card-tim /?utm_source=business-card&utm_medium=qr&utm_campaign=business-cards&utm_content=tim 302"), "card-tim goes where Tim's list says");
   ok(lines.indexOf("/go/* / 302") === lines.length - 1, "unknown /go/ links land on the home page, checked last");
   ok(lines.includes("/project/ /projects/ 301") && lines.includes("/project /projects/ 301"), "old WordPress links still 301"); }
+
+{ // fonts: the page rules allow the site's own fonts and the Google font stylesheet the cog's font pairs use
+  const rule = (c, d) => ((c.match(new RegExp(`(?:^|; )${d} ([^;]*)`)) || [])[1] || '').split(/\s+/);
+  const meta = fs.existsSync(path.join(ROOT, 'index.html')) ? ((fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/http-equiv="Content-Security-Policy" content="([^"]*)"/) || [])[1] || '') : '';
+  [['csp()', csp({})], ['built index.html', meta]].forEach(([n, c]) => {
+    ok(rule(c, 'font-src').includes("'self'") && rule(c, 'font-src').includes('https://fonts.gstatic.com'), `${n}: font-src allows 'self' and fonts.gstatic.com`, rule(c, 'font-src').join(' '));
+    ok(rule(c, 'style-src').includes('https://fonts.googleapis.com'), `${n}: style-src allows fonts.googleapis.com`, rule(c, 'style-src').join(' '));
+  }); }
+
+{ // the cog's font switch: Google stylesheet link only for pairs that are not self-hosted, never more than one
+  const v = visit({ team: true });
+  const { App, FONTS } = v.w.__t;
+  const pick = k => App.change(s => { s.settings.fonts = k; });
+  const links = () => [...v.w.document.head.querySelectorAll('#font-link')];
+  const hrefOf = () => (links()[0] || {}).href || '';
+  const remote = Object.keys(FONTS).filter(k => !FONTS[k].local), local = Object.keys(FONTS).filter(k => FONTS[k].local);
+  ok(remote.length >= 2 && local.length === 1 && local[0] === 'modern', 'font pairs: at least two Google pairs and one self-hosted pair (modern)', `${remote} / ${local}`);
+  const [a, b] = remote;
+  pick('modern'); ok(links().length === 0, 'font pair modern (self-hosted): no #font-link');
+  pick(a); ok(links().length === 1 && links()[0].rel === 'stylesheet' && hrefOf().includes(`family=${FONTS[a].load}`), `font pair ${a}: exactly one #font-link with its families`, hrefOf());
+  pick(b); ok(links().length === 1 && hrefOf().includes(`family=${FONTS[b].load}`) && !hrefOf().includes(FONTS[a].load), `font pair ${b}: still one #font-link, new address`, hrefOf());
+  pick('modern'); ok(links().length === 0, 'back to modern: the #font-link is removed');
+  pick(a); ok(links().length === 1 && hrefOf().includes(`family=${FONTS[a].load}`), `font pair ${a} again: the #font-link comes back`, hrefOf()); }
 
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

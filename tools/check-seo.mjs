@@ -122,6 +122,30 @@ for (const r of list) {
     if (hi.length !== 1) fail(id, `${hi.length} images with fetchpriority="high" (want exactly 1)`);
     else if (hi[0].getAttribute('loading') === 'lazy') fail(id, 'the fetchpriority="high" image is also loading="lazy"');
   }
+  // Room page titles: "<Room>, <House>" with the site suffix only when the whole title fits in 60 characters
+  if (r.room) {
+    const [, hid, room] = r.path.split('/');
+    const house = (data.PROJECTS.find(h => h.id === hid) || {}).name;
+    const label = ((data.CATS.find(c => c[0] === room) || [])[1]) || room;
+    const bare = `${label}, ${house}`;
+    const want = (bare + ' | Spaces Designer Homes').length <= 60 ? bare + ' | Spaces Designer Homes' : bare;
+    if (title !== want) fail(id, `room title is "${title}", expected "${want}"`);
+    const proj = data.PROJECTS.find(h => h.id === hid);
+    if (proj && proj.name === proj.town) { const t1 = norm((d.querySelector('h1') || {}).textContent); if (!t1.endsWith(', Michigan')) fail(id, `h1 for a home named after its town should end with ", Michigan": ${t1}`); }
+  }
+  // Grouped projects (Remodel highlights, More Spaces homes) are not one place: no " in <name>" in their photo alts, and each ends with the town
+  { const m = r.path.match(/^projects\/([^/]+)/), g = m && data.PROJECTS.find(h => h.id === m[1] && h.group);
+    if (g) d.querySelectorAll('.masonry').forEach(mas => {
+      const ids = (mas.getAttribute('data-photos') || '').split(',');
+      [...mas.querySelectorAll('img')].forEach((img, i) => {
+        const a = img.getAttribute('alt') || '', ph = data.PHOTOS.find(x => x.id === ids[i]);
+        if (a.includes(` in ${g.name}`)) fail(id, `grouped project photo alt names the group as a place: "${a}"`);
+        if (ph && !ph.alt && !a.endsWith(`by Spaces Designer Homes, ${ph.town}`)) fail(id, `grouped project photo alt should end with "by Spaces Designer Homes, ${ph.town}": "${a}"`);
+      });
+    }); }
+  // No doubled town ("Spring Lake, Spring Lake") in any photo alt
+  { const towns = [...new Set(data.PROJECTS.map(h => h.town))];
+    d.querySelectorAll('img[alt]').forEach(img => { const a = img.getAttribute('alt'); towns.forEach(t => { if (a.includes(`${t}, ${t}`)) fail(id, `photo alt repeats the town: "${a}"`); }); }); }
   // Gallery photos each have their own alt text
   { const seen = new Map(); d.querySelectorAll('.masonry img').forEach(img => { const a = norm(img.getAttribute('alt')); if (!a) return; if (seen.has(a)) fail(id, `two gallery photos share the alt text "${a}"`); seen.set(a, 1); }); }
   // Links inside <main> that point into the site go to a page or file that exists
@@ -202,6 +226,27 @@ for (const r of list) {
 // Photo descriptions: a house photo without its own alt text needs a desc to build one from
 data.PHOTOS.filter(p => p.project && p.project !== 'studio' && !p.alt && !(p.desc || '').trim()).forEach(p => fail('photos', `photo ${p.id} (${p.project}) has no alt and no desc`));
 
+// Schema completeness: every BlogPosting and Service has an image; post author and reviewer are real people
+{
+  Object.entries(pagesLd).forEach(([p, ld]) => walk(ld, o => {
+    const types = [].concat(o['@type'] || []);
+    if (types.includes('Service') && !o.image) fail(p || 'home', 'Service JSON-LD has no image');
+    if (types.includes('BlogPosting') && !o.image) fail(p || 'home', 'BlogPosting JSON-LD has no image');
+  }));
+  C.posts.forEach(post => {
+    const bp = (pagesLd[`blog/${post.id}`] || []).find(x => x['@type'] === 'BlogPosting');
+    if (!bp) return fail(`blog/${post.id}`, 'no BlogPosting JSON-LD');
+    if (post.author) {
+      const a = bp.author;
+      if (!a || a['@type'] !== 'Person' || !String(a['@id'] || '').endsWith(`team/${post.author}/#person`)) fail(`blog/${post.id}`, `BlogPosting author should be the Person team/${post.author}/#person`);
+    }
+    if (post.reviewer && post.reviewer !== post.author) {
+      const c = bp.contributor;
+      if (!c || c['@type'] !== 'Person' || !String(c['@id'] || '').endsWith(`team/${post.reviewer}/#person`)) fail(`blog/${post.id}`, `BlogPosting has no contributor Person for reviewer ${post.reviewer}`);
+    }
+  });
+}
+
 // Design Studio page has its Service markup
 {
   const svc = ((pagesLd.studio || []).find(x => x['@type'] === 'Service'));
@@ -218,7 +263,11 @@ data.PHOTOS.filter(p => p.project && p.project !== 'studio' && !p.alt && !(p.des
   Object.entries(docs).forEach(([p, d]) => {
     if (d.querySelector('link[rel="stylesheet"][href*="fonts.googleapis.com"]')) fail(p || 'home', 'loads a stylesheet from fonts.googleapis.com');
     const pre = d.querySelector('link[rel="preload"][as="font"]');
-    if (pre) { const h = pre.getAttribute('href'); const rel = h.startsWith(cfg.base) ? h.slice(cfg.base.length) : h; if (!exists(rel)) fail(p || 'home', `font preload file is missing: ${h}`); }
+    if (pre) { const h = pre.getAttribute('href'); const rel = h.startsWith(cfg.base) ? h.slice(cfg.base.length) : h; if (!exists(rel)) fail(p || 'home', `font preload file is missing: ${h}`);
+      if (!pre.hasAttribute('crossorigin')) fail(p || 'home', 'font preload has no crossorigin attribute (browsers fetch the font twice without it)');
+      if (pre.getAttribute('type') !== 'font/woff2') fail(p || 'home', 'font preload type is not font/woff2');
+      const fileName = h.split('/').pop().split('?')[0];
+      if (![...read('css/site.css').matchAll(/@font-face\s*\{[^}]*\}/g)].some(m => [...m[0].matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].some(u => u[1].split('?')[0].split('/').pop() === fileName))) fail(p || 'home', `preloaded font ${fileName} is not used by any @font-face in css/site.css`); }
   });
   const css = read('css/site.css');
   [...css.matchAll(/@font-face\s*\{[^}]*\}/g)].forEach(m => [...m[0].matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].forEach(u => {
@@ -260,7 +309,6 @@ for (const f of ['llms.txt', 'llms-full.txt']) {
   const urls = [...new Set([...t.matchAll(/\]\((https?:[^)\s]+)\)/g)].map(m => m[1]).concat(t.match(/https?:\/\/[^\s)]+/g) || []).map(u => u.replace(/[.,]$/, '')))];
   urls.filter(u => u.startsWith(SITE)).forEach(u => { const p = fileFor(u); if (!p || !exists(p)) fail(f, `link does not resolve: ${u}`); });
   if (f === 'llms.txt') {
-    indexable.filter(r => r.path.split('/').length <= 2 && !r.path.startsWith('projects/') || r.path.startsWith('projects/') ).forEach(() => {});
     ['custom-homes', 'faq', 'awards', 'team', 'blog'].forEach(p => { if (!t.includes(`${SITE}${p}/index.md`)) fail(f, `does not list the markdown copy of ${p}`); });
   }
   notes.push(`${f}: ${urls.length} addresses, ${(t.length / 1024).toFixed(0)} KB`);

@@ -46,6 +46,7 @@ node tools/build.mjs
 node tools/check-seo.mjs
 node tools/test-form.mjs
 node tools/test-analytics.mjs
+node tools/test-build.mjs        # only after changing anything in tools/
 ```
 All must pass. Then commit and push to `main`. Look at the preview and read the page out loud before you call it done.
 
