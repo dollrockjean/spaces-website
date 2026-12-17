@@ -19,7 +19,9 @@ const mdOf = {};   // each page's Markdown copy, filled while the pages are draw
 /* Draw one page the way a browser would, and return its finished HTML. */
 function render(route, { noindex = false } = {}) {
   const vc = new VirtualConsole();
-  vc.on('jsdomError', e => { if (!/Not implemented/.test(e.message)) problems.push(`${route || 'home'}: ${e.message}`); });
+  vc.on('jsdomError', e => { if (!/^Not implemented:/.test(e.message)) problems.push(`${route || 'home'}: ${e.message}`); });   // only jsdom's own "Not implemented: ..." is expected
+  // site.js catches drawing errors and logs them, so a broken section or page would otherwise pass unseen.
+  vc.on('error', (...a) => problems.push(`${route || 'home'}: console.error: ${a.map(x => (x && x.stack) || String(x)).join(' ').split('\n')[0]}`));
   const html = page({ base: cfg.base, site: SITE, index: cfg.index && !noindex });
   const dom = new JSDOM(html, { url: `${SITE}${route ? route + '/' : ''}?team=off`, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
   const w = dom.window;
@@ -30,8 +32,11 @@ function render(route, { noindex = false } = {}) {
   w.scrollTo = () => {};
   w.Element.prototype.scrollIntoView = () => {};
   w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
+  // The same page from every build: the hero's first clip is a random pick per visit, so the built page would show a new
+  // clip each time and the home page would claim "changed today" in the sitemap after every build. Visitors still get a random one.
+  w.Math.random = () => 0;
   // One run, like separate <script> tags sharing the page.
-  try { w.eval(scripts.join('\n;\n')); } catch (e) { problems.push(`${route || 'home'}: ${e.message}`); }
+  try { w.eval(scripts.join('\n;\n') + '\n;window.__sdhRoute = () => (typeof App === "object" && App.route ? App.route.name : "");'); } catch (e) { problems.push(`${route || 'home'}: ${e.message}`); }
   const doc = w.document;
   doc.documentElement.classList.remove('site-ready');
   if (!doc.documentElement.className) doc.documentElement.removeAttribute('class');
@@ -46,6 +51,9 @@ function render(route, { noindex = false } = {}) {
     const copy = `assets/share/og/${u.slice(`${SITE}assets/img/`.length)}`;
     if (fs.existsSync(path.join(ROOT, copy))) m.setAttribute('content', SITE + copy);
   });
+  const drawnAs = typeof w.__sdhRoute === 'function' ? w.__sdhRoute() : '';
+  if (drawnAs === 'not-found' && route !== 'page-not-found') problems.push(`${route || 'home'}: drew as "page not found" (an error while drawing it, see above)`);
+  if (!doc.querySelector('main')) throw new Error(`${route || 'home'}: the page did not draw (no <main>). ${problems.slice(-3).join(' | ')}`);
   if (!noindex) mdOf[route] = toMarkdown(doc.querySelector('main'), `${SITE}${route ? route + '/' : ''}`, SITE);
   // data-t is the moment the form was drawn (a spam check made fresh on every visit); saving it would
   // make every page look changed on every build.
@@ -54,16 +62,9 @@ function render(route, { noindex = false } = {}) {
 
 /* Remove the page files the last build made, so a deleted page does not linger. */
 const manifestFile = path.join(ROOT, 'tools/generated.json');
-const old = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : [];
-old.forEach(f => {
-  const abs = path.join(ROOT, f);
-  if (abs.startsWith(ROOT + path.sep) && fs.existsSync(abs)) fs.rmSync(abs);
-  for (let d = path.dirname(abs); d !== ROOT && d.startsWith(ROOT); d = path.dirname(d)) {
-    try { fs.rmdirSync(d); } catch { break; }   // only removes folders that are now empty
-  }
-});
 
 const written = [];
+const old = fs.existsSync(manifestFile) ? JSON.parse(fs.readFileSync(manifestFile, 'utf8')) : [];   // what the last build made
 const write = (rel, text) => {
   const abs = path.join(ROOT, rel);
   fs.mkdirSync(path.dirname(abs), { recursive: true });
@@ -99,20 +100,31 @@ list.forEach(r => {
 });
 const mdUrl = p => `${SITE}${p ? p + '/' : ''}index.md`;
 // Page labels for answer engines and the Markdown copy's address go in last, once every page's title is known (breadcrumbs need the parents').
-list.forEach(r => {
-  const ld = schemaFor(r.path, data, SITE, pages);
-  const alt = `<link rel="alternate" type="text/markdown" href="${mdUrl(r.path)}" title="Markdown copy of this page">`;
-  write(r.path ? `${r.path}/index.html` : 'index.html', html[r.path].replace('</head>', `${alt}\n${ld ? ld + '\n' : ''}</head>`));
-});
+// (Made for every page before anything is written: a label naming a missing photo or person stops the build here.)
+const ldOf = Object.fromEntries(list.map(r => [r.path, schemaFor(r.path, data, SITE, pages)]));
 // A clean Markdown copy of every page (example: /custom-homes/index.md), for AI tools that read text, not code.
 const mdPage = r => {
   const body = mdOf[r.path].replace(/^(!\[[^\n]*\n+)+/, '');   // a photo above the heading is dropped; the heading comes first
   const h1 = /^# /m.test(body);
   return `${h1 ? '' : `# ${pages[r.path].name}\n\n`}Source: ${SITE}${r.path ? r.path + '/' : ''}\n\n${body}\n`;
 };
-list.forEach(r => write(r.path ? `${r.path}/index.md` : 'index.md', mdPage(r)));
+const mdText = Object.fromEntries(list.map(r => [r.path, mdPage(r)]));
 // Shown by GitHub Pages for any address that has no file. It still draws the right page if the address is real.
-write('404.html', render('page-not-found', { noindex: true }).replace(/<link rel="canonical"[^>]*>\n?/, ''));
+const notFoundHtml = render('page-not-found', { noindex: true }).replace(/<link rel="canonical"[^>]*>\n?/, '');
+
+// Nothing has been written yet. If any page failed to draw or logged an error, stop here: a failed build leaves every
+// file exactly as it was (the problems are listed; fix them and build again).
+if (problems.length) {
+  console.log(`\n${problems.length} problem(s), so nothing was written:\n` + [...new Set(problems)].slice(0, 20).join('\n'));
+  process.exit(1);
+}
+list.forEach(r => {
+  const alt = `<link rel="alternate" type="text/markdown" href="${mdUrl(r.path)}" title="Markdown copy of this page">`;
+  const ld = ldOf[r.path];
+  write(r.path ? `${r.path}/index.html` : 'index.html', html[r.path].replace('</head>', `${alt}\n${ld ? ld + '\n' : ''}</head>`));
+});
+list.forEach(r => write(r.path ? `${r.path}/index.md` : 'index.md', mdText[r.path]));
+write('404.html', notFoundHtml);
 
 /* Sitemap. lastmod is the day a page's own words or photos last changed, not the day of the last build: tools/lastmod.json keeps
    a fingerprint and a date per page, and a page's date moves to today only when its fingerprint changes. The fingerprint ignores
@@ -209,6 +221,16 @@ if (cfg.base === '/') {
   write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n\n/assets/*\n  Cache-Control: public, max-age=604800\n\n/css/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/js/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 }
 if (cfg.index && cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);   // proves to IndexNow the site is ours
+// Last: remove what the last build made and this one did not (a deleted page must not linger). Done after every
+// new file is written, so a build that stops part way never leaves the site with fewer pages than before.
+const keep = new Set(written);
+old.filter(f => !keep.has(f)).forEach(f => {
+  const abs = path.join(ROOT, f);
+  if (abs.startsWith(ROOT + path.sep) && fs.existsSync(abs)) fs.rmSync(abs);
+  for (let d = path.dirname(abs); d !== ROOT && d.startsWith(ROOT); d = path.dirname(d)) {
+    try { fs.rmdirSync(d); } catch { break; }   // only removes folders that are now empty
+  }
+});
 fs.writeFileSync(manifestFile, JSON.stringify(written, null, 1) + '\n');
 
 console.log(`Built ${list.length} pages (each with a .md copy) + 404, sitemap, robots, llms.txt, llms-full.txt for ${SITE}${cfg.index ? '' : ' (preview: hidden from search)'}`);

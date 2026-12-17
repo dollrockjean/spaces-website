@@ -1,7 +1,7 @@
 <!DOCTYPE html><!-- Page template. The build script (tools/build.mjs) fills the {{...}} parts and saves one file per page. Edit this, not index.html. --><html lang="en"><head>
 <meta charset="utf-8">
 <base href="/spaces-website/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="sdh-config" content="{&quot;form&quot;:&quot;&quot;,&quot;ga4&quot;:&quot;&quot;,&quot;clarity&quot;:&quot;&quot;,&quot;hosts&quot;:[&quot;spacesdesignerhomes.com&quot;,&quot;www.spacesdesignerhomes.com&quot;]}">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -22,9 +22,8 @@
 <meta name="twitter:image" content="https://dollrockjean.github.io/spaces-website/assets/share/og/marbel.jpg">
 <meta name="theme-color" content="#232A31">
 <link rel="icon" href="assets/logo/logo-icon-navy.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
   /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
   html { background: #FFFFFF; }
@@ -35,7 +34,7 @@
   html.site-ready #site[data-motion="none"] { transition: none; }
 </style>
 <noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=d076756c">
+<link rel="stylesheet" href="css/site.css?v=e63d1873">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -45,7 +44,9 @@
   "@id": "https://dollrockjean.github.io/spaces-website/#business",
   "name": "Spaces Designer Homes",
   "slogan": "Your Vision. Our Masterpiece.",
+  "description": "Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.",
   "foundingDate": "2017",
+  "founder": { "@type": "Person", "@id": "https://dollrockjean.github.io/spaces-website/team/tracy/#person", "name": "Tracy Anderson", "jobTitle": "Founder / Owner", "url": "https://dollrockjean.github.io/spaces-website/team/tracy/" },
   "award": "2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan",
   "memberOf": [{ "@type": "Organization", "name": "Better Business Bureau (BBB Accredited Business)" }, { "@type": "Organization", "name": "Home Builders Association" }],
   "hasMap": "https://maps.google.com/?q=3624+29th+St+SE+%23A+Grand+Rapids+MI+49512",
@@ -81,6 +82,90 @@
  ]
 }
 </script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Service",
+ "name": "Design Studio",
+ "serviceType": "Home design and selections",
+ "description": "Picking materials at big-box stores is overwhelming. At the Spaces Design Studio you sit down with our in-house Design Consultant, see your home in 3D and hold the real samples in your hands. Many clients choose everything in one visit. Others take it room by room. Either way, nothing is ordered until you sign off. Our in-house design team draws your home and builds 2D and 3D models, so you can see it before a single board is cut. If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.",
+ "url": "https://dollrockjean.github.io/spaces-website/studio/",
+ "image": "https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg",
+ "provider": {
+  "@id": "https://dollrockjean.github.io/spaces-website/#business"
+ },
+ "areaServed": [
+  {
+   "@type": "City",
+   "name": "Grand Rapids, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "East Grand Rapids, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Ada, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Caledonia, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Lowell, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Holland, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Saugatuck, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Douglas, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Fennville, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "South Haven, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Grand Haven, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Spring Lake, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Norton Shores, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Muskegon, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Pentwater, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Ludington, Michigan"
+  },
+  {
+   "@type": "City",
+   "name": "Manistee, Michigan"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -101,7 +186,7 @@
       <p class="m-reach"><a href="tel:6166827119">616-682-7119</a><a href="mailto:info@spacesdesignerhomes.com">info@spacesdesignerhomes.com</a></p>
     </div>
   </header><main id="main" tabindex="-1"><section class="hero hero-page" data-sec="page-hero" data-label="Page top photo">
-    <div class="slides"><figure class="slide on"><img data-img="content.pages.studio.photo" src="assets/img/md/marbel.jpg" width="1350" height="1800" srcset="assets/img/sm/marbel.jpg 480w, assets/img/md/marbel.jpg 960w, assets/img/marbel.jpg 1350w" sizes="100vw" data-full="assets/img/marbel.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAMCAIAAAA/PgD0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABW0lEQVR4nAFQAa/+AJGQiIyMipucn5mbnnl8fHh6eoGCg5qanJmYlwCOi4KWlI+rrKyrq6yZmZiTlJOWl5StrK2oqKkAh390iYV/tbq/tbrBpquvrrO3paqvoaWqrbC2AH56cYeEfrCxtLGzt66wta6xtqqtsamssqytsQB9fXSCgnvDwLzHxMDFxcXIycm8vLzExMPGw8IAPkJCQENDa2ttb25xYmRpWVxkWFlgVlddV1lfAFVYWjc7QYeIiXp7f2Zoa11eZE9QVWRlaEBBRQB4eHdpa22+vrzOzs2mpaOXlJGXk46Xk490cWoAsK2oyMfFyMjHw8TEyMbBxMG7yMbCxcPBfn97ALu0q9jW0bKvrIqGgpOOh4mDfZqWkoyJhmBobABnY17Hu62+s6WtoJCsn5CfkIO4rqSnoZlmcnwANTIsmYt7opmPkY6LpKCfm5WTsayrn5ycj5ijgmK7PjlChHcAAAAASUVORK5CYII=)" alt="Design selections at the Spaces Designer Homes studio, Grand Rapids" fetchpriority="high" decoding="async"></figure></div>
+    <div class="slides"><figure class="slide on"><picture><source type="image/webp" srcset="assets/img/sm/marbel.webp 480w, assets/img/md/marbel.webp 960w, assets/img/marbel.webp 1350w" sizes="100vw"><img data-img="content.pages.studio.photo" src="assets/img/md/marbel.jpg" width="1350" height="1800" srcset="assets/img/sm/marbel.jpg 480w, assets/img/md/marbel.jpg 960w, assets/img/marbel.jpg 1350w" sizes="100vw" data-full="assets/img/marbel.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAMCAIAAAA/PgD0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABW0lEQVR4nAFQAa/+AJGQiIyMipucn5mbnnl8fHh6eoGCg5qanJmYlwCOi4KWlI+rrKyrq6yZmZiTlJOWl5StrK2oqKkAh390iYV/tbq/tbrBpquvrrO3paqvoaWqrbC2AH56cYeEfrCxtLGzt66wta6xtqqtsamssqytsQB9fXSCgnvDwLzHxMDFxcXIycm8vLzExMPGw8IAPkJCQENDa2ttb25xYmRpWVxkWFlgVlddV1lfAFVYWjc7QYeIiXp7f2Zoa11eZE9QVWRlaEBBRQB4eHdpa22+vrzOzs2mpaOXlJGXk46Xk490cWoAsK2oyMfFyMjHw8TEyMbBxMG7yMbCxcPBfn97ALu0q9jW0bKvrIqGgpOOh4mDfZqWkoyJhmBobABnY17Hu62+s6WtoJCsn5CfkIO4rqSnoZlmcnwANTIsmYt7opmPkY6LpKCfm5WTsayrn5ycj5ijgmK7PjlChHcAAAAASUVORK5CYII=)" alt="Design selections at the Spaces Designer Homes studio, Grand Rapids" fetchpriority="high" decoding="async"></picture></figure></div>
     <div class="hero-shade"></div>
     <div class="hero-inner"><h1 class="hero-title" data-edit="content.pages.studio.title">Design Studio</h1><p class="hero-sub" data-edit="content.pages.studio.lead">Where your home stops being an idea.</p></div>
   </section>
@@ -118,7 +203,8 @@
   </section>
   <section class="sec gallery-sec" data-sec="studio-gallery" data-label="Studio photos">
     <div class="sec-head"><h2 class="h-md" data-edit="content.pages.studio.galleryTitle">Finishes from homes <em class="hl">we built</em></h2><p data-edit="content.pages.studio.galleryNote">Cabinets, tile, lighting and counters, the kind of choices you make in the studio.</p></div>
-    <div class="mosaic"><button type="button" class="mo" data-lb="0"><img data-img="content.pages.studio.gallery.0" src="assets/img/md/marbel.jpg" width="1350" height="1800" srcset="assets/img/sm/marbel.jpg 480w, assets/img/md/marbel.jpg 960w, assets/img/marbel.jpg 1350w" sizes="(min-width: 900px) 50vw, 100vw" data-full="assets/img/marbel.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAMCAIAAAA/PgD0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABW0lEQVR4nAFQAa/+AJGQiIyMipucn5mbnnl8fHh6eoGCg5qanJmYlwCOi4KWlI+rrKyrq6yZmZiTlJOWl5StrK2oqKkAh390iYV/tbq/tbrBpquvrrO3paqvoaWqrbC2AH56cYeEfrCxtLGzt66wta6xtqqtsamssqytsQB9fXSCgnvDwLzHxMDFxcXIycm8vLzExMPGw8IAPkJCQENDa2ttb25xYmRpWVxkWFlgVlddV1lfAFVYWjc7QYeIiXp7f2Zoa11eZE9QVWRlaEBBRQB4eHdpa22+vrzOzs2mpaOXlJGXk46Xk490cWoAsK2oyMfFyMjHw8TEyMbBxMG7yMbCxcPBfn97ALu0q9jW0bKvrIqGgpOOh4mDfZqWkoyJhmBobABnY17Hu62+s6WtoJCsn5CfkIO4rqSnoZlmcnwANTIsmYt7opmPkY6LpKCfm5WTsayrn5ycj5ijgmK7PjlChHcAAAAASUVORK5CYII=)" alt="Design selections at the Spaces Designer Homes studio, Grand Rapids" loading="lazy" decoding="async"></button><button type="button" class="mo" data-lb="1"><img data-img="content.pages.studio.gallery.1" src="assets/img/md/p-farm-island.jpg" width="1800" height="1200" srcset="assets/img/sm/p-farm-island.jpg 640w, assets/img/md/p-farm-island.jpg 1280w, assets/img/p-farm-island.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/p-farm-island.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABJ0lEQVR4nA3LT0+CYACA8fcbtnlqHayLq2Zt1mZWhzyUK/EvKOiLImEkiLxABFjgZEUZJWiw5ueJ3/l5gJd4c7XWgdbJ+p8ff1EUx5HnvQdhaFkmxw6IZgPMEzq3MS42TtlV7+N1EEXr+ewljGKE5AeOhR0SOI5tCfU5ai9cc2aqq1XoLzwViav1r2E8K7KgIAm8TqciUpK8T0NNQbIkTIShpavLIHjSNaLZHPFDMJFENBEZCqfx+pjp4tgtJOquLi39r7E4SmaWoQHP0MH3j22amqKykCrkDrH8Pl8tjvBSu3IDWzW8gYFHdmDbrizJXL+vcD2LI+F5unuZ6V4dV84yeGGvdJoGtXJ5QBJjSFh8zxmSNn0nX++KxR3qJFXNblH5bewo9Q8pariNfmoFiwAAAABJRU5ErkJggg==)" alt="Kitchen in Modern Farmhouse, West Michigan, built by Spaces Designer Homes" loading="lazy" decoding="async"></button><button type="button" class="mo" data-lb="2"><img data-img="content.pages.studio.gallery.2" src="assets/img/md/p-fennville-bath.jpg" width="1800" height="1200" srcset="assets/img/sm/p-fennville-bath.jpg 640w, assets/img/md/p-fennville-bath.jpg 1280w, assets/img/p-fennville-bath.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/p-fennville-bath.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+AHR2gMi/uLWxrcC/vsXFxMXAu9rOwu/k1+vk3d/VyN3WzN/b1AByc3zJv7i8s6vEu7K9tq6+tarYyLbg0sHm4NrVzMDSzMGgoaEAbm93xr22xr+6oqB/rKWUwbasv7aowbio39rVzsW4v7muaG50AGxtdMW9tsrGw7GtmrSvo8jBubyzpsnBs93Y0tTMw7qxoXdzbgBlZ262raXDvru9ubW7t7OwrqnGw7zg29fp5eHi3djTyMDMwLQASkxRnpWMs62nvbq3sq2qhouHfYmFkZ2drrW2ycvM2tjX39rZAFVUWaOYjox9bpODc45/cHJxZ2p2cHKCgnaJinOFiX6MkJaeowBOTFCZjYKMemiRf2yQf2x9b19hZFxmcXBqeXlfbG1meH5jd39oUbqTxntfFAAAAABJRU5ErkJggg==)" alt="Bathrooms in Fennville Cottage, Fennville, built by Spaces Designer Homes" loading="lazy" decoding="async"></button><button type="button" class="mo" data-lb="3"><img data-img="content.pages.studio.gallery.3" src="assets/img/md/spring-lake-shower.jpg" width="1350" height="1800" srcset="assets/img/sm/spring-lake-shower.jpg 480w, assets/img/md/spring-lake-shower.jpg 960w, assets/img/spring-lake-shower.jpg 1350w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/spring-lake-shower.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAMCAIAAAA/PgD0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABW0lEQVR4nAFQAa/+AN7a19TPy8O8uZKHglNBNGFMPGtUQ39qWJqEcwDg3NrY1NLMxsSdk49bSDpoU0NzXEmBa1qTfGoA39vazsjGwbu2pp2XYk4/bllHeWFOhGxbh2xYAN7a2dDLyaigmaOZk2lVRXFcSX1lUYhvW4VqVgDc2dfOycaRiIGknJVjUUFQQDJgTj6FbFiCaFUA29jWxL+8i4N8q6OcXk0+UUAxV0Y3gGlVg2pXANjV1MO+vJ6XkaihmltKPFZDNFxKOnliUH9nVADW09PDv7yspqCdlI1cSzxcSzxeSzxxW0l3X0wA08/OyMTCvbe0oZiRW0k7Xks7Yk49bFdFcllGAM7KyMjEwrmzr5+XkVtJPF5LPVxJOmBLOmZPPQDNycXIxMC0rqmclI1ZRzpcSTtbSDlcSTleSjgAzsjFx8K9u7axn5aPV0U4V0U3WUY2W0g5X0s6M/yj4WjF4MMAAAAASUVORK5CYII=)" alt="Bathrooms in Spring Lake, Spring Lake, built by Spaces Designer Homes" loading="lazy" decoding="async"></button><button type="button" class="mo" data-lb="4"><img data-img="content.pages.studio.gallery.4" src="assets/img/md/p-fennville-kitchen.jpg" width="1800" height="1200" srcset="assets/img/sm/p-fennville-kitchen.jpg 640w, assets/img/md/p-fennville-kitchen.jpg 1280w, assets/img/p-fennville-kitchen.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/p-fennville-kitchen.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+AMjHx6Ogo7GwtNfX1tvb29vb29zc29HNxrixprWvpZWQi5GQkgDIxcHEvrvEvrrGxcLV1NHX1dLX08+/uK11cGmppJykn5yXlZcAlZWJo6KV09HNxsPB1NPN0dDL1tLMt7Gmb2tnq6ehqqWinJqbAFplR2lxRb2+vMXCvIKJbXJ3Xa6nnLWxqby3sbSxq6KenJmWmQBOXlZveGWwr6zJx8WvraanpZy2sq2fnZu4tbOzsa+bl5WXlJYAn6OhxcfF4eHg1tXUn5ePpJWFnI9/fHNrqaWipKCejIWClJCQAOjo6Orq6tbV1ZaUkpOGeK6agqSRenJnW7Ktpaymon10cIB6egDNzc7Ly8qPjpB2cnCUhXK5ppC0oYp8b2CeloyTioF1aWJnY2FrNrns+ZIj0QAAAABJRU5ErkJggg==)" alt="Kitchen in Fennville Cottage, Fennville, built by Spaces Designer Homes" loading="lazy" decoding="async"></button><button type="button" class="mo" data-lb="5"><img data-img="content.pages.studio.gallery.5" src="assets/img/md/p-farm-mudroom.jpg" width="1800" height="1200" srcset="assets/img/sm/p-farm-mudroom.jpg 640w, assets/img/md/p-farm-mudroom.jpg 1280w, assets/img/p-farm-mudroom.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/p-farm-mudroom.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+AMvJx87OzNHRz87Lyb68ucTCwL+5tKuSfr+fidbJwuPg4dbW1gDS0M7c29jX1tLa2da4sqylmY+plYS5oInIq5PWyL/Iv7jFu7QA09DL4N/b3NnU4uHev7Cml31opYlztpmByKuSyr21f358tK6oAMvEwNrUzuXi3+bj4MW1rI1yXpZ7ZLSUe8iojrmuplZUUqaakwC8urjMycbd2dTf2NS2ppuXfGeiiXGvj3bAn4bHt66Je3GEfHcAtbSyxsbG0c/N08G2ro54gGRRgGhXo4NtuZV9xLOnnoJwjHJdAI+Lia6uq8nFxM+6rLmQcauCZJ14W557YrGNdsCsnaV/YKJ7XQBpYFqBd3Ckk4nJpo7HlnC/kW7AlXGzhWCyiGm/l3m3imqwhmYdN7yLUPOE/AAAAABJRU5ErkJggg==)" alt="Mudroom &amp; laundry in Modern Farmhouse, West Michigan, built by Spaces Designer Homes" loading="lazy" decoding="async"></button></div>
+    <div class="mosaic"><button type="button" class="mo" data-lb="0"><picture><source type="image/webp" srcset="assets/img/sm/marbel.webp 480w, assets/img/md/marbel.webp 960w, assets/img/marbel.webp 1350w" sizes="(min-width: 900px) 50vw, 100vw"><img data-img="content.pages.studio.gallery.0" src="assets/img/md/marbel.jpg" width="1350" height="1800" srcset="assets/img/sm/marbel.jpg 480w, assets/img/md/marbel.jpg 960w, assets/img/marbel.jpg 1350w" sizes="(min-width: 900px) 50vw, 100vw" data-full="assets/img/marbel.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAMCAIAAAA/PgD0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABW0lEQVR4nAFQAa/+AJGQiIyMipucn5mbnnl8fHh6eoGCg5qanJmYlwCOi4KWlI+rrKyrq6yZmZiTlJOWl5StrK2oqKkAh390iYV/tbq/tbrBpquvrrO3paqvoaWqrbC2AH56cYeEfrCxtLGzt66wta6xtqqtsamssqytsQB9fXSCgnvDwLzHxMDFxcXIycm8vLzExMPGw8IAPkJCQENDa2ttb25xYmRpWVxkWFlgVlddV1lfAFVYWjc7QYeIiXp7f2Zoa11eZE9QVWRlaEBBRQB4eHdpa22+vrzOzs2mpaOXlJGXk46Xk490cWoAsK2oyMfFyMjHw8TEyMbBxMG7yMbCxcPBfn97ALu0q9jW0bKvrIqGgpOOh4mDfZqWkoyJhmBobABnY17Hu62+s6WtoJCsn5CfkIO4rqSnoZlmcnwANTIsmYt7opmPkY6LpKCfm5WTsayrn5ycj5ijgmK7PjlChHcAAAAASUVORK5CYII=)" alt="Design selections at the Spaces Designer Homes studio, Grand Rapids" loading="lazy" decoding="async"></picture></button><button type="button" class="mo" data-lb="1"><picture><source type="image/webp" srcset="assets/img/sm/p-farm-island.webp 640w, assets/img/md/p-farm-island.webp 1280w, assets/img/p-farm-island.webp 1800w" sizes="(min-width: 900px) 33vw, 50vw"><img data-img="content.pages.studio.gallery.1" src="assets/img/md/p-farm-island.jpg" width="1800" height="1200" srcset="assets/img/sm/p-farm-island.jpg 640w, assets/img/md/p-farm-island.jpg 1280w, assets/img/p-farm-island.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/p-farm-island.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABJ0lEQVR4nA3LT0+CYACA8fcbtnlqHayLq2Zt1mZWhzyUK/EvKOiLImEkiLxABFjgZEUZJWiw5ueJ3/l5gJd4c7XWgdbJ+p8ff1EUx5HnvQdhaFkmxw6IZgPMEzq3MS42TtlV7+N1EEXr+ewljGKE5AeOhR0SOI5tCfU5ai9cc2aqq1XoLzwViav1r2E8K7KgIAm8TqciUpK8T0NNQbIkTIShpavLIHjSNaLZHPFDMJFENBEZCqfx+pjp4tgtJOquLi39r7E4SmaWoQHP0MH3j22amqKykCrkDrH8Pl8tjvBSu3IDWzW8gYFHdmDbrizJXL+vcD2LI+F5unuZ6V4dV84yeGGvdJoGtXJ5QBJjSFh8zxmSNn0nX++KxR3qJFXNblH5bewo9Q8pariNfmoFiwAAAABJRU5ErkJggg==)" alt="White oak kitchen island with hood in Modern Farmhouse, West Michigan, built by Spaces Designer Homes" loading="lazy" decoding="async"></picture></button><button type="button" class="mo" data-lb="2"><picture><source type="image/webp" srcset="assets/img/sm/p-fennville-bath.webp 640w, assets/img/md/p-fennville-bath.webp 1280w, assets/img/p-fennville-bath.webp 1800w" sizes="(min-width: 900px) 33vw, 50vw"><img data-img="content.pages.studio.gallery.2" src="assets/img/md/p-fennville-bath.jpg" width="1800" height="1200" srcset="assets/img/sm/p-fennville-bath.jpg 640w, assets/img/md/p-fennville-bath.jpg 1280w, assets/img/p-fennville-bath.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/p-fennville-bath.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+AHR2gMi/uLWxrcC/vsXFxMXAu9rOwu/k1+vk3d/VyN3WzN/b1AByc3zJv7i8s6vEu7K9tq6+tarYyLbg0sHm4NrVzMDSzMGgoaEAbm93xr22xr+6oqB/rKWUwbasv7aowbio39rVzsW4v7muaG50AGxtdMW9tsrGw7GtmrSvo8jBubyzpsnBs93Y0tTMw7qxoXdzbgBlZ262raXDvru9ubW7t7OwrqnGw7zg29fp5eHi3djTyMDMwLQASkxRnpWMs62nvbq3sq2qhouHfYmFkZ2drrW2ycvM2tjX39rZAFVUWaOYjox9bpODc45/cHJxZ2p2cHKCgnaJinOFiX6MkJaeowBOTFCZjYKMemiRf2yQf2x9b19hZFxmcXBqeXlfbG1meH5jd39oUbqTxntfFAAAAABJRU5ErkJggg==)" alt="Bathroom vanity with green cabinet in Fennville Cottage, Fennville, built by Spaces Designer Homes" loading="lazy" decoding="async"></picture></button><button type="button" class="mo" data-lb="3"><picture><source type="image/webp" srcset="assets/img/sm/spring-lake-shower.webp 480w, assets/img/md/spring-lake-shower.webp 960w, assets/img/spring-lake-shower.webp 1350w" sizes="(min-width: 900px) 33vw, 50vw"><img data-img="content.pages.studio.gallery.3" src="assets/img/md/spring-lake-shower.jpg" width="1350" height="1800" srcset="assets/img/sm/spring-lake-shower.jpg 480w, assets/img/md/spring-lake-shower.jpg 960w, assets/img/spring-lake-shower.jpg 1350w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/spring-lake-shower.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAMCAIAAAA/PgD0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABW0lEQVR4nAFQAa/+AN7a19TPy8O8uZKHglNBNGFMPGtUQ39qWJqEcwDg3NrY1NLMxsSdk49bSDpoU0NzXEmBa1qTfGoA39vazsjGwbu2pp2XYk4/bllHeWFOhGxbh2xYAN7a2dDLyaigmaOZk2lVRXFcSX1lUYhvW4VqVgDc2dfOycaRiIGknJVjUUFQQDJgTj6FbFiCaFUA29jWxL+8i4N8q6OcXk0+UUAxV0Y3gGlVg2pXANjV1MO+vJ6XkaihmltKPFZDNFxKOnliUH9nVADW09PDv7yspqCdlI1cSzxcSzxeSzxxW0l3X0wA08/OyMTCvbe0oZiRW0k7Xks7Yk49bFdFcllGAM7KyMjEwrmzr5+XkVtJPF5LPVxJOmBLOmZPPQDNycXIxMC0rqmclI1ZRzpcSTtbSDlcSTleSjgAzsjFx8K9u7axn5aPV0U4V0U3WUY2W0g5X0s6M/yj4WjF4MMAAAAASUVORK5CYII=)" alt="Tiled shower with niche and handheld shower head in Spring Lake, built by Spaces Designer Homes" loading="lazy" decoding="async"></picture></button><button type="button" class="mo" data-lb="4"><picture><source type="image/webp" srcset="assets/img/sm/p-fennville-kitchen.webp 640w, assets/img/md/p-fennville-kitchen.webp 1280w, assets/img/p-fennville-kitchen.webp 1800w" sizes="(min-width: 900px) 33vw, 50vw"><img data-img="content.pages.studio.gallery.4" src="assets/img/md/p-fennville-kitchen.jpg" width="1800" height="1200" srcset="assets/img/sm/p-fennville-kitchen.jpg 640w, assets/img/md/p-fennville-kitchen.jpg 1280w, assets/img/p-fennville-kitchen.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/p-fennville-kitchen.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+AMjHx6Ogo7GwtNfX1tvb29vb29zc29HNxrixprWvpZWQi5GQkgDIxcHEvrvEvrrGxcLV1NHX1dLX08+/uK11cGmppJykn5yXlZcAlZWJo6KV09HNxsPB1NPN0dDL1tLMt7Gmb2tnq6ehqqWinJqbAFplR2lxRb2+vMXCvIKJbXJ3Xa6nnLWxqby3sbSxq6KenJmWmQBOXlZveGWwr6zJx8WvraanpZy2sq2fnZu4tbOzsa+bl5WXlJYAn6OhxcfF4eHg1tXUn5ePpJWFnI9/fHNrqaWipKCejIWClJCQAOjo6Orq6tbV1ZaUkpOGeK6agqSRenJnW7Ktpaymon10cIB6egDNzc7Ly8qPjpB2cnCUhXK5ppC0oYp8b2CeloyTioF1aWJnY2FrNrns+ZIj0QAAAABJRU5ErkJggg==)" alt="Kitchen with pendant lights and range in Fennville Cottage, Fennville, built by Spaces Designer Homes" loading="lazy" decoding="async"></picture></button><button type="button" class="mo" data-lb="5"><picture><source type="image/webp" srcset="assets/img/sm/p-farm-mudroom.webp 640w, assets/img/md/p-farm-mudroom.webp 1280w, assets/img/p-farm-mudroom.webp 1800w" sizes="(min-width: 900px) 33vw, 50vw"><img data-img="content.pages.studio.gallery.5" src="assets/img/md/p-farm-mudroom.jpg" width="1800" height="1200" srcset="assets/img/sm/p-farm-mudroom.jpg 640w, assets/img/md/p-farm-mudroom.jpg 1280w, assets/img/p-farm-mudroom.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/p-farm-mudroom.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+AMvJx87OzNHRz87Lyb68ucTCwL+5tKuSfr+fidbJwuPg4dbW1gDS0M7c29jX1tLa2da4sqylmY+plYS5oInIq5PWyL/Iv7jFu7QA09DL4N/b3NnU4uHev7Cml31opYlztpmByKuSyr21f358tK6oAMvEwNrUzuXi3+bj4MW1rI1yXpZ7ZLSUe8iojrmuplZUUqaakwC8urjMycbd2dTf2NS2ppuXfGeiiXGvj3bAn4bHt66Je3GEfHcAtbSyxsbG0c/N08G2ro54gGRRgGhXo4NtuZV9xLOnnoJwjHJdAI+Lia6uq8nFxM+6rLmQcauCZJ14W557YrGNdsCsnaV/YKJ7XQBpYFqBd3Ckk4nJpo7HlnC/kW7AlXGzhWCyiGm/l3m3imqwhmYdN7yLUPOE/AAAAABJRU5ErkJggg==)" alt="White oak mudroom lockers in Modern Farmhouse, West Michigan, built by Spaces Designer Homes" loading="lazy" decoding="async"></picture></button></div>
+    <p class="intro-links"><a href="/spaces-website/design-build/">Design-build in Grand Rapids</a><a href="/spaces-website/custom-homes/">Custom home builder in Grand Rapids</a><a href="/spaces-website/additions/">Home additions</a><a href="/spaces-website/remodeling/">Home remodeling</a></p>
   </section><section class="sec contact" id="contact" data-sec="contact" data-label="Contact us">
     <div class="contact-text"><h2 class="h-lg" data-edit="content.voice.you.contactTitle">Tell us about <em class="hl">your home</em></h2><p class="lede" data-edit="content.voice.you.contactBody">A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.</p>
       <ul class="contact-ways">
@@ -169,11 +255,11 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=d076756c"></script>
-<script src="js/data.js?v=d076756c"></script>
-<script src="js/seo.js?v=d076756c"></script>
-<script src="js/site.js?v=d076756c"></script>
-<script src="js/analytics.js?v=d076756c"></script>
+<script src="js/imgmeta.js?v=e63d1873"></script>
+<script src="js/data.js?v=e63d1873"></script>
+<script src="js/seo.js?v=e63d1873"></script>
+<script src="js/site.js?v=e63d1873"></script>
+<script src="js/analytics.js?v=e63d1873"></script>
 
 
 </body></html>

@@ -6,6 +6,7 @@
    `name` is the short label used in breadcrumbs and llms.txt. */
 const SDH_SEO = (() => {
   const SUF = ' | Spaces Designer Homes';
+  const titled = t => (t + SUF).length > 60 ? t : t + SUF;   // a long room title drops the name suffix (search shows the site name anyway)
   const PAGES = {
     '': { t: 'Custom Home Builder, Grand Rapids' + SUF, name: 'Home',
       d: 'Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.' },
@@ -18,9 +19,9 @@ const SDH_SEO = (() => {
     'custom-homes': { t: 'Custom Homes in Grand Rapids, MI' + SUF, name: 'Custom Homes',
       d: 'Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One team designs, prices and builds. About $750K for 3,000 sq ft, plus your lot.' },
     additions: { t: 'Home Additions in Grand Rapids, MI' + SUF, name: 'Home Additions',
-      d: 'Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team serving Grand Rapids and West Michigan.' },
+      d: 'Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team in Grand Rapids and West Michigan.' },
     remodeling: { t: 'Home Remodeling in Grand Rapids, MI' + SUF, name: 'Remodeling',
-      d: 'Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and reliable numbers before we start.' },
+      d: 'Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and clear numbers before we start.' },
     projects: { t: 'Custom Home Projects and Photos' + SUF, name: 'Our Projects',
       d: 'See real Spaces homes in Saugatuck, Fennville, Holland, Lowell, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.' },
     studio: { t: 'Home Design Studio in Grand Rapids' + SUF, name: 'Design Studio',
@@ -53,7 +54,7 @@ const SDH_SEO = (() => {
       d: 'Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.' },
     'five-steps': { t: 'Our Five Steps, From Idea to Keys' + SUF,
       d: 'Every Spaces home follows five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder, guided by one team from idea to keys.' },
-    'planning-guide': { t: 'Planning a Custom Home in West Michigan' + SUF,
+    'planning-guide': { t: 'Plan a Custom Home in West Michigan' + SUF,
       d: 'What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.' },
   };
   const project = id => (typeof PROJECTS !== 'undefined' ? PROJECTS : []).find(p => p.id === id);
@@ -74,7 +75,7 @@ const SDH_SEO = (() => {
       if (!h) return {};
       const n = photoCount(id);
       if (sub && room(sub)) return {
-        t: `${room(sub)}, ${h.name}${SUF}`,
+        t: titled(`${room(sub)}, ${h.name}`),
         d: `${room(sub)} photos from ${h.name}, a ${kindWord(h)} by Spaces Designer Homes in ${where(h)}. Open the project to walk through every room.`,
       };
       return {
@@ -86,7 +87,11 @@ const SDH_SEO = (() => {
       const m = ((typeof DEFAULT_CONTENT !== 'undefined' && DEFAULT_CONTENT.team) || []).find(x => x.id === id);
       if (!m) return {};
       const full = `${m.name}, ${m.role}${SUF}`;
-      return { t: full.length > 60 ? `${m.name}, ${m.role} | Spaces` : full, d: (d => d.length >= 120 ? d : `${m.name}, ${m.role} at Spaces Designer Homes. ${m.bio || ''}`)(fit([`${m.name}, ${m.role} at Spaces Designer Homes.`, ...(m.bio || '').replace(/([.!?])\s+/g, '$1\u0000').split('\u0000')])) };   // sentence split without a regex lookbehind (old iPhones cannot read one)
+      const bio = (m.bio || '').replace(/([.!?])\s+/g, '$1\u0000').split('\u0000');   // sentence split without a regex lookbehind (old iPhones cannot read one)
+      // Whole sentences only: the long intro, then the short one, then the bio alone; the cut-off fallback is a last resort.
+      const d = [[`${m.name}, ${m.role} at Spaces Designer Homes.`, ...bio], [`${m.name}, ${m.role} at Spaces.`, ...bio], bio].map(fit).find(x => x.length >= 120)
+        || `${m.name}, ${m.role} at Spaces Designer Homes. ${m.bio || ''}`;
+      return { t: full.length > 60 ? `${m.name}, ${m.role} | Spaces` : full, d };
     }
     return PAGES[name || ''] || {};
   }

@@ -1,7 +1,7 @@
 <!DOCTYPE html><!-- Page template. The build script (tools/build.mjs) fills the {{...}} parts and saves one file per page. Edit this, not index.html. --><html lang="en"><head>
 <meta charset="utf-8">
 <base href="/spaces-website/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="sdh-config" content="{&quot;form&quot;:&quot;&quot;,&quot;ga4&quot;:&quot;&quot;,&quot;clarity&quot;:&quot;&quot;,&quot;hosts&quot;:[&quot;spacesdesignerhomes.com&quot;,&quot;www.spacesdesignerhomes.com&quot;]}">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -22,9 +22,8 @@
 <meta name="twitter:image" content="https://dollrockjean.github.io/spaces-website/assets/share/og/lowell-009.jpg">
 <meta name="theme-color" content="#232A31">
 <link rel="icon" href="assets/logo/logo-icon-navy.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
   /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
   html { background: #FFFFFF; }
@@ -35,7 +34,7 @@
   html.site-ready #site[data-motion="none"] { transition: none; }
 </style>
 <noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=d076756c">
+<link rel="stylesheet" href="css/site.css?v=e63d1873">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -45,7 +44,9 @@
   "@id": "https://dollrockjean.github.io/spaces-website/#business",
   "name": "Spaces Designer Homes",
   "slogan": "Your Vision. Our Masterpiece.",
+  "description": "Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.",
   "foundingDate": "2017",
+  "founder": { "@type": "Person", "@id": "https://dollrockjean.github.io/spaces-website/team/tracy/#person", "name": "Tracy Anderson", "jobTitle": "Founder / Owner", "url": "https://dollrockjean.github.io/spaces-website/team/tracy/" },
   "award": "2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan",
   "memberOf": [{ "@type": "Organization", "name": "Better Business Bureau (BBB Accredited Business)" }, { "@type": "Organization", "name": "Home Builders Association" }],
   "hasMap": "https://maps.google.com/?q=3624+29th+St+SE+%23A+Grand+Rapids+MI+49512",
@@ -94,6 +95,7 @@
  "headline": "What does a custom home really cost in West Michigan?",
  "description": "The honest number, and the three things that move it most.",
  "datePublished": "2026-10-14",
+ "dateModified": "2026-10-14",
  "articleSection": "Cost & budget",
  "image": "https://dollrockjean.github.io/spaces-website/assets/img/lowell-009.jpg",
  "url": "https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/",
@@ -104,6 +106,55 @@
  "publisher": {
   "@id": "https://dollrockjean.github.io/spaces-website/#business"
  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "Do you charge by the square foot?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A resale home can be priced by the square foot because everything in it is already built and chosen. A new custom home is not, until you make your selections, so a per-square-foot number would only be a guess. We quote each home on what your family needs and break it down in plain numbers."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is design included in the price?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Design selections are included in the build price. Your Design Consultant walks you through every finish at our Grand Rapids Design Studio."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does a walkout lot cost more?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "It can. A walkout may mean less digging, but the walkout wall is framing, siding, doors and windows instead of a poured concrete wall, and those materials drive the price."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What do a well and septic system add?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A well typically costs about $8,000 to $10,000. A regular, non-engineered septic system typically costs about $12,000 to $15,000."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "When should I talk to a lender?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Before design starts, so you know how much you can qualify for."
+   }
+  }
+ ]
 }
 </script>
 </head>
@@ -127,15 +178,19 @@
     </div>
   </header><main id="main" tabindex="-1"><article class="sec post" data-sec="post" data-label="Blog post">
         <p class="crumb"><a href="/spaces-website/blog/">All posts</a></p>
-        <p class="post-date">October 14, 2026</p><h1 class="h-lg" data-edit="content.posts.2.title">What does a custom home really <em class="hl">cost in West Michigan?</em></h1>
+        <p class="post-date"><time datetime="2026-10-14">October 14, 2026</time></p><h1 class="h-lg" data-edit="content.posts.2.title">What does a custom home really <em class="hl">cost in West Michigan?</em></h1>
         
-        <figure class="post-photo"><img data-img="content.posts.2.photo" src="assets/img/md/lowell-009.jpg" width="1800" height="1200" srcset="assets/img/sm/lowell-009.jpg 640w, assets/img/md/lowell-009.jpg 1280w, assets/img/lowell-009.jpg 1800w" sizes="(min-width: 860px) 820px, 100vw" data-full="assets/img/lowell-009.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABLUlEQVR4nA3M206CYAAA4P/5uq6rpvOimW1kbXahHUgTFEnJswlBoYNahCBy+FHx8KNTquW6qbueJb8H+MDHCn1/BZ/BYrVEaO55Y9eFFrSNyRg6pm4Zqq6+AH86RBO4mI2WyEPTsTdyXGfg2n1noMmdB/3tWZFFsN5s1u+B728T1zJ1XXs1dAWamjVQBbYGrW3WA9D37JnNSk3DVlxoMsXcLZ1VFcnsq1WGKtFko1IEPJukyLNsJi4IjaFt8Gy9WqZbd3m+XctnUlTmnLq5AIYmPnKVwGF7IsO3Khx5IpKxSyxE4KlWudAs0wUCB9eJw1h472/OIYVmcIxLR0XqVKaOJCKklaIsHsklIiB+sB/e3fkZtX+9ulS/EkrJLhnjCOw+HV09HQeduFPD/gE0xrNSSvbdAwAAAABJRU5ErkJggg==)" alt="Kitchen in Lowell Contemporary, Lowell, built by Spaces Designer Homes" fetchpriority="high" decoding="async"></figure>
+        <figure class="post-photo"><picture><source type="image/webp" srcset="assets/img/sm/lowell-009.webp 640w, assets/img/md/lowell-009.webp 1280w, assets/img/lowell-009.webp 1800w" sizes="(min-width: 860px) 820px, 100vw"><img data-img="content.posts.2.photo" src="assets/img/md/lowell-009.jpg" width="1800" height="1200" srcset="assets/img/sm/lowell-009.jpg 640w, assets/img/md/lowell-009.jpg 1280w, assets/img/lowell-009.jpg 1800w" sizes="(min-width: 860px) 820px, 100vw" data-full="assets/img/lowell-009.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABLUlEQVR4nA3M206CYAAA4P/5uq6rpvOimW1kbXahHUgTFEnJswlBoYNahCBy+FHx8KNTquW6qbueJb8H+MDHCn1/BZ/BYrVEaO55Y9eFFrSNyRg6pm4Zqq6+AH86RBO4mI2WyEPTsTdyXGfg2n1noMmdB/3tWZFFsN5s1u+B728T1zJ1XXs1dAWamjVQBbYGrW3WA9D37JnNSk3DVlxoMsXcLZ1VFcnsq1WGKtFko1IEPJukyLNsJi4IjaFt8Gy9WqZbd3m+XctnUlTmnLq5AIYmPnKVwGF7IsO3Khx5IpKxSyxE4KlWudAs0wUCB9eJw1h472/OIYVmcIxLR0XqVKaOJCKklaIsHsklIiB+sB/e3fkZtX+9ulS/EkrJLhnjCOw+HV09HQeduFPD/gE0xrNSSvbdAwAAAABJRU5ErkJggg==)" alt="Modern white kitchen island in Lowell Contemporary, Lowell, built by Spaces Designer Homes" fetchpriority="high" decoding="async"></picture></figure>
         <div class="post-body" data-edit="content.posts.2.body">A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in, plus whatever lot you ultimately select. Anyone who gives you a hard number before they understand your vision, your lot and your finishes is guessing.
 
 Three things drive the price, roughly in this order: your finishes and selections, your lot and the site work it needs, and how complex the design is. The same 3,000 square feet can swing six figures depending on what goes into it.
 
 That is why we put real numbers on each of these before you commit. The price you approve should reflect decisions you made, not assumptions someone buried.</div>
-        
+        <section class="faq post-faq" aria-label="Questions">
+          <h2 class="h-md">Questions</h2>
+          <div class="faq-list"><details open=""><summary data-edit="content.posts.2.faq.0.q">Do you charge by the square foot?</summary><p data-edit="content.posts.2.faq.0.a">No. A resale home can be priced by the square foot because everything in it is already built and chosen. A new custom home is not, until you make your selections, so a per-square-foot number would only be a guess. We quote each home on what your family needs and break it down in plain numbers.</p></details><details><summary data-edit="content.posts.2.faq.1.q">Is design included in the price?</summary><p data-edit="content.posts.2.faq.1.a">Yes. Design selections are included in the build price. Your Design Consultant walks you through every finish at our Grand Rapids Design Studio.</p></details><details><summary data-edit="content.posts.2.faq.2.q">Does a walkout lot cost more?</summary><p data-edit="content.posts.2.faq.2.a">It can. A walkout may mean less digging, but the walkout wall is framing, siding, doors and windows instead of a poured concrete wall, and those materials drive the price.</p></details><details><summary data-edit="content.posts.2.faq.3.q">What do a well and septic system add?</summary><p data-edit="content.posts.2.faq.3.a">A well typically costs about $8,000 to $10,000. A regular, non-engineered septic system typically costs about $12,000 to $15,000.</p></details><details><summary data-edit="content.posts.2.faq.4.q">When should I talk to a lender?</summary><p data-edit="content.posts.2.faq.4.a">Before design starts, so you know how much you can qualify for.</p></details></div>
+        </section>
+        <section class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links"><a href="/spaces-website/blog/buildable-lots/">How to tell if a lot is buildable in West Michigan</a><a href="/spaces-website/blog/planning-guide/">Planning a custom home in West Michigan: budget, land, design and the build</a></p></section>
         <p class="intro-links"><a href="/spaces-website/design-build/">Design-build in Grand Rapids</a><a href="/spaces-website/custom-homes/">Custom home builder in Grand Rapids</a><a href="/spaces-website/additions/">Home additions</a><a href="/spaces-website/remodeling/">Home remodeling</a><a href="/spaces-website/studio/">Home design and the Design Studio</a></p>
       </article><section class="sec contact" id="contact" data-sec="contact" data-label="Contact us">
     <div class="contact-text"><h2 class="h-lg" data-edit="content.voice.you.contactTitle">Tell us about <em class="hl">your home</em></h2><p class="lede" data-edit="content.voice.you.contactBody">A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.</p>
@@ -187,11 +242,11 @@ That is why we put real numbers on each of these before you commit. The price yo
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=d076756c"></script>
-<script src="js/data.js?v=d076756c"></script>
-<script src="js/seo.js?v=d076756c"></script>
-<script src="js/site.js?v=d076756c"></script>
-<script src="js/analytics.js?v=d076756c"></script>
+<script src="js/imgmeta.js?v=e63d1873"></script>
+<script src="js/data.js?v=e63d1873"></script>
+<script src="js/seo.js?v=e63d1873"></script>
+<script src="js/site.js?v=e63d1873"></script>
+<script src="js/analytics.js?v=e63d1873"></script>
 
 
 </body></html>

@@ -34,6 +34,8 @@ Our in-house design team draws your home and builds 2D and 3D models, so you can
 
 Cabinets, tile, lighting and counters, the kind of choices you make in the studio.
 
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)
+
 ## Tell us about *your home*
 
 A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.

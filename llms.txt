@@ -17,8 +17,8 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 
 - [Design-Build](https://dollrockjean.github.io/spaces-website/design-build/index.md): Spaces Designer Homes is a design-build company in Grand Rapids, MI. One team designs, prices and builds your custom home, addition or remodel.
 - [Custom Homes](https://dollrockjean.github.io/spaces-website/custom-homes/index.md): Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One team designs, prices and builds. About $750K for 3,000 sq ft, plus your lot.
-- [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team serving Grand Rapids and West Michigan.
-- [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and reliable numbers before we start.
+- [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team in Grand Rapids and West Michigan.
+- [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and clear numbers before we start.
 - [Design Studio](https://dollrockjean.github.io/spaces-website/studio/index.md): Home design and selections at the Spaces Design Studio in Grand Rapids: 2D and 3D models, real samples, and cabinets, counters, floors, tile and lighting.
 - [Our Projects](https://dollrockjean.github.io/spaces-website/projects/index.md): See real Spaces homes in Saugatuck, Fennville, Holland, Lowell, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.
 - [Our Story](https://dollrockjean.github.io/spaces-website/about/index.md): Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors. Read how one team designs and builds your home.
@@ -152,10 +152,10 @@ About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus
 
 - [Tracy Anderson](https://dollrockjean.github.io/spaces-website/team/tracy/index.md): Tracy Anderson, Founder / Owner at Spaces Designer Homes. Tracy has been building homes since 2010 and started Spaces in 2017.
 - [Beth Buskard](https://dollrockjean.github.io/spaces-website/team/beth/index.md): Beth Buskard, Design Consultant at Spaces Designer Homes. Beth helps homeowners choose every finish in the Design Studio.
-- [Bill Jarman](https://dollrockjean.github.io/spaces-website/team/bill/index.md): Bill Jarman, Construction Superintendent at Spaces Designer Homes. Bill keeps builds on schedule and on budget, and makes sure the work behind the walls is…
-- [Tim Lamson](https://dollrockjean.github.io/spaces-website/team/tim/index.md): Tim Lamson, Sales & Marketing at Spaces Designer Homes. Tim leads sales and marketing at Spaces, and is glad to answer your first questions about building…
-- [Doug Wickens](https://dollrockjean.github.io/spaces-website/team/doug/index.md): Doug Wickens, Project Developer at Spaces Designer Homes. Doug helps you put your project together: where the house sits on your property, and working…
-- [Victoria Willis](https://dollrockjean.github.io/spaces-website/team/victoria/index.md): Victoria Willis, Permits & Inspections at Spaces Designer Homes. Victoria handles permits and inspections, so the paperwork is right and your build keeps…
+- [Bill Jarman](https://dollrockjean.github.io/spaces-website/team/bill/index.md): Bill Jarman, Construction Superintendent at Spaces. Bill keeps builds on schedule and on budget, and makes sure the work behind the walls is done right.
+- [Tim Lamson](https://dollrockjean.github.io/spaces-website/team/tim/index.md): Tim Lamson, Sales & Marketing at Spaces. Tim leads sales and marketing at Spaces, and is glad to answer your first questions about building with us.
+- [Doug Wickens](https://dollrockjean.github.io/spaces-website/team/doug/index.md): Doug helps you put your project together: where the house sits on your property, and working through the blueprint and design.
+- [Victoria Willis](https://dollrockjean.github.io/spaces-website/team/victoria/index.md): Victoria Willis, Permits & Inspections at Spaces. Victoria handles permits and inspections, so the paperwork is right and your build keeps moving.
 
 ## Optional
 

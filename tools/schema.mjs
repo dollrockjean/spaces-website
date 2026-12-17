@@ -10,9 +10,17 @@ export function schemaFor(path, d, SITE, pages) {
   const C = d.DEFAULT_CONTENT;
   const biz = { '@id': `${SITE}#business` };
   const url = p => SITE + (p ? p + '/' : '');
-  const img = id => { const p = d.PHOTOS.find(x => x.id === id); return p ? SITE + d.IMG + p.src : undefined; };
+  const img = id => {
+    if (!id) return undefined;
+    const p = d.PHOTOS.find(x => x.id === id);
+    if (!p) throw new Error(`schema: ${path || 'home'} names photo "${id}", which is not in PHOTOS`);
+    return SITE + d.IMG + p.src;
+  };
   // A team member named on a page, pointing to their own team page.
-  const personRef = id => { const m = id && C.team.find(x => x.id === id); return m ? { '@type': 'Person', '@id': `${url('team/' + m.id)}#person`, name: m.name, jobTitle: m.role, url: url('team/' + m.id) } : undefined; };
+  const personRef = id => {
+    const m = id && C.team.find(x => x.id === id);
+    if (id && !m) throw new Error(`schema: ${path || 'home'} names team member "${id}", who is not in the team list`);
+    return m ? { '@type': 'Person', '@id': `${url('team/' + m.id)}#person`, name: m.name, jobTitle: m.role, url: url('team/' + m.id) } : undefined; };
   const here = pages[path] || {};
   const out = [];
 
@@ -50,7 +58,7 @@ export function schemaFor(path, d, SITE, pages) {
     const p = C.posts.find(x => x.id === id);
     if (p) out.push({
       '@type': 'BlogPosting', headline: p.title, description: p.excerpt, datePublished: p.date,
-      ...(p.updated ? { dateModified: p.updated } : {}),
+      dateModified: p.updated || p.date,   // a post never updated was last changed the day it was published
       articleSection: p.topic, image: img(p.photo), url: url(path), mainEntityOfPage: url(path),
       author: personRef(p.author) || biz, publisher: biz,
       ...(personRef(p.reviewer) && p.reviewer !== p.author ? { contributor: personRef(p.reviewer) } : {}),
@@ -63,7 +71,9 @@ export function schemaFor(path, d, SITE, pages) {
   } else if (top === 'blog') {
     out.push({
       '@type': 'Blog', name: (here.name || clean(here.title)), url: url(path), publisher: biz,
-      blogPost: C.posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.date, url: url('blog/' + p.id) })),
+      // The same facts each post's own page gives, so the list and the posts agree.
+      blogPost: C.posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, datePublished: p.date, dateModified: p.updated || p.date,
+        author: personRef(p.author) || biz, image: img(p.photo), url: url('blog/' + p.id) })),
     });
   } else if (top === 'projects' && id) {
     const h = d.PROJECTS.find(x => x.id === id);
@@ -87,6 +97,14 @@ export function schemaFor(path, d, SITE, pages) {
     if (pg.faq && pg.faq.length) out.push({
       '@type': 'FAQPage', url: url(path),
       mainEntity: pg.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    });
+  } else if (top === 'studio') {
+    // The Design Studio: home design and selections, in the page's own words.
+    const pg = C.pages.studio;
+    out.push({
+      '@type': 'Service', name: pg.title, serviceType: 'Home design and selections', description: [pg.body, pg.designBody].filter(Boolean).join(' '),
+      url: url(path), image: img(pg.photo), provider: biz,
+      areaServed: (C.pages.serviceTowns || []).map(t => ({ '@type': 'City', name: `${t}, Michigan` })),
     });
   } else if (top === 'awards') {
     out.push({ '@type': 'AboutPage', name: (here.name || clean(here.title)), description: here.desc, url: url(path), about: biz });

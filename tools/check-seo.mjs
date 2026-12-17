@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { JSDOM } from 'jsdom';
-import { ROOT, config, routes, siteData } from './lib.mjs';
+import { ROOT, config, routes, siteData, version } from './lib.mjs';
 
 const cfg = config();
 const SITE = cfg.origin + cfg.base;
@@ -37,7 +37,35 @@ list.forEach(r => {
   docs[r.path] = new JSDOM(read(f)).window.document;
 });
 
+// Every photo on the WebP list (js/imgmeta.js, written by tools/make-webp.py) must have all three WebP files,
+// or browsers would show a broken picture instead of falling back to the JPEG.
+{
+  const m = read('js/imgmeta.js').match(/const WEBP = (\[.*?\]);/);
+  (m ? JSON.parse(m[1]) : []).forEach(f => ['', 'md/', 'sm/'].forEach(sub => {
+    const w = `assets/img/${sub}${f.replace(/\.jpe?g$/i, '.webp')}`;
+    if (!exists(w)) fail('photos', `${w} is missing (run python3 tools/make-webp.py)`);
+  }));
+}
+
+// Every page starts invisible and fades in (tools/template.html). Each saved page must carry the two safety nets, so it
+// shows by itself if the scripts are slow or never run, and must not be saved already marked ready (that skips the fade).
+// tools/test-pages.mjs tests the scripts' side.
+[...list.map(r => [r.path || 'home', `${files(r)}index.html`]), ['404', '404.html']].forEach(([id, f]) => {
+  if (!exists(f)) return;
+  const h = read(f);
+  if (!/#site \{ opacity: 0; animation: site-in [^;}]*forwards; \}/.test(h) || !/@keyframes site-in \{ to \{ opacity: 1; \} \}/.test(h)) fail(id, 'the fade-in safety net is missing, so the page could stay invisible when scripts are slow (tools/template.html)');
+  if (!/html\.site-ready #site \{ opacity: 1; animation: none;/.test(h)) fail(id, 'the rule that shows the page once it is ready is missing, so every page waits for the 3-second safety net (tools/template.html)');
+  if (!/<noscript><style>#site \{ opacity: 1;/.test(h)) fail(id, 'the no-scripts fallback is missing, so the page stays invisible with scripts off (tools/template.html)');
+  if (/<html[^>]*\bclass="[^"]*\bsite-ready\b/.test(h)) fail(id, 'the page was saved already marked ready, so it would skip its fade-in (tools/build.mjs)');
+});
+
 const titles = new Map(), descs = new Map();
+const norm = t => (t || '').replace(/\s+/g, ' ').trim();
+const pagesLd = {};     // page path -> its parsed JSON-LD blocks (for the @id check after the loop)
+const idRefs = [];      // [page, @id] for every own-site @id with a #fragment
+const mainLinks = (d, base) => [...d.querySelectorAll('main a[href]')].map(a => a.getAttribute('href')).filter(h => h.startsWith(base)).map(h => decodeURI(h.slice(base.length).split('#')[0].split('?')[0]));
+// Walks any JSON value and calls cb on every object in it.
+const walk = (v, cb) => { if (Array.isArray(v)) v.forEach(x => walk(x, cb)); else if (v && typeof v === 'object') { cb(v); Object.values(v).forEach(x => walk(x, cb)); } };
 const allText = Object.values(docs).map(d => d.body.textContent.replace(/\s+/g, ' ')).join(' ').toLowerCase() + ' ' + JSON.stringify(C).toLowerCase();
 
 for (const r of list) {
@@ -53,7 +81,7 @@ for (const r of list) {
   else if (title.length > 60) warn(id, `title is ${title.length} characters (aim under 60): ${title}`);
   if (!desc) fail(id, 'no meta description');
   else if (desc.length < 120 || desc.length > 160) fail(id, `description is ${desc.length} characters (want 120 to 160)`);
-  if (/…$/.test(desc)) (r.path.startsWith('team/') ? warn : fail)(id, 'description is cut off with an ellipsis' + (r.path.startsWith('team/') ? ' (long bio; fine)' : ''));
+  if (/…$/.test(desc)) fail(id, 'description is cut off with an ellipsis (end it at a whole sentence; team pages: js/seo.js)');
   if (titles.has(title)) fail(id, `same title as ${titles.get(title)}`); else titles.set(title, id);
   if (descs.has(desc)) fail(id, `same description as ${descs.get(desc)}`); else descs.set(desc, id);
   const canon = (d.querySelector('link[rel="canonical"]') || {}).href;
@@ -85,17 +113,75 @@ for (const r of list) {
   if (/aggregateRating|"Review"|"reviewRating"|ratingValue/.test(flat)) fail(id, 'review or rating markup (self-serving, not allowed)');
   ld.forEach(x => { if (x['@context'] !== 'https://schema.org') fail(id, 'JSON-LD without @context schema.org'); });
   const text = d.body.textContent.replace(/\s+/g, ' ');
-  ld.filter(x => x['@type'] === 'FAQPage').forEach(x => x.mainEntity.forEach(q => {
-    if (!text.includes(q.name)) fail(id, `FAQ question not visible on the page: ${q.name}`);
-    if (!text.includes(q.acceptedAnswer.text.slice(0, 60))) fail(id, `FAQ answer not visible on the page: ${q.name}`);
-  }));
+  ld.filter(x => x['@type'] === 'FAQPage').forEach(x => {
+    const visible = new Map([...d.querySelectorAll('.faq-list details')].map(el => [norm(el.querySelector('summary') && el.querySelector('summary').textContent), norm(el.querySelector('p') && el.querySelector('p').textContent)]));
+    if (x.mainEntity.length !== visible.size) fail(id, `FAQ markup has ${x.mainEntity.length} questions but the page shows ${visible.size}`);
+    x.mainEntity.forEach(q => {
+      if (!text.includes(q.name)) fail(id, `FAQ question not visible on the page: ${q.name}`);
+      else if (!visible.has(norm(q.name))) fail(id, `FAQ question is not in the page's question list: ${q.name}`);
+      else if (visible.get(norm(q.name)) !== norm(q.acceptedAnswer.text)) fail(id, `FAQ answer in the markup differs from the answer shown on the page: ${q.name}`);
+    });
+  });
   ld.filter(x => x['@type'] === 'BlogPosting').forEach(x => { if (!text.includes(x.headline)) fail(id, 'blog headline not visible'); });
   ld.filter(x => x['@type'] === 'Person').forEach(x => { if (!text.includes(x.name)) fail(id, 'person name not visible'); });
   ld.filter(x => x['@type'] === 'BreadcrumbList').forEach(x => x.itemListElement.forEach(it => { if (!it.item.startsWith(SITE)) fail(id, 'breadcrumb link off this site'); }));
-  ld.flatMap(x => JSON.stringify(x).match(/"@id":"[^"]+"/g) || []).forEach(m => {
-    const ref = m.slice(7, -1);
-    if (ref.startsWith(SITE) && ref.endsWith('#business') && !flat.includes(`"@id":"${ref}"`)) fail(id, `points to ${ref} but it is not defined`);
+  pagesLd[r.path] = ld;
+  walk(ld, o => { if (typeof o['@id'] === 'string' && o['@id'].startsWith(SITE) && o['@id'].includes('#')) idRefs.push([id, o['@id']]); });
+
+  // Project pages: every house and room page leads on to a service page and to design-build
+  if (/^projects\/[^/]+/.test(r.path)) {
+    const links = mainLinks(d, cfg.base);
+    if (!links.some(h => /^(custom-homes|additions|remodeling)\/?$/.test(h))) fail(id, 'no link to custom-homes/, additions/ or remodeling/ inside <main>');
+    if (!links.some(h => /^design-build\/?$/.test(h))) fail(id, 'no link to design-build/ inside <main>');
+  }
+  // Room pages: heading names the house, one eager hero picture
+  if (r.room) {
+    const house = (data.PROJECTS.find(h => h.id === r.path.split('/')[1]) || {}).name;
+    const h1 = d.querySelector('h1');
+    if (!house) fail(id, 'room page for a house that is not in PROJECTS');
+    else if (!h1 || !h1.textContent.includes(house)) fail(id, `h1 does not contain the house name "${house}": ${h1 ? norm(h1.textContent) : 'no h1'}`);
+    const hi = [...d.querySelectorAll('img[fetchpriority="high"]')];
+    if (hi.length !== 1) fail(id, `${hi.length} images with fetchpriority="high" (want exactly 1)`);
+    else if (hi[0].getAttribute('loading') === 'lazy') fail(id, 'the fetchpriority="high" image is also loading="lazy"');
+  }
+  // Room page titles: "<Room>, <House>" with the site suffix only when the whole title fits in 60 characters
+  if (r.room) {
+    const [, hid, room] = r.path.split('/');
+    const house = (data.PROJECTS.find(h => h.id === hid) || {}).name;
+    const label = ((data.CATS.find(c => c[0] === room) || [])[1]) || room;
+    const bare = `${label}, ${house}`;
+    const want = (bare + ' | Spaces Designer Homes').length <= 60 ? bare + ' | Spaces Designer Homes' : bare;
+    if (title !== want) fail(id, `room title is "${title}", expected "${want}"`);
+    const proj = data.PROJECTS.find(h => h.id === hid);
+    if (proj && proj.name === proj.town) { const t1 = norm((d.querySelector('h1') || {}).textContent); if (!t1.endsWith(', Michigan')) fail(id, `h1 for a home named after its town should end with ", Michigan": ${t1}`); }
+  }
+  // Grouped projects (Remodel highlights, More Spaces homes) are not one place: no " in <name>" in their photo alts, and each ends with the town
+  { const m = r.path.match(/^projects\/([^/]+)/), g = m && data.PROJECTS.find(h => h.id === m[1] && h.group);
+    if (g) d.querySelectorAll('.masonry').forEach(mas => {
+      const ids = (mas.getAttribute('data-photos') || '').split(',');
+      [...mas.querySelectorAll('img')].forEach((img, i) => {
+        const a = img.getAttribute('alt') || '', ph = data.PHOTOS.find(x => x.id === ids[i]);
+        if (a.includes(` in ${g.name}`)) fail(id, `grouped project photo alt names the group as a place: "${a}"`);
+        if (ph && !ph.alt && !a.endsWith(`by Spaces Designer Homes, ${ph.town}`)) fail(id, `grouped project photo alt should end with "by Spaces Designer Homes, ${ph.town}": "${a}"`);
+      });
+    }); }
+  // No doubled town ("Spring Lake, Spring Lake") in any photo alt
+  { const towns = [...new Set(data.PROJECTS.map(h => h.town))];
+    d.querySelectorAll('img[alt]').forEach(img => { const a = img.getAttribute('alt'); towns.forEach(t => { if (a.includes(`${t}, ${t}`)) fail(id, `photo alt repeats the town: "${a}"`); }); }); }
+  // Gallery photos each have their own alt text
+  { const seen = new Map(); d.querySelectorAll('.masonry img').forEach(img => { const a = norm(img.getAttribute('alt')); if (!a) return; if (seen.has(a)) fail(id, `two gallery photos share the alt text "${a}"`); seen.set(a, 1); }); }
+  // Links inside <main> that point into the site go to a page or file that exists
+  [...d.querySelectorAll('main a[href]')].map(a => a.getAttribute('href')).filter(h => h.startsWith(cfg.base)).forEach(h => {
+    const rel = decodeURI(h.slice(cfg.base.length).split('#')[0].split('?')[0]);
+    const target = !rel || rel.endsWith('/') ? `${rel}index.html` : rel;
+    if (!exists(target) && !exists(`${rel}/index.html`)) fail(id, `link goes nowhere: ${h}`);
   });
+  // Blog posts end with two other posts to read
+  if (/^blog\/[^/]+$/.test(r.path) && C.posts.length >= 3) {
+    const mp = [...d.querySelectorAll('.more-posts a[href]')].map(a => a.getAttribute('href'));
+    if (mp.length !== 2) fail(id, `.more-posts has ${mp.length} links (want exactly 2)`);
+    if (mp.some(h => h.startsWith(cfg.base) && h.slice(cfg.base.length).replace(/\/$/, '') === r.path)) fail(id, '.more-posts links back to this same post');
+  }
 
   // 4. Images have alt text (an empty alt is fine for decoration: placeholders, or a photo inside a link that has its own words)
   d.querySelectorAll('img').forEach(img => {
@@ -139,6 +225,93 @@ for (const r of list) {
   }
 }
 
+// Own-site @id references: the page they point to is built and defines that exact @id
+{
+  const defined = {};
+  Object.entries(pagesLd).forEach(([p, ld]) => { const set = defined[p] = new Set(); walk(ld, o => { if (typeof o['@id'] === 'string' && Object.keys(o).length > 1) set.add(o['@id']); }); });
+  const seen = new Set();
+  idRefs.forEach(([page, ref]) => {
+    if (seen.has(page + ref)) return; seen.add(page + ref);
+    const rel = ref.slice(SITE.length).split('#')[0];
+    const target = rel.replace(/\/$/, '');
+    if (!(target in docs)) fail(page, `@id ${ref} points to a page that was not built`);
+    else if (!defined[target] || !defined[target].has(ref)) fail(page, `@id ${ref} is used but the page it points to does not define it`);
+  });
+}
+
+// Blog Q&A shared with the FAQ page must match it word for word
+{
+  const faqA = new Map(C.faq.map(f => [f.q, f.a]));
+  C.posts.forEach(p => (p.faq || []).forEach(f => { if (faqA.has(f.q) && faqA.get(f.q) !== f.a) fail(`blog/${p.id}`, `answer to "${f.q}" differs from the FAQ page answer`); }));
+}
+
+// Photo descriptions: a house photo without its own alt text needs a desc to build one from
+data.PHOTOS.filter(p => p.project && p.project !== 'studio' && !p.alt && !(p.desc || '').trim()).forEach(p => fail('photos', `photo ${p.id} (${p.project}) has no alt and no desc`));
+
+// Schema completeness: every BlogPosting and Service has an image; post author and reviewer are real people
+{
+  Object.entries(pagesLd).forEach(([p, ld]) => walk(ld, o => {
+    const types = [].concat(o['@type'] || []);
+    if (types.includes('Service') && !o.image) fail(p || 'home', 'Service JSON-LD has no image');
+    if (types.includes('BlogPosting') && !o.image) fail(p || 'home', 'BlogPosting JSON-LD has no image');
+    if (types.includes('BlogPosting') && (!o.author || !o.dateModified)) fail(p || 'home', `BlogPosting JSON-LD "${o.headline}" has no ${!o.author ? 'author' : 'dateModified'}`);
+  }));
+  const listed = ((pagesLd.blog || []).find(x => x['@type'] === 'Blog') || {}).blogPost || [];
+  C.posts.forEach(post => {
+    const bp = (pagesLd[`blog/${post.id}`] || []).find(x => x['@type'] === 'BlogPosting');
+    if (!bp) return fail(`blog/${post.id}`, 'no BlogPosting JSON-LD');
+    // The Blog page's list says the same as the post's own page.
+    const li = listed.find(x => x.headline === bp.headline);
+    const who = a => (a && (a['@id'] || a.name)) || '';
+    if (!li) fail('blog', `the Blog list has no entry for "${bp.headline}"`);
+    else if (li.datePublished !== bp.datePublished || li.dateModified !== bp.dateModified || who(li.author) !== who(bp.author)) fail('blog', `the Blog list's dates or author for "${bp.headline}" differ from the post's own page`);
+    if (post.author) {
+      const a = bp.author;
+      if (!a || a['@type'] !== 'Person' || !String(a['@id'] || '').endsWith(`team/${post.author}/#person`)) fail(`blog/${post.id}`, `BlogPosting author should be the Person team/${post.author}/#person`);
+    }
+    if (post.reviewer && post.reviewer !== post.author) {
+      const c = bp.contributor;
+      if (!c || c['@type'] !== 'Person' || !String(c['@id'] || '').endsWith(`team/${post.reviewer}/#person`)) fail(`blog/${post.id}`, `BlogPosting has no contributor Person for reviewer ${post.reviewer}`);
+    }
+  });
+}
+
+// Design Studio page has its Service markup
+{
+  const svc = ((pagesLd.studio || []).find(x => x['@type'] === 'Service'));
+  if (!svc) fail('studio', 'no Service JSON-LD');
+  else {
+    if (!(svc.description || '').trim()) fail('studio', 'Service JSON-LD has no description');
+    if (!svc.provider || !String(svc.provider['@id'] || '').endsWith('#business')) fail('studio', 'Service provider @id does not end with #business');
+    if (!svc.areaServed || (Array.isArray(svc.areaServed) && !svc.areaServed.length)) fail('studio', 'Service JSON-LD has no areaServed');
+  }
+}
+
+// Fonts: self-hosted only, and every file exists
+{
+  Object.entries(docs).forEach(([p, d]) => {
+    if (d.querySelector('link[rel="stylesheet"][href*="fonts.googleapis.com"]')) fail(p || 'home', 'loads a stylesheet from fonts.googleapis.com');
+    const pre = d.querySelector('link[rel="preload"][as="font"]');
+    if (pre) { const h = pre.getAttribute('href'); const rel = h.startsWith(cfg.base) ? h.slice(cfg.base.length) : h; if (!exists(rel)) fail(p || 'home', `font preload file is missing: ${h}`);
+      if (!pre.hasAttribute('crossorigin')) fail(p || 'home', 'font preload has no crossorigin attribute (browsers fetch the font twice without it)');
+      if (pre.getAttribute('type') !== 'font/woff2') fail(p || 'home', 'font preload type is not font/woff2');
+      const fileName = h.split('/').pop().split('?')[0];
+      if (![...read('css/site.css').matchAll(/@font-face\s*\{[^}]*\}/g)].some(m => [...m[0].matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].some(u => u[1].split('?')[0].split('/').pop() === fileName))) fail(p || 'home', `preloaded font ${fileName} is not used by any @font-face in css/site.css`); }
+  });
+  const css = read('css/site.css');
+  [...css.matchAll(/@font-face\s*\{[^}]*\}/g)].forEach(m => [...m[0].matchAll(/url\(\s*['"]?([^'")]+)['"]?\s*\)/g)].forEach(u => {
+    if (!fs.existsSync(path.join(ROOT, 'css', u[1].split('?')[0]))) fail('css/site.css', `@font-face file is missing: ${u[1]}`);
+  }));
+}
+
+// Build fingerprint ignores line endings but notices real changes
+{
+  const crlf = f => read(f).replace(/\r?\n/g, '\r\n');
+  if (version() !== version(crlf)) fail('build', 'version() changes with CRLF line endings');
+  let n = 0;
+  if (version() === version(f => { const t = read(f); return n++ === 0 ? t + ' ' : t; })) fail('build', 'version() does not change when a file changes');
+}
+
 // Sitemap = the built pages (not the small room-by-room photo pages)
 {
   if (!exists('sitemap.xml')) fail('sitemap', 'sitemap.xml is missing');
@@ -165,7 +338,6 @@ for (const f of ['llms.txt', 'llms-full.txt']) {
   const urls = [...new Set([...t.matchAll(/\]\((https?:[^)\s]+)\)/g)].map(m => m[1]).concat(t.match(/https?:\/\/[^\s)]+/g) || []).map(u => u.replace(/[.,]$/, '')))];
   urls.filter(u => u.startsWith(SITE)).forEach(u => { const p = fileFor(u); if (!p || !exists(p)) fail(f, `link does not resolve: ${u}`); });
   if (f === 'llms.txt') {
-    indexable.filter(r => r.path.split('/').length <= 2 && !r.path.startsWith('projects/') || r.path.startsWith('projects/') ).forEach(() => {});
     ['custom-homes', 'faq', 'awards', 'team', 'blog'].forEach(p => { if (!t.includes(`${SITE}${p}/index.md`)) fail(f, `does not list the markdown copy of ${p}`); });
   }
   notes.push(`${f}: ${urls.length} addresses, ${(t.length / 1024).toFixed(0)} KB`);

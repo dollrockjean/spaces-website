@@ -1,7 +1,7 @@
 <!DOCTYPE html><!-- Page template. The build script (tools/build.mjs) fills the {{...}} parts and saves one file per page. Edit this, not index.html. --><html lang="en"><head>
 <meta charset="utf-8">
 <base href="/spaces-website/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="sdh-config" content="{&quot;form&quot;:&quot;&quot;,&quot;ga4&quot;:&quot;&quot;,&quot;clarity&quot;:&quot;&quot;,&quot;hosts&quot;:[&quot;spacesdesignerhomes.com&quot;,&quot;www.spacesdesignerhomes.com&quot;]}">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -22,9 +22,8 @@
 <meta name="twitter:image" content="https://dollrockjean.github.io/spaces-website/assets/share/og/p-farm-living.jpg">
 <meta name="theme-color" content="#232A31">
 <link rel="icon" href="assets/logo/logo-icon-navy.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
   /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
   html { background: #FFFFFF; }
@@ -35,7 +34,7 @@
   html.site-ready #site[data-motion="none"] { transition: none; }
 </style>
 <noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=d076756c">
+<link rel="stylesheet" href="css/site.css?v=e63d1873">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -45,7 +44,9 @@
   "@id": "https://dollrockjean.github.io/spaces-website/#business",
   "name": "Spaces Designer Homes",
   "slogan": "Your Vision. Our Masterpiece.",
+  "description": "Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.",
   "foundingDate": "2017",
+  "founder": { "@type": "Person", "@id": "https://dollrockjean.github.io/spaces-website/team/tracy/#person", "name": "Tracy Anderson", "jobTitle": "Founder / Owner", "url": "https://dollrockjean.github.io/spaces-website/team/tracy/" },
   "award": "2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan",
   "memberOf": [{ "@type": "Organization", "name": "Better Business Bureau (BBB Accredited Business)" }, { "@type": "Organization", "name": "Home Builders Association" }],
   "hasMap": "https://maps.google.com/?q=3624+29th+St+SE+%23A+Grand+Rapids+MI+49512",
@@ -94,6 +95,7 @@
  "headline": "Our five steps, from first idea to keys",
  "description": "Vision, Plan & Budget, Guided Selections, Construction and Keyholder.",
  "datePublished": "2026-09-12",
+ "dateModified": "2026-09-12",
  "articleSection": "Building process",
  "image": "https://dollrockjean.github.io/spaces-website/assets/img/p-farm-living.jpg",
  "url": "https://dollrockjean.github.io/spaces-website/blog/five-steps/",
@@ -104,6 +106,47 @@
  "publisher": {
   "@id": "https://dollrockjean.github.io/spaces-website/#business"
  }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "url": "https://dollrockjean.github.io/spaces-website/blog/five-steps/",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How long does it take to build?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Construction takes about 6 to 8 months from groundbreaking to move-in for a fully custom home in West Michigan. Design and selections add time up front, depending on how quickly decisions come together."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many design and selection meetings are there?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Usually two to three. Exterior selections start after the contract is signed, and two interior selection meetings usually happen after groundbreaking."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I visit the job site?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, and we encourage it. We ask that visits be scheduled with our construction team for safety."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What happens after I move in?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule for you, and a direct line to the people who built your home for as long as you own it."
+   }
+  }
+ ]
 }
 </script>
 </head>
@@ -127,13 +170,17 @@
     </div>
   </header><main id="main" tabindex="-1"><article class="sec post" data-sec="post" data-label="Blog post">
         <p class="crumb"><a href="/spaces-website/blog/">All posts</a></p>
-        <p class="post-date">September 12, 2026</p><h1 class="h-lg" data-edit="content.posts.4.title">Our five steps, <em class="hl">from first idea to keys</em></h1>
+        <p class="post-date"><time datetime="2026-09-12">September 12, 2026</time></p><h1 class="h-lg" data-edit="content.posts.4.title">Our five steps, <em class="hl">from first idea to keys</em></h1>
         
-        <figure class="post-photo"><img data-img="content.posts.4.photo" src="assets/img/md/p-farm-living.jpg" width="2400" height="1600" srcset="assets/img/sm/p-farm-living.jpg 640w, assets/img/md/p-farm-living.jpg 1280w, assets/img/p-farm-living.jpg 2400w" sizes="(min-width: 860px) 820px, 100vw" data-full="assets/img/p-farm-living.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+ALagjsu8suHh4efn593TytC+r9nY19/g4uPl5uPl5d/g39XV1QC6oo/Qzs3V1dXb29va2tm7s6yTjYq8trHSzMjV0tDV1dTQ0NAAysbDyMjHxsbGxsbGx8C7hoOAVVZWq6qn2NHLzcO5vbiznp+dALSzsMbEw5aUkqinpa6vrVdXWTEuLZyamp6bnKmopJ6enIiGhACioJ64trSFgn+XlZSQjo1pZl5XTkmKhoKKhoCcl5OWl5VvbWkAloyFmI+JZFVCe2xckIV3nJKKl5CNnJqdyMTDs5+PkIeBi4V/AJyEc5SHf5WLhXhsYIZ/dqWcmaWenaupqMm/u8i0pr+0rJqRigB8Z1iuim/Dn4SxoJawq6mSiYaXjYqglpOXiomrkoXfybrFurBUm7j5dJDi7QAAAABJRU5ErkJggg==)" alt="Living spaces in Modern Farmhouse, West Michigan, built by Spaces Designer Homes" fetchpriority="high" decoding="async"></figure>
+        <figure class="post-photo"><picture><source type="image/webp" srcset="assets/img/sm/p-farm-living.webp 640w, assets/img/md/p-farm-living.webp 1280w, assets/img/p-farm-living.webp 2400w" sizes="(min-width: 860px) 820px, 100vw"><img data-img="content.posts.4.photo" src="assets/img/md/p-farm-living.jpg" width="2400" height="1600" srcset="assets/img/sm/p-farm-living.jpg 640w, assets/img/md/p-farm-living.jpg 1280w, assets/img/p-farm-living.jpg 2400w" sizes="(min-width: 860px) 820px, 100vw" data-full="assets/img/p-farm-living.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+ALagjsu8suHh4efn593TytC+r9nY19/g4uPl5uPl5d/g39XV1QC6oo/Qzs3V1dXb29va2tm7s6yTjYq8trHSzMjV0tDV1dTQ0NAAysbDyMjHxsbGxsbGx8C7hoOAVVZWq6qn2NHLzcO5vbiznp+dALSzsMbEw5aUkqinpa6vrVdXWTEuLZyamp6bnKmopJ6enIiGhACioJ64trSFgn+XlZSQjo1pZl5XTkmKhoKKhoCcl5OWl5VvbWkAloyFmI+JZFVCe2xckIV3nJKKl5CNnJqdyMTDs5+PkIeBi4V/AJyEc5SHf5WLhXhsYIZ/dqWcmaWenaupqMm/u8i0pr+0rJqRigB8Z1iuim/Dn4SxoJawq6mSiYaXjYqglpOXiomrkoXfybrFurBUm7j5dJDi7QAAAABJRU5ErkJggg==)" alt="Vaulted living room with beams and fireplace in Modern Farmhouse, West Michigan, built by Spaces Designer Homes" fetchpriority="high" decoding="async"></picture></figure>
         <div class="post-body" data-edit="content.posts.4.body">Every Spaces home follows the same five steps: Vision, Plan &amp; Budget, Guided Selections, Construction and Keyholder.
 
 You are never handed off to a stranger. The same team guides you through all of it, so by the time we break ground you already know what your home will look like, feel like and cost. Construction is almost the easy part.</div>
-        
+        <section class="faq post-faq" aria-label="Questions">
+          <h2 class="h-md">Questions</h2>
+          <div class="faq-list"><details open=""><summary data-edit="content.posts.4.faq.0.q">How long does it take to build?</summary><p data-edit="content.posts.4.faq.0.a">Construction takes about 6 to 8 months from groundbreaking to move-in for a fully custom home in West Michigan. Design and selections add time up front, depending on how quickly decisions come together.</p></details><details><summary data-edit="content.posts.4.faq.1.q">How many design and selection meetings are there?</summary><p data-edit="content.posts.4.faq.1.a">Usually two to three. Exterior selections start after the contract is signed, and two interior selection meetings usually happen after groundbreaking.</p></details><details><summary data-edit="content.posts.4.faq.2.q">Can I visit the job site?</summary><p data-edit="content.posts.4.faq.2.a">Yes, and we encourage it. We ask that visits be scheduled with our construction team for safety.</p></details><details><summary data-edit="content.posts.4.faq.3.q">What happens after I move in?</summary><p data-edit="content.posts.4.faq.3.a">Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule for you, and a direct line to the people who built your home for as long as you own it.</p></details></div>
+        </section>
+        <section class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links"><a href="/spaces-website/blog/buildable-lots/">How to tell if a lot is buildable in West Michigan</a><a href="/spaces-website/blog/planning-guide/">Planning a custom home in West Michigan: budget, land, design and the build</a></p></section>
         <p class="intro-links"><a href="/spaces-website/design-build/">Design-build in Grand Rapids</a><a href="/spaces-website/custom-homes/">Custom home builder in Grand Rapids</a><a href="/spaces-website/additions/">Home additions</a><a href="/spaces-website/remodeling/">Home remodeling</a><a href="/spaces-website/studio/">Home design and the Design Studio</a></p>
       </article><section class="sec contact" id="contact" data-sec="contact" data-label="Contact us">
     <div class="contact-text"><h2 class="h-lg" data-edit="content.voice.you.contactTitle">Tell us about <em class="hl">your home</em></h2><p class="lede" data-edit="content.voice.you.contactBody">A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.</p>
@@ -185,11 +232,11 @@ You are never handed off to a stranger. The same team guides you through all of 
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=d076756c"></script>
-<script src="js/data.js?v=d076756c"></script>
-<script src="js/seo.js?v=d076756c"></script>
-<script src="js/site.js?v=d076756c"></script>
-<script src="js/analytics.js?v=d076756c"></script>
+<script src="js/imgmeta.js?v=e63d1873"></script>
+<script src="js/data.js?v=e63d1873"></script>
+<script src="js/seo.js?v=e63d1873"></script>
+<script src="js/site.js?v=e63d1873"></script>
+<script src="js/analytics.js?v=e63d1873"></script>
 
 
 </body></html>
