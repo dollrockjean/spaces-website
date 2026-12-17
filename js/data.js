@@ -237,6 +237,8 @@ const DEFAULT_CONTENT = {
     name: 'Spaces Designer Homes', phone: '616-682-7119', email: 'info@spacesdesignerhomes.com',
     street: '3624 29th St SE, #A', city: 'Grand Rapids, Michigan 49512',
     facebook: 'https://www.facebook.com/SpacesDesignerHomes', instagram: 'https://instagram.com/spacesdesignerhomes',
+    /* YouTube channel, created Dec 17 2026. Linked in the footer and listed in the business data (sameAs). */
+    youtube: 'https://www.youtube.com/@SpacesDesignerHomes',
     /* Review profiles, from Tim (2026-12-11). Linked in the footer and on service pages, and listed in the business data (sameAs). */
     google: 'https://maps.google.com/?cid=7262610446934616855',
     houzz: 'https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244',

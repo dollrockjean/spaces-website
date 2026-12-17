@@ -399,7 +399,7 @@ function footer() {
           <li><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${E('biz.phone')}</a></li>
           <li><a href="mailto:${esc(T('biz.email'))}">${E('biz.email')}</a></li>
           <li><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${E('biz.street')}<br>${E('biz.city')}</a></li>
-          <li class="social"><a href="${esc(safeUrl(T('biz.facebook')))}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="${esc(safeUrl(T('biz.instagram')))}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li class="social"><a href="${esc(safeUrl(T('biz.facebook')))}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="${esc(safeUrl(T('biz.instagram')))}" target="_blank" rel="noopener noreferrer">Instagram</a>${T('biz.youtube') ? `<a href="${esc(safeUrl(T('biz.youtube')))}" target="_blank" rel="noopener noreferrer">YouTube</a>` : ''}</li>
           <li class="social">${[['google', 'Google reviews'], ['houzz', 'Houzz'], ['bbb', 'BBB']].filter(([k]) => T(`biz.${k}`)).map(([k, l]) => `<a href="${esc(safeUrl(T(`biz.${k}`)))}" target="_blank" rel="noopener noreferrer">${l}</a>`).join('')}</li>
         </ul></div>
       </div>
