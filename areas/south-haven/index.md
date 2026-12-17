@@ -50,6 +50,9 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
+- [Muskegon](https://dollrockjean.github.io/spaces-website/areas/muskegon/)
+- [Caledonia](https://dollrockjean.github.io/spaces-website/areas/caledonia/)
 - [Every town](https://dollrockjean.github.io/spaces-website/areas/)
 
 [Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
