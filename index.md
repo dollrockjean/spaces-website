@@ -17,7 +17,7 @@ You've pictured this home for years. We'll help you build it, from the first ske
 
 - 5.0stars on Houzz
 - 4.4stars on Google
-- BBBAccredited member
+- BBBBetter Business Bureau Accredited Member
 - HBAHome Builders Association member
 
 ![Kitchen island with gold pendants and beams in Modern Farmhouse, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-kitchen.jpg)
