@@ -61,7 +61,7 @@ Warm, confident, direct, occasionally witty. Plain words. No builder jargon. Say
 - Keep AI out of anything visitors or Spaces staff read. Call the site an option alongside the current one, never a replacement.
 
 ## No invented facts
-Never make up a price, date, number, award, name, license, review or promise. Use only what is already on the site or what Tim tells you. Confirmed facts include: about $750,000 all-in for a 3,000 sq ft custom home (not including the lot), no per-square-foot pricing, design selections included, no minimum budget; Spaces since 2017, led by a builder working since 2010; 6 to 8 months from groundbreaking to move-in; 12-month warranty plus the Keyholder Program; BBB Accredited, Home Builders Association member, fully insured; 2026 BBB Torch Award for Ethics winner (Category II, BBB Serving Western Michigan); about 4.4 stars on Google. If a fact is missing, leave a clear `TODO ask Tim` and say so in your summary.
+Never make up a price, date, number, award, name, license, review or promise. Use only what is already on the site or what Tim tells you. Confirmed facts include: about $750,000 all-in for a 3,000 sq ft custom home (not including the lot), no per-square-foot pricing, design selections included, no minimum budget; Spaces since 2017, led by a builder working since 2010; 6 to 8 months from groundbreaking to move-in; 12-month warranty plus the Keyholder Program; BBB Accredited, Home Builders Association member, fully insured; 2026 BBB Torch Award for Ethics winner, named by BBB of Michigan (Category II: 4–15 Employees). BBB rules (BBB of Michigan, Dec 17 2026): always say "BBB of Michigan", never "BBB Serving Western Michigan" (merged April 2025); category is "Category II: 4–15 Employees" or "Category II"; no "#1 in Michigan", "first place" or "only builder" claims; about 4.4 stars on Google. If a fact is missing, leave a clear `TODO ask Tim` and say so in your summary.
 
 The Privacy policy and Terms of use are legal pages. Do not reword them without Tim and Tracy reading the result first.
 
@@ -69,7 +69,7 @@ The Privacy policy and Terms of use are legal pages. Do not reword them without 
 - Theme: Gallery White (clean white and charcoal) with Antique Gold accents. Brand colors: Soft Linen #EEE8DD, Heritage Navy #20385A, Antique Gold #B7942F, Warm Sand #C8A96F, Lake Blue #6893CC, Deep Harbor #00293B.
 - Font: Modern clean (Jost) for headlines and text. The brand guide uses Barton Modern D for headers and Century Gothic and Montserrat elsewhere; those are the stand-ins' targets if fonts are ever licensed.
 - Logo: the stacked SPACES logo, large over the hero photo and settling into the top bar when you scroll. Do not swap it for the round badge.
-- The torch award uses the real BBB torch logo (`assets/img/awards/bbb-torch-badge.jpg`, cut from the award backdrop photo), not a drawing. Swap in a crisper official file if one turns up.
+- The torch award uses the official BBB Torch Awards for Ethics **Winner** logo (`assets/img/awards/bbb-torch-winner.png`, sent by BBB of Michigan, Dec 17 2026). Never use the general Torch Awards logo, and never crop or recolor the winner logo.
 - Menus: dropdowns open on hover and keyboard focus, never snap shut on the way to them, and close with Escape. Keep that behavior.
 - Modern practices only: semantic HTML, keyboard and screen-reader friendly, no layout that breaks on a phone, text that stays readable over photos, respect reduced-motion settings.
 - Mobile first: check every change at phone width.
