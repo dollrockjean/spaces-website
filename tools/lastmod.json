@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "h": "ad92530db9ca",
+  "h": "aaadf5b20f67",
   "d": "2026-12-17"
  },
  "build/index.html": {
@@ -48,7 +48,7 @@
   "d": "2026-12-17"
  },
  "blog/index.html": {
-  "h": "373b82ae308c",
+  "h": "321a5c47f081",
   "d": "2026-12-17"
  },
  "faq/index.html": {
@@ -347,24 +347,28 @@
   "h": "a13f546ef383",
   "d": "2026-12-17"
  },
+ "blog/what-is-design-build/index.html": {
+  "h": "c38a43af255c",
+  "d": "2026-12-17"
+ },
  "blog/buildable-lots/index.html": {
-  "h": "341e6e84b619",
+  "h": "23260eb4756c",
   "d": "2026-12-17"
  },
  "blog/planning-guide/index.html": {
-  "h": "f1a7386ba6d9",
+  "h": "bd1691eb93b7",
   "d": "2026-12-17"
  },
  "blog/what-does-it-cost/index.html": {
-  "h": "8c150fd09332",
+  "h": "4601bc50c889",
   "d": "2026-12-17"
  },
  "blog/behind-the-walls/index.html": {
-  "h": "0c231ceb871f",
+  "h": "037021e7dc4e",
   "d": "2026-12-17"
  },
  "blog/five-steps/index.html": {
-  "h": "e85d3b7e5dc0",
+  "h": "fc4aeceabfc4",
   "d": "2026-12-17"
  },
  "areas/holland/index.html": {
