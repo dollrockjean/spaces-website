@@ -718,7 +718,7 @@ function houseCard(h, words) {
   const nameHit = words.every(w => `${h.name} ${h.town}`.toLowerCase().includes(w));
   const cover = match.length && !nameHit ? match[0].id : h.cover;
   const note = match.length && !nameHit ? `${match.length} matching photo${match.length > 1 ? 's' : ''}` : `${all.length} photos`;
-  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.third, `<img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project in ${esc(h.town)}" loading="lazy">`)}</span>
+  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.third, `<img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project in ${esc(h.town)}" loading="lazy" fetchpriority="low">`)}</span>
     <span class="hc-name">${esc(h.name)}</span><span class="hc-meta">${esc(h.town)}<i aria-hidden="true"></i>${note}</span></a>`;
 }
 
@@ -751,7 +751,7 @@ function housePage(h) {
     ? `<div class="house-video"><video controls preload="none" playsinline poster="assets/video/${h.video}-poster.jpg" src="assets/video/${h.video}-720.mp4"></video><p>Drone video. Press play to watch.</p></div>` : '';
   const body = folders
     ? `<p class="hint">Tap a room to see its photos.</p>
-       <div class="room-grid">${rooms.map(r => `<a class="room-tile" href="#/projects/${h.id}/${r.k}">${pic(r.photos[0].id, SIZES.third, `<img ${imgAttrs(r.photos[0].id, SIZES.third)} alt="" loading="lazy">`)}<span><b>${esc(r.label)}</b>${r.photos.length} photo${r.photos.length > 1 ? 's' : ''}</span></a>`).join('')}</div>`
+       <div class="room-grid">${rooms.map(r => `<a class="room-tile" href="#/projects/${h.id}/${r.k}">${pic(r.photos[0].id, SIZES.third, `<img ${imgAttrs(r.photos[0].id, SIZES.third)} alt="" loading="lazy" fetchpriority="low">`)}<span><b>${esc(r.label)}</b>${r.photos.length} photo${r.photos.length > 1 ? 's' : ''}</span></a>`).join('')}</div>`
     : `<p class="hint">Tap a photo to see it bigger. Use the buttons to show one room.</p>
        <div class="chips room-chips" role="group" aria-label="Show a room"><button type="button" class="chip" data-room="" aria-pressed="true">All rooms</button>${rooms.map(r => `<button type="button" class="chip" data-room="${r.k}" aria-pressed="false">${esc(r.label)} <small>${r.photos.length}</small></button>`).join('')}</div>
        <div id="house-photos">${tileGrid(all)}</div>`;

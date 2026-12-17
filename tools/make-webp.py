@@ -5,7 +5,7 @@ For every photo in js/imgmeta.js it writes assets/img/<name>.webp, assets/img/md
 assets/img/sm/<name>.webp and a 960-pixel phone size assets/img/ph/<name>.webp, each made from the full-size photo at the same size as its JPEG twin.
 Then it rewrites the WEBP list at the end of js/imgmeta.js. The site only offers a WebP copy for
 photos on that list, so a photo added later without WebP copies still shows (as its JPEG).
-Existing .webp files are kept unless you pass --redo. Run it after adding photos, then node tools/build.mjs."""
+Existing .webp files are kept unless you pass --redo (add photo names to redo only those). Run it after adding photos, then node tools/build.mjs."""
 import json, os, re, sys
 from PIL import Image
 
@@ -13,12 +13,19 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMG = os.path.join(ROOT, 'assets', 'img')
 META = os.path.join(ROOT, 'js', 'imgmeta.js')
 QUALITY = 80   # WebP quality 80 from the full-size photo scores better than our JPEGs and is 20-55% smaller
+# Busy photos (trees, gravel) stay large at 80. A project cover that is the first thing a phone shows gets a lower
+# setting so it loads fast; quality 62 still scores like our JPEGs did (SSIM 0.955).
+QUALITY_FOR = {'2025-10-img_1031.jpg': 62}   # Muskegon Dune cover (aerial)
 redo = '--redo' in sys.argv
+only = [a for a in sys.argv[1:] if not a.startswith('--')]   # optional photo names: redo just these
 
 src = open(META, encoding='utf-8').read()
 names = list(json.loads(re.search(r'const IMGMETA = (\{.*?\});', src, re.S).group(1)).keys())
 done = []
 for name in names:
+    if only and name not in only:
+        done.append(name) if os.path.exists(os.path.join(IMG, 'ph', os.path.splitext(name)[0] + '.webp')) else None
+        continue
     jpg = os.path.join(IMG, name)
     if not name.lower().endswith(('.jpg', '.jpeg')) or not os.path.exists(jpg):
         continue
@@ -34,13 +41,13 @@ for name in names:
             continue
         size = Image.open(twin).size
         im = full if size == full.size else full.resize(size, Image.LANCZOS)
-        im.save(out, 'WEBP', quality=QUALITY, method=6)   # Pillow writes no camera or GPS data unless asked
+        im.save(out, 'WEBP', quality=QUALITY_FOR.get(name, QUALITY), method=6)   # Pillow writes no camera or GPS data unless asked
     # The phone size (ph/) exists only as WebP: 960 pixels on the long side, from the full-size photo.
     ph = os.path.join(IMG, 'ph', os.path.splitext(name)[0] + '.webp')
     if ok and (redo or not os.path.exists(ph)):
         os.makedirs(os.path.dirname(ph), exist_ok=True)
         k = min(1, 960 / max(full.size))
-        full.resize((round(full.size[0] * k), round(full.size[1] * k)), Image.LANCZOS).save(ph, 'WEBP', quality=QUALITY, method=6)
+        full.resize((round(full.size[0] * k), round(full.size[1] * k)), Image.LANCZOS).save(ph, 'WEBP', quality=QUALITY_FOR.get(name, QUALITY), method=6)
     if ok:
         done.append(name)
 
