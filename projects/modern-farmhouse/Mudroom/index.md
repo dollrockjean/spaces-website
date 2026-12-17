@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/
 
 [Back to Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
 
-# Mudroom & laundry in Modern Farmhouse, West Michigan
+# Mudroom & laundry in Modern Farmhouse, Caledonia, Michigan
 
 Modern Farmhouse1 photo
 

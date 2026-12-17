@@ -729,7 +729,7 @@ function areasPage(id) {
     <h2 class="h-md">Spaces homes in ${esc(a.name)}</h2>
     <div class="house-grid area-homes">${homes.map(x => `<div class="area-home">${houseCard(x.h, [])}
       <p data-edit="content.areas.${i}.homes.${x.k}.text">${esc(x.text)}</p>
-      <p class="area-links">${link('projects/' + x.h.id, 'Walk through ' + esc(x.h.name))}${x.video ? `<a href="${esc(safeUrl(x.video))}" target="_blank" rel="noopener">Watch the drone video on YouTube</a>` : ''}</p></div>`).join('')}</div>
+      <p class="area-links">${link('projects/' + x.h.id, 'Walk through ' + esc(x.h.name))}${x.video ? `<a href="${esc(safeUrl(x.video))}" target="_blank" rel="noopener">${esc(x.videoLabel || 'Watch the drone video on YouTube')}</a>` : ''}</p></div>`).join('')}</div>
   </section>
   <section class="sec gallery-sec" data-sec="area-gallery" data-label="Page photos">
     <div class="sec-head"><h2 class="h-md">Photos from ${esc(a.name)}</h2><p>Real Spaces homes. Tap a photo to see it bigger.</p></div>
