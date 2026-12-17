@@ -40,4 +40,4 @@ If we change how the site collects information, we will update this page and the
 
 ## Contact us about your information
 
-Spaces Designer Homes LLC, 3624 29th St SE, #A, Grand Rapids, Michigan 49512. Call [616-682-7119](tel:6166827119) or email [info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com).
+Spaces Designer Homes LLC, 3624 29th St SE, #A, Grand Rapids, Michigan 49512. Call [616-682-7119](tel:6166827119) or email [Info@SpacesDesignerHomes.com](mailto:info@spacesdesignerhomes.com).

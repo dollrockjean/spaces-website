@@ -377,7 +377,7 @@ const DEFAULT_CONTENT = {
   },
   footer: {
     blurb: 'Custom design-build homes, additions and remodels across Grand Rapids and the West Michigan lakeshore.',
-    tagline: 'Your Vision. Our Masterpiece.',
+    tagline: 'Your Vision.  Our Masterpiece.',   // two spaces after "Vision." (Tim's rule); .ftr-tag keeps both visible
   },
   pages: {
     /* Service pages (rewritten 2026-12-11 from the Elite Strategies review, with Tim).

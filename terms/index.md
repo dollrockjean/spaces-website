@@ -36,4 +36,4 @@ We may update these terms from time to time. When we do, we will change the date
 
 ## Questions
 
-Spaces Designer Homes LLC, 3624 29th St SE, #A, Grand Rapids, Michigan 49512. Call [616-682-7119](tel:6166827119) or email [info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com). See also our [privacy policy](https://dollrockjean.github.io/spaces-website/privacy-policy/).
+Spaces Designer Homes LLC, 3624 29th St SE, #A, Grand Rapids, Michigan 49512. Call [616-682-7119](tel:6166827119) or email [Info@SpacesDesignerHomes.com](mailto:info@spacesdesignerhomes.com). See also our [privacy policy](https://dollrockjean.github.io/spaces-website/privacy-policy/).
