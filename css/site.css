@@ -207,6 +207,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .hero-home .hero-title::before, .slogan::before { content: "\201C"; }
 .hero-home .hero-title em::after, .hero-home .hero-title.one::after, .slogan::after { content: "\201D"; }
 .slogan { font-style: italic; }
+.ftr-tag.slogan { white-space: pre-wrap; }   /* shows both spaces after "Vision." */
 .hero-page .hero-title { font-size: clamp(2.2em, 5.6cqi, 3.6em); margin-bottom: 12px; max-width: 15em; }
 .hero-sub { font-size: 1.06em; font-weight: 500; line-height: 1.55; max-width: 30em; margin: 0 0 30px; color: rgba(255,255,255,.94); text-shadow: 0 1px 14px rgba(0,0,0,.35); }
 .hero-page .hero-sub { margin: 0; }
@@ -446,7 +447,9 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; }
 .ftr li a { display: inline-block; padding: 5px 0; text-decoration: none; font-size: .95em; }
 .ftr li a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
-.ftr .social { display: flex; flex-wrap: wrap; gap: 6px 22px; }
+.ftr .social { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: 10px 28px; }   /* tidy pairs, shortest first */
+@container site (max-width: 759px) { .ftr .social { grid-template-columns: repeat(3, minmax(0, max-content)); } }
+.ftr .ftr-email { font-size: .9em; }   /* may wrap only before the @ (a <wbr> there) */
 .ftr .social a { white-space: nowrap; }
 @container site (max-width: 759px) { .ftr-cols > div:last-child { grid-column: 1 / -1; } }
 .ftr-bottom { margin-top: 56px; font-size: .8em; opacity: .7; }
@@ -454,7 +457,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 @container site (min-width: 900px) {
   .ftr { padding-bottom: 48px; }
   .ftr-top { grid-template-columns: 1fr 2.2fr; }
-  .ftr-cols { grid-template-columns: repeat(4, 1fr); }
+  .ftr-cols { grid-template-columns: repeat(3, 1fr) 1.6fr; }   /* Contact Us column wider, so the email fits on one line */
 }
 
 /* ---------- inner pages ---------- */
