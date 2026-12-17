@@ -20,7 +20,7 @@ Photos from the 2026 BBB Torch Awards for Ethics.
 
 - 5.0stars on Houzz
 - 4.4stars on Google
-- BBBAccredited member
+- BBBBetter Business Bureau Accredited Member
 - HBAHome Builders Association member
 
 [Read our story](https://dollrockjean.github.io/spaces-website/about/)[Common questions](https://dollrockjean.github.io/spaces-website/faq/)

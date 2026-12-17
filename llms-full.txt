@@ -23,7 +23,7 @@ You've pictured this home for years. We'll help you build it, from the first ske
 
 - 5.0stars on Houzz
 - 4.4stars on Google
-- BBBAccredited member
+- BBBBetter Business Bureau Accredited Member
 - HBAHome Builders Association member
 
 ![Kitchen island with gold pendants and beams in Modern Farmhouse, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-kitchen.jpg)
@@ -209,18 +209,20 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 - Ada
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
-- [Holland](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
-- [Saugatuck](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
-- Douglas
-- [Fennville](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
-- [South Haven](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
-- Grand Haven
-- [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
+- [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
+- [Saugatuck](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Douglas](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+- [Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [Spring Lake](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - Norton Shores
 - [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
 - Pentwater
 - Ludington
 - Manistee
+
+[See every town we build in](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 
@@ -323,18 +325,20 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 - Ada
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
-- [Holland](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
-- [Saugatuck](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
-- Douglas
-- [Fennville](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
-- [South Haven](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
-- Grand Haven
-- [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
+- [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
+- [Saugatuck](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Douglas](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+- [Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [Spring Lake](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - Norton Shores
 - [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
 - Pentwater
 - Ludington
 - Manistee
+
+[See every town we build in](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 
@@ -434,18 +438,20 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 - Ada
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
-- [Holland](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
-- [Saugatuck](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
-- Douglas
-- [Fennville](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
-- [South Haven](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
-- Grand Haven
-- [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
+- [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
+- [Saugatuck](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Douglas](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+- [Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [Spring Lake](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - Norton Shores
 - [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
 - Pentwater
 - Ludington
 - Manistee
+
+[See every town we build in](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 
@@ -544,18 +550,20 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 - Ada
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
-- [Holland](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
-- [Saugatuck](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
-- Douglas
-- [Fennville](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
-- [South Haven](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
-- Grand Haven
-- [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
+- [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
+- [Saugatuck](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Douglas](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+- [Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [Spring Lake](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - Norton Shores
 - [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
 - Pentwater
 - Ludington
 - Manistee
+
+[See every town we build in](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 
@@ -685,7 +693,7 @@ We listen with patience, design with purpose and build with conviction. We walk 
 
 - 5.0stars on Houzz
 - 4.4stars on Google
-- BBBAccredited member
+- BBBBetter Business Bureau Accredited Member
 - HBAHome Builders Association member
 
 ![Covered screened porch in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-porch.jpg)
@@ -774,7 +782,7 @@ Photos from the 2026 BBB Torch Awards for Ethics.
 
 - 5.0stars on Houzz
 - 4.4stars on Google
-- BBBAccredited member
+- BBBBetter Business Bureau Accredited Member
 - HBAHome Builders Association member
 
 [Read our story](https://dollrockjean.github.io/spaces-website/about/)[Common questions](https://dollrockjean.github.io/spaces-website/faq/)
@@ -906,6 +914,58 @@ Source: https://dollrockjean.github.io/spaces-website/university/
 Coming soon
 
 Free classes and guides for anyone thinking about building or remodeling: how budgets really work, how to pick a lot, what to ask any builder, and more. Leave your email and we will tell you when the first class opens.
+
+---
+
+Source: https://dollrockjean.github.io/spaces-website/areas/
+
+# Where we build
+
+Grand Rapids and the West Michigan lakeshore
+
+Spaces Designer Homes designs and builds custom homes, additions and remodels across Grand Rapids and the West Michigan lakeshore. Each town page below shows real Spaces homes built there, with photos you can walk through room by room.
+
+[Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
+
+[![Wide view of the white cottage front in Holland Cottage, Holland, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland1 Spaces home](https://dollrockjean.github.io/spaces-website/areas/holland/)[![Aerial view of the lakefront home in Saugatuck Living, Saugatuck, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/saugatuck-living-drone-view.jpg) Saugatuck, Douglas and Fennville2 Spaces homes](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)[![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring Lake and Grand Haven1 Spaces home](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)[![Two-story home with wraparound porch in South Haven Living, South Haven, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven1 Spaces home](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+
+## Other towns with a Spaces home
+
+- [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
+- [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
+
+## We also build in
+
+- Grand Rapids
+- East Grand Rapids
+- Ada
+- Caledonia
+- Norton Shores
+- Pentwater
+- Ludington
+- Manistee
+
+We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
+
+## Before you build
+
+- A nicely appointed 3,000 sq ft custom home in West Michigan runs about $750,000 all-in, plus your lot
+- No per-square-foot pricing and no minimum budget
+- 6 to 8 months from groundbreaking to move-in
+- Design selections included, at our Design Studio in Grand Rapids
+- 12-month warranty plus the Keyholder Program
+
+[Is your lot buildable?](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[What a custom home costs](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[Planning a custom home](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[Questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
 
 ---
 
@@ -1618,6 +1678,276 @@ Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule fo
 ## Keep reading
 
 [How to tell if a lot is buildable in West Michigan](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[Planning a custom home in West Michigan: budget, land, design and the build](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)
+
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
+
+---
+
+Source: https://dollrockjean.github.io/spaces-website/areas/holland/
+
+# Custom homes in Holland, Michigan
+
+Custom homes, additions and remodels in Holland
+
+Spaces Designer Homes designs and builds custom homes, additions and remodels in Holland. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.
+
+[Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
+
+- Custom homes, additions and remodels
+- One team for design, pricing and the build
+- Design selections at our studio in Grand Rapids
+
+## Spaces homes *in Holland*
+
+[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
+
+A white cottage with a navy kitchen island, a linear fireplace on a shiplap wall, a sunroom, a pantry and a mudroom with lockers.
+
+[Walk through Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
+
+## Photos *from Holland*
+
+Real Spaces homes. Tap a photo to see it bigger.
+
+[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+
+## Before you build
+
+- A nicely appointed 3,000 sq ft custom home in West Michigan runs about $750,000 all-in, plus your lot
+- No per-square-foot pricing and no minimum budget
+- 6 to 8 months from groundbreaking to move-in
+- Design selections included, at our Design Studio in Grand Rapids
+- 12-month warranty plus the Keyholder Program
+
+[Is your lot buildable?](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[What a custom home costs](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[Planning a custom home](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[Questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+
+## Why families choose Spaces
+
+- 2026 BBB Torch Award for Ethics winner, named by BBB of Michigan (Category II: 4–15 Employees)
+- BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association
+- Rated 5.0 stars on Houzz and 4.4 stars on Google
+- Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
+
+Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
+
+## More towns we build in
+
+- [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+- [Every town](https://dollrockjean.github.io/spaces-website/areas/)
+
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
+
+---
+
+Source: https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/
+
+# Custom homes in Saugatuck, Douglas and Fennville
+
+Lakeshore and cottage homes around Saugatuck
+
+Spaces Designer Homes designs and builds custom homes, additions and remodels in Saugatuck, Douglas and Fennville. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.
+
+[Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
+
+- Custom homes, additions and remodels
+- One team for design, pricing and the build
+- Design selections at our studio in Grand Rapids
+
+## Spaces homes in Saugatuck, *Douglas and Fennville*
+
+[![Saugatuck Living, a Spaces Designer Homes project in Saugatuck](https://dollrockjean.github.io/spaces-website/assets/img/saugatuck-living-drone-view.jpg) Saugatuck LivingSaugatuck4 photos](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
+
+A lakefront home of stone, wood and tall windows, set in a landscaped yard.
+
+[Walk through Saugatuck Living](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
+
+[![Fennville Cottage, a Spaces Designer Homes project in Fennville](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Fennville CottageFennville13 photos](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
+
+A modern cottage with an open vaulted living room, a tile fireplace, a kitchen island with stools, a screened porch, an outdoor shower and a patio with a fire pit.
+
+[Walk through Fennville Cottage](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
+
+## Photos from Saugatuck, *Douglas and Fennville*
+
+Real Spaces homes. Tap a photo to see it bigger.
+
+[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+
+## Before you build
+
+- A nicely appointed 3,000 sq ft custom home in West Michigan runs about $750,000 all-in, plus your lot
+- No per-square-foot pricing and no minimum budget
+- 6 to 8 months from groundbreaking to move-in
+- Design selections included, at our Design Studio in Grand Rapids
+- 12-month warranty plus the Keyholder Program
+
+[Is your lot buildable?](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[What a custom home costs](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[Planning a custom home](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[Questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+
+## Why families choose Spaces
+
+- 2026 BBB Torch Award for Ethics winner, named by BBB of Michigan (Category II: 4–15 Employees)
+- BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association
+- Rated 5.0 stars on Houzz and 4.4 stars on Google
+- Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
+
+Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
+
+## More towns we build in
+
+- [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
+- [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+- [Every town](https://dollrockjean.github.io/spaces-website/areas/)
+
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
+
+---
+
+Source: https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/
+
+# Custom homes in Spring Lake and Grand Haven
+
+Custom homes, additions and remodels near Spring Lake
+
+Spaces Designer Homes designs and builds custom homes, additions and remodels in Spring Lake and Grand Haven. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.
+
+[Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
+
+- Custom homes, additions and remodels
+- One team for design, pricing and the build
+- Design selections at our studio in Grand Rapids
+
+## Spaces homes in Spring Lake *and Grand Haven*
+
+[![Spring Lake, a Spaces Designer Homes project in Spring Lake](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring LakeSpring Lake5 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
+
+A two-story home with white siding and a covered porch, a dining room with a glass pendant chandelier, built-in navy mudroom lockers and a tiled shower.
+
+[Walk through Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)[Watch the drone video on YouTube](https://youtu.be/A0Jl3bUIyLs)
+
+## Photos from Spring Lake *and Grand Haven*
+
+Real Spaces homes. Tap a photo to see it bigger.
+
+[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+
+## Before you build
+
+- A nicely appointed 3,000 sq ft custom home in West Michigan runs about $750,000 all-in, plus your lot
+- No per-square-foot pricing and no minimum budget
+- 6 to 8 months from groundbreaking to move-in
+- Design selections included, at our Design Studio in Grand Rapids
+- 12-month warranty plus the Keyholder Program
+
+[Is your lot buildable?](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[What a custom home costs](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[Planning a custom home](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[Questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+
+## Why families choose Spaces
+
+- 2026 BBB Torch Award for Ethics winner, named by BBB of Michigan (Category II: 4–15 Employees)
+- BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association
+- Rated 5.0 stars on Houzz and 4.4 stars on Google
+- Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
+
+Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
+
+## More towns we build in
+
+- [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
+- [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+- [Every town](https://dollrockjean.github.io/spaces-website/areas/)
+
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
+
+---
+
+Source: https://dollrockjean.github.io/spaces-website/areas/south-haven/
+
+# Custom homes in South Haven, Michigan
+
+Custom homes, additions and remodels in South Haven
+
+Spaces Designer Homes designs and builds custom homes, additions and remodels in South Haven. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.
+
+[Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
+
+- Custom homes, additions and remodels
+- One team for design, pricing and the build
+- Design selections at our studio in Grand Rapids
+
+## Spaces homes in *South Haven*
+
+[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
+
+A two-story home with a wraparound porch on a wide lawn, a vaulted living room with a loft overlook, a fireplace and a kitchen island with blue stools.
+
+[Walk through South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[Watch the drone video on YouTube](https://youtu.be/uQq0VcGX6_I)
+
+## Photos from *South Haven*
+
+Real Spaces homes. Tap a photo to see it bigger.
+
+[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+
+## Before you build
+
+- A nicely appointed 3,000 sq ft custom home in West Michigan runs about $750,000 all-in, plus your lot
+- No per-square-foot pricing and no minimum budget
+- 6 to 8 months from groundbreaking to move-in
+- Design selections included, at our Design Studio in Grand Rapids
+- 12-month warranty plus the Keyholder Program
+
+[Is your lot buildable?](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[What a custom home costs](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[Planning a custom home](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[Questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+
+## Why families choose Spaces
+
+- 2026 BBB Torch Award for Ethics winner, named by BBB of Michigan (Category II: 4–15 Employees)
+- BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association
+- Rated 5.0 stars on Houzz and 4.4 stars on Google
+- Building in West Michigan since 2017, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
+
+Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
+
+## More towns we build in
+
+- [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
+- [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [Every town](https://dollrockjean.github.io/spaces-website/areas/)
 
 [Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 

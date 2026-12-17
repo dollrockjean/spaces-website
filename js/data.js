@@ -540,10 +540,56 @@ const DEFAULT_CONTENT = {
     proof: [
       { big: '5.0', label: 'stars on Houzz' },
       { big: '4.4', label: 'stars on Google' },
-      { big: 'BBB', label: 'Accredited member' },
+      { big: 'BBB', label: 'Better Business Bureau Accredited Member' },
       { big: 'HBA', label: 'Home Builders Association member' },
     ],
     stripText: 'Recognized by the Better Business Bureau for ethics, and rated by the families we build for.',
+  },
+  /* Town pages (Dec 17 2026): only towns with a finished Spaces home on the site. Words describe what the photos show.
+     No client names, addresses or budgets. Add a town here only when a real project there is on Our Projects. */
+  areasHub: {
+    title: 'Where we build', lead: 'Grand Rapids and the West Michigan lakeshore', photo: 'saugatuck-drone',
+    body: 'Spaces Designer Homes designs and builds custom homes, additions and remodels across Grand Rapids and the West Michigan lakeshore. Each town page below shows real Spaces homes built there, with photos you can walk through room by room.',
+    otherTitle: 'Other towns with a Spaces home',
+    alsoTitle: 'We also build in',
+  },
+  areas: [
+    { id: 'holland', name: 'Holland', towns: ['Holland'],
+      title: 'Custom homes in Holland, Michigan', lead: 'Custom homes, additions and remodels in Holland', photo: 'holland-wide',
+      body: 'Spaces Designer Homes designs and builds custom homes, additions and remodels in Holland. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.',
+      homes: [{ project: 'holland-cottage', text: 'A white cottage with a navy kitchen island, a linear fireplace on a shiplap wall, a sunroom, a pantry and a mudroom with lockers.' }],
+      gallery: ['holland-wide', 'holland-kitchen', 'holland-fire', 'holland-sun', 'holland-mud', 'holland-bath'] },
+    { id: 'saugatuck-douglas-fennville', name: 'Saugatuck, Douglas and Fennville', towns: ['Saugatuck', 'Douglas', 'Fennville'],
+      title: 'Custom homes in Saugatuck, Douglas and Fennville', lead: 'Lakeshore and cottage homes around Saugatuck', photo: 'saugatuck-drone',
+      body: 'Spaces Designer Homes designs and builds custom homes, additions and remodels in Saugatuck, Douglas and Fennville. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.',
+      homes: [
+        { project: 'saugatuck-living', text: 'A lakefront home of stone, wood and tall windows, set in a landscaped yard.' },
+        { project: 'fennville-cottage', text: 'A modern cottage with an open vaulted living room, a tile fireplace, a kitchen island with stools, a screened porch, an outdoor shower and a patio with a fire pit.' },
+      ],
+      gallery: ['saugatuck-drone', 'saugatuck-side', 'fennville-patio', 'fennville-living2', 'fennville-island', 'fennville-porch'] },
+    { id: 'spring-lake-grand-haven', name: 'Spring Lake and Grand Haven', towns: ['Spring Lake', 'Grand Haven'],
+      title: 'Custom homes in Spring Lake and Grand Haven', lead: 'Custom homes, additions and remodels near Spring Lake', photo: 'springlake-front',
+      body: 'Spaces Designer Homes designs and builds custom homes, additions and remodels in Spring Lake and Grand Haven. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.',
+      homes: [{ project: 'spring-lake', text: 'A two-story home with white siding and a covered porch, a dining room with a glass pendant chandelier, built-in navy mudroom lockers and a tiled shower.',
+        video: 'https://youtu.be/A0Jl3bUIyLs' }],
+      gallery: ['springlake-front', 'springlake-dining', 'springlake-lockers', 'springlake-stairs', 'springlake-shower'] },
+    { id: 'south-haven', name: 'South Haven', towns: ['South Haven'],
+      title: 'Custom homes in South Haven, Michigan', lead: 'Custom homes, additions and remodels in South Haven', photo: 'southhaven-front',
+      body: 'Spaces Designer Homes designs and builds custom homes, additions and remodels in South Haven. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.',
+      homes: [{ project: 'south-haven-living', text: 'A two-story home with a wraparound porch on a wide lawn, a vaulted living room with a loft overlook, a fireplace and a kitchen island with blue stools.',
+        video: 'https://youtu.be/uQq0VcGX6_I' }],
+      gallery: ['southhaven-front', 'southhaven-wide', 'southhaven-loft', 'southhaven-kitchen', 'southhaven-overlook', 'southhaven-bath'] },
+  ],
+  /* The same plain facts on every town page, all confirmed on the rest of the site. */
+  areaFacts: {
+    title: 'Before you build',
+    items: [
+      'A nicely appointed 3,000 sq ft custom home in West Michigan runs about $750,000 all-in, plus your lot',
+      'No per-square-foot pricing and no minimum budget',
+      '6 to 8 months from groundbreaking to move-in',
+      'Design selections included, at our Design Studio in Grand Rapids',
+      '12-month warranty plus the Keyholder Program',
+    ],
   },
   /* Names and titles from Tim Lamson (2026-10-26). Alphabetical by last name for now. */
   team: [
