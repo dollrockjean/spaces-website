@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "h": "4d3a11d70bae",
+  "h": "1c2c89163a06",
   "d": "2026-12-16"
  },
  "build/index.html": {
@@ -20,12 +20,12 @@
   "d": "2026-12-15"
  },
  "additions/index.html": {
-  "h": "688d37d5689a",
-  "d": "2026-12-15"
+  "h": "95244480ee06",
+  "d": "2026-12-16"
  },
  "remodeling/index.html": {
-  "h": "72cfd6e95b9c",
-  "d": "2026-12-15"
+  "h": "b6bb8abc6cd7",
+  "d": "2026-12-16"
  },
  "projects/index.html": {
   "h": "a9358c6966c1",
@@ -48,7 +48,7 @@
   "d": "2026-12-15"
  },
  "blog/index.html": {
-  "h": "90e1b924a646",
+  "h": "b3cf273a4e4d",
   "d": "2026-12-16"
  },
  "faq/index.html": {
@@ -344,23 +344,23 @@
   "d": "2026-12-16"
  },
  "blog/buildable-lots/index.html": {
-  "h": "4f46ad00d2c0",
+  "h": "66dfd5763ab7",
   "d": "2026-12-16"
  },
  "blog/planning-guide/index.html": {
-  "h": "e833a1df7472",
+  "h": "115c4da8b795",
   "d": "2026-12-16"
  },
  "blog/what-does-it-cost/index.html": {
-  "h": "536d1e408a86",
+  "h": "73a9a068023c",
   "d": "2026-12-16"
  },
  "blog/behind-the-walls/index.html": {
-  "h": "3bd5312b314e",
+  "h": "2b1655320258",
   "d": "2026-12-16"
  },
  "blog/five-steps/index.html": {
-  "h": "030613446004",
+  "h": "3fe498d9b198",
   "d": "2026-12-16"
  }
 }
