@@ -394,7 +394,7 @@ function footer() {
       <div class="ftr-cols">
         <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
         <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('areas', 'Where We Build')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
-        <div><h2>Why Spaces</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li>${T('team').map(m => `<li>${link('team/' + m.id, esc(m.name))}</li>`).join('')}</ul></div>
+        <div><h2>Why Spaces</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li></ul></div>
         <div><h2>Reach us</h2><ul class="reach">
           <li><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${E('biz.phone')}</a></li>
           <li><a href="mailto:${esc(T('biz.email'))}">${E('biz.email')}</a></li>
