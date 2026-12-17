@@ -175,10 +175,6 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
   .sub a { display: block; padding: 10px 14px; text-decoration: none; font-size: .92em; border-radius: max(var(--r), 3px); color: #fff; transition: background-color .15s, color .15s; }
   .sub a:hover, .sub a:focus-visible { background: rgba(255,255,255,.1); color: var(--gold-light); }
   .sub a[aria-current] { color: var(--gold-light); }
-  .sub-person { margin: 0; }
-  /* Team names sit right under Our Team; a line then separates the next item (Awards), so names never read as awards. */
-  .sub-after { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.14); }
-  .sub-person a { padding-left: 26px; color: rgba(255,255,255,.72); font-size: .88em; }
   .btn-hdr { display: inline-flex; min-height: 42px; padding: 0 20px; margin-left: 10px; }
   .site .hdr .btn-hdr { background: #F8F5EF; color: #20385A; transition: background-color .25s, color .25s; }
   .site .hdr .btn-hdr:hover { background: var(--gold-light); color: #20385A; }
