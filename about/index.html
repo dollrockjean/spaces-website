@@ -25,16 +25,15 @@
 <!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
-  /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
+  /* Each page arrives already built, so it shows at once instead of waiting for the scripts, the fonts and the first photo. */
   html { background: #FFFFFF; }
-  /* Safety net: if the scripts are slow or never run, the page fades in by itself after 3 seconds. */
-  #site { opacity: 0; animation: site-in .7s ease 3s forwards; }
-  @keyframes site-in { to { opacity: 1; } }
-  html.site-ready #site { opacity: 1; animation: none; transition: opacity .7s ease; }
-  html.site-ready #site[data-motion="none"] { transition: none; }
+  /* The top video is picked in the visitor's browser, so the saved still photo waits for that pick instead of
+     showing one home and then switching to another. The headline and buttons show at once. */
+  html:not(.site-ready) .hero-video, html:not(.site-ready) .hero-cap { opacity: 0; }
+  .hero-video, .hero-cap { transition: opacity .6s ease; }
 </style>
-<noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=e63d1873">
+<noscript><style>.hero-video, .hero-cap { opacity: 1 !important; }</style></noscript>
+<link rel="stylesheet" href="css/site.css?v=b55f3bef">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -113,7 +112,7 @@
       <p class="m-reach"><a href="tel:6166827119">616-682-7119</a><a href="mailto:info@spacesdesignerhomes.com">info@spacesdesignerhomes.com</a></p>
     </div>
   </header><main id="main" tabindex="-1"><section class="hero hero-page" data-sec="page-hero" data-label="Page top photo">
-    <div class="slides"><figure class="slide on"><picture><source type="image/webp" srcset="assets/img/sm/guide-wooded-drive.webp 640w, assets/img/md/guide-wooded-drive.webp 1280w, assets/img/guide-wooded-drive.webp 1800w" sizes="100vw"><img data-img="content.pages.about.photo" src="assets/img/md/guide-wooded-drive.jpg" width="1800" height="1340" srcset="assets/img/sm/guide-wooded-drive.jpg 640w, assets/img/md/guide-wooded-drive.jpg 1280w, assets/img/guide-wooded-drive.jpg 1800w" sizes="100vw" data-full="assets/img/guide-wooded-drive.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAJCAIAAACJ2loDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABWElEQVR4nAFNAbL+AFdcOml2RX+PbZeor5elnn2Wqn6j3n2n7nyn7nqi5W+DoYCHjgBhaTtndTt3ikN7i1R8h2Z8h3ebtdaiw/ehw/qdvvOHnbx1gosAV18zY3E2dYc/e41Igo11laKimaqrkKGercLUutDtucvjusrgAGVtPF9uMm6AOIKVRoOMZ46Sh36Ed3uCeYGJiKOtpqy9rY+fgQBbYDZgbzFvgDqCj0p1emdxdG+Cg4GNjo1ydHaFhoJ9h2ZugEYAY2VATlgpU14tbXRKYmRYZmZhbW9ui4aBfXt3jIyKjY6FZ3JLAGNiQlJVMFpeNHx7U5qRgKCXiaylnMrGwMzKxsTCv7m1r394YgB8eU6Sh16tn3m1pou1qZm8t7HBwL2/vryysa2NiYOBdWd8aFMAx7ib0MGmzL2kz8OxzcjBxMLAw8LAx8XBv7uzoJiNmpKHkYh8ejWwcCB4SdsAAAAASUVORK5CYII=)" alt="Wooded driveway by Spaces Designer Homes, West Michigan" fetchpriority="high" decoding="async"></picture></figure></div>
+    <div class="slides"><figure class="slide on"><picture><source type="image/webp" srcset="assets/img/sm/guide-wooded-drive.webp 640w, assets/img/ph/guide-wooded-drive.webp 960w, assets/img/md/guide-wooded-drive.webp 1280w, assets/img/guide-wooded-drive.webp 1800w" sizes="100vw"><img data-img="content.pages.about.photo" src="assets/img/md/guide-wooded-drive.jpg" width="1800" height="1340" srcset="assets/img/sm/guide-wooded-drive.jpg 640w, assets/img/md/guide-wooded-drive.jpg 1280w, assets/img/guide-wooded-drive.jpg 1800w" sizes="100vw" data-full="assets/img/guide-wooded-drive.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAJCAIAAACJ2loDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABWElEQVR4nAFNAbL+AFdcOml2RX+PbZeor5elnn2Wqn6j3n2n7nyn7nqi5W+DoYCHjgBhaTtndTt3ikN7i1R8h2Z8h3ebtdaiw/ehw/qdvvOHnbx1gosAV18zY3E2dYc/e41Igo11laKimaqrkKGercLUutDtucvjusrgAGVtPF9uMm6AOIKVRoOMZ46Sh36Ed3uCeYGJiKOtpqy9rY+fgQBbYDZgbzFvgDqCj0p1emdxdG+Cg4GNjo1ydHaFhoJ9h2ZugEYAY2VATlgpU14tbXRKYmRYZmZhbW9ui4aBfXt3jIyKjY6FZ3JLAGNiQlJVMFpeNHx7U5qRgKCXiaylnMrGwMzKxsTCv7m1r394YgB8eU6Sh16tn3m1pou1qZm8t7HBwL2/vryysa2NiYOBdWd8aFMAx7ib0MGmzL2kz8OxzcjBxMLAw8LAx8XBv7uzoJiNmpKHkYh8ejWwcCB4SdsAAAAASUVORK5CYII=)" alt="Wooded driveway by Spaces Designer Homes, West Michigan" fetchpriority="high" decoding="async"></picture></figure></div>
     <div class="hero-shade"></div>
     <div class="hero-inner"><h1 class="hero-title" data-edit="content.pages.about.title">Our Story</h1><p class="hero-sub" data-edit="content.pages.about.lead">Building the home is the beginning of the story, not the end.</p></div>
   </section>
@@ -125,7 +124,7 @@
       <a class="award-badge" href="/spaces-website/awards/"><img class="award-img" src="assets/img/awards/bbb-torch-badge.jpg" width="400" height="400" alt="The BBB torch logo from the 2026 BBB Torch Awards for Ethics" loading="lazy" decoding="async"><span><strong data-edit="content.awards.award">2026 BBB Torch Award for Ethics winner</strong><small data-edit="content.awards.awardDetail">Category II, BBB Serving Western Michigan</small></span></a>
       <ul class="proof"><li><span class="proof-big" data-edit="content.awards.proof.0.big">5.0</span><span class="proof-label" data-edit="content.awards.proof.0.label">stars on Houzz</span></li><li><span class="proof-big" data-edit="content.awards.proof.1.big">4.4</span><span class="proof-label" data-edit="content.awards.proof.1.label">stars on Google</span></li><li><span class="proof-big" data-edit="content.awards.proof.2.big">BBB</span><span class="proof-label" data-edit="content.awards.proof.2.label">Accredited member</span></li><li><span class="proof-big" data-edit="content.awards.proof.3.big">HBA</span><span class="proof-label" data-edit="content.awards.proof.3.label">Home Builders Association member</span></li></ul>
     </section><section class="sec convictions" data-sec="convictions" data-label="What we believe">
-      <figure class="conv-photo"><picture><source type="image/webp" srcset="assets/img/sm/p-fennville-porch.webp 640w, assets/img/md/p-fennville-porch.webp 1280w, assets/img/p-fennville-porch.webp 1800w" sizes="(min-width: 900px) 50vw, 100vw"><img data-img="content.convictions.photo" src="assets/img/md/p-fennville-porch.jpg" width="1800" height="1200" srcset="assets/img/sm/p-fennville-porch.jpg 640w, assets/img/md/p-fennville-porch.jpg 1280w, assets/img/p-fennville-porch.jpg 1800w" sizes="(min-width: 900px) 50vw, 100vw" data-full="assets/img/p-fennville-porch.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+ALOMRXFcNW1qTpGSf5CPfIeIdnp9c0VFPT06H0dDIVdOK2xkPwCSdz6if0NxaEibmoGbmoCKi3lbXUxGRypSVix1eDuSiFaIf1EAZ18wkX89cGE3Wls/Y2VOYmZOaGlBcnk/cH4+eYRNin9Ze25KAH56O5iRQYN9RXGDSXWIR3eASXuBSIeLT3mJSm99RXJwToV3VgCIfUWjmVyQiVuXoG+ZnHijo4Swr4O4t4iWo22GkFWKh1uMhVoAYF03jop2bGZOYmVXcHd3m6Get7q4s7e3q7Opnq17pqV2tqmAADk4J29saGFeVnNybJWXlKSloZihp4uXoaessbO4ubK3samxnQBYUkh+fHp0c29jZF1+fHOBfnZSVVFMXG1hcoVvc3Sdn5+gprAbHIT0F1A8KgAAAABJRU5ErkJggg==)" alt="Covered screened porch in Fennville Cottage, Fennville, built by Spaces Designer Homes" loading="lazy" decoding="async"></picture></figure>
+      <figure class="conv-photo"><picture><source type="image/webp" srcset="assets/img/sm/p-fennville-porch.webp 640w, assets/img/ph/p-fennville-porch.webp 960w, assets/img/md/p-fennville-porch.webp 1280w, assets/img/p-fennville-porch.webp 1800w" sizes="(min-width: 900px) 50vw, 100vw"><img data-img="content.convictions.photo" src="assets/img/md/p-fennville-porch.jpg" width="1800" height="1200" srcset="assets/img/sm/p-fennville-porch.jpg 640w, assets/img/md/p-fennville-porch.jpg 1280w, assets/img/p-fennville-porch.jpg 1800w" sizes="(min-width: 900px) 50vw, 100vw" data-full="assets/img/p-fennville-porch.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABM0lEQVR4nAEoAdf+ALOMRXFcNW1qTpGSf5CPfIeIdnp9c0VFPT06H0dDIVdOK2xkPwCSdz6if0NxaEibmoGbmoCKi3lbXUxGRypSVix1eDuSiFaIf1EAZ18wkX89cGE3Wls/Y2VOYmZOaGlBcnk/cH4+eYRNin9Ze25KAH56O5iRQYN9RXGDSXWIR3eASXuBSIeLT3mJSm99RXJwToV3VgCIfUWjmVyQiVuXoG+ZnHijo4Swr4O4t4iWo22GkFWKh1uMhVoAYF03jop2bGZOYmVXcHd3m6Get7q4s7e3q7Opnq17pqV2tqmAADk4J29saGFeVnNybJWXlKSloZihp4uXoaessbO4ubK3samxnQBYUkh+fHp0c29jZF1+fHOBfnZSVVFMXG1hcoVvc3Sdn5+gprAbHIT0F1A8KgAAAABJRU5ErkJggg==)" alt="Covered screened porch in Fennville Cottage, Fennville, built by Spaces Designer Homes" loading="lazy" decoding="async"></picture></figure>
       <div class="conv-text"><h2 class="h-md" data-edit="content.convictions.title">What <em class="hl">we believe</em></h2>
       <dl class="conv-list"><div class="conv"><dt data-edit="content.convictions.items.0.title">Your vision</dt><dd data-edit="content.convictions.items.0.text">We listen first and ask the questions others skip. Then we build exactly what you pictured.</dd></div><div class="conv"><dt data-edit="content.convictions.items.1.title">Old-fashioned respect</dt><dd data-edit="content.convictions.items.1.text">You are a person before you are a project. Homeowners, trades and teammates all get the same care.</dd></div><div class="conv"><dt data-edit="content.convictions.items.2.title">Our word</dt><dd data-edit="content.convictions.items.2.text">We only make promises we intend to keep. If something goes wrong, you hear it from us first.</dd></div><div class="conv"><dt data-edit="content.convictions.items.3.title">Plainspoken</dt><dd data-edit="content.convictions.items.3.text">Direct, complete and early. No builder jargon. Clear words are a form of respect.</dd></div><div class="conv"><dt data-edit="content.convictions.items.4.title">Honest work</dt><dd data-edit="content.convictions.items.4.text">Framing, waterproofing and mechanicals get the same care as the parts that get photographed.</dd></div><div class="conv"><dt data-edit="content.convictions.items.5.title">Stewardship</dt><dd data-edit="content.convictions.items.5.text">A home is one of the biggest trusts a family can give. We treat it that way.</dd></div></dl></div>
     </section><section class="sec video" data-sec="video" data-label="Client video &amp; reviews">
@@ -187,11 +186,11 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=e63d1873"></script>
-<script src="js/data.js?v=e63d1873"></script>
-<script src="js/seo.js?v=e63d1873"></script>
-<script src="js/site.js?v=e63d1873"></script>
-<script src="js/analytics.js?v=e63d1873"></script>
+<script src="js/imgmeta.js?v=b55f3bef"></script>
+<script src="js/data.js?v=b55f3bef"></script>
+<script src="js/seo.js?v=b55f3bef"></script>
+<script src="js/site.js?v=b55f3bef"></script>
+<script src="js/analytics.js?v=b55f3bef"></script>
 
 
 </body></html>

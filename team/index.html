@@ -25,16 +25,15 @@
 <!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
-  /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
+  /* Each page arrives already built, so it shows at once instead of waiting for the scripts, the fonts and the first photo. */
   html { background: #FFFFFF; }
-  /* Safety net: if the scripts are slow or never run, the page fades in by itself after 3 seconds. */
-  #site { opacity: 0; animation: site-in .7s ease 3s forwards; }
-  @keyframes site-in { to { opacity: 1; } }
-  html.site-ready #site { opacity: 1; animation: none; transition: opacity .7s ease; }
-  html.site-ready #site[data-motion="none"] { transition: none; }
+  /* The top video is picked in the visitor's browser, so the saved still photo waits for that pick instead of
+     showing one home and then switching to another. The headline and buttons show at once. */
+  html:not(.site-ready) .hero-video, html:not(.site-ready) .hero-cap { opacity: 0; }
+  .hero-video, .hero-cap { transition: opacity .6s ease; }
 </style>
-<noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=e63d1873">
+<noscript><style>.hero-video, .hero-cap { opacity: 1 !important; }</style></noscript>
+<link rel="stylesheet" href="css/site.css?v=b55f3bef">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -237,11 +236,11 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=e63d1873"></script>
-<script src="js/data.js?v=e63d1873"></script>
-<script src="js/seo.js?v=e63d1873"></script>
-<script src="js/site.js?v=e63d1873"></script>
-<script src="js/analytics.js?v=e63d1873"></script>
+<script src="js/imgmeta.js?v=b55f3bef"></script>
+<script src="js/data.js?v=b55f3bef"></script>
+<script src="js/seo.js?v=b55f3bef"></script>
+<script src="js/site.js?v=b55f3bef"></script>
+<script src="js/analytics.js?v=b55f3bef"></script>
 
 
 </body></html>

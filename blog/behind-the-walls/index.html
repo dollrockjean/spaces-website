@@ -25,16 +25,15 @@
 <!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
-  /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
+  /* Each page arrives already built, so it shows at once instead of waiting for the scripts, the fonts and the first photo. */
   html { background: #FFFFFF; }
-  /* Safety net: if the scripts are slow or never run, the page fades in by itself after 3 seconds. */
-  #site { opacity: 0; animation: site-in .7s ease 3s forwards; }
-  @keyframes site-in { to { opacity: 1; } }
-  html.site-ready #site { opacity: 1; animation: none; transition: opacity .7s ease; }
-  html.site-ready #site[data-motion="none"] { transition: none; }
+  /* The top video is picked in the visitor's browser, so the saved still photo waits for that pick instead of
+     showing one home and then switching to another. The headline and buttons show at once. */
+  html:not(.site-ready) .hero-video, html:not(.site-ready) .hero-cap { opacity: 0; }
+  .hero-video, .hero-cap { transition: opacity .6s ease; }
 </style>
-<noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=e63d1873">
+<noscript><style>.hero-video, .hero-cap { opacity: 1 !important; }</style></noscript>
+<link rel="stylesheet" href="css/site.css?v=b55f3bef">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -156,7 +155,7 @@
         <p class="crumb"><a href="/spaces-website/blog/">All posts</a></p>
         <p class="post-date"><time datetime="2026-09-30">September 30, 2026</time></p><h1 class="h-lg" data-edit="content.posts.3.title">What is behind the <em class="hl">walls matters most</em></h1>
         
-        <figure class="post-photo"><picture><source type="image/webp" srcset="assets/img/sm/2025-11-img_3346-1.webp 480w, assets/img/md/2025-11-img_3346-1.webp 960w, assets/img/2025-11-img_3346-1.webp 1350w" sizes="(min-width: 860px) 820px, 100vw"><img data-img="content.posts.3.photo" src="assets/img/md/2025-11-img_3346-1.jpg" width="1350" height="1800" srcset="assets/img/sm/2025-11-img_3346-1.jpg 480w, assets/img/md/2025-11-img_3346-1.jpg 960w, assets/img/2025-11-img_3346-1.jpg 1350w" sizes="(min-width: 860px) 820px, 100vw" data-full="assets/img/2025-11-img_3346-1.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAMCAIAAAA/PgD0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABW0lEQVR4nAFQAa/+AFxRSGFVTGZaUWtfVWteVmhbUmRXTmFUSmBPRgBnWk5vYlR5al2IfHCXjIWJeG57aFxyX1VtWlEAd2VWjXpnqZZ/ta+kx8nQtq+ppJGAhG9gemNYALKbf821lMy4mcS0n8a8rcC5r66bhXRfU21aUgC+p4bLs5DGspK6qI7Br5eyoYp/bF94Z12MfHwAsJl9vaWDtZ99notvnYpxfW5dfW1fh3ZsjJKWAJmEbJeAY5Z/YIp3XW1bSWNXSHxrXHtuZHZ6gQCBb1pTQDBXSDhmV0dLPDBYSz1dT0ZVR0JUSUwAXk9AOCkcSz8zST0vMyccPDAnQTkxSDkzRzU1ADsuIDEiFT8yJz4wIy0fFTQoHkY4Lk01KGBAMAA+JxA+JxFDLRpDMCIqHBQ7KB1XPSpfPypfPy0AOyQNQSgRTDQgTDgrOisiRjAjXUEvXkEuX0AtaWZ8vXkUbeUAAAAASUVORK5CYII=)" alt="Staircase with railing in Spring Lake, built by Spaces Designer Homes" fetchpriority="high" decoding="async"></picture></figure>
+        <figure class="post-photo"><picture><source type="image/webp" srcset="assets/img/sm/2025-11-img_3346-1.webp 480w, assets/img/ph/2025-11-img_3346-1.webp 720w, assets/img/md/2025-11-img_3346-1.webp 960w, assets/img/2025-11-img_3346-1.webp 1350w" sizes="(min-width: 860px) 820px, 100vw"><img data-img="content.posts.3.photo" src="assets/img/md/2025-11-img_3346-1.jpg" width="1350" height="1800" srcset="assets/img/sm/2025-11-img_3346-1.jpg 480w, assets/img/md/2025-11-img_3346-1.jpg 960w, assets/img/2025-11-img_3346-1.jpg 1350w" sizes="(min-width: 860px) 820px, 100vw" data-full="assets/img/2025-11-img_3346-1.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAkAAAAMCAIAAAA/PgD0AAAACXBIWXMAAA7EAAAOxAGVKw4bAAABW0lEQVR4nAFQAa/+AFxRSGFVTGZaUWtfVWteVmhbUmRXTmFUSmBPRgBnWk5vYlR5al2IfHCXjIWJeG57aFxyX1VtWlEAd2VWjXpnqZZ/ta+kx8nQtq+ppJGAhG9gemNYALKbf821lMy4mcS0n8a8rcC5r66bhXRfU21aUgC+p4bLs5DGspK6qI7Br5eyoYp/bF94Z12MfHwAsJl9vaWDtZ99notvnYpxfW5dfW1fh3ZsjJKWAJmEbJeAY5Z/YIp3XW1bSWNXSHxrXHtuZHZ6gQCBb1pTQDBXSDhmV0dLPDBYSz1dT0ZVR0JUSUwAXk9AOCkcSz8zST0vMyccPDAnQTkxSDkzRzU1ADsuIDEiFT8yJz4wIy0fFTQoHkY4Lk01KGBAMAA+JxA+JxFDLRpDMCIqHBQ7KB1XPSpfPypfPy0AOyQNQSgRTDQgTDgrOisiRjAjXUEvXkEuX0AtaWZ8vXkUbeUAAAAASUVORK5CYII=)" alt="Staircase with railing in Spring Lake, built by Spaces Designer Homes" fetchpriority="high" decoding="async"></picture></figure>
         <div class="post-body" data-edit="content.posts.3.body">A home has hundreds of details nobody will ever photograph. Framing. Waterproofing. Mechanicals. These are the places where builders quietly cut corners to save money, and where problems show up two years later.
 
 We treat that hidden work exactly like the work you can see. You should never have to wonder what is behind your walls.</div>
@@ -216,11 +215,11 @@ We treat that hidden work exactly like the work you can see. You should never ha
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=e63d1873"></script>
-<script src="js/data.js?v=e63d1873"></script>
-<script src="js/seo.js?v=e63d1873"></script>
-<script src="js/site.js?v=e63d1873"></script>
-<script src="js/analytics.js?v=e63d1873"></script>
+<script src="js/imgmeta.js?v=b55f3bef"></script>
+<script src="js/data.js?v=b55f3bef"></script>
+<script src="js/seo.js?v=b55f3bef"></script>
+<script src="js/site.js?v=b55f3bef"></script>
+<script src="js/analytics.js?v=b55f3bef"></script>
 
 
 </body></html>
