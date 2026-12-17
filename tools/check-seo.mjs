@@ -41,22 +41,17 @@ list.forEach(r => {
 // or browsers would show a broken picture instead of falling back to the JPEG.
 {
   const m = read('js/imgmeta.js').match(/const WEBP = (\[.*?\]);/);
-  (m ? JSON.parse(m[1]) : []).forEach(f => ['', 'md/', 'sm/'].forEach(sub => {
+  (m ? JSON.parse(m[1]) : []).forEach(f => ['', 'md/', 'ph/', 'sm/'].forEach(sub => {
     const w = `assets/img/${sub}${f.replace(/\.jpe?g$/i, '.webp')}`;
     if (!exists(w)) fail('photos', `${w} is missing (run python3 tools/make-webp.py)`);
   }));
 }
 
-// Every page starts invisible and fades in (tools/template.html). Each saved page must carry the two safety nets, so it
-// shows by itself if the scripts are slow or never run, and must not be saved already marked ready (that skips the fade).
-// tools/test-pages.mjs tests the scripts' side.
+// Every page shows as soon as it arrives (tools/template.html). Hiding #site until the scripts run held the
+// main photo back by 1-2 seconds on a phone, so no saved page may hide it again.
 [...list.map(r => [r.path || 'home', `${files(r)}index.html`]), ['404', '404.html']].forEach(([id, f]) => {
   if (!exists(f)) return;
-  const h = read(f);
-  if (!/#site \{ opacity: 0; animation: site-in [^;}]*forwards; \}/.test(h) || !/@keyframes site-in \{ to \{ opacity: 1; \} \}/.test(h)) fail(id, 'the fade-in safety net is missing, so the page could stay invisible when scripts are slow (tools/template.html)');
-  if (!/html\.site-ready #site \{ opacity: 1; animation: none;/.test(h)) fail(id, 'the rule that shows the page once it is ready is missing, so every page waits for the 3-second safety net (tools/template.html)');
-  if (!/<noscript><style>#site \{ opacity: 1;/.test(h)) fail(id, 'the no-scripts fallback is missing, so the page stays invisible with scripts off (tools/template.html)');
-  if (/<html[^>]*\bclass="[^"]*\bsite-ready\b/.test(h)) fail(id, 'the page was saved already marked ready, so it would skip its fade-in (tools/build.mjs)');
+  if (/#site \{[^}]*opacity: 0/.test(read(f))) fail(id, 'the page is hidden until its scripts run, which delays the main photo (tools/template.html)');
 });
 
 const titles = new Map(), descs = new Map();

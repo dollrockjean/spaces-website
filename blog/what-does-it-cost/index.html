@@ -25,16 +25,15 @@
 <!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
 <link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
-  /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
+  /* Each page arrives already built, so it shows at once instead of waiting for the scripts, the fonts and the first photo. */
   html { background: #FFFFFF; }
-  /* Safety net: if the scripts are slow or never run, the page fades in by itself after 3 seconds. */
-  #site { opacity: 0; animation: site-in .7s ease 3s forwards; }
-  @keyframes site-in { to { opacity: 1; } }
-  html.site-ready #site { opacity: 1; animation: none; transition: opacity .7s ease; }
-  html.site-ready #site[data-motion="none"] { transition: none; }
+  /* The top video is picked in the visitor's browser, so the saved still photo waits for that pick instead of
+     showing one home and then switching to another. The headline and buttons show at once. */
+  html:not(.site-ready) .hero-video, html:not(.site-ready) .hero-cap { opacity: 0; }
+  .hero-video, .hero-cap { transition: opacity .6s ease; }
 </style>
-<noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=e63d1873">
+<noscript><style>.hero-video, .hero-cap { opacity: 1 !important; }</style></noscript>
+<link rel="stylesheet" href="css/site.css?v=b55f3bef">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -180,7 +179,7 @@
         <p class="crumb"><a href="/spaces-website/blog/">All posts</a></p>
         <p class="post-date"><time datetime="2026-10-14">October 14, 2026</time></p><h1 class="h-lg" data-edit="content.posts.2.title">What does a custom home really <em class="hl">cost in West Michigan?</em></h1>
         
-        <figure class="post-photo"><picture><source type="image/webp" srcset="assets/img/sm/lowell-009.webp 640w, assets/img/md/lowell-009.webp 1280w, assets/img/lowell-009.webp 1800w" sizes="(min-width: 860px) 820px, 100vw"><img data-img="content.posts.2.photo" src="assets/img/md/lowell-009.jpg" width="1800" height="1200" srcset="assets/img/sm/lowell-009.jpg 640w, assets/img/md/lowell-009.jpg 1280w, assets/img/lowell-009.jpg 1800w" sizes="(min-width: 860px) 820px, 100vw" data-full="assets/img/lowell-009.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABLUlEQVR4nA3M206CYAAA4P/5uq6rpvOimW1kbXahHUgTFEnJswlBoYNahCBy+FHx8KNTquW6qbueJb8H+MDHCn1/BZ/BYrVEaO55Y9eFFrSNyRg6pm4Zqq6+AH86RBO4mI2WyEPTsTdyXGfg2n1noMmdB/3tWZFFsN5s1u+B728T1zJ1XXs1dAWamjVQBbYGrW3WA9D37JnNSk3DVlxoMsXcLZ1VFcnsq1WGKtFko1IEPJukyLNsJi4IjaFt8Gy9WqZbd3m+XctnUlTmnLq5AIYmPnKVwGF7IsO3Khx5IpKxSyxE4KlWudAs0wUCB9eJw1h472/OIYVmcIxLR0XqVKaOJCKklaIsHsklIiB+sB/e3fkZtX+9ulS/EkrJLhnjCOw+HV09HQeduFPD/gE0xrNSSvbdAwAAAABJRU5ErkJggg==)" alt="Modern white kitchen island in Lowell Contemporary, Lowell, built by Spaces Designer Homes" fetchpriority="high" decoding="async"></picture></figure>
+        <figure class="post-photo"><picture><source type="image/webp" srcset="assets/img/sm/lowell-009.webp 640w, assets/img/ph/lowell-009.webp 960w, assets/img/md/lowell-009.webp 1280w, assets/img/lowell-009.webp 1800w" sizes="(min-width: 860px) 820px, 100vw"><img data-img="content.posts.2.photo" src="assets/img/md/lowell-009.jpg" width="1800" height="1200" srcset="assets/img/sm/lowell-009.jpg 640w, assets/img/md/lowell-009.jpg 1280w, assets/img/lowell-009.jpg 1800w" sizes="(min-width: 860px) 820px, 100vw" data-full="assets/img/lowell-009.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAICAIAAABChommAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABLUlEQVR4nA3M206CYAAA4P/5uq6rpvOimW1kbXahHUgTFEnJswlBoYNahCBy+FHx8KNTquW6qbueJb8H+MDHCn1/BZ/BYrVEaO55Y9eFFrSNyRg6pm4Zqq6+AH86RBO4mI2WyEPTsTdyXGfg2n1noMmdB/3tWZFFsN5s1u+B728T1zJ1XXs1dAWamjVQBbYGrW3WA9D37JnNSk3DVlxoMsXcLZ1VFcnsq1WGKtFko1IEPJukyLNsJi4IjaFt8Gy9WqZbd3m+XctnUlTmnLq5AIYmPnKVwGF7IsO3Khx5IpKxSyxE4KlWudAs0wUCB9eJw1h472/OIYVmcIxLR0XqVKaOJCKklaIsHsklIiB+sB/e3fkZtX+9ulS/EkrJLhnjCOw+HV09HQeduFPD/gE0xrNSSvbdAwAAAABJRU5ErkJggg==)" alt="Modern white kitchen island in Lowell Contemporary, Lowell, built by Spaces Designer Homes" fetchpriority="high" decoding="async"></picture></figure>
         <div class="post-body" data-edit="content.posts.2.body">A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in, plus whatever lot you ultimately select. Anyone who gives you a hard number before they understand your vision, your lot and your finishes is guessing.
 
 Three things drive the price, roughly in this order: your finishes and selections, your lot and the site work it needs, and how complex the design is. The same 3,000 square feet can swing six figures depending on what goes into it.
@@ -242,11 +241,11 @@ That is why we put real numbers on each of these before you commit. The price yo
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=e63d1873"></script>
-<script src="js/data.js?v=e63d1873"></script>
-<script src="js/seo.js?v=e63d1873"></script>
-<script src="js/site.js?v=e63d1873"></script>
-<script src="js/analytics.js?v=e63d1873"></script>
+<script src="js/imgmeta.js?v=b55f3bef"></script>
+<script src="js/data.js?v=b55f3bef"></script>
+<script src="js/seo.js?v=b55f3bef"></script>
+<script src="js/site.js?v=b55f3bef"></script>
+<script src="js/analytics.js?v=b55f3bef"></script>
 
 
 </body></html>

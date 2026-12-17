@@ -245,6 +245,9 @@ const App = {
     lbReturn = null;   // route change replaces the whole page, including the photo viewer
     site.classList.remove('menu-open'); document.documentElement.style.overflow = '';
     site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${page.render(this.route.param, this.route.sub)}</main>` + footer() + stickyBar() + lightboxShell());
+    // A page with no big top photo starts with the solid top bar, before anything is measured, so the bar doesn't
+    // fade from see-through to solid each time the page is drawn (visible now that pages show before the scripts run).
+    { const hdr = $('.hdr', site); if (hdr && !$('.hero', site)) { hdr.classList.remove('on-photo'); hdr.classList.add('solid'); } }
     this.drawn = true;
     const own = page.title(this.route.param, this.route.sub) + (this.route.name ? ' | Spaces Designer Homes' : '');
     try {
@@ -302,7 +305,8 @@ function pic(v, sizes, img) {
   const long = Math.max(m[0], m[1]);
   const at = n => Math.round(m[0] * Math.min(1, n / long));
   const w = f.replace(/\.jpe?g$/i, '.webp');
-  const set = [`${IMG}sm/${w} ${at(640)}w`, `${IMG}md/${w} ${at(1280)}w`];
+  // WebP has an extra phone size (ph, 960 on the long side): most phones need about 720-1100 pixels across.
+  const set = [`${IMG}sm/${w} ${at(640)}w`, `${IMG}ph/${w} ${at(960)}w`, `${IMG}md/${w} ${at(1280)}w`];
   if (long > 1280) set.push(`${IMG}${w} ${m[0]}w`);
   return `<picture><source type="image/webp" srcset="${set.join(', ')}" sizes="${sizes}">${img}</picture>`;
 }
@@ -768,7 +772,7 @@ function roomPage(h, room) {
     <p class="hint">Tap a photo to see it bigger.</p>
     ${tileGrid(list, false, true)}
     ${others.length ? `<h2 class="h-sm other-rooms-title">Other rooms in ${esc(h.name)}</h2>
-    <div class="other-rooms">${others.map(r => `<a class="other-room" href="#/projects/${h.id}/${r.k}">${pic(r.photos[0].id, SIZES.third, `<img ${imgAttrs(r.photos[0].id, SIZES.third)} alt="" loading="lazy">`)}<span>${esc(r.label)}</span></a>`).join('')}</div>` : ''}
+    <div class="other-rooms">${others.map((r, i) => `<a class="other-room" href="#/projects/${h.id}/${r.k}">${pic(r.photos[0].id, SIZES.third, `<img ${imgAttrs(r.photos[0].id, SIZES.third)} alt=""${i < 2 && list.length <= 2 ? '' : ' loading="lazy"'}>`)}<span>${esc(r.label)}</span></a>`).join('')}</div>` : ''}
     <p class="big-actions"><a class="btn btn-solid" href="#/projects/${h.id}">${backIcon.replace('<svg', '<svg class="btn-ico"')} Back to ${esc(h.name)}</a><a class="btn btn-line" href="#/projects">See all homes</a></p>
     ${kindLinks(h)}
   </section>`;
