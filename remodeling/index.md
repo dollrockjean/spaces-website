@@ -58,7 +58,7 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 - Ludington
 - Manistee
 
-[See every town we build in](https://dollrockjean.github.io/spaces-website/areas/)
+[See the Spaces homes in each town](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 
