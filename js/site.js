@@ -353,7 +353,7 @@ function logo(where) {
 const NAV = [
   { label: 'Home', route: '' },
   { label: 'Build', hub: 'build', kids: [['design-build', 'Design-Build'], ['custom-homes', 'Custom Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
-  { label: 'Our Projects', route: 'projects' },
+  { label: 'Our Projects', hub: 'projects', kids: [['projects', 'All Projects'], ['areas', 'Where We Build']] },
   { label: 'Design Studio', route: 'studio' },
   { label: 'Why Spaces', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Our Team'], ['awards', 'Awards']] },
   { label: 'FAQ', route: 'faq' },
