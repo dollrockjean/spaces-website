@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/holland-cottage/S
 
 [Back to Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
 
-# Bathrooms
+# Bathrooms in Holland Cottage, Holland, Michigan
 
 Holland Cottage1 photo
 
@@ -13,3 +13,5 @@ Tap a photo to see it bigger.
 [Front](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/FullFront/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Kitchen/)[Mudroom & laundry](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Mudroom/)[Bedrooms](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Bedrooms/)
 
 [Back to Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+
+[How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)

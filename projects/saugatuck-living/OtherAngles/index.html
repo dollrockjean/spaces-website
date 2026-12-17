@@ -1,7 +1,7 @@
 <!DOCTYPE html><!-- Page template. The build script (tools/build.mjs) fills the {{...}} parts and saves one file per page. Edit this, not index.html. --><html lang="en"><head>
 <meta charset="utf-8">
 <base href="/spaces-website/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="sdh-config" content="{&quot;form&quot;:&quot;&quot;,&quot;ga4&quot;:&quot;&quot;,&quot;clarity&quot;:&quot;&quot;,&quot;hosts&quot;:[&quot;spacesdesignerhomes.com&quot;,&quot;www.spacesdesignerhomes.com&quot;]}">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -22,9 +22,8 @@
 <meta name="twitter:image" content="https://dollrockjean.github.io/spaces-website/assets/share/og/saugatuck-living-project-side-view.jpg">
 <meta name="theme-color" content="#232A31">
 <link rel="icon" href="assets/logo/logo-icon-navy.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
   /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
   html { background: #FFFFFF; }
@@ -35,7 +34,7 @@
   html.site-ready #site[data-motion="none"] { transition: none; }
 </style>
 <noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=d076756c">
+<link rel="stylesheet" href="css/site.css?v=bd498749">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -45,7 +44,9 @@
   "@id": "https://dollrockjean.github.io/spaces-website/#business",
   "name": "Spaces Designer Homes",
   "slogan": "Your Vision. Our Masterpiece.",
+  "description": "Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.",
   "foundingDate": "2017",
+  "founder": { "@type": "Person", "@id": "https://dollrockjean.github.io/spaces-website/team/tracy/#person", "name": "Tracy Anderson", "jobTitle": "Founder / Owner", "url": "https://dollrockjean.github.io/spaces-website/team/tracy/" },
   "award": "2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan",
   "memberOf": [{ "@type": "Organization", "name": "Better Business Bureau (BBB Accredited Business)" }, { "@type": "Organization", "name": "Home Builders Association" }],
   "hasMap": "https://maps.google.com/?q=3624+29th+St+SE+%23A+Grand+Rapids+MI+49512",
@@ -134,14 +135,15 @@
       <p class="m-reach"><a href="tel:6166827119">616-682-7119</a><a href="mailto:info@spacesdesignerhomes.com">info@spacesdesignerhomes.com</a></p>
     </div>
   </header><main id="main" tabindex="-1"><div class="backbar"><a class="back-btn" href="/spaces-website/projects/saugatuck-living/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span>Back to Saugatuck Living</span></a></div><section class="sec house-head" data-sec="room-top" data-label="Room title">
-    <h1 class="h-lg">Outside <em class="hl">&amp; back</em></h1><p class="house-meta">Saugatuck Living<i aria-hidden="true"></i>2 photos</p>
+    <h1 class="h-lg">Outside &amp; back<span class="sr"> in Saugatuck Living, Saugatuck, Michigan</span></h1><p class="house-meta">Saugatuck Living<i aria-hidden="true"></i>2 photos</p>
   </section>
   <section class="sec house-body room-body" data-sec="room-photos" data-label="Room photos">
     <p class="hint">Tap a photo to see it bigger.</p>
-    <div class="masonry" data-photos="saugatuck-side,saugatuck-rear"><button type="button" class="tile" data-lb="0"><span class="tile-img" style="aspect-ratio:1800/1347"><img src="assets/img/md/saugatuck-living-project-side-view.jpg" width="1800" height="1347" srcset="assets/img/sm/saugatuck-living-project-side-view.jpg 640w, assets/img/md/saugatuck-living-project-side-view.jpg 1280w, assets/img/saugatuck-living-project-side-view.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/saugatuck-living-project-side-view.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAJCAIAAACJ2loDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABWElEQVR4nAFNAbL+AGp8Tml7VXWFXYuVdX+Pcl1wTXSJZWyAYmByV3GAaGt6UXmLUQBufFpjc1BreGFjck5neUlVaD1YbD5XakpabFhhcl1yeld6hWMAUF0+U1tFRkdAREM4QD0wR0w8YWlbX2lea3Vxf4eDk5WQkJWTADlHJlVeO2dcUWdgVXNuY2NfViQlJTUyMEQ5L2FUTFlPSzUvLQBCUDBtdVOTjYWIhH2MjYZzc3A5PzxmaGSEdVeFfWRybmdENzMAcG9TkI90u7euxLmsm5iScndxXGJWent0i35lhX1hj4t4mJKHALWzoMbAtq+rlLOsnaWgjXh7XIqKbpGNc4Z6ZX50XoeCbpeYcgDs6ujQzMatqJ6gl4ybkX+zpI67rZiroIafl4GSjXaek4y+uqUA6OXi8vHv7+7s7Oro39vYycK7ppmRopiCoJaErqaTpqKCtKeM+WedKV+zplYAAAAASUVORK5CYII=)" alt="Outside &amp; back in Saugatuck Living, Saugatuck, built by Spaces Designer Homes" loading="lazy"></span></button><button type="button" class="tile" data-lb="1"><span class="tile-img" style="aspect-ratio:1800/1347"><img src="assets/img/md/saugatuck-living-project-rear-view.jpg" width="1800" height="1347" srcset="assets/img/sm/saugatuck-living-project-rear-view.jpg 640w, assets/img/md/saugatuck-living-project-rear-view.jpg 1280w, assets/img/saugatuck-living-project-rear-view.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/saugatuck-living-project-rear-view.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAJCAIAAACJ2loDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABWElEQVR4nAFNAbL+AHWp63uw8nmZrYWgqY6v1Ja/9JzF+57F+5zF+5rE+5e86IubjQCcuMqkx+yXsL+XrKqnusW50u+81vXA2PbB2fe71PGhtbKBj3UAmaWErL2xobGsn6uZqbSkssCyobCpprKwpbSpp7ehlaZ7cYNZAIWLcl9mYGFoZ2NraVtkZFRdYFtjZ1JZX1RcX1NeWlNgTl5xTgB9jF5aYFFbX1NaYVdDS0Q0OjgzODcwMzM1Pjo2QTpATjhWaUIApqZ+qqp2sL5gqL9OnbRIkJBljYV7iYV8ZWVcMjgyTVk3e5FCALSxhL/NWanFMqfCKZy7IZivMYuNWIV8cZCIgomHe3+MUYaUTgCkn3uuuE6btCeXsCOZrySVqyKRpieRnT2IkUiIj1aQok2ToFAAm5N4m5Vioa8zkKUhk6Eonqcxk6Mnip8jiKAihJ8ig6Amh58wXEaphNHBnmQAAAAASUVORK5CYII=)" alt="Outside &amp; back in Saugatuck Living, Saugatuck, built by Spaces Designer Homes" loading="lazy"></span></button></div>
+    <div class="masonry" data-photos="saugatuck-side,saugatuck-rear"><button type="button" class="tile" data-lb="0"><span class="tile-img" style="aspect-ratio:1800/1347"><img src="assets/img/md/saugatuck-living-project-side-view.jpg" width="1800" height="1347" srcset="assets/img/sm/saugatuck-living-project-side-view.jpg 640w, assets/img/md/saugatuck-living-project-side-view.jpg 1280w, assets/img/saugatuck-living-project-side-view.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/saugatuck-living-project-side-view.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAJCAIAAACJ2loDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABWElEQVR4nAFNAbL+AGp8Tml7VXWFXYuVdX+Pcl1wTXSJZWyAYmByV3GAaGt6UXmLUQBufFpjc1BreGFjck5neUlVaD1YbD5XakpabFhhcl1yeld6hWMAUF0+U1tFRkdAREM4QD0wR0w8YWlbX2lea3Vxf4eDk5WQkJWTADlHJlVeO2dcUWdgVXNuY2NfViQlJTUyMEQ5L2FUTFlPSzUvLQBCUDBtdVOTjYWIhH2MjYZzc3A5PzxmaGSEdVeFfWRybmdENzMAcG9TkI90u7euxLmsm5iScndxXGJWent0i35lhX1hj4t4mJKHALWzoMbAtq+rlLOsnaWgjXh7XIqKbpGNc4Z6ZX50XoeCbpeYcgDs6ujQzMatqJ6gl4ybkX+zpI67rZiroIafl4GSjXaek4y+uqUA6OXi8vHv7+7s7Oro39vYycK7ppmRopiCoJaErqaTpqKCtKeM+WedKV+zplYAAAAASUVORK5CYII=)" alt="Side of the home in Saugatuck Living, Saugatuck, built by Spaces Designer Homes" fetchpriority="high"></span></button><button type="button" class="tile" data-lb="1"><span class="tile-img" style="aspect-ratio:1800/1347"><img src="assets/img/md/saugatuck-living-project-rear-view.jpg" width="1800" height="1347" srcset="assets/img/sm/saugatuck-living-project-rear-view.jpg 640w, assets/img/md/saugatuck-living-project-rear-view.jpg 1280w, assets/img/saugatuck-living-project-rear-view.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/saugatuck-living-project-rear-view.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAJCAIAAACJ2loDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABWElEQVR4nAFNAbL+AHWp63uw8nmZrYWgqY6v1Ja/9JzF+57F+5zF+5rE+5e86IubjQCcuMqkx+yXsL+XrKqnusW50u+81vXA2PbB2fe71PGhtbKBj3UAmaWErL2xobGsn6uZqbSkssCyobCpprKwpbSpp7ehlaZ7cYNZAIWLcl9mYGFoZ2NraVtkZFRdYFtjZ1JZX1RcX1NeWlNgTl5xTgB9jF5aYFFbX1NaYVdDS0Q0OjgzODcwMzM1Pjo2QTpATjhWaUIApqZ+qqp2sL5gqL9OnbRIkJBljYV7iYV8ZWVcMjgyTVk3e5FCALSxhL/NWanFMqfCKZy7IZivMYuNWIV8cZCIgomHe3+MUYaUTgCkn3uuuE6btCeXsCOZrySVqyKRpieRnT2IkUiIj1aQok2ToFAAm5N4m5Vioa8zkKUhk6Eonqcxk6Mnip8jiKAihJ8ig6Amh58wXEaphNHBnmQAAAAASUVORK5CYII=)" alt="Back of the home and yard in Saugatuck Living, Saugatuck, built by Spaces Designer Homes" loading="lazy"></span></button></div>
     <h2 class="h-sm other-rooms-title">Other rooms in Saugatuck Living</h2>
     <div class="other-rooms"><a class="other-room" href="/spaces-website/projects/saugatuck-living/FullFront/"><img src="assets/img/md/saugatuck-living-project-front-view.jpg" width="1800" height="1347" srcset="assets/img/sm/saugatuck-living-project-front-view.jpg 640w, assets/img/md/saugatuck-living-project-front-view.jpg 1280w, assets/img/saugatuck-living-project-front-view.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/saugatuck-living-project-front-view.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAJCAIAAACJ2loDAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABWElEQVR4nAFNAbL+AExULEtXOlBeQ0dXR0VTQkNQO0lYO0NRRzxINE1ZQGt5YVtrTAAzPiE4Qyg6Rys5Rjc8RzNVWz9SX0FRXkJATDRQXERaaEhGVjUAKTMaLDkaMD0kR1FGYmtibXJjZG9eY21WTVdEQks1Vl1CVF9IAC81Hjo/IjU2KUdDOmJaUlRVUE5NSEtJRWFYT1tRRnV3Wnh9dAA9QCJGSiZcXE5ta1ywppeQjIJzcGlZW0iNhGy3r6PExLW5uKMATlMnW14yWVc5dXBOi4dmrKiOu7enoaCIq6mSs7iKvsaTydCkAIaTNIudLIygJ5GhMJGZQZeWZZeTbI6QapWYWZyrSZipRp6tSwCIoCOIniGJnSKKmiiMmC2MlTGVmTqbm0KanUWbpkObp0OeqEUAhZgiipkmi5goiZQqhpAuiI8xiZAzjZA7jpM/kpxAm6NGm6FE4/WBEKLNH2MAAAAASUVORK5CYII=)" alt="" loading="lazy"><span>Front</span></a><a class="other-room" href="/spaces-website/projects/saugatuck-living/Aerial/"><img src="assets/img/md/saugatuck-living-drone-view.jpg" width="1800" height="990" srcset="assets/img/sm/saugatuck-living-drone-view.jpg 640w, assets/img/md/saugatuck-living-drone-view.jpg 1280w, assets/img/saugatuck-living-drone-view.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/saugatuck-living-drone-view.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAHCAIAAACz0DtzAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABDklEQVR4nAEDAfz+ACo2GCw8HCAvFzFEJlJfU1RiVWBrWnJ7Yl5sQF1nPDtEKFZeOQAsNRg0PypRWVd6hIqFj5mDjJR/hYyAhYuGiopwdGtWXERhZkYAOTshP0Q1XF9RdHRwYGRfRUxBVVVQeXFqkntwjXdsen9bgIlHAE9TLVJTQ4uIdqObjYV+c1FTTGNeS5qWg+Da1eTe2s7LwZ6cfAB4fDqAfE+AfGLAvK6yrZyXkH2fl4KalIHY1M3q5uHq5uHl4twAm6czlJVdjot0oJyOo6SJrLB4qbBzpa5wyMyu6eXh6eXg5+TeAJShL5aZUYmKYYmHV4uTP4iSNY2UPISUOayyf+ro4+fj3ebj3CmHflPsiQWbAAAAAElFTkSuQmCC)" alt="" loading="lazy"><span>From above</span></a></div>
     <p class="big-actions"><a class="btn btn-solid" href="/spaces-website/projects/saugatuck-living/"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg> Back to Saugatuck Living</a><a class="btn btn-line" href="/spaces-website/projects/">See all homes</a></p>
+    <p class="intro-links"><a href="/spaces-website/custom-homes/">How we build custom homes</a><a href="/spaces-website/design-build/">What design-build means</a></p>
   </section></main><footer class="ftr" data-sec="footer" data-label="Bottom of page">
     <div class="ftr-top">
       <div class="ftr-brand"><img class="logo logo-logo-stacked logo-light" src="assets/logo/logo-stacked-light.svg?v=2" width="180" height="169" alt="Spaces Designer Homes"><img class="logo logo-logo-stacked logo-dark" src="assets/logo/logo-stacked-navy.svg?v=2" width="180" height="169" alt="" aria-hidden="true"><p><span data-edit="content.footer.blurb">Custom design-build homes, additions and remodels across Grand Rapids and the West Michigan lakeshore.</span></p></div>
@@ -172,11 +174,11 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=d076756c"></script>
-<script src="js/data.js?v=d076756c"></script>
-<script src="js/seo.js?v=d076756c"></script>
-<script src="js/site.js?v=d076756c"></script>
-<script src="js/analytics.js?v=d076756c"></script>
+<script src="js/imgmeta.js?v=bd498749"></script>
+<script src="js/data.js?v=bd498749"></script>
+<script src="js/seo.js?v=bd498749"></script>
+<script src="js/site.js?v=bd498749"></script>
+<script src="js/analytics.js?v=bd498749"></script>
 
 
 </body></html>

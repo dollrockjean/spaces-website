@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/pool-house/OtherA
 
 [Back to Pool House](https://dollrockjean.github.io/spaces-website/projects/pool-house/)
 
-# Outside *& back*
+# Outside & back in Pool House, West Michigan
 
 Pool House4 photos
 
@@ -13,3 +13,5 @@ Tap a photo to see it bigger.
 [Front](https://dollrockjean.github.io/spaces-website/projects/pool-house/FullFront/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/pool-house/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/pool-house/Kitchen/)
 
 [Back to Pool House](https://dollrockjean.github.io/spaces-website/projects/pool-house/)[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+
+[How we build additions](https://dollrockjean.github.io/spaces-website/additions/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)

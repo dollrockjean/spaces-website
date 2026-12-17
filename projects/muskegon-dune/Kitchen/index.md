@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/Kit
 
 [Back to Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
 
-# Kitchen
+# Kitchen in Muskegon Dune, Muskegon, Michigan
 
 Muskegon Dune1 photo
 
@@ -13,3 +13,5 @@ Tap a photo to see it bigger.
 [Outside & back](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/OtherAngles/)[From above](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/Aerial/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/LivingAreas/)
 
 [Back to Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+
+[How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)

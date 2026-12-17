@@ -12,17 +12,18 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 export const config = () => {
   const cfg = JSON.parse(fs.readFileSync(process.env.SDH_CONFIG || path.join(ROOT, 'tools/site.config.json'), 'utf8'));
   const env = process.env;
+  const checkOrigin = c => { try { new URL(c.origin); } catch { throw new Error(`site address is not a valid URL: "${c.origin}" (tools/site.config.json "origin" or SITE_ORIGIN)`); } return c; };
   if (env.SITE_ORIGIN) cfg.origin = env.SITE_ORIGIN.replace(/\/$/, '');
   if (env.SITE_BASE) cfg.base = env.SITE_BASE;
   if (env.SITE_INDEX !== undefined && env.SITE_INDEX !== '') cfg.index = /^(1|true|yes)$/i.test(env.SITE_INDEX);
-  return cfg;
+  return checkOrigin(cfg);
 };
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 /* A short fingerprint of the code, so visitors always get the newest files (replaces bumping ?v= by hand). */
-export function version() {
+export function version(readFile = read) {   // readFile: lets tools/check-seo.mjs prove line endings don't change it
   const h = crypto.createHash('sha1');
-  ['css/site.css', 'css/editor.css', 'js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js', 'js/analytics.js', 'js/editor.js'].forEach(f => h.update(read(f)));
+  ['css/site.css', 'css/editor.css', 'js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js', 'js/analytics.js', 'js/editor.js'].forEach(f => h.update(readFile(f).replace(/\r\n/g, '\n'))); // same code on Mac and Windows (CRLF checkouts)
   return h.digest('hex').slice(0, 8);
 }
 
@@ -64,7 +65,7 @@ export function csp(cfg) {
     ...(tracking ? ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com', 'https://*.clarity.ms', 'https://c.bing.com'] : []), ...(hs ? hsConnect : [])];
   const img = ["'self'", 'data:', 'blob:', ...(tracking ? ['https://*.google-analytics.com', 'https://*.googletagmanager.com', 'https://*.clarity.ms', 'https://c.bing.com'] : []), ...(hs ? hsImg : [])];
   const frame = ['https://www.youtube-nocookie.com', 'https://player.vimeo.com', ...(hs ? ['https://*.hubspot.com', 'https://*.hsforms.net', 'https://*.hsforms.com'] : [])];
-  return `default-src 'self'; script-src ${script.join(' ')}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src ${img.join(' ')}; media-src 'self' https:; frame-src ${frame.join(' ')}; connect-src ${connect.join(' ')}; form-action 'self'; base-uri 'self'; object-src 'none'`;
+  return `default-src 'self'; script-src ${script.join(' ')}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src ${img.join(' ')}; media-src 'self' https:; frame-src ${frame.join(' ')}; connect-src ${connect.join(' ')}; form-action 'self'; base-uri 'self'; object-src 'none'`;
 }
 
 /* Cloudflare Pages _redirects lines from tools/redirects.json: old WordPress pages (301, permanent),

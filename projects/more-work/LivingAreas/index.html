@@ -1,7 +1,7 @@
 <!DOCTYPE html><!-- Page template. The build script (tools/build.mjs) fills the {{...}} parts and saves one file per page. Edit this, not index.html. --><html lang="en"><head>
 <meta charset="utf-8">
 <base href="/spaces-website/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' https:; frame-src https://www.youtube-nocookie.com https://player.vimeo.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'self'; base-uri 'self'; object-src 'none'">
 <meta name="sdh-config" content="{&quot;form&quot;:&quot;&quot;,&quot;ga4&quot;:&quot;&quot;,&quot;clarity&quot;:&quot;&quot;,&quot;hosts&quot;:[&quot;spacesdesignerhomes.com&quot;,&quot;www.spacesdesignerhomes.com&quot;]}">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -22,9 +22,8 @@
 <meta name="twitter:image" content="https://dollrockjean.github.io/spaces-website/assets/share/og/home3.jpg">
 <meta name="theme-color" content="#232A31">
 <link rel="icon" href="assets/logo/logo-icon-navy.svg?v=2" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link id="font-link" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&amp;display=swap">
+<!-- Jost is served from the site itself (assets/fonts, rules at the top of css/site.css). Only a font pair picked in the cog loads from Google Fonts. -->
+<link rel="preload" href="assets/fonts/jost-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <style>
   /* Hold the page back until fonts and the first photo are ready, then show it in one soft fade. */
   html { background: #FFFFFF; }
@@ -35,7 +34,7 @@
   html.site-ready #site[data-motion="none"] { transition: none; }
 </style>
 <noscript><style>#site { opacity: 1; animation: none; }</style></noscript>
-<link rel="stylesheet" href="css/site.css?v=d076756c">
+<link rel="stylesheet" href="css/site.css?v=bd498749">
 
 <!-- Tells Google who Spaces is, where they are and what they do (helps local search ranking). -->
 <script type="application/ld+json">
@@ -45,7 +44,9 @@
   "@id": "https://dollrockjean.github.io/spaces-website/#business",
   "name": "Spaces Designer Homes",
   "slogan": "Your Vision. Our Masterpiece.",
+  "description": "Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.",
   "foundingDate": "2017",
+  "founder": { "@type": "Person", "@id": "https://dollrockjean.github.io/spaces-website/team/tracy/#person", "name": "Tracy Anderson", "jobTitle": "Founder / Owner", "url": "https://dollrockjean.github.io/spaces-website/team/tracy/" },
   "award": "2026 BBB Torch Award for Ethics winner, Category II, BBB Serving Western Michigan",
   "memberOf": [{ "@type": "Organization", "name": "Better Business Bureau (BBB Accredited Business)" }, { "@type": "Organization", "name": "Home Builders Association" }],
   "hasMap": "https://maps.google.com/?q=3624+29th+St+SE+%23A+Grand+Rapids+MI+49512",
@@ -134,14 +135,15 @@
       <p class="m-reach"><a href="tel:6166827119">616-682-7119</a><a href="mailto:info@spacesdesignerhomes.com">info@spacesdesignerhomes.com</a></p>
     </div>
   </header><main id="main" tabindex="-1"><div class="backbar"><a class="back-btn" href="/spaces-website/projects/more-work/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg><span>Back to More Spaces homes</span></a></div><section class="sec house-head" data-sec="room-top" data-label="Room title">
-    <h1 class="h-lg">Living spaces</h1><p class="house-meta">More Spaces homes<i aria-hidden="true"></i>2 photos</p>
+    <h1 class="h-lg">Living spaces<span class="sr">, More Spaces homes</span></h1><p class="house-meta">More Spaces homes<i aria-hidden="true"></i>2 photos</p>
   </section>
   <section class="sec house-body room-body" data-sec="room-photos" data-label="Room photos">
     <p class="hint">Tap a photo to see it bigger.</p>
-    <div class="masonry" data-photos="great-room,sunroom"><button type="button" class="tile" data-lb="0"><span class="tile-img" style="aspect-ratio:1641/1800"><img src="assets/img/md/home3.jpg" width="1641" height="1800" srcset="assets/img/sm/home3.jpg 583w, assets/img/md/home3.jpg 1167w, assets/img/home3.jpg 1641w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/home3.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAIAAAA7y9DJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABo0lEQVR4nAGYAWf+AJywsZyvsJ2urp2sqpqopJaloJOinY+emYualYiXkomYkwC0zde20+K11ea30+C40NeltbK+yce/yceptrKXpqKYqKQAvdXcxd/qzur3zefyz+Xvrb692+Tl6vHyxM7Nn6+ssMG/AL3Q08nd4Nbo7NLl6tHi6Ki5ucPQz6myr4CHgWdzbIeYlAC6ysjG1tXQ3t3K2tnD1NKbrauFlZFHT01laWNpdGyCko0Aqrizp7aun62jmKedj56Tmaqml6Gbf4J7e3htbnluhZSNAKyzrJOXh4+Ug5CWhYaLfJijmp6qo2RlX39+dHZtWYJ9awCOj4dZVEpLRDh1c2iDg3iFiH9ub2FLSTyEg3l0YUmYmpMAlZOQVVBHQz0zeXZxlpWRlpaRbGxkXV5VoaKbfmxVn6CaALu7uZialpWXlLW3tsPFxLm7uqGgno2LhouGfnxoT3FtYwC2t7u/wcfGys/Hy9HDxsudn6J5dHFpYFtoXVJ+ZkZrYlAAsbS8wMTNx8rSxMjPvL/FnJ6gfHl0a2VdamFUd25XcoF89JHxv2H0cpgAAAAASUVORK5CYII=)" alt="Living spaces in More Spaces homes, West Michigan, built by Spaces Designer Homes" loading="lazy"></span></button><button type="button" class="tile" data-lb="1"><span class="tile-img" style="aspect-ratio:1636/1800"><img src="assets/img/md/sunroom-copy.jpg" width="1636" height="1800" srcset="assets/img/sm/sunroom-copy.jpg 582w, assets/img/md/sunroom-copy.jpg 1163w, assets/img/sunroom-copy.jpg 1636w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/sunroom-copy.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAIAAAA7y9DJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABo0lEQVR4nAGYAWf+AJxoMI1OIohDHplPI5dcJpJeJrR3MtSIPNiOQdqPQtyVTQCTbTWgdDefZy+PTiOYVSipYSrFfTbPhDrNgznDgTu+i1AAZVUlaVMmhWMxoHM3oGUwlVMmn2QxmW1Bj3JQfnNbnJqQAIZwN3NjM3BfLHRlQI5ySoRaL3JlVXNwbYSFiHh5fZufpQBudWGKj4KXk3emqZmbi3h6Vjh6c2xubm+AgoR2eHukqLAAbI5Mc4tekJh0iZl8h4VvfGlQfXhxYmRmfYCCf4GFp6uwAExMN2FiUZCReX17XnNqXIqGeKqrqaipqZyZl4eCg6WgogBpZV55c26He3KFcWh8aF+gkIq0uq+puaGLqH25xrPh5eEAq42GsYyAtpGCtJJ/nYh6l4BtiI5oZZBbZJplkbWPu8e5AMeqm8+4qdG8rMmtmq2JboNgRWRTPVNyRHemb5Gvire+ugDOuqvOuKjMs6LHrJm7mYCRaU5fQzVzd1yFmXO0trG8vrsAzbmpybOjx66dxamWvZ6IjWdQWTosenVujIuBtbGwt7GwnqzJHbVz09oAAAAASUVORK5CYII=)" alt="Living spaces in More Spaces homes, West Michigan, built by Spaces Designer Homes" loading="lazy"></span></button></div>
+    <div class="masonry" data-photos="great-room,sunroom"><button type="button" class="tile" data-lb="0"><span class="tile-img" style="aspect-ratio:1641/1800"><img src="assets/img/md/home3.jpg" width="1641" height="1800" srcset="assets/img/sm/home3.jpg 583w, assets/img/md/home3.jpg 1167w, assets/img/home3.jpg 1641w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/home3.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAIAAAA7y9DJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABo0lEQVR4nAGYAWf+AJywsZyvsJ2urp2sqpqopJaloJOinY+emYualYiXkomYkwC0zde20+K11ea30+C40NeltbK+yce/yceptrKXpqKYqKQAvdXcxd/qzur3zefyz+Xvrb692+Tl6vHyxM7Nn6+ssMG/AL3Q08nd4Nbo7NLl6tHi6Ki5ucPQz6myr4CHgWdzbIeYlAC6ysjG1tXQ3t3K2tnD1NKbrauFlZFHT01laWNpdGyCko0Aqrizp7aun62jmKedj56Tmaqml6Gbf4J7e3htbnluhZSNAKyzrJOXh4+Ug5CWhYaLfJijmp6qo2RlX39+dHZtWYJ9awCOj4dZVEpLRDh1c2iDg3iFiH9ub2FLSTyEg3l0YUmYmpMAlZOQVVBHQz0zeXZxlpWRlpaRbGxkXV5VoaKbfmxVn6CaALu7uZialpWXlLW3tsPFxLm7uqGgno2LhouGfnxoT3FtYwC2t7u/wcfGys/Hy9HDxsudn6J5dHFpYFtoXVJ+ZkZrYlAAsbS8wMTNx8rSxMjPvL/FnJ6gfHl0a2VdamFUd25XcoF89JHxv2H0cpgAAAAASUVORK5CYII=)" alt="Great room with stone fireplace by Spaces Designer Homes, West Michigan" fetchpriority="high"></span></button><button type="button" class="tile" data-lb="1"><span class="tile-img" style="aspect-ratio:1636/1800"><img src="assets/img/md/sunroom-copy.jpg" width="1636" height="1800" srcset="assets/img/sm/sunroom-copy.jpg 582w, assets/img/md/sunroom-copy.jpg 1163w, assets/img/sunroom-copy.jpg 1636w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/sunroom-copy.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAsAAAAMCAIAAAA7y9DJAAAACXBIWXMAAA7EAAAOxAGVKw4bAAABo0lEQVR4nAGYAWf+AJxoMI1OIohDHplPI5dcJpJeJrR3MtSIPNiOQdqPQtyVTQCTbTWgdDefZy+PTiOYVSipYSrFfTbPhDrNgznDgTu+i1AAZVUlaVMmhWMxoHM3oGUwlVMmn2QxmW1Bj3JQfnNbnJqQAIZwN3NjM3BfLHRlQI5ySoRaL3JlVXNwbYSFiHh5fZufpQBudWGKj4KXk3emqZmbi3h6Vjh6c2xubm+AgoR2eHukqLAAbI5Mc4tekJh0iZl8h4VvfGlQfXhxYmRmfYCCf4GFp6uwAExMN2FiUZCReX17XnNqXIqGeKqrqaipqZyZl4eCg6WgogBpZV55c26He3KFcWh8aF+gkIq0uq+puaGLqH25xrPh5eEAq42GsYyAtpGCtJJ/nYh6l4BtiI5oZZBbZJplkbWPu8e5AMeqm8+4qdG8rMmtmq2JboNgRWRTPVNyRHemb5Gvire+ugDOuqvOuKjMs6LHrJm7mYCRaU5fQzVzd1yFmXO0trG8vrsAzbmpybOjx66dxamWvZ6IjWdQWTosenVujIuBtbGwt7GwnqzJHbVz09oAAAAASUVORK5CYII=)" alt="Sunroom addition with wood ceiling by Spaces Designer Homes, West Michigan" loading="lazy"></span></button></div>
     <h2 class="h-sm other-rooms-title">Other rooms in More Spaces homes</h2>
     <div class="other-rooms"><a class="other-room" href="/spaces-website/projects/more-work/FullFront/"><img src="assets/img/md/hero-image.jpg" width="1800" height="692" srcset="assets/img/sm/hero-image.jpg 640w, assets/img/md/hero-image.jpg 1280w, assets/img/hero-image.jpg 1800w" sizes="(min-width: 900px) 33vw, 50vw" data-full="assets/img/hero-image.jpg" style="background-image:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAFCAIAAAD+GJp4AAAACXBIWXMAAA7EAAAOxAGVKw4bAAAAxElEQVR4nAG5AEb/AMfl95i0pGijsk5+fFaEa3eyu6PZ+JXU/IXO+4HP+4HQ/IHT/QB2q7VngVxjgV9YdFtOZ0JjgV+Uu8iRs8SPtsaRvdCX0eme4fwAUGdXUWQ3a3lle4WAhZCMf4yKhpOTfImJhpaSe4p/o8LDwe36AEhcJD9LJHeCb46XjZihln2IemRvY2l7ZnOGd2VyaJaonKG1swBXdip7nEu8vq/HxcDKyMC6vaePp3NSjhxFdhpLYyiOt2yv0agn0mUwDbj5agAAAABJRU5ErkJggg==)" alt="" loading="lazy"><span>Front</span></a></div>
     <p class="big-actions"><a class="btn btn-solid" href="/spaces-website/projects/more-work/"><svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"></path></svg> Back to More Spaces homes</a><a class="btn btn-line" href="/spaces-website/projects/">See all homes</a></p>
+    <p class="intro-links"><a href="/spaces-website/custom-homes/">How we build custom homes</a><a href="/spaces-website/design-build/">What design-build means</a></p>
   </section></main><footer class="ftr" data-sec="footer" data-label="Bottom of page">
     <div class="ftr-top">
       <div class="ftr-brand"><img class="logo logo-logo-stacked logo-light" src="assets/logo/logo-stacked-light.svg?v=2" width="180" height="169" alt="Spaces Designer Homes"><img class="logo logo-logo-stacked logo-dark" src="assets/logo/logo-stacked-navy.svg?v=2" width="180" height="169" alt="" aria-hidden="true"><p><span data-edit="content.footer.blurb">Custom design-build homes, additions and remodels across Grand Rapids and the West Michigan lakeshore.</span></p></div>
@@ -172,11 +174,11 @@
 
 <div id="toast" role="status" aria-live="polite"></div>
 
-<script src="js/imgmeta.js?v=d076756c"></script>
-<script src="js/data.js?v=d076756c"></script>
-<script src="js/seo.js?v=d076756c"></script>
-<script src="js/site.js?v=d076756c"></script>
-<script src="js/analytics.js?v=d076756c"></script>
+<script src="js/imgmeta.js?v=bd498749"></script>
+<script src="js/data.js?v=bd498749"></script>
+<script src="js/seo.js?v=bd498749"></script>
+<script src="js/site.js?v=bd498749"></script>
+<script src="js/analytics.js?v=bd498749"></script>
 
 
 </body></html>

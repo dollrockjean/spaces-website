@@ -36,6 +36,8 @@ Open https://dollrockjean.github.io/spaces-website/?team=sdh-preview once in a b
 - `tools/template.html`: the page shell. `tools/site.config.json`: where the site lives (leave it alone).
 - The page folders at the top level (`team/`, `blog/`, `custom-homes/`, `index.html` ...) are **generated** by the build. Do not edit them by hand.
 - Photos: `assets/img/` (strip GPS and camera data first; no client names or addresses in file names).
+- Font: `assets/fonts/` holds Jost, served from the site itself (its rules are at the top of `css/site.css`). Only a font pair tried in the cog loads from Google Fonts.
+- Photo alt text is built from each photo's `desc` in `PHOTOS` (`js/data.js`): a few plain words about what the photo shows. A new project photo needs one (the SEO check fails without it).
 
 ## After every change
 ```
@@ -44,6 +46,8 @@ node tools/build.mjs
 node tools/check-seo.mjs
 node tools/test-form.mjs
 node tools/test-analytics.mjs
+node tools/test-pages.mjs
+node tools/test-build.mjs        # only after changing anything in tools/
 ```
 All must pass. Then commit and push to `main`. Look at the preview and read the page out loud before you call it done.
 

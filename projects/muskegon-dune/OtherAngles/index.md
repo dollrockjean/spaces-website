@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/Oth
 
 [Back to Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
 
-# Outside *& back*
+# Outside & back in Muskegon Dune, Muskegon, Michigan
 
 Muskegon Dune1 photo
 
@@ -13,3 +13,5 @@ Tap a photo to see it bigger.
 [From above](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/Aerial/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/Kitchen/)
 
 [Back to Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+
+[How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
