@@ -293,9 +293,22 @@ function imgAttrs(v, sizes = SIZES.full) {
   if (long > 1280) set.push(`${IMG}${f} ${m[0]}w`);
   return `src="${IMG}md/${f}" width="${m[0]}" height="${m[1]}" srcset="${set.join(', ')}" sizes="${sizes}" data-full="${IMG + f}" style="background-image:url(data:image/png;base64,${m[2]})"`;
 }
+// The same photo as a lighter WebP file, when tools/make-webp.py has made one (WEBP in js/imgmeta.js lists them).
+// <picture> lets the browser take the WebP and fall back to the JPEG in the <img> if it can't show WebP.
+const hasWebp = f => typeof WEBP !== 'undefined' && WEBP.includes(f);
+function pic(v, sizes, img) {
+  const p = photo(v), f = p && p.src, m = f && IMGMETA[f];
+  if (!m || !hasWebp(f)) return img;
+  const long = Math.max(m[0], m[1]);
+  const at = n => Math.round(m[0] * Math.min(1, n / long));
+  const w = f.replace(/\.jpe?g$/i, '.webp');
+  const set = [`${IMG}sm/${w} ${at(640)}w`, `${IMG}md/${w} ${at(1280)}w`];
+  if (long > 1280) set.push(`${IMG}${w} ${m[0]}w`);
+  return `<picture><source type="image/webp" srcset="${set.join(', ')}" sizes="${sizes}">${img}</picture>`;
+}
 const I = (full, cls = '', eager = false, sizes = SIZES.full) => {
   const v = App.get(full);
-  return `<img${cls ? ` class="${cls}"` : ''} data-img="${full}" ${imgAttrs(v, sizes)} alt="${esc(altOf(v))}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+  return pic(v, sizes, `<img${cls ? ` class="${cls}"` : ''} data-img="${full}" ${imgAttrs(v, sizes)} alt="${esc(altOf(v))}"${eager ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`);
 };
 const voice = () => (VOICES[App.state.settings.voice] ? App.state.settings.voice : 'you');
 const EV = (k, tag = 'span', cls = '') => E(`voice.${voice()}.${k}`, tag, cls);
@@ -676,7 +689,7 @@ function servicePage(key) {
 const houses = () => PROJECTS.filter(p => photosOf(p.id).length);
 const roomsOf = id => CATS.map(([k, label]) => ({ k, label, photos: photosOf(id).filter(p => p.cat === k) })).filter(r => r.photos.length);
 const houseHay = h => `${h.name} ${h.town} ${KINDS[h.kind] || ''} ${photosOf(h.id).map(p => `${ROOMS[p.cat]} ${p.tags}`).join(' ')}`.toLowerCase();
-const tileGrid = (list, labels = true, eagerFirst = false) => `<div class="masonry" data-photos="${list.map(p => p.id).join(',')}">${list.map((p, i) => `<button type="button" class="tile" data-lb="${i}"><span class="tile-img" style="aspect-ratio:${(IMGMETA[p.src] || [4, 3])[0]}/${(IMGMETA[p.src] || [4, 3])[1]}"><img ${imgAttrs(p.id, SIZES.third)} alt="${esc(altOf(p.id))}"${eagerFirst && i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}></span>${labels ? `<span>${esc(ROOMS[p.cat])}</span>` : ''}</button>`).join('')}</div>`;
+const tileGrid = (list, labels = true, eagerFirst = false) => `<div class="masonry" data-photos="${list.map(p => p.id).join(',')}">${list.map((p, i) => `<button type="button" class="tile" data-lb="${i}"><span class="tile-img" style="aspect-ratio:${(IMGMETA[p.src] || [4, 3])[0]}/${(IMGMETA[p.src] || [4, 3])[1]}">${pic(p.id, SIZES.third, `<img ${imgAttrs(p.id, SIZES.third)} alt="${esc(altOf(p.id))}"${eagerFirst && i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>`)}</span>${labels ? `<span>${esc(ROOMS[p.cat])}</span>` : ''}</button>`).join('')}</div>`;
 
 function projectsPage(id, room) {
   const h = project(id);
@@ -701,7 +714,7 @@ function houseCard(h, words) {
   const nameHit = words.every(w => `${h.name} ${h.town}`.toLowerCase().includes(w));
   const cover = match.length && !nameHit ? match[0].id : h.cover;
   const note = match.length && !nameHit ? `${match.length} matching photo${match.length > 1 ? 's' : ''}` : `${all.length} photos`;
-  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img"><img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project in ${esc(h.town)}" loading="lazy"></span>
+  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.third, `<img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project in ${esc(h.town)}" loading="lazy">`)}</span>
     <span class="hc-name">${esc(h.name)}</span><span class="hc-meta">${esc(h.town)}<i aria-hidden="true"></i>${note}</span></a>`;
 }
 
@@ -734,13 +747,13 @@ function housePage(h) {
     ? `<div class="house-video"><video controls preload="none" playsinline poster="assets/video/${h.video}-poster.jpg" src="assets/video/${h.video}-720.mp4"></video><p>Drone video. Press play to watch.</p></div>` : '';
   const body = folders
     ? `<p class="hint">Tap a room to see its photos.</p>
-       <div class="room-grid">${rooms.map(r => `<a class="room-tile" href="#/projects/${h.id}/${r.k}"><img ${imgAttrs(r.photos[0].id, SIZES.third)} alt="" loading="lazy"><span><b>${esc(r.label)}</b>${r.photos.length} photo${r.photos.length > 1 ? 's' : ''}</span></a>`).join('')}</div>`
+       <div class="room-grid">${rooms.map(r => `<a class="room-tile" href="#/projects/${h.id}/${r.k}">${pic(r.photos[0].id, SIZES.third, `<img ${imgAttrs(r.photos[0].id, SIZES.third)} alt="" loading="lazy">`)}<span><b>${esc(r.label)}</b>${r.photos.length} photo${r.photos.length > 1 ? 's' : ''}</span></a>`).join('')}</div>`
     : `<p class="hint">Tap a photo to see it bigger. Use the buttons to show one room.</p>
        <div class="chips room-chips" role="group" aria-label="Show a room"><button type="button" class="chip" data-room="" aria-pressed="true">All rooms</button>${rooms.map(r => `<button type="button" class="chip" data-room="${r.k}" aria-pressed="false">${esc(r.label)} <small>${r.photos.length}</small></button>`).join('')}</div>
        <div id="house-photos">${tileGrid(all)}</div>`;
   return backBar('#/projects', 'All homes') + `<section class="sec house-head" data-sec="house-top" data-label="Home title">
     <h1 class="h-lg">${esc(h.name)}</h1><p class="house-meta">${townLine(h)}<i aria-hidden="true"></i>${all.length} photos</p>
-    <figure class="house-cover"><img ${imgAttrs(h.cover, SIZES.full)} alt="${esc(h.name)}, built by Spaces Designer Homes" fetchpriority="high"></figure>
+    <figure class="house-cover">${pic(h.cover, SIZES.full, `<img ${imgAttrs(h.cover, SIZES.full)} alt="${esc(h.name)}, built by Spaces Designer Homes" fetchpriority="high">`)}</figure>
   </section>
   <section class="sec house-body" data-sec="house-rooms" data-label="Rooms">${video}${body}${kindLinks(h)}</section>` + moreHomes(h);
 }
@@ -755,7 +768,7 @@ function roomPage(h, room) {
     <p class="hint">Tap a photo to see it bigger.</p>
     ${tileGrid(list, false, true)}
     ${others.length ? `<h2 class="h-sm other-rooms-title">Other rooms in ${esc(h.name)}</h2>
-    <div class="other-rooms">${others.map(r => `<a class="other-room" href="#/projects/${h.id}/${r.k}"><img ${imgAttrs(r.photos[0].id, SIZES.third)} alt="" loading="lazy"><span>${esc(r.label)}</span></a>`).join('')}</div>` : ''}
+    <div class="other-rooms">${others.map(r => `<a class="other-room" href="#/projects/${h.id}/${r.k}">${pic(r.photos[0].id, SIZES.third, `<img ${imgAttrs(r.photos[0].id, SIZES.third)} alt="" loading="lazy">`)}<span>${esc(r.label)}</span></a>`).join('')}</div>` : ''}
     <p class="big-actions"><a class="btn btn-solid" href="#/projects/${h.id}">${backIcon.replace('<svg', '<svg class="btn-ico"')} Back to ${esc(h.name)}</a><a class="btn btn-line" href="#/projects">See all homes</a></p>
     ${kindLinks(h)}
   </section>`;
@@ -978,7 +991,7 @@ function hubPage(key) {
   const n = NAV.find(x => x.hub === key);
   return `<section class="sec hub" data-sec="hub" data-label="${n.label} overview">
     <h1 class="h-lg">${key === 'build' ? 'What we build' : 'Why Spaces'}</h1>
-    <div class="path-grid hub-grid">${n.kids.map(([r, l]) => { const [ph, txt] = HUB_ART[r]; return `<a class="path" href="#/${r}"><img ${imgAttrs(ph, SIZES.third)} alt="" loading="lazy"><span class="path-txt"><span class="path-label">${l}</span><span class="path-sub">${txt}</span></span></a>`; }).join('')}</div>
+    <div class="path-grid hub-grid">${n.kids.map(([r, l]) => { const [ph, txt] = HUB_ART[r]; return `<a class="path" href="#/${r}">${pic(ph, SIZES.third, `<img ${imgAttrs(ph, SIZES.third)} alt="" loading="lazy">`)}<span class="path-txt"><span class="path-label">${l}</span><span class="path-sub">${txt}</span></span></a>`; }).join('')}</div>
   </section>` + contactBlock();
 }
 
