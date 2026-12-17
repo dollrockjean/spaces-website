@@ -14,11 +14,11 @@ We listen with patience, design with purpose and build with conviction. We walk 
 
 [Meet the team](https://dollrockjean.github.io/spaces-website/team/)[Common questions](https://dollrockjean.github.io/spaces-website/faq/)
 
-[![The BBB torch logo from the 2026 BBB Torch Awards for Ethics](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-badge.jpg)**2026 BBB Torch Award for Ethics winner**Category II, BBB Serving Western Michigan](https://dollrockjean.github.io/spaces-website/awards/)
+[![BBB Torch Awards for Ethics Winner logo](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)**2026 BBB Torch Award for Ethics winner**BBB of Michigan, Category II: 4–15 Employees](https://dollrockjean.github.io/spaces-website/awards/)
 
 - 5.0stars on Houzz
 - 4.4stars on Google
-- BBBAccredited member
+- BBBBetter Business Bureau Accredited Member
 - HBAHome Builders Association member
 
 ![Covered screened porch in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-porch.jpg)

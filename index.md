@@ -13,11 +13,11 @@ You've pictured this home for years. We'll help you build it, from the first ske
 - Built on referrals Spaces since 2017, led by a builder working in West Michigan since 2010. We grow mostly by word of mouth.
 - Keyholder care Seasonal check-ins and a direct line for as long as you own your home.
 
-[![The BBB torch logo from the 2026 BBB Torch Awards for Ethics](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-badge.jpg)**2026 BBB Torch Award for Ethics winner**Category II, BBB Serving Western Michigan](https://dollrockjean.github.io/spaces-website/awards/)
+[![BBB Torch Awards for Ethics Winner logo](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)**2026 BBB Torch Award for Ethics winner**BBB of Michigan, Category II: 4–15 Employees](https://dollrockjean.github.io/spaces-website/awards/)
 
 - 5.0stars on Houzz
 - 4.4stars on Google
-- BBBAccredited member
+- BBBBetter Business Bureau Accredited Member
 - HBAHome Builders Association member
 
 ![Kitchen island with gold pendants and beams in Modern Farmhouse, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-kitchen.jpg)

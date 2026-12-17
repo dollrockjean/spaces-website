@@ -399,7 +399,7 @@ function footer() {
           <li><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${E('biz.phone')}</a></li>
           <li><a href="mailto:${esc(T('biz.email'))}">${E('biz.email')}</a></li>
           <li><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${E('biz.street')}<br>${E('biz.city')}</a></li>
-          <li class="social"><a href="${esc(safeUrl(T('biz.facebook')))}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="${esc(safeUrl(T('biz.instagram')))}" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li class="social"><a href="${esc(safeUrl(T('biz.facebook')))}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="${esc(safeUrl(T('biz.instagram')))}" target="_blank" rel="noopener noreferrer">Instagram</a>${T('biz.youtube') ? `<a href="${esc(safeUrl(T('biz.youtube')))}" target="_blank" rel="noopener noreferrer">YouTube</a>` : ''}</li>
           <li class="social">${[['google', 'Google reviews'], ['houzz', 'Houzz'], ['bbb', 'BBB']].filter(([k]) => T(`biz.${k}`)).map(([k, l]) => `<a href="${esc(safeUrl(T(`biz.${k}`)))}" target="_blank" rel="noopener noreferrer">${l}</a>`).join('')}</li>
         </ul></div>
       </div>
@@ -510,7 +510,7 @@ const SECTION_RENDER = {
   },
   awards() {
     return `<section class="sec award-strip" data-sec="awards" data-label="Award & ratings">
-      <a class="award-badge" href="#/awards"><img class="award-img" src="assets/img/awards/bbb-torch-badge.jpg" width="400" height="400" alt="The BBB torch logo from the 2026 BBB Torch Awards for Ethics" loading="lazy" decoding="async"><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
+      <a class="award-badge" href="#/awards"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
       ${proofList()}
     </section>`;
   },
@@ -1036,7 +1036,7 @@ function awardsPage() {
   return `<section class="sec awards" data-sec="awards-top" data-label="Awards">
     ${E('awards.title', 'h1', 'h-lg')}${E('awards.lead', 'p', 'lede')}
     <div class="award-card">
-      <img class="award-img" src="assets/img/awards/bbb-torch-badge.jpg" width="400" height="400" alt="The BBB torch logo from the 2026 BBB Torch Awards for Ethics" loading="lazy" decoding="async">
+      <img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async">
       <div>${E('awards.award', 'h2', 'h-md')}${E('awards.awardDetail', 'p', 'award-detail')}${E('awards.awardText', 'p')}</div>
     </div>
   </section>

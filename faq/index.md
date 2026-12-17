@@ -38,7 +38,7 @@ About 8 to 10 homes a year across West Michigan, plus additions and remodels. Sp
 
 **Are you insured and accredited?**
 
-Yes. Spaces is a licensed builder (license #2102218546), fully insured, a BBB Accredited member and a member of the Home Builders Association. We won the 2026 BBB Torch Award for Ethics, Category II, from BBB Serving Western Michigan.
+Yes. Spaces is a licensed builder (license #2102218546), fully insured, a BBB Accredited member and a member of the Home Builders Association. We were named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees).
 
 **How long do permits take?**
 
