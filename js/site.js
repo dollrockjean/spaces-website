@@ -393,7 +393,7 @@ function footer() {
       <div class="ftr-brand">${logo('footer')}<p>${E('footer.blurb')}</p></div>
       <div class="ftr-cols">
         <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
-        <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
+        <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('areas', 'Where We Build')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
         <div><h2>Why Spaces</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li>${T('team').map(m => `<li>${link('team/' + m.id, esc(m.name))}</li>`).join('')}</ul></div>
         <div><h2>Reach us</h2><ul class="reach">
           <li><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${E('biz.phone')}</a></li>
@@ -651,8 +651,11 @@ function serviceProof() {
 function serviceTowns() {
   const towns = T('pages.serviceTowns') || [];
   const home = t => PROJECTS.find(h => h.town === t && photosOf(h.id).length);
+  const area = t => (T('areas') || []).find(a => a.towns.includes(t));
+  const to = t => { const a = area(t), h = home(t); return a ? `#/areas/${a.id}` : h ? `#/projects/${h.id}` : ''; };
   return `<div class="svc-block svc-where">${E('pages.whereTitle', 'h2', 'h-sm')}${E('pages.whereNote', 'p')}
-      <ul class="town-list">${towns.map(t => { const h = home(t); return `<li>${h ? `<a href="#/projects/${h.id}">${esc(t)}</a>` : esc(t)}</li>`; }).join('')}</ul>
+      <ul class="town-list">${towns.map(t => { const u = to(t); return `<li>${u ? `<a href="${u}">${esc(t)}</a>` : esc(t)}</li>`; }).join('')}</ul>
+      ${(T('areas') || []).length ? `<p>${link('areas', 'See every town we build in')}</p>` : ''}
       ${T('pages.serviceCounties') ? `<p class="svc-counties">We also build across ${E('pages.serviceCounties')}</p>` : ''}
     </div>`;
 }
@@ -689,6 +692,80 @@ function servicePage(key) {
     ${link('faq', 'More questions and answers')}
     ${serviceLinks(SERVICE_ROUTE[key])}
   </section>` : '') + contactBlock();
+}
+
+/* Town pages (Dec 17 2026): one page per town or group of towns with a finished Spaces home there.
+   Routes: #/areas (every town) and #/areas/<id>. The words live in content.areas (js/data.js). */
+function areaHero(photoPath, titlePath, leadPath) {
+  return `<section class="hero hero-page" data-sec="page-hero" data-label="Page top photo">
+    <div class="slides"><figure class="slide on">${I(photoPath, '', true)}</figure></div>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">${E(titlePath, 'h1', 'hero-title')}${E(leadPath, 'p', 'hero-sub')}</div>
+  </section>`;
+}
+
+function areaFacts() {
+  const f = T('areaFacts');
+  return `<div class="svc-block">${E('areaFacts.title', 'h2', 'h-sm')}
+      <ul class="checks">${f.items.map((x, i) => `<li data-edit="content.areaFacts.items.${i}">${esc(x)}</li>`).join('')}</ul>
+      <p class="intro-links">${link('blog/buildable-lots', 'Is your lot buildable?')}${link('blog/what-does-it-cost', 'What a custom home costs')}${link('blog/planning-guide', 'Planning a custom home')}${link('faq', 'Questions and answers')}</p>
+    </div>`;
+}
+
+function areasPage(id) {
+  const list = T('areas') || [];
+  const i = list.findIndex(a => a.id === id);
+  if (i < 0) return areasHub();
+  const a = list[i];
+  const homes = a.homes.map((x, k) => ({ ...x, k, h: project(x.project) })).filter(x => x.h && photosOf(x.h.id).length);
+  const photos = a.gallery.map(photo).filter(Boolean);
+  const others = list.filter(x => x.id !== a.id);
+  return areaHero(`content.areas.${i}.photo`, `areas.${i}.title`, `areas.${i}.lead`) + `
+  <section class="sec svc" data-sec="area-intro" data-label="Page intro">
+    <div class="svc-body">${E(`areas.${i}.body`, 'p', 'lede svc-answer')}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
+    <ul class="checks"><li>Custom homes, additions and remodels</li><li>One team for design, pricing and the build</li><li>Design selections at our studio in Grand Rapids</li></ul>
+  </section>
+  <section class="sec more-homes" data-sec="area-homes" data-label="Homes in this town">
+    <h2 class="h-md">Spaces homes in ${esc(a.name)}</h2>
+    <div class="house-grid area-homes">${homes.map(x => `<div class="area-home">${houseCard(x.h, [])}
+      <p data-edit="content.areas.${i}.homes.${x.k}.text">${esc(x.text)}</p>
+      <p class="area-links">${link('projects/' + x.h.id, 'Walk through ' + esc(x.h.name))}${x.video ? `<a href="${esc(safeUrl(x.video))}" target="_blank" rel="noopener">Watch the drone video on YouTube</a>` : ''}</p></div>`).join('')}</div>
+  </section>
+  <section class="sec gallery-sec" data-sec="area-gallery" data-label="Page photos">
+    <div class="sec-head"><h2 class="h-md">Photos from ${esc(a.name)}</h2><p>Real Spaces homes. Tap a photo to see it bigger.</p></div>
+    ${tileGrid(photos, false)}
+    <p class="sec-more">${link('projects', 'See every project', 'btn btn-line')}</p>
+  </section>
+  <section class="sec svc-more" data-sec="area-details" data-label="Cost, timing and details">
+    ${areaFacts()}
+    ${serviceProof()}
+    <div class="svc-block"><h2 class="h-sm">More towns we build in</h2>
+      <ul class="town-list">${others.map(x => `<li>${link('areas/' + x.id, esc(x.name))}</li>`).join('')}<li>${link('areas', 'Every town')}</li></ul>
+    </div>
+    ${serviceLinks()}
+  </section>` + contactBlock();
+}
+
+function areasHub() {
+  const list = T('areas') || [];
+  const covered = list.flatMap(a => a.towns);
+  const otherHomes = houses().filter(h => h.town !== 'West Michigan' && !covered.includes(h.town));
+  const rest = (T('pages.serviceTowns') || []).filter(t => !covered.includes(t) && !otherHomes.some(h => h.town === t));
+  return areaHero('content.areasHub.photo', 'areasHub.title', 'areasHub.lead') + `
+  <section class="sec svc" data-sec="areas-intro" data-label="Page intro">
+    <div class="svc-body">${E('areasHub.body', 'p', 'lede svc-answer')}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
+  </section>
+  <section class="sec more-homes" data-sec="areas-list" data-label="Town pages">
+    <div class="house-grid">${list.map(a => { const c = a.photo; return `<a class="house-card" href="#/areas/${a.id}"><span class="hc-img">${pic(c, SIZES.third, `<img ${imgAttrs(c, SIZES.third)} alt="${esc(altOf(c))}" loading="lazy" fetchpriority="low">`)}</span>
+      <span class="hc-name">${esc(a.name)}</span><span class="hc-meta">${a.homes.length} Spaces home${a.homes.length > 1 ? 's' : ''}</span></a>`; }).join('')}</div>
+  </section>
+  <section class="sec svc-more" data-sec="areas-more" data-label="More towns">
+    ${otherHomes.length ? `<div class="svc-block">${E('areasHub.otherTitle', 'h2', 'h-sm')}<ul class="town-list">${otherHomes.map(h => `<li>${link('projects/' + h.id, esc(h.town))}</li>`).join('')}</ul></div>` : ''}
+    <div class="svc-block">${E('areasHub.alsoTitle', 'h2', 'h-sm')}<ul class="town-list">${rest.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
+      ${T('pages.serviceCounties') ? `<p class="svc-counties">We also build across ${E('pages.serviceCounties')}</p>` : ''}</div>
+    ${areaFacts()}
+    ${serviceLinks()}
+  </section>` + contactBlock();
 }
 
 /* Our Projects: houses first, then a house's rooms, then a room's photos.
@@ -1017,6 +1094,8 @@ const PAGES = {
     desc: (id, room) => { const h = project(id); if (!h) return ''; const n = photosOf(h.id).length;
       return room && ROOMS[room] ? `${ROOMS[room]} photos from ${h.name} in ${h.town}, built by Spaces Designer Homes.`
         : `${h.name} in ${h.town}, ${{ custom: 'a custom home', addition: 'an addition', remodel: 'remodeling work' }[h.kind] || 'a home'} by Spaces Designer Homes. Walk through ${n} photos room by room.`; } },
+  areas: { title: id => { const a = (T('areas') || []).find(x => x.id === id); return a ? a.title : 'Where we build'; }, render: areasPage,
+    desc: id => { const a = (T('areas') || []).find(x => x.id === id); return a ? a.body : T('areasHub.body'); } },
   studio: { title: () => 'Design Studio', render: studioPage },
   about: { title: () => 'Our Story', render: aboutPage },
   team: { title: id => { const m = T('team').find(x => x.id === id); return m ? `${m.name}, ${m.role}` : 'Our Team'; }, render: teamPage,

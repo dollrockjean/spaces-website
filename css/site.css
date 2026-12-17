@@ -766,3 +766,7 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
 .svc-faq > a { display: inline-block; margin-top: 16px; text-decoration: underline; text-underline-offset: 4px; }
 /* Build overview has four pages: four across on wide screens instead of three and one left over. */
 @container site (min-width: 1000px) { .site .hub-grid:has(> .path:nth-child(4):last-child) .path:nth-child(n) { grid-column: span 3; } }
+
+/* Town pages (Dec 17 2026): a short line under each home card, then its links. */
+.area-home p { margin: 10px 0 0; }
+.area-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }

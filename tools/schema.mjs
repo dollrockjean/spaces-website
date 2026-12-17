@@ -98,6 +98,20 @@ export function schemaFor(path, d, SITE, pages) {
       '@type': 'FAQPage', url: url(path),
       mainEntity: pg.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
     });
+  } else if (top === 'areas' && id) {
+    // A town page: the same building service, for the towns the page names, with the real homes shown there.
+    const a = (C.areas || []).find(x => x.id === id);
+    if (a) out.push({
+      '@type': 'Service', name: a.title, serviceType: 'Custom home building', description: a.body,
+      url: url(path), image: img(a.photo), provider: biz,
+      areaServed: a.towns.map(t => ({ '@type': 'City', name: `${t}, Michigan` })),
+      subjectOf: a.homes.map(x => d.PROJECTS.find(h => h.id === x.project)).filter(Boolean).map(h => ({ '@type': 'ImageGallery', name: h.name, url: url('projects/' + h.id) })),
+    });
+  } else if (top === 'areas') {
+    out.push({
+      '@type': 'ItemList', name: (here.name || clean(here.title)),
+      itemListElement: (C.areas || []).map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: url('areas/' + a.id) })),
+    });
   } else if (top === 'studio') {
     // The Design Studio: home design and selections, in the page's own words.
     const pg = C.pages.studio;

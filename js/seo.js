@@ -24,6 +24,8 @@ const SDH_SEO = (() => {
       d: 'Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and clear numbers before we start.' },
     projects: { t: 'Custom Home Projects and Photos' + SUF, name: 'Our Projects',
       d: 'See real Spaces homes in Saugatuck, Fennville, Holland, Lowell, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.' },
+    areas: { t: 'Where We Build in West Michigan' + SUF, name: 'Where We Build',
+      d: 'Towns where Spaces Designer Homes builds custom homes, additions and remodels, from Grand Rapids to the lakeshore, with real Spaces homes in each one.' },
     studio: { t: 'Home Design Studio in Grand Rapids' + SUF, name: 'Design Studio',
       d: 'Home design and selections at the Spaces Design Studio in Grand Rapids: 2D and 3D models, real samples, and cabinets, counters, floors, tile and lighting.' },
     about: { t: 'Our Story' + SUF, name: 'Our Story',
@@ -57,6 +59,17 @@ const SDH_SEO = (() => {
     'planning-guide': { t: 'Plan a Custom Home in West Michigan' + SUF,
       d: 'What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.' },
   };
+  // Town pages: only towns with a finished Spaces home on the site.
+  const AREAS = {
+    holland: { t: 'Custom Home Builder in Holland, MI' + SUF, name: 'Holland',
+      d: 'Custom homes, additions and remodels in Holland, MI, designed and built by one Spaces team. See the Holland Cottage room by room and what a build costs.' },
+    'saugatuck-douglas-fennville': { t: 'Custom Homes in Saugatuck, Douglas and Fennville', name: 'Saugatuck, Douglas and Fennville',
+      d: 'Custom homes, additions and remodels in Saugatuck, Douglas and Fennville by Spaces Designer Homes. See our Saugatuck and Fennville homes room by room.' },
+    'spring-lake-grand-haven': { t: 'Custom Homes in Spring Lake and Grand Haven, MI', name: 'Spring Lake and Grand Haven',
+      d: 'Custom homes, additions and remodels in Spring Lake and Grand Haven by Spaces Designer Homes. Walk through our Spring Lake home and watch its drone video.' },
+    'south-haven': { t: 'Custom Homes in South Haven, MI' + SUF, name: 'South Haven',
+      d: 'Custom homes, additions and remodels in South Haven, MI by Spaces Designer Homes. Walk through South Haven Living room by room and watch its drone video.' },
+  };
   const project = id => (typeof PROJECTS !== 'undefined' ? PROJECTS : []).find(p => p.id === id);
   const photoCount = id => (typeof PHOTOS !== 'undefined' ? PHOTOS : []).filter(p => p.project === id).length;
   const where = h => (h.town && h.town !== 'West Michigan' ? `${h.town}, Michigan` : 'West Michigan');
@@ -70,6 +83,7 @@ const SDH_SEO = (() => {
     if (!r) return {};
     const { name, param: id, sub } = r;
     if (name === 'blog' && id) return POSTS[id] || {};
+    if (name === 'areas' && id) return AREAS[id] || {};
     if (name === 'projects' && id) {
       const h = project(id);
       if (!h) return {};
@@ -113,6 +127,6 @@ const SDH_SEO = (() => {
     title: (r, fallback) => entry(r).t || fallback,
     desc: (r, fallback) => trim(entry(r).d || fallback),
     /* Short label for breadcrumbs and llms.txt (route key, e.g. "custom-homes"). */
-    name: key => (PAGES[key] || {}).name,
+    name: key => { const [k, id] = String(key).split('/'); return k === 'areas' && id ? (AREAS[id] || {}).name : (PAGES[key] || {}).name; },
   };
 })();

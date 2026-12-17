@@ -1,0 +1,49 @@
+Source: https://dollrockjean.github.io/spaces-website/areas/
+
+# Where we build
+
+Grand Rapids and the West Michigan lakeshore
+
+Spaces Designer Homes designs and builds custom homes, additions and remodels across Grand Rapids and the West Michigan lakeshore. Each town page below shows real Spaces homes built there, with photos you can walk through room by room.
+
+[Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
+
+[![Wide view of the white cottage front in Holland Cottage, Holland, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland1 Spaces home](https://dollrockjean.github.io/spaces-website/areas/holland/)[![Aerial view of the lakefront home in Saugatuck Living, Saugatuck, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/saugatuck-living-drone-view.jpg) Saugatuck, Douglas and Fennville2 Spaces homes](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)[![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring Lake and Grand Haven1 Spaces home](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)[![Two-story home with wraparound porch in South Haven Living, South Haven, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven1 Spaces home](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+
+## Other towns with a Spaces home
+
+- [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
+- [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
+
+## We also build in
+
+- Grand Rapids
+- East Grand Rapids
+- Ada
+- Caledonia
+- Norton Shores
+- Pentwater
+- Ludington
+- Manistee
+
+We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
+
+## Before you build
+
+- A nicely appointed 3,000 sq ft custom home in West Michigan runs about $750,000 all-in, plus your lot
+- No per-square-foot pricing and no minimum budget
+- 6 to 8 months from groundbreaking to move-in
+- Design selections included, at our Design Studio in Grand Rapids
+- 12-month warranty plus the Keyholder Program
+
+[Is your lot buildable?](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[What a custom home costs](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[Planning a custom home](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[Questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[info@spacesdesignerhomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)

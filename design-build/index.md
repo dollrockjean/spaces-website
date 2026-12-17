@@ -57,18 +57,20 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 - Ada
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
-- [Holland](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
-- [Saugatuck](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
-- Douglas
-- [Fennville](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
-- [South Haven](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
-- Grand Haven
-- [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
+- [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
+- [Saugatuck](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Douglas](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+- [Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [Spring Lake](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - Norton Shores
 - [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
 - Pentwater
 - Ludington
 - Manistee
+
+[See every town we build in](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 
