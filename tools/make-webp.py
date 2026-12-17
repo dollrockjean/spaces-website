@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Make lighter WebP copies of the site's photos: python3 tools/make-webp.py  (needs Pillow: pip install Pillow)
 
-For every photo in js/imgmeta.js it writes assets/img/<name>.webp, assets/img/md/<name>.webp and
-assets/img/sm/<name>.webp, each made from the full-size photo at the same size as its JPEG twin.
+For every photo in js/imgmeta.js it writes assets/img/<name>.webp, assets/img/md/<name>.webp,
+assets/img/sm/<name>.webp and a 960-pixel phone size assets/img/ph/<name>.webp, each made from the full-size photo at the same size as its JPEG twin.
 Then it rewrites the WEBP list at the end of js/imgmeta.js. The site only offers a WebP copy for
 photos on that list, so a photo added later without WebP copies still shows (as its JPEG).
 Existing .webp files are kept unless you pass --redo. Run it after adding photos, then node tools/build.mjs."""
@@ -35,6 +35,12 @@ for name in names:
         size = Image.open(twin).size
         im = full if size == full.size else full.resize(size, Image.LANCZOS)
         im.save(out, 'WEBP', quality=QUALITY, method=6)   # Pillow writes no camera or GPS data unless asked
+    # The phone size (ph/) exists only as WebP: 960 pixels on the long side, from the full-size photo.
+    ph = os.path.join(IMG, 'ph', os.path.splitext(name)[0] + '.webp')
+    if ok and (redo or not os.path.exists(ph)):
+        os.makedirs(os.path.dirname(ph), exist_ok=True)
+        k = min(1, 960 / max(full.size))
+        full.resize((round(full.size[0] * k), round(full.size[1] * k)), Image.LANCZOS).save(ph, 'WEBP', quality=QUALITY, method=6)
     if ok:
         done.append(name)
 
