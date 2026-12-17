@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/
 
 [Back to Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
 
-# Kitchen in Modern Farmhouse, West Michigan
+# Kitchen in Modern Farmhouse, Caledonia, Michigan
 
 Modern Farmhouse2 photos
 

@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/
 
 # Modern Farmhouse
 
-West Michigan13 photos
+Caledonia, Michigan13 photos
 
 ![Modern Farmhouse, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg)
 

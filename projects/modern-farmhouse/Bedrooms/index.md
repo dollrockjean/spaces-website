@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/
 
 [Back to Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
 
-# Bedrooms in Modern Farmhouse, West Michigan
+# Bedrooms in Modern Farmhouse, Caledonia, Michigan
 
 Modern Farmhouse3 photos
 

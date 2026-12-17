@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "h": "f156fd8dda96",
+  "h": "7d65bf60a89a",
   "d": "2026-12-17"
  },
  "build/index.html": {
@@ -12,27 +12,27 @@
   "d": "2026-12-17"
  },
  "design-build/index.html": {
-  "h": "4f61b42afcf2",
+  "h": "10f9d196da66",
   "d": "2026-12-17"
  },
  "custom-homes/index.html": {
-  "h": "eb3cf16cc924",
+  "h": "7a55b65c1c48",
   "d": "2026-12-17"
  },
  "additions/index.html": {
-  "h": "2c48169a07a0",
+  "h": "c33e178e4af4",
   "d": "2026-12-17"
  },
  "remodeling/index.html": {
-  "h": "cedcbca10c8f",
+  "h": "de55c1f80ba9",
   "d": "2026-12-17"
  },
  "projects/index.html": {
-  "h": "626ee5ad6936",
+  "h": "469d296b59c3",
   "d": "2026-12-17"
  },
  "studio/index.html": {
-  "h": "a9a339faade2",
+  "h": "2f4af3eff6a1",
   "d": "2026-12-17"
  },
  "about/index.html": {
@@ -48,7 +48,7 @@
   "d": "2026-12-17"
  },
  "blog/index.html": {
-  "h": "5a70d90e8703",
+  "h": "cab7ff998ef1",
   "d": "2026-12-17"
  },
  "faq/index.html": {
@@ -60,7 +60,7 @@
   "d": "2026-12-17"
  },
  "areas/index.html": {
-  "h": "cdbfb81ce274",
+  "h": "c5f2082c11f5",
   "d": "2026-12-17"
  },
  "contact/index.html": {
@@ -76,7 +76,7 @@
   "d": "2026-12-17"
  },
  "projects/saugatuck-living/index.html": {
-  "h": "e1b73f8d61bc",
+  "h": "e481672fb7fd",
   "d": "2026-12-17"
  },
  "projects/saugatuck-living/FullFront/index.html": {
@@ -92,7 +92,7 @@
   "d": "2026-12-17"
  },
  "projects/fennville-cottage/index.html": {
-  "h": "f10fdf63685d",
+  "h": "fda11d7659fa",
   "d": "2026-12-17"
  },
  "projects/fennville-cottage/OtherAngles/index.html": {
@@ -116,39 +116,39 @@
   "d": "2026-12-17"
  },
  "projects/modern-farmhouse/index.html": {
-  "h": "3b1ad30b466e",
+  "h": "f34c13020f17",
   "d": "2026-12-17"
  },
  "projects/modern-farmhouse/FullFront/index.html": {
-  "h": "9d7aadc1f0dc",
+  "h": "848204857240",
   "d": "2026-12-17"
  },
  "projects/modern-farmhouse/IntFrontEntrance/index.html": {
-  "h": "0ed2afa39834",
+  "h": "735648a2d77d",
   "d": "2026-12-17"
  },
  "projects/modern-farmhouse/LivingAreas/index.html": {
-  "h": "2a7a077ab886",
+  "h": "fd795c61e1d9",
   "d": "2026-12-17"
  },
  "projects/modern-farmhouse/Kitchen/index.html": {
-  "h": "c6d06c456be5",
+  "h": "67ec63563c27",
   "d": "2026-12-17"
  },
  "projects/modern-farmhouse/Mudroom/index.html": {
-  "h": "cfc08b5b0d52",
+  "h": "99d95dea4f19",
   "d": "2026-12-17"
  },
  "projects/modern-farmhouse/MasterBath/index.html": {
-  "h": "df916926b48a",
+  "h": "657e49579425",
   "d": "2026-12-17"
  },
  "projects/modern-farmhouse/SecondaryBaths/index.html": {
-  "h": "c529d019f8e1",
+  "h": "8e04522d77fb",
   "d": "2026-12-17"
  },
  "projects/modern-farmhouse/Bedrooms/index.html": {
-  "h": "b1761bbb463b",
+  "h": "5be774d9eada",
   "d": "2026-12-17"
  },
  "projects/lowell-contemporary/index.html": {
@@ -312,7 +312,7 @@
   "d": "2026-12-17"
  },
  "projects/more-work/index.html": {
-  "h": "e4c13cbe4141",
+  "h": "c095f3b05b06",
   "d": "2026-12-17"
  },
  "projects/more-work/FullFront/index.html": {
@@ -364,23 +364,35 @@
   "d": "2026-12-17"
  },
  "blog/five-steps/index.html": {
-  "h": "04c949732c8a",
+  "h": "9fd639833504",
   "d": "2026-12-17"
  },
  "areas/holland/index.html": {
-  "h": "9750ae51c3d2",
+  "h": "dcd4147d951f",
   "d": "2026-12-17"
  },
  "areas/saugatuck-douglas-fennville/index.html": {
-  "h": "c90a5c73c778",
+  "h": "8941645f2af1",
   "d": "2026-12-17"
  },
  "areas/spring-lake-grand-haven/index.html": {
-  "h": "ffd1a5b8bcf3",
+  "h": "e422bdc2c560",
   "d": "2026-12-17"
  },
  "areas/south-haven/index.html": {
-  "h": "5cdf268641c1",
+  "h": "7d1dcf661d87",
+  "d": "2026-12-17"
+ },
+ "areas/lowell/index.html": {
+  "h": "2cdfb190e03c",
+  "d": "2026-12-17"
+ },
+ "areas/muskegon/index.html": {
+  "h": "2bcfcd4a4cf3",
+  "d": "2026-12-17"
+ },
+ "areas/caledonia/index.html": {
+  "h": "fa6b108be0ce",
   "d": "2026-12-17"
  }
 }

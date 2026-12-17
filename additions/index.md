@@ -48,8 +48,8 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 - Grand Rapids
 - East Grand Rapids
 - Ada
-- Caledonia
-- [Lowell](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
+- [Caledonia](https://dollrockjean.github.io/spaces-website/areas/caledonia/)
+- [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Douglas](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
@@ -57,8 +57,8 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 - [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
 - [Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - [Spring Lake](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
-- Norton Shores
-- [Muskegon](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
+- [Norton Shores](https://dollrockjean.github.io/spaces-website/areas/muskegon/)
+- [Muskegon](https://dollrockjean.github.io/spaces-website/areas/muskegon/)
 - Pentwater
 - Ludington
 - Manistee
