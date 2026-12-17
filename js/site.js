@@ -321,6 +321,9 @@ const voice = () => (VOICES[App.state.settings.voice] ? App.state.settings.voice
 const EV = (k, tag = 'span', cls = '') => E(`voice.${voice()}.${k}`, tag, cls);
 // Only plain web links are allowed in places people can edit (no javascript: and the like).
 const safeUrl = u => (/^(https?:|mailto:|tel:|#|\/|assets\/)/i.test(String(u || '').trim()) ? String(u).trim() : '#');
+/* Email addresses as people see them: our domain in title case (Tim, Dec 17 2026), e.g. Info@SpacesDesignerHomes.com.
+   Only the shown text changes; the mailto: address stays as it is. */
+const shownEmail = e => String(e || '').replace(/^[a-z]/, c => c.toUpperCase()).replace(/@spacesdesignerhomes\.com$/i, '@SpacesDesignerHomes.com');
 const link = (route, label, cls = '') => `<a href="#/${route}"${cls ? ` class="${cls}"` : ''}>${label}</a>`;
 
 /* Line drawings for the process steps, built on the roof-and-chimney shape of the Spaces icon. */
@@ -382,7 +385,7 @@ function header() {
     <div class="m-scrim" aria-hidden="true"></div>
     <div class="mmenu" id="mmenu" inert>
       <ul>${mobile}<li style="--i:${NAV.length}"><a href="#/contact" class="m-contact">Contact us</a></li></ul>
-      <p class="m-reach"><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${esc(T('biz.phone'))}</a><a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a></p>
+      <p class="m-reach"><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${esc(T('biz.phone'))}</a><a href="mailto:${esc(T('biz.email'))}">${esc(shownEmail(T('biz.email')))}</a></p>
     </div>
   </header>`;
 }
@@ -395,12 +398,11 @@ function footer() {
         <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
         <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('areas', 'Where We Build')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
         <div><h2>Why Spaces</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li></ul></div>
-        <div><h2>Reach us</h2><ul class="reach">
+        <div><h2>Contact Us</h2><ul class="reach">
           <li><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${E('biz.phone')}</a></li>
-          <li><a href="mailto:${esc(T('biz.email'))}">${E('biz.email')}</a></li>
+          <li><a class="ftr-email" href="mailto:${esc(T('biz.email'))}"><span data-edit="content.biz.email">${esc(shownEmail(T('biz.email'))).replace('@', '<wbr>@')}</span></a></li>
           <li><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${E('biz.street')}<br>${E('biz.city')}</a></li>
-          <li class="social"><a href="${esc(safeUrl(T('biz.facebook')))}" target="_blank" rel="noopener noreferrer">Facebook</a><a href="${esc(safeUrl(T('biz.instagram')))}" target="_blank" rel="noopener noreferrer">Instagram</a>${T('biz.youtube') ? `<a href="${esc(safeUrl(T('biz.youtube')))}" target="_blank" rel="noopener noreferrer">YouTube</a>` : ''}</li>
-          <li class="social">${[['google', 'Google reviews'], ['houzz', 'Houzz'], ['bbb', 'BBB']].filter(([k]) => T(`biz.${k}`)).map(([k, l]) => `<a href="${esc(safeUrl(T(`biz.${k}`)))}" target="_blank" rel="noopener noreferrer">${l}</a>`).join('')}</li>
+          <li class="social">${[['bbb', 'BBB'], ['houzz', 'Houzz'], ['facebook', 'Facebook'], ['youtube', 'YouTube'], ['instagram', 'Instagram'], ['google', 'Google reviews']].filter(([k]) => T(`biz.${k}`)).map(([k, l]) => `<a href="${esc(safeUrl(T(`biz.${k}`)))}" target="_blank" rel="noopener noreferrer">${l}</a>`).join('')}</li>
         </ul></div>
       </div>
     </div>
@@ -597,7 +599,7 @@ function contactBlock(head = 'h2') {   // the Contact page passes h1: it is that
     <div class="contact-text">${EV('contactTitle', head, 'h-lg')}${EV('contactBody', 'p', 'lede')}
       <ul class="contact-ways">
         <li><span>Call us</span><a href="tel:${tel}">${esc(T('biz.phone'))}</a></li>
-        <li><span>Email</span><a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a></li>
+        <li><span>Email</span><a href="mailto:${esc(T('biz.email'))}">${esc(shownEmail(T('biz.email')))}</a></li>
         <li><span>Visit the studio</span><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${esc(T('biz.street'))}, Grand Rapids</a></li>
       </ul></div>
     <form class="contact-form" novalidate data-clarity-mask="True" data-t="${Date.now()}">
@@ -1116,7 +1118,7 @@ function termsPage() {
     ${E('terms.title', 'h1', 'h-lg')}<p class="legal-date">${E('terms.updated')}</p>${E('terms.intro', 'p', 'lede')}
     ${T('terms.sections').map((s, i) => `<h2 class="h-sm" data-edit="content.terms.sections.${i}.h">${esc(s.h)}</h2>${s.p.map((t, j) => `<p data-edit="content.terms.sections.${i}.p.${j}">${esc(t)}</p>`).join('')}`).join('')}
     <h2 class="h-sm">Questions</h2>
-    <p>Spaces Designer Homes LLC, ${esc(T('biz.street'))}, ${esc(T('biz.city'))}. Call <a href="tel:${tel}">${esc(T('biz.phone'))}</a> or email <a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a>. See also our ${link('privacy-policy', 'privacy policy')}.</p>
+    <p>Spaces Designer Homes LLC, ${esc(T('biz.street'))}, ${esc(T('biz.city'))}. Call <a href="tel:${tel}">${esc(T('biz.phone'))}</a> or email <a href="mailto:${esc(T('biz.email'))}">${esc(shownEmail(T('biz.email')))}</a>. See also our ${link('privacy-policy', 'privacy policy')}.</p>
   </section>`;
 }
 
@@ -1126,7 +1128,7 @@ function privacyPage() {
     ${E('privacy.title', 'h1', 'h-lg')}<p class="legal-date">${E('privacy.updated')}</p>${E('privacy.intro', 'p', 'lede')}
     ${T('privacy.sections').map((s, i) => `<h2 class="h-sm" data-edit="content.privacy.sections.${i}.h">${esc(s.h)}</h2>${s.p.map((t, j) => `<p data-edit="content.privacy.sections.${i}.p.${j}">${esc(t)}</p>`).join('')}`).join('')}
     <h2 class="h-sm">Contact us about your information</h2>
-    <p>Spaces Designer Homes LLC, ${esc(T('biz.street'))}, ${esc(T('biz.city'))}. Call <a href="tel:${tel}">${esc(T('biz.phone'))}</a> or email <a href="mailto:${esc(T('biz.email'))}">${esc(T('biz.email'))}</a>.</p>
+    <p>Spaces Designer Homes LLC, ${esc(T('biz.street'))}, ${esc(T('biz.city'))}. Call <a href="tel:${tel}">${esc(T('biz.phone'))}</a> or email <a href="mailto:${esc(T('biz.email'))}">${esc(shownEmail(T('biz.email')))}</a>.</p>
     ${tracking() ? '<p><button class="linklike" type="button" data-cookie-choices>Change my cookie choice</button></p>' : ''}
   </section>`;
 }
