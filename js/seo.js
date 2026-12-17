@@ -48,6 +48,7 @@ const SDH_SEO = (() => {
   };
   // Blog posts: the post's own wording, with a shorter title and a description built from the post itself.
   const POSTS = {
+    'what-is-design-build': { t: 'What Is Design Build in Grand Rapids?' + SUF, d: 'Design-build in Grand Rapids: one team designs and builds your home under one agreement, with your budget guiding the plan from the first sketch.' },
     'buildable-lots': { t: 'Buildable Lots in West Michigan' + SUF,
       d: 'How to tell if a West Michigan lot is buildable: survey, slope, wetlands, city water or a well, septic costs and the tests to get before you close.' },
     'what-does-it-cost': { t: 'Custom Home Cost in West Michigan' + SUF,
