@@ -299,12 +299,15 @@ function imgAttrs(v, sizes = SIZES.full) {
 // The same photo as a lighter WebP file, when tools/make-webp.py has made one (WEBP in js/imgmeta.js lists them).
 // <picture> lets the browser take the WebP and fall back to the JPEG in the <img> if it can't show WebP.
 const hasWebp = f => typeof WEBP !== 'undefined' && WEBP.includes(f);
+// Photos whose WebP files were remade: a new ?v= number makes browsers and the web host fetch the new file
+// instead of a copy they kept (photos are kept for a week). Raise the number each time a photo is redone.
+const WEBP_VERSION = { '2025-10-img_1031.jpg': 2 };
 function pic(v, sizes, img) {
   const p = photo(v), f = p && p.src, m = f && IMGMETA[f];
   if (!m || !hasWebp(f)) return img;
   const long = Math.max(m[0], m[1]);
   const at = n => Math.round(m[0] * Math.min(1, n / long));
-  const w = f.replace(/\.jpe?g$/i, '.webp');
+  const w = f.replace(/\.jpe?g$/i, '.webp') + (WEBP_VERSION[f] ? `?v=${WEBP_VERSION[f]}` : '');
   // WebP has an extra phone size (ph, 960 on the long side): most phones need about 720-1100 pixels across.
   const set = [`${IMG}sm/${w} ${at(640)}w`, `${IMG}ph/${w} ${at(960)}w`, `${IMG}md/${w} ${at(1280)}w`];
   if (long > 1280) set.push(`${IMG}${w} ${m[0]}w`);
