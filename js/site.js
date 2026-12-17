@@ -655,7 +655,7 @@ function serviceTowns() {
   const to = t => { const a = area(t), h = home(t); return a ? `#/areas/${a.id}` : h ? `#/projects/${h.id}` : ''; };
   return `<div class="svc-block svc-where">${E('pages.whereTitle', 'h2', 'h-sm')}${E('pages.whereNote', 'p')}
       <ul class="town-list">${towns.map(t => { const u = to(t); return `<li>${u ? `<a href="${u}">${esc(t)}</a>` : esc(t)}</li>`; }).join('')}</ul>
-      ${(T('areas') || []).length ? `<p>${link('areas', 'See every town we build in')}</p>` : ''}
+      ${(T('areas') || []).length ? `<p>${link('areas', 'See the Spaces homes in each town')}</p>` : ''}
       ${T('pages.serviceCounties') ? `<p class="svc-counties">We also build across ${E('pages.serviceCounties')}</p>` : ''}
     </div>`;
 }
