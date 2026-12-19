@@ -66,9 +66,9 @@ const good = { name: 'Pat Example', email: 'Pat@Example.com', phone: '616-555-01
 const scripts = ['js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
 
 /* Opens the contact page in a pretend browser whose network goes to `net(body) -> {ok,json|throw}`. */
-function openContact(net) {
+function openContact(net, cfg = { form: 'https://script.google.com/macros/s/TEST/exec' }) {
   const html = page({ base: '/', site: 'https://spacesdesignerhomes.com/', index: true })
-    .replace(/<meta name="sdh-config"[^>]*>/, `<meta name="sdh-config" content="${JSON.stringify({ form: 'https://script.google.com/macros/s/TEST/exec' }).replace(/"/g, '&quot;')}">`);
+    .replace(/<meta name="sdh-config"[^>]*>/, `<meta name="sdh-config" content="${JSON.stringify(cfg).replace(/"/g, '&quot;')}">`);
   const vc = new VirtualConsole();
   const dom = new JSDOM(html, { url: 'https://spacesdesignerhomes.com/contact/?team=off', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
   const w = dom.window;
@@ -219,6 +219,36 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
     await new Promise(r => setTimeout(r, 30));
     ok(!!s.w.document.querySelector(want) && !s.w.document.querySelector('.not-found'), `stray percent: ${path} shows the Contact page`, s.w.document.title);
   }
+}
+
+{ // HubSpot route (Shari's Contact Us form): no Sheet address at all, the message goes to api.hsforms.com
+  const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' } };
+  const okHs = async () => ({ ok: true, status: 200, json: async () => ({ inlineMessage: 'Thanks' }) });
+  const s = openContact(okHs, cfg);
+  s.fill({ name: 'Pat Q Example', place: 'Holland', kind: 'A remodel', msg: 'We want a new kitchen.' }); await s.send();
+  const c = s.calls[0] || {};
+  ok(s.calls.length === 1 && c.url === 'https://api.hsforms.com/submissions/v3/integration/submit/245324294/e3f7dd1c-83ee-44f3-9724-c00211e84cfd', 'HubSpot: posts to the HubSpot form API with the portal and form id', c.url);
+  const f = Object.fromEntries(((c.body || {}).fields || []).map(x => [x.name, x.value]));
+  ok(f.firstname === 'Pat' && f.lastname === 'Q Example' && f.email === 'pat@example.com' && f.phone === '616-555-0100', 'HubSpot: name split into firstname/lastname, email and phone sent', JSON.stringify(f));
+  ok(/Planning: A remodel/.test(f.message) && /City or township: Holland/.test(f.message) && /We want a new kitchen\./.test(f.message), 'HubSpot: kind, city and message all land in the message field (Shari\'s form has no city or kind field)', f.message);
+  ok(!('city' in f) && !('place' in f) && !('kind' in f), 'HubSpot: only fields that exist on the form are sent');
+  ok(c.body && c.body.context && /spacesdesignerhomes\.com/.test(c.body.context.pageUri), 'HubSpot: page address sent as context');
+  ok(/Thanks! We got your message/.test(s.msg.textContent), 'HubSpot: thanks shows after HubSpot accepts');
+}
+{ // HubSpot refuses: the visitor never sees thanks
+  const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' } };
+  const s = openContact(async () => ({ ok: false, status: 500, json: async () => ({}) }), cfg);
+  s.fill(); await s.send();
+  ok(!/Thanks! We got your message/.test(s.msg.textContent) && /not working right now|could not/i.test(s.msg.textContent) && s.form.elements.name.value === 'Pat Example', 'HubSpot error: no fake thanks, typed text kept, call/email offered', s.msg.textContent);
+  const s2 = openContact(async () => ({ ok: false, status: 400, json: async () => ({ errors: [{ errorType: 'INVALID_EMAIL' }] }) }), cfg);
+  s2.fill(); await s2.send();
+  ok(/check your email address/.test(s2.msg.textContent), 'HubSpot invalid email: asks to check the address');
+}
+{ // CSP lets the page reach HubSpot only when a HubSpot form is configured
+  const { csp } = await import('./lib.mjs');
+  const base = { origin: 'https://spacesdesignerhomes.com/', analyticsHosts: ['spacesdesignerhomes.com'], hubspotId: '245324294', hubspotHost: 'js-na2.hs-scripts.com' };
+  ok(/connect-src[^;]*https:\/\/api\.hsforms\.com/.test(csp({ ...base, hubspotForms: { contact: 'x' } })), 'CSP: connect-src allows api.hsforms.com when a HubSpot form is set');
+  ok(!/https:\/\/api\.hsforms\.com/.test(csp({ ...base })), 'CSP: api.hsforms.com not listed when no HubSpot form is set');
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);
