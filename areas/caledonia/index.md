@@ -18,7 +18,19 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 
 A white modern farmhouse with a vaulted living room, beams and a fireplace, a white oak kitchen island with gold pendants, white oak mudroom lockers, a primary bath and a lower-level family room.
 
+This home is in Caledonia Township on well and septic. We used the lot's natural slope for a walkout lower level, and the permit stayed simple.
+
 [Walk through Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
+
+## Building in Caledonia: what to know
+
+- **Permits.** Caledonia Township runs its own Building Department. A new home application also goes to the township's planning, zoning, utilities and fire departments, and it needs a zoning compliance form. A typical permit takes about 30 days.
+- **Water and sewer.** Some lots connect to township sewer and water. Others need a private well and septic system, permitted and inspected by the Kent County Health Department. Book the well inspection early so it does not hold up your occupancy permit.
+- **Driveways.** Every new home needs a driveway permit from the Kent County Road Commission. A private road that serves more than one home also needs a recorded driveway maintenance agreement.
+- **Lakes, streams and wetlands.** Building within 500 feet of a lake, stream, river or wetland needs a soil erosion permit from the Kent County Road Commission, and the township asks for a stormwater permit for site work.
+- **Big homes.** Homes over 3,500 square feet of living space need sealed plans.
+- **Zoning.** Lot size and setbacks depend on the zoning district. We check it before you buy.
+- **Schools.** Caledonia Community Schools serves the Caledonia area.
 
 ## Photos *from Caledonia*
 

@@ -512,7 +512,7 @@ const SECTION_RENDER = {
   },
   awards() {
     return `<section class="sec award-strip" data-sec="awards" data-label="Award & ratings">
-      <a class="award-badge" href="#/awards"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
+      <a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
       ${proofList()}
     </section>`;
   },
@@ -714,6 +714,24 @@ function areaFacts() {
     </div>`;
 }
 
+// Town photos that are not our work: each shows its photographer and license, as the license asks.
+function photoCredit(p) {
+  const c = p.credit;
+  if (!c) return '';
+  const title = c.file ? `<a href="${esc(safeUrl(c.file))}" target="_blank" rel="noopener">${esc(c.title)}</a>` : esc(c.title);
+  const lic = c.licenseUrl ? `<a href="${esc(safeUrl(c.licenseUrl))}" target="_blank" rel="noopener license">${esc(c.license)}</a>` : esc(c.license);
+  return `<span class="photo-credit">Photo: ${title}${c.by ? ' by ' + esc(c.by) : ''}, ${lic}${c.via ? ', ' + esc(c.via) : ''}</span>`;
+}
+function townPhotos(a) {
+  const list = (a.townPhotos || []).map(photo).filter(Boolean);
+  if (!list.length) return '';
+  const sizes = list.length > 1 ? SIZES.half : SIZES.full;
+  return `<section class="sec town-photos" data-sec="area-town-photos" data-label="Town photos">
+    <div class="town-photo-grid">${list.map(p => `<figure class="town-photo">${pic(p.id, sizes, `<img ${imgAttrs(p.id, sizes)} alt="${esc(altOf(p.id))}" loading="lazy" decoding="async">`)}
+      <figcaption>${p.caption ? `<span>${esc(p.caption)}</span> ` : ''}${photoCredit(p)}</figcaption></figure>`).join('')}</div>
+  </section>`;
+}
+
 function areasPage(id) {
   const list = T('areas') || [];
   const i = list.findIndex(a => a.id === id);
@@ -727,12 +745,19 @@ function areasPage(id) {
     <div class="svc-body">${E(`areas.${i}.body`, 'p', 'lede svc-answer')}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
     <ul class="checks"><li>Custom homes, additions and remodels</li><li>One team for design, pricing and the build</li><li>Design selections at our studio in Grand Rapids</li></ul>
   </section>
+  ${townPhotos(a)}
   <section class="sec more-homes" data-sec="area-homes" data-label="Homes in this town">
     <h2 class="h-md">Spaces homes in ${esc(a.name)}</h2>
     <div class="house-grid area-homes">${homes.map(x => `<div class="area-home">${houseCard(x.h, [])}
       <p data-edit="content.areas.${i}.homes.${x.k}.text">${esc(x.text)}</p>
+      ${x.lot ? `<p class="area-lot" data-edit="content.areas.${i}.homes.${x.k}.lot">${esc(x.lot)}</p>` : ''}
       <p class="area-links">${link('projects/' + x.h.id, 'Walk through ' + esc(x.h.name))}${x.video ? `<a href="${esc(safeUrl(x.video))}" target="_blank" rel="noopener">${esc(x.videoLabel || 'Watch the drone video on YouTube')}</a>` : ''}</p></div>`).join('')}</div>
   </section>
+  ${a.local ? `<section class="sec svc-more area-local" data-sec="area-local" data-label="What to know about building here">
+    <div class="svc-block"><h2 class="h-sm" data-edit="content.areas.${i}.local.title">${esc(a.local.title)}</h2>
+      <ul class="local-list">${a.local.items.map((x, k) => `<li><strong data-edit="content.areas.${i}.local.items.${k}.h">${esc(x.h)}.</strong> <span data-edit="content.areas.${i}.local.items.${k}.p">${esc(x.p)}</span></li>`).join('')}</ul>
+    </div>
+  </section>` : ''}
   <section class="sec gallery-sec" data-sec="area-gallery" data-label="Page photos">
     <div class="sec-head"><h2 class="h-md">Photos from ${esc(a.name)}</h2><p>Real Spaces homes. Tap a photo to see it bigger.</p></div>
     ${tileGrid(photos, false)}
@@ -1038,8 +1063,10 @@ function awardsPage() {
   return `<section class="sec awards" data-sec="awards-top" data-label="Awards">
     ${E('awards.title', 'h1', 'h-lg')}${E('awards.lead', 'p', 'lede')}
     <div class="award-card">
-      <img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async">
-      <div>${E('awards.award', 'h2', 'h-md')}${E('awards.awardDetail', 'p', 'award-detail')}${E('awards.awardText', 'p')}</div>
+      <span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span>
+      <div class="award-body">${E('awards.award', 'h2', 'h-md')}${E('awards.awardDetail', 'p', 'award-detail')}${E('awards.awardText', 'p')}${E('awards.awardJudging', 'p')}
+        <ul class="award-criteria">${(T('awards.awardCriteria') || []).map((c, i) => `<li><strong data-edit="content.awards.awardCriteria.${i}.name">${esc(c.name)}:</strong> <span data-edit="content.awards.awardCriteria.${i}.text">${esc(c.text)}</span></li>`).join('')}</ul>
+        ${E('awards.awardClose', 'p')}<p class="award-tag slogan">${E('footer.tagline')}</p></div>
     </div>
   </section>
   ${photos.length ? `<section class="sec gallery-sec" data-sec="award-photos" data-label="Award photos">

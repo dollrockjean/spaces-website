@@ -18,7 +18,19 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 
 A two-story home with a wraparound porch on a wide lawn, a vaulted living room with a loft overlook, a fireplace and a kitchen island with blue stools.
 
+This home is in Casco Township, just north of South Haven, on public water and sewer. A nearby drain meant a soil erosion permit, even though the lot is not on Lake Michigan.
+
 [Walk through South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[Watch the drone video on YouTube](https://youtu.be/uQq0VcGX6_I)
+
+## Building in South Haven: what to know
+
+- **Permits.** In the City of South Haven, a zoning compliance permit comes first, then the building permit from the city's Building Services Department. Electrical permits go through Michigan Township Services, and mechanical and plumbing permits through the State of Michigan. A typical permit takes about 30 days, and lakeshore, dune and wetland lots take longer.
+- **Water, sewer and power.** For a new home in the city, the Department of Public Works sets up water, sewer and electric connections. The city asks you to call DPW before you apply for the building permit.
+- **North of the city.** Casco Township, in Allegan County, uses Michigan Township Services for zoning, inspections and permits. Wells and septic systems there go through the Allegan County Health Department.
+- **South and east of the city.** Rural lots in Van Buren County need a well and septic system, permitted by the Van Buren/Cass District Health Department. Driveways need a Van Buren County Road Commission permit, and soil erosion permits come from the Van Buren County Drain Commissioner.
+- **Lake Michigan, dunes and wetlands.** Critical Dune Area, High Risk Erosion Area, Lake Michigan, wetland and floodplain permits all come from the State of Michigan (EGLE). In a High Risk Erosion Area, a new home must sit back far enough for 30 or 60 years of projected erosion.
+- **Zoning.** The city's zoning ordinance sets minimum lot size, setbacks, lot coverage and height. We check it with you before you buy.
+- **Living here.** Van Buren State Park, minutes from South Haven, has about a mile of Lake Michigan beach backed by tall dunes.
 
 ## Photos from *South Haven*
 
