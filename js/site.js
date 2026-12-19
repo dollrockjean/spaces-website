@@ -602,7 +602,7 @@ function contactBlock(head = 'h2') {   // the Contact page passes h1: it is that
         <li><span>Email</span><a href="mailto:${esc(T('biz.email'))}">${esc(shownEmail(T('biz.email')))}</a></li>
         <li><span>Visit the studio</span><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${esc(T('biz.street'))}, Grand Rapids</a></li>
       </ul></div>
-    <form class="contact-form" novalidate data-clarity-mask="True" data-t="${Date.now()}">
+    <form class="contact-form" novalidate data-hs-do-not-collect="true" data-clarity-mask="True" data-t="${Date.now()}">
       <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
       <label>Email<input name="email" type="email" autocomplete="email" required maxlength="150"></label>
       <label><span>Phone <span class="opt">(optional)</span></span><input name="phone" type="tel" autocomplete="tel" maxlength="30"></label>
@@ -1346,26 +1346,32 @@ document.addEventListener('touchend', e => {
    and one message per minute from the same browser. Whatever people type is cleaned and cut
    to a sensible length before it goes anywhere. The Google Sheet side checks all of this again.
    Sending is honest: "thanks" shows only after the Sheet confirms, a failed send keeps what was typed and offers phone and a ready-made email. */
-const FORM_ENDPOINT = SDH.form || '';
+const FORM_ENDPOINT = SDH.form || '';   // the add-only Google Sheet script address, set in tools/site.config.json (see contact-form/SETUP.md)
 /* HubSpot route: when tools/site.config.json lists hubspotForms, a message goes straight to that HubSpot form (portal + form id, both public)
-   and "thanks" shows only after HubSpot accepts it. Each form (contact, university) has its own id; one without an id falls back to the Sheet address. */
+   and "thanks" shows only after HubSpot accepts it. Each form (contact, university) has its own id; one without an id falls back to the Sheet address.
+   It only sends from the real domain (analyticsHosts), so the github.io preview and local tests never reach HubSpot. */
 const HS = SDH.hs || null;
-const hsTarget = kind => (HS && HS.portal && HS[kind]) ? 'https://api.hsforms.com/submissions/v3/integration/submit/' + encodeURIComponent(HS.portal) + '/' + encodeURIComponent(HS[kind]) : '';
+const hsTarget = kind => (HS && HS.portal && HS[kind] && (SDH.hosts || []).includes(location.hostname))
+  ? 'https://api.hsforms.com/submissions/v3/integration/submit/' + encodeURIComponent(HS.portal) + '/' + encodeURIComponent(HS[kind]) : '';
 const hsFields = data => {
   const parts = data.name.split(' '), first = parts.shift() || '', last = parts.join(' ');
-  const note = [data.kind && 'Planning: ' + data.kind, data.place && 'City or township: ' + data.place, data.heard && 'Heard about us: ' + data.heard, data.message].filter(Boolean).join('\n');
+  // Their own words first; the project type, place, how they heard and where they came from go at the end, so nothing is lost.
+  const extra = [data.kind && 'Planning: ' + data.kind, data.place && 'City or township: ' + data.place, data.heard && 'Heard about us: ' + data.heard,
+    (data.ref || data.tag) && 'Came from: ' + [data.ref, data.tag].filter(Boolean).join(' / ')].filter(Boolean).join('\n');
+  const note = [data.message, extra].filter(Boolean).join('\n\n');
   const rows = data.form === 'university' ? [['email', data.email]] : [['firstname', first], ['lastname', last], ['email', data.email], ['phone', data.phone], ['message', note]];
   return rows.filter(r => r[1]).map(([name, value]) => ({ name, value }));
 };
 async function postHubspot(url, data, signal) {
-  const hutk = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1];
+  let hutk = ''; try { hutk = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1] || ''; } catch (e) { /* cookies blocked */ }
   const body = { fields: hsFields(data), context: { pageUri: location.href, pageName: document.title, ...(hutk ? { hutk } : {}) } };
   const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
   if (r.ok) return { ok: true };
   let j = null; try { j = await r.json(); } catch (e) { /* not json */ }
   if (r.status === 400 && j && /EMAIL/i.test(JSON.stringify(j.errors || []))) return { ok: false, error: 'email' };
-  throw new Error('http ' + r.status);
-}   // the add-only Google Sheet script address, set in tools/site.config.json (see contact-form/SETUP.md)
+  if (r.status === 429 || r.status >= 500) throw new Error('http ' + r.status);   // busy or down: try once more
+  return { ok: false, error: 'hubspot' };   // any other refusal: say it did not send, keep what they typed, no second try
+}
 const FORM_TIMING = { minMs: 3000, retryMs: 1500, timeoutMs: 20000 };
 const clean = (v, max) => String(v || '').normalize('NFC').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').replace(/[<>]/g, '').replace(/[ \t]+/g, ' ').trim().slice(0, max);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
