@@ -703,7 +703,11 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
 .award-card .award-img { width: 120px; height: 120px; }
 .award-card .h-md { margin: 0 0 6px; }
 .award-card .award-detail { margin: 0 0 16px; color: var(--accent-ink); font-weight: 600; letter-spacing: .02em; }
-.award-card p:last-child { margin: 0; color: var(--soft); line-height: 1.65; max-width: 40em; }
+.award-body > p:not(.award-detail) { margin: 0 0 1em; color: var(--soft); line-height: 1.65; max-width: 40em; }
+.award-criteria { margin: 0 0 1em; padding-left: 1.2em; color: var(--soft); line-height: 1.65; max-width: 40em; }
+.award-criteria li { margin: 0 0 .4em; }
+.award-criteria strong { color: var(--ink); }
+.award-body > p.award-tag { margin: 0; color: var(--accent-ink); white-space: pre-wrap; }   /* pre-wrap keeps both spaces after "Vision." */
 @container site (min-width: 760px) { .award-card { grid-template-columns: 150px 1fr; gap: 32px; padding: 44px; } .award-card .award-img { width: 150px; height: 150px; } }
 .award-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .award-photos .mo, .award-photos .mo:first-child, .award-photos .mo:nth-child(even):last-child { grid-column: auto; grid-row: auto; }

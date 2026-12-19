@@ -10,7 +10,18 @@ Recognized for the way we do business, not just the homes we build.
 
 BBB of Michigan, Category II: 4–15 Employees
 
-We’re honored to share that Spaces Designer Homes has been named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees). For a builder, it comes down to keeping our word: honest numbers, no surprises, and the same care behind the walls as in the parts you can see.
+We’re honored to share that Spaces Designer Homes has been named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees).
+
+The Torch Awards for Ethics aren’t a popularity contest. An independent panel of business, nonprofit and community leaders judges each entry against organizations of similar size. They look at four things:
+
+- **Character:** a leader who sets the tone for ethical behavior
+- **Culture:** a workplace built on trust, clear purpose and room to grow
+- **Customers:** practices that build honest, lasting relationships, including fixing issues proactively
+- **Community:** giving value back to the people and places we serve
+
+For a family choosing a design-build firm, that is what ethics looks like day to day. Thank you to our clients, our team and our trade partners.
+
+Your Vision. Our Masterpiece.
 
 ## From *the awards*
 
