@@ -811,6 +811,7 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
 .town-photo-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); }
 .town-photo { margin: 0; }
 .town-photo img { display: block; width: 100%; height: auto; }
+.town-photo.is-tall { max-width: 480px; }
 .town-photo figcaption { margin-top: 8px; font-size: .85rem; line-height: 1.45; }
 .photo-credit { display: block; opacity: .8; }
 .area-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }

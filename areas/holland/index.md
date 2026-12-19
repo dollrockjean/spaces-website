@@ -12,6 +12,10 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 - One team for design, pricing and the build
 - Design selections at our studio in Grand Rapids
 
+![Red tulips in front of the De Zwaan windmill on Windmill Island, Holland, Michigan](https://dollrockjean.github.io/spaces-website/assets/img/town-holland-de-zwaan-windmill-tulips.jpg)
+
+De Zwaan windmill and tulips on Windmill Island Photo: [De Zwaan (windmill)](https://commons.wikimedia.org/wiki/File:De_Zwaan_(windmill).jpg) by Astridmigu7, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons
+
 ## Spaces homes *in Holland*
 
 [![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
