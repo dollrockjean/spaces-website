@@ -62,7 +62,7 @@ export function csp(cfg) {
   const hsImg = ['https://*.hubspot.com', 'https://*.hsforms.com', 'https://*.hs-banner.com', 'https://*.hsappstatic.net', 'https://*.hubspot.net'];
   const script = ["'self'", ...(tracking ? ['https://www.googletagmanager.com', 'https://www.clarity.ms', 'https://scripts.clarity.ms'] : []), ...(hs ? hsScript : [])];
   const connect = ["'self'", 'https://script.google.com', 'https://script.googleusercontent.com', ...(form && !/script\.google\.com$/.test(form) ? [form] : []),
-    ...(tracking ? ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com', 'https://*.clarity.ms', 'https://c.bing.com'] : []), ...(hs ? hsConnect : [])];
+    ...(tracking ? ['https://*.google-analytics.com', 'https://*.analytics.google.com', 'https://*.googletagmanager.com', 'https://*.clarity.ms', 'https://c.bing.com'] : []), ...(hs ? hsConnect : []), ...(cfg.hubspotForms ? ['https://api.hsforms.com'] : [])];
   const img = ["'self'", 'data:', 'blob:', ...(tracking ? ['https://*.google-analytics.com', 'https://*.googletagmanager.com', 'https://*.clarity.ms', 'https://c.bing.com'] : []), ...(hs ? hsImg : [])];
   const frame = ['https://www.youtube-nocookie.com', 'https://player.vimeo.com', ...(hs ? ['https://*.hubspot.com', 'https://*.hsforms.net', 'https://*.hsforms.com'] : [])];
   return `default-src 'self'; script-src ${script.join(' ')}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src ${img.join(' ')}; media-src 'self' https:; frame-src ${frame.join(' ')}; connect-src ${connect.join(' ')}; form-action 'self'; base-uri 'self'; object-src 'none'`;
@@ -85,7 +85,8 @@ export function redirectLines(r) {
 
 /* The few settings the page's own code reads (form address, analytics ids). Nothing secret: all of it is public by design. */
 export function configMeta(cfg) {
-  const j = JSON.stringify({ form: cfg.formEndpoint || '', ga4: cfg.ga4Id || '', clarity: cfg.clarityId || '', hosts: cfg.analyticsHosts || [] });
+  const hsf = cfg.hubspotForms && cfg.hubspotId ? { portal: String(cfg.hubspotId), ...cfg.hubspotForms } : undefined;
+  const j = JSON.stringify({ form: cfg.formEndpoint || '', ...(hsf ? { hs: hsf } : {}), ga4: cfg.ga4Id || '', clarity: cfg.clarityId || '', hosts: cfg.analyticsHosts || [] });
   return `<meta name="sdh-config" content="${j.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">`;
 }
 
