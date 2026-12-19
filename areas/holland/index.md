@@ -18,7 +18,17 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 
 A white cottage with a navy kitchen island, a linear fireplace on a shiplap wall, a sunroom, a pantry and a mudroom with lockers.
 
+We took down an older house in Park Township and built this one in its place, across the street from Lake Macatawa. That close to the lake, a soil erosion permit comes with the job.
+
 [Walk through Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
+
+## Building in Holland: what to know
+
+- **Permits.** In the City of Holland, permits come from Community & Neighborhood Services at City Hall. The city says plan review and approval for a new home takes 2 to 4 weeks once it is submitted. Building, electrical, mechanical and plumbing permits are issued separately, and the site plan is checked against the zoning ordinance.
+- **Townships around Holland.** Much of the land around the city is in townships, such as Park Township on the north shore of Lake Macatawa, and the rules change from one to the next. We confirm which township a lot is in before you buy.
+- **Well and septic.** Lots without city utilities need well and septic permits from the county health department: the Ottawa County Department of Public Health north of the county line, and the Allegan County Health Department south of it.
+- **Lakeshore and wetlands.** Wetlands within 1,000 feet of Lake Michigan, or within 500 feet of an inland lake or stream, are regulated by the State of Michigan. Lake Michigan dune lots may need a state Critical Dune Area permit.
+- **Schools.** Holland Public Schools and West Ottawa Public Schools are both part of the Ottawa Area ISD.
 
 ## Photos *from Holland*
 

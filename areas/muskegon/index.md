@@ -18,7 +18,18 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 
 A modern home on a dune lot overlooking Muskegon Lake, with a lake-view deck, a living room with tall lake-view windows and a kitchen with open shelves.
 
+This home sits on top of a dune, yet the lot falls outside the state's Critical Dune Area, so no state dune permit was needed. The City of Muskegon walked us through its permits quickly.
+
 [Walk through Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
+
+## Building in Muskegon: what to know
+
+- **Permits.** In the City of Muskegon, building permits and inspections are handled by SAFEbuilt for the city. In Norton Shores, the city's Building Division issues permits, and a home plan review takes at least 2 weeks. Lakeshore and dune lots take longer.
+- **Dune lots.** Parts of the City of Muskegon are in a state-designated Critical Dune Area. Building a house, a driveway, a septic system or a retaining wall there needs a permit from the State of Michigan (EGLE). The state allows 30 days to confirm an application is complete, then 60 days to decide, or 90 days if there is a public hearing.
+- **Lake Michigan shoreline.** Some Great Lakes shoreline is a High Risk Erosion Area, where a new home must sit back far enough for 30 or 60 years of projected erosion, and any construction on the lot needs a state permit.
+- **Wetlands.** Wetlands within 1,000 feet of Lake Michigan, or within 500 feet of an inland lake or stream, are regulated by the state.
+- **Well and septic.** Where there is no city water and sewer, Muskegon County Environmental Health permits wells and septic systems. Its vacant land evaluation tells you, before you build, whether the soil can support them.
+- **Schools.** The area is served by several districts, including Muskegon, Mona Shores, North Muskegon, Reeths-Puffer, Orchard View and Fruitport. We check the district for any lot you are looking at.
 
 ## Photos *from Muskegon*
 

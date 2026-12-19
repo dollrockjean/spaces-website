@@ -769,4 +769,6 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
 
 /* Town pages (Dec 17 2026): a short line under each home card, then its links. */
 .area-home p { margin: 10px 0 0; }
+.local-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 12px; max-width: 72ch; }
+.local-list strong { font-weight: 600; }
 .area-links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
