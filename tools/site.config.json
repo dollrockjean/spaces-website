@@ -5,6 +5,7 @@
   "index": false,
   "contentSignal": "search=yes, ai-input=yes, ai-train=no",
   "formEndpoint": "",
+  "hubspotForms": { "contact": "e3f7dd1c-83ee-44f3-9724-c00211e84cfd" },
   "ga4Id": "",
   "clarityId": "",
   "analyticsHosts": [

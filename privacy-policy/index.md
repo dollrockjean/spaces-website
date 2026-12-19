@@ -10,7 +10,7 @@ This page explains what Spaces Designer Homes LLC collects when you use this web
 
 When you use the contact form or sign up for Spaces University, we receive what you type: your name, email, phone number if you add one, the city or township of your property, the kind of project, your message, and how you heard about us if you tell us.
 
-We use it to answer you and to plan your project. It is saved in a private spreadsheet that only people at Spaces can open, and we get an email about each message. We do not sell it, rent it or share it with advertisers. We keep it for as long as we need it to work with you, and we delete it when you ask.
+We use it to answer you and to plan your project. It is saved in our secure business records, which only select people at Spaces can open, and we get an email about each message. We do not sell it, rent it or share it with advertisers. We keep it for as long as we need it to work with you, and we delete it when you ask.
 
 ## How you found us
 
