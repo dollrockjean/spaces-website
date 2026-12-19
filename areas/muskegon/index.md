@@ -12,6 +12,10 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 - One team for design, pricing and the build
 - Design selections at our studio in Grand Rapids
 
+![Downtown Muskegon, Michigan, seen across Muskegon Lake](https://dollrockjean.github.io/spaces-website/assets/img/town-muskegon-skyline-lake.jpg)
+
+Downtown Muskegon across Muskegon Lake Photo: [Muskegon skyline and lake](https://commons.wikimedia.org/wiki/File:Muskegon_skyline_and_lake.jpg) by bigmikesndtech, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons
+
 ## Spaces homes *in Muskegon*
 
 [![Muskegon Dune, a Spaces Designer Homes project in Muskegon](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg) Muskegon DuneMuskegon4 photos](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)

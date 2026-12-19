@@ -12,6 +12,10 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 - One team for design, pricing and the build
 - Design selections at our studio in Grand Rapids
 
+![The Grand Haven pier and its two red lighthouses in winter, Grand Haven, Michigan](https://dollrockjean.github.io/spaces-website/assets/img/town-grand-haven-lighthouses-winter.jpg)
+
+The Grand Haven pier lighthouses in winter Photo: [Grand Haven MI Lighthouses in winter](https://commons.wikimedia.org/wiki/File:Grand_Haven_MI_Lighthouses_in_winter.jpg) by Wayne Silver, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons
+
 ## Spaces homes in Spring Lake *and Grand Haven*
 
 [![Spring Lake, a Spaces Designer Homes project in Spring Lake](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring LakeSpring Lake5 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)

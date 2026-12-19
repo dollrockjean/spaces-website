@@ -12,6 +12,14 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 - One team for design, pricing and the build
 - Design selections at our studio in Grand Rapids
 
+![The wooden Fallasburg Covered Bridge over the Flat River near Lowell, Michigan, in summer](https://dollrockjean.github.io/spaces-website/assets/img/town-lowell-fallasburg-bridge-summer.jpg)
+
+The Fallasburg Covered Bridge near Lowell, in summer Photo: [Fallasburg Covered Bridge7](https://commons.wikimedia.org/wiki/File:Fallasburg_Covered_Bridge7.jpg) by Darcyjeh5, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons
+
+![The Fallasburg Covered Bridge near Lowell, Michigan, with fall color](https://dollrockjean.github.io/spaces-website/assets/img/town-lowell-fallasburg-bridge-fall.jpg)
+
+The same bridge in the fall Photo: [Fallasburg bridge](https://commons.wikimedia.org/wiki/File:Fallasburg_bridge_(30090008494).jpg) by Christian Collins, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), via Wikimedia Commons
+
 ## Spaces homes *in Lowell*
 
 [![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
