@@ -18,7 +18,18 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 
 A two-story home with white siding and a covered porch, a dining room with a glass pendant chandelier, built-in navy mudroom lockers and a tiled shower.
 
+This home is in Spring Lake Township, right on Spring Lake. We rebuilt on the existing foundation, which kept the original setbacks, and pulled a soil erosion permit for the shoreline.
+
 [Walk through Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)[Watch the drone video on YouTube](https://youtu.be/A0Jl3bUIyLs)
+
+## Building in Spring Lake and Grand Haven: what to know
+
+- **Permits.** In Spring Lake Township, the township issues the zoning permit and Michigan Township Services issues the building, electrical, mechanical and plumbing permits. The City of Grand Haven and Grand Haven Charter Township each have their own Building Division. A typical permit takes about 30 days, and lakeshore, dune and wetland lots take longer.
+- **Wetlands.** Wetlands within 1,000 feet of Lake Michigan, or within 500 feet of Spring Lake, the Grand River or another lake or stream, are regulated by the State of Michigan. Spring Lake Township has its own wetland guidance as well.
+- **Dunes and shoreline.** Lake Michigan dune lots may be in a state Critical Dune Area, which needs a permit from the State of Michigan (EGLE) for a house, driveway, septic system or retaining wall. The state allows 30 days to confirm the application is complete and 60 days to decide.
+- **Well and septic.** Lots without public utilities need well and septic permits from the Ottawa County Department of Public Health. Its vacant land evaluation tells you up front whether a lot can support them.
+- **Soil erosion.** Earth work near water is permitted by the Ottawa County Water Resources Commissioner.
+- **Schools.** Spring Lake Public Schools and Grand Haven Area Public Schools serve the area.
 
 ## Photos from Spring Lake *and Grand Haven*
 

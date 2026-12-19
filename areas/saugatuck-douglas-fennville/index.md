@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fe
 
 # Custom homes in Saugatuck, Douglas and Fennville
 
-Lakeshore and cottage homes around Saugatuck
+Cottage and golf course homes around Saugatuck
 
 Spaces Designer Homes designs and builds custom homes, additions and remodels in Saugatuck, Douglas and Fennville. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.
 
@@ -16,7 +16,9 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 
 [![Saugatuck Living, a Spaces Designer Homes project in Saugatuck](https://dollrockjean.github.io/spaces-website/assets/img/saugatuck-living-drone-view.jpg) Saugatuck LivingSaugatuck4 photos](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
 
-A lakefront home of stone, wood and tall windows, set in a landscaped yard.
+A stone, wood and tall-window home in a golf course community near Saugatuck.
+
+This home sits in a golf course community in Saugatuck Township, on well and septic. It is far enough from the water that it needed no soil erosion permit.
 
 [Walk through Saugatuck Living](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
 
@@ -24,7 +26,17 @@ A lakefront home of stone, wood and tall windows, set in a landscaped yard.
 
 A modern cottage with an open vaulted living room, a tile fireplace, a kitchen island with stools, a screened porch, an outdoor shower and a patio with a fire pit.
 
+This cottage sits in Ganges Township, near Fennville, on its own well and septic. It is far enough from Lake Michigan that it needed no soil erosion permit, and the screened porch and outdoor shower needed nothing special on the permit.
+
 [Walk through Fennville Cottage](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
+
+## Building in Saugatuck, Douglas and Fennville: what to know
+
+- **Permits.** Each community runs its own permits. The City of Saugatuck and the City of Douglas use Michigan Township Services for building permits and inspections, and in Douglas the first step is a call to the City Planner. Saugatuck Township reviews plans through its own Building and Zoning office. Ganges Township, south of Saugatuck, uses Michigan Township Services. A typical permit takes about 30 days, and lakeshore, dune and wetland lots take longer.
+- **Water and sewer.** In the City of Saugatuck, sewer and water come from the Kalamazoo Lake Sewer and Water Authority. Rural lots need a well and septic system from the Allegan County Health Department, which sizes the septic system to the soil, the seasonal high water table, the lot size and the slope.
+- **Dunes and shoreline.** Parts of the Lake Michigan shore here are state-designated Critical Dune Area. Building a house, a driveway, a septic system or a retaining wall there needs a permit from the State of Michigan (EGLE), which allows 30 days to confirm the application is complete and 60 days to decide. Shoreline in a High Risk Erosion Area also needs a state permit and a setback.
+- **Wetlands.** Wetlands within 1,000 feet of Lake Michigan, or within 500 feet of the Kalamazoo River or another stream or lake, are regulated by the state.
+- **Schools.** Saugatuck Public Schools and Fennville Public Schools serve the area, and Hamilton Community Schools serves part of Saugatuck Township.
 
 ## Photos from Saugatuck, *Douglas and Fennville*
 
