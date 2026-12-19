@@ -512,7 +512,7 @@ const SECTION_RENDER = {
   },
   awards() {
     return `<section class="sec award-strip" data-sec="awards" data-label="Award & ratings">
-      <a class="award-badge" href="#/awards"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
+      <a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
       ${proofList()}
     </section>`;
   },
@@ -1044,7 +1044,7 @@ function awardsPage() {
   return `<section class="sec awards" data-sec="awards-top" data-label="Awards">
     ${E('awards.title', 'h1', 'h-lg')}${E('awards.lead', 'p', 'lede')}
     <div class="award-card">
-      <img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async">
+      <span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span>
       <div class="award-body">${E('awards.award', 'h2', 'h-md')}${E('awards.awardDetail', 'p', 'award-detail')}${E('awards.awardText', 'p')}${E('awards.awardJudging', 'p')}
         <ul class="award-criteria">${(T('awards.awardCriteria') || []).map((c, i) => `<li><strong data-edit="content.awards.awardCriteria.${i}.name">${esc(c.name)}:</strong> <span data-edit="content.awards.awardCriteria.${i}.text">${esc(c.text)}</span></li>`).join('')}</ul>
         ${E('awards.awardClose', 'p')}<p class="award-tag slogan">${E('footer.tagline')}</p></div>
