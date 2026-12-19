@@ -28,7 +28,8 @@ This home sits in Vergennes Township, just outside Lowell, on its own well and s
 - **Water and sewer.** City water serves the City of Lowell and the northwest part of Lowell Township. Outside that area, plan on a private well and septic system, permitted by the Kent County Health Department.
 - **Before you buy a lot.** The Kent County Health Department offers a site evaluation that tells you whether a lot can support a well and septic system. Permits and evaluations are good for 2 years.
 - **Rivers, wetlands and soil.** In Lowell Township, a septic drain field must sit at least 100 feet from any lake, stream or river. Wetlands within 500 feet of a river or stream are regulated by the State of Michigan (EGLE), and any earth change near water needs a soil erosion permit from the Kent County Road Commission.
-- **Zoning.** Lot size and setbacks depend on the zoning district. We check the township or city zoning before you buy.
+- **Zoning.** Lot size and setbacks depend on the zoning district. In Vergennes Township, the minimum is 1 acre in the R-1 district and 3 acres in the rural agricultural district, and 10,000 square feet in the lake residential district where sewer is available. We check the zoning before you buy.
+- **Living here.** The Fallasburg Covered Bridge, near Lowell, is listed on the National Register of Historic Places.
 
 ## Photos *from Lowell*
 

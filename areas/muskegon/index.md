@@ -30,6 +30,7 @@ This home sits on top of a dune, yet the lot falls outside the state's Critical 
 - **Wetlands.** Wetlands within 1,000 feet of Lake Michigan, or within 500 feet of an inland lake or stream, are regulated by the state.
 - **Well and septic.** Where there is no city water and sewer, Muskegon County Environmental Health permits wells and septic systems. Its vacant land evaluation tells you, before you build, whether the soil can support them.
 - **Schools.** The area is served by several districts, including Muskegon, Mona Shores, North Muskegon, Reeths-Puffer, Orchard View and Fruitport. We check the district for any lot you are looking at.
+- **Living here.** The City of Muskegon owns 2.5 miles of Lake Michigan beach, with Pere Marquette Park at the north end.
 
 ## Photos *from Muskegon*
 

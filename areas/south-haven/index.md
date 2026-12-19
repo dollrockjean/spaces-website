@@ -30,6 +30,7 @@ This home is in Casco Township, just north of South Haven, on public water and s
 - **South and east of the city.** Rural lots in Van Buren County need a well and septic system, permitted by the Van Buren/Cass District Health Department. Driveways need a Van Buren County Road Commission permit, and soil erosion permits come from the Van Buren County Drain Commissioner.
 - **Lake Michigan, dunes and wetlands.** Critical Dune Area, High Risk Erosion Area, Lake Michigan, wetland and floodplain permits all come from the State of Michigan (EGLE). In a High Risk Erosion Area, a new home must sit back far enough for 30 or 60 years of projected erosion.
 - **Zoning.** The city's zoning ordinance sets minimum lot size, setbacks, lot coverage and height. We check it with you before you buy.
+- **Living here.** Van Buren State Park, minutes from South Haven, has about a mile of Lake Michigan beach backed by tall dunes.
 
 ## Photos from *South Haven*
 

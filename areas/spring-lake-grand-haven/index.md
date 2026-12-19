@@ -30,6 +30,7 @@ This home is in Spring Lake Township, right on Spring Lake. We rebuilt on the ex
 - **Well and septic.** Lots without public utilities need well and septic permits from the Ottawa County Department of Public Health. Its vacant land evaluation tells you up front whether a lot can support them.
 - **Soil erosion.** Earth work near water is permitted by the Ottawa County Water Resources Commissioner.
 - **Schools.** Spring Lake Public Schools and Grand Haven Area Public Schools serve the area.
+- **Living here.** Grand Haven State Park has a half mile of sandy Lake Michigan beach, with views of the pier and its two lighthouses.
 
 ## Photos from Spring Lake *and Grand Haven*
 

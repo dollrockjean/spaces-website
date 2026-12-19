@@ -37,6 +37,7 @@ This cottage sits in Ganges Township, near Fennville, on its own well and septic
 - **Dunes and shoreline.** Parts of the Lake Michigan shore here are state-designated Critical Dune Area. Building a house, a driveway, a septic system or a retaining wall there needs a permit from the State of Michigan (EGLE), which allows 30 days to confirm the application is complete and 60 days to decide. Shoreline in a High Risk Erosion Area also needs a state permit and a setback.
 - **Wetlands.** Wetlands within 1,000 feet of Lake Michigan, or within 500 feet of the Kalamazoo River or another stream or lake, are regulated by the state.
 - **Schools.** Saugatuck Public Schools and Fennville Public Schools serve the area, and Hamilton Community Schools serves part of Saugatuck Township.
+- **Living here.** Oval Beach, run by the City of Saugatuck, sits among tall dunes where the Kalamazoo River winds into Lake Michigan.
 
 ## Photos from Saugatuck, *Douglas and Fennville*
 
