@@ -1045,7 +1045,9 @@ function awardsPage() {
     ${E('awards.title', 'h1', 'h-lg')}${E('awards.lead', 'p', 'lede')}
     <div class="award-card">
       <img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async">
-      <div>${E('awards.award', 'h2', 'h-md')}${E('awards.awardDetail', 'p', 'award-detail')}${E('awards.awardText', 'p')}</div>
+      <div class="award-body">${E('awards.award', 'h2', 'h-md')}${E('awards.awardDetail', 'p', 'award-detail')}${E('awards.awardText', 'p')}${E('awards.awardJudging', 'p')}
+        <ul class="award-criteria">${(T('awards.awardCriteria') || []).map((c, i) => `<li><strong data-edit="content.awards.awardCriteria.${i}.name">${esc(c.name)}:</strong> <span data-edit="content.awards.awardCriteria.${i}.text">${esc(c.text)}</span></li>`).join('')}</ul>
+        ${E('awards.awardClose', 'p')}<p class="award-tag slogan">${E('footer.tagline')}</p></div>
     </div>
   </section>
   ${photos.length ? `<section class="sec gallery-sec" data-sec="award-photos" data-label="Award photos">
