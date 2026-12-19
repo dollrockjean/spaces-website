@@ -12,6 +12,10 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 - One team for design, pricing and the build
 - Design selections at our studio in Grand Rapids
 
+![The Grand Haven pier and its two red lighthouses in winter, Grand Haven, Michigan](https://dollrockjean.github.io/spaces-website/assets/img/town-grand-haven-lighthouses-winter.jpg)
+
+The Grand Haven pier lighthouses in winter Photo: [Grand Haven MI Lighthouses in winter](https://commons.wikimedia.org/wiki/File:Grand_Haven_MI_Lighthouses_in_winter.jpg) by Wayne Silver, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), via Wikimedia Commons
+
 ## Spaces homes in Spring Lake *and Grand Haven*
 
 [![Spring Lake, a Spaces Designer Homes project in Spring Lake](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring LakeSpring Lake5 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
@@ -30,6 +34,7 @@ This home is in Spring Lake Township, right on Spring Lake. We rebuilt on the ex
 - **Well and septic.** Lots without public utilities need well and septic permits from the Ottawa County Department of Public Health. Its vacant land evaluation tells you up front whether a lot can support them.
 - **Soil erosion.** Earth work near water is permitted by the Ottawa County Water Resources Commissioner.
 - **Schools.** Spring Lake Public Schools and Grand Haven Area Public Schools serve the area.
+- **Living here.** Grand Haven State Park has a half mile of sandy Lake Michigan beach, with views of the pier and its two lighthouses.
 
 ## Photos from Spring Lake *and Grand Haven*
 
