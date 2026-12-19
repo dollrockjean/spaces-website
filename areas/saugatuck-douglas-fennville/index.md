@@ -12,6 +12,10 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 - One team for design, pricing and the build
 - Design selections at our studio in Grand Rapids
 
+![Aerial view of Saugatuck, Michigan, its marinas on the Kalamazoo River and the wooded dunes toward Lake Michigan](https://dollrockjean.github.io/spaces-website/assets/img/town-saugatuck-aerial-kalamazoo-river.jpg)
+
+Saugatuck from the air, with the Kalamazoo River and Lake Michigan beyond Photo: [Saugatuck, Michigan](https://commons.wikimedia.org/wiki/File:Saugatuck,_Michigan.jpg) by WMrapids, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via Wikimedia Commons
+
 ## Spaces homes in Saugatuck, *Douglas and Fennville*
 
 [![Saugatuck Living, a Spaces Designer Homes project in Saugatuck](https://dollrockjean.github.io/spaces-website/assets/img/saugatuck-living-drone-view.jpg) Saugatuck LivingSaugatuck4 photos](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)

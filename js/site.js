@@ -727,7 +727,7 @@ function townPhotos(a) {
   if (!list.length) return '';
   const sizes = list.length > 1 ? SIZES.half : SIZES.full;
   return `<section class="sec town-photos" data-sec="area-town-photos" data-label="Town photos">
-    <div class="town-photo-grid">${list.map(p => `<figure class="town-photo">${pic(p.id, sizes, `<img ${imgAttrs(p.id, sizes)} alt="${esc(altOf(p.id))}" loading="lazy" decoding="async">`)}
+    <div class="town-photo-grid">${list.map(p => `<figure class="town-photo${(IMGMETA[p.src] || [4, 3])[1] > (IMGMETA[p.src] || [4, 3])[0] ? ' is-tall' : ''}">${pic(p.id, sizes, `<img ${imgAttrs(p.id, sizes)} alt="${esc(altOf(p.id))}" loading="lazy" decoding="async">`)}
       <figcaption>${p.caption ? `<span>${esc(p.caption)}</span> ` : ''}${photoCredit(p)}</figcaption></figure>`).join('')}</div>
   </section>`;
 }

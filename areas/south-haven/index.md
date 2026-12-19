@@ -12,6 +12,10 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 - One team for design, pricing and the build
 - Design selections at our studio in Grand Rapids
 
+![The red South Haven South Pierhead Light at the end of its pier on Lake Michigan, South Haven, Michigan](https://dollrockjean.github.io/spaces-website/assets/img/town-south-haven-pierhead-light.jpg)
+
+The South Haven South Pierhead Light Photo: [South Haven South Pierhead Light](https://commons.wikimedia.org/wiki/File:South_Haven_South_Pierhead_Light_is_a_lighthouse_in_Michigan_LCCN2011630330.tif) by Carol M. Highsmith, Public domain, Library of Congress, via Wikimedia Commons
+
 ## Spaces homes in *South Haven*
 
 [![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)

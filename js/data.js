@@ -101,6 +101,9 @@ let PHOTOS = [
   { id: "town-lowell-fall", src: "town-lowell-fallasburg-bridge-fall.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "The Fallasburg Covered Bridge near Lowell, Michigan, with fall color", caption: "The same bridge in the fall", credit: {"title": "Fallasburg bridge", "by": "Christian Collins", "license": "CC BY-SA 2.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/", "file": "https://commons.wikimedia.org/wiki/File:Fallasburg_bridge_(30090008494).jpg", "via": "via Wikimedia Commons"} },
   { id: "town-muskegon", src: "town-muskegon-skyline-lake.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "Downtown Muskegon, Michigan, seen across Muskegon Lake", caption: "Downtown Muskegon across Muskegon Lake", credit: {"title": "Muskegon skyline and lake", "by": "bigmikesndtech", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "file": "https://commons.wikimedia.org/wiki/File:Muskegon_skyline_and_lake.jpg", "via": "via Wikimedia Commons"} },
   { id: "town-grand-haven", src: "town-grand-haven-lighthouses-winter.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "The Grand Haven pier and its two red lighthouses in winter, Grand Haven, Michigan", caption: "The Grand Haven pier lighthouses in winter", credit: {"title": "Grand Haven MI Lighthouses in winter", "by": "Wayne Silver", "license": "CC BY 2.0", "licenseUrl": "https://creativecommons.org/licenses/by/2.0/", "file": "https://commons.wikimedia.org/wiki/File:Grand_Haven_MI_Lighthouses_in_winter.jpg", "via": "via Wikimedia Commons"} },
+  { id: "town-south-haven", src: "town-south-haven-pierhead-light.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "The red South Haven South Pierhead Light at the end of its pier on Lake Michigan, South Haven, Michigan", caption: "The South Haven South Pierhead Light", credit: {"title": "South Haven South Pierhead Light", "by": "Carol M. Highsmith", "license": "Public domain", "file": "https://commons.wikimedia.org/wiki/File:South_Haven_South_Pierhead_Light_is_a_lighthouse_in_Michigan_LCCN2011630330.tif", "via": "Library of Congress, via Wikimedia Commons"} },
+  { id: "town-saugatuck", src: "town-saugatuck-aerial-kalamazoo-river.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "Aerial view of Saugatuck, Michigan, its marinas on the Kalamazoo River and the wooded dunes toward Lake Michigan", caption: "Saugatuck from the air, with the Kalamazoo River and Lake Michigan beyond", credit: {"title": "Saugatuck, Michigan", "by": "WMrapids", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "file": "https://commons.wikimedia.org/wiki/File:Saugatuck,_Michigan.jpg", "via": "via Wikimedia Commons"} },
+  { id: "town-holland", src: "town-holland-de-zwaan-windmill-tulips.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "Red tulips in front of the De Zwaan windmill on Windmill Island, Holland, Michigan", caption: "De Zwaan windmill and tulips on Windmill Island", credit: {"title": "De Zwaan (windmill)", "by": "Astridmigu7", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "https://commons.wikimedia.org/wiki/File:De_Zwaan_(windmill).jpg", "via": "via Wikimedia Commons"} },
   { id: 'great-room', src: 'home3.jpg', project: 'more-work', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'great room with stone fireplace', tags: 'great room stone fireplace two story windows' },
   { id: 'sunroom', src: 'sunroom-copy.jpg', project: 'more-work', town: 'West Michigan', type: 'addition', cat: 'LivingAreas', desc: 'sunroom addition with wood ceiling', tags: 'sunroom addition brick wood ceiling' },
   // Remodels
@@ -568,6 +571,7 @@ const DEFAULT_CONTENT = {
   },
   areas: [
     { id: 'holland', name: 'Holland', towns: ['Holland'],
+      townPhotos: ["town-holland"],
       title: 'Custom homes in Holland, Michigan', lead: 'Custom homes, additions and remodels in Holland', photo: 'holland-wide',
       body: 'Spaces Designer Homes designs and builds custom homes, additions and remodels in Holland. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.',
       homes: [{ project: 'holland-cottage', text: 'A white cottage with a navy kitchen island, a linear fireplace on a shiplap wall, a sunroom, a pantry and a mudroom with lockers.', lot: "We took down an older house in Park Township and built this one in its place, across the street from Lake Macatawa. That close to the lake, a soil erosion permit comes with the job." }],
@@ -581,6 +585,7 @@ const DEFAULT_CONTENT = {
       ] },
       gallery: ['holland-wide', 'holland-kitchen', 'holland-fire', 'holland-sun', 'holland-mud', 'holland-bath'] },
     { id: 'saugatuck-douglas-fennville', name: 'Saugatuck, Douglas and Fennville', towns: ['Saugatuck', 'Douglas', 'Fennville'],
+      townPhotos: ["town-saugatuck"],
       title: 'Custom homes in Saugatuck, Douglas and Fennville', lead: 'Cottage and golf course homes around Saugatuck', photo: 'saugatuck-drone',
       body: 'Spaces Designer Homes designs and builds custom homes, additions and remodels in Saugatuck, Douglas and Fennville. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.',
       homes: [
@@ -613,6 +618,7 @@ const DEFAULT_CONTENT = {
       townPhotos: ["town-grand-haven"],
       gallery: ['springlake-front', 'springlake-dining', 'springlake-lockers', 'springlake-stairs', 'springlake-shower'] },
     { id: 'south-haven', name: 'South Haven', towns: ['South Haven'],
+      townPhotos: ["town-south-haven"],
       title: 'Custom homes in South Haven, Michigan', lead: 'Custom homes, additions and remodels in South Haven', photo: 'southhaven-front',
       body: 'Spaces Designer Homes designs and builds custom homes, additions and remodels in South Haven. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.',
       homes: [{ project: 'south-haven-living', text: 'A two-story home with a wraparound porch on a wide lawn, a vaulted living room with a loft overlook, a fireplace and a kitchen island with blue stools.', lot: "This home is in Casco Township, just north of South Haven, on public water and sewer. A nearby drain meant a soil erosion permit, even though the lot is not on Lake Michigan.",
