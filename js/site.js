@@ -714,6 +714,24 @@ function areaFacts() {
     </div>`;
 }
 
+// Town photos that are not our work: each shows its photographer and license, as the license asks.
+function photoCredit(p) {
+  const c = p.credit;
+  if (!c) return '';
+  const title = c.file ? `<a href="${esc(safeUrl(c.file))}" target="_blank" rel="noopener">${esc(c.title)}</a>` : esc(c.title);
+  const lic = c.licenseUrl ? `<a href="${esc(safeUrl(c.licenseUrl))}" target="_blank" rel="noopener license">${esc(c.license)}</a>` : esc(c.license);
+  return `<span class="photo-credit">Photo: ${title}${c.by ? ' by ' + esc(c.by) : ''}, ${lic}${c.via ? ', ' + esc(c.via) : ''}</span>`;
+}
+function townPhotos(a) {
+  const list = (a.townPhotos || []).map(photo).filter(Boolean);
+  if (!list.length) return '';
+  const sizes = list.length > 1 ? SIZES.half : SIZES.full;
+  return `<section class="sec town-photos" data-sec="area-town-photos" data-label="Town photos">
+    <div class="town-photo-grid">${list.map(p => `<figure class="town-photo">${pic(p.id, sizes, `<img ${imgAttrs(p.id, sizes)} alt="${esc(altOf(p.id))}" loading="lazy" decoding="async">`)}
+      <figcaption>${p.caption ? `<span>${esc(p.caption)}</span> ` : ''}${photoCredit(p)}</figcaption></figure>`).join('')}</div>
+  </section>`;
+}
+
 function areasPage(id) {
   const list = T('areas') || [];
   const i = list.findIndex(a => a.id === id);
@@ -727,6 +745,7 @@ function areasPage(id) {
     <div class="svc-body">${E(`areas.${i}.body`, 'p', 'lede svc-answer')}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
     <ul class="checks"><li>Custom homes, additions and remodels</li><li>One team for design, pricing and the build</li><li>Design selections at our studio in Grand Rapids</li></ul>
   </section>
+  ${townPhotos(a)}
   <section class="sec more-homes" data-sec="area-homes" data-label="Homes in this town">
     <h2 class="h-md">Spaces homes in ${esc(a.name)}</h2>
     <div class="house-grid area-homes">${homes.map(x => `<div class="area-home">${houseCard(x.h, [])}

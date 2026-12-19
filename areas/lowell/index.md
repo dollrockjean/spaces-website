@@ -12,6 +12,14 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 - One team for design, pricing and the build
 - Design selections at our studio in Grand Rapids
 
+![The wooden Fallasburg Covered Bridge over the Flat River near Lowell, Michigan, in summer](https://dollrockjean.github.io/spaces-website/assets/img/town-lowell-fallasburg-bridge-summer.jpg)
+
+The Fallasburg Covered Bridge near Lowell, in summer Photo: [Fallasburg Covered Bridge7](https://commons.wikimedia.org/wiki/File:Fallasburg_Covered_Bridge7.jpg) by Darcyjeh5, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via Wikimedia Commons
+
+![The Fallasburg Covered Bridge near Lowell, Michigan, with fall color](https://dollrockjean.github.io/spaces-website/assets/img/town-lowell-fallasburg-bridge-fall.jpg)
+
+The same bridge in the fall Photo: [Fallasburg bridge](https://commons.wikimedia.org/wiki/File:Fallasburg_bridge_(30090008494).jpg) by Christian Collins, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), via Wikimedia Commons
+
 ## Spaces homes *in Lowell*
 
 [![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
@@ -28,7 +36,8 @@ This home sits in Vergennes Township, just outside Lowell, on its own well and s
 - **Water and sewer.** City water serves the City of Lowell and the northwest part of Lowell Township. Outside that area, plan on a private well and septic system, permitted by the Kent County Health Department.
 - **Before you buy a lot.** The Kent County Health Department offers a site evaluation that tells you whether a lot can support a well and septic system. Permits and evaluations are good for 2 years.
 - **Rivers, wetlands and soil.** In Lowell Township, a septic drain field must sit at least 100 feet from any lake, stream or river. Wetlands within 500 feet of a river or stream are regulated by the State of Michigan (EGLE), and any earth change near water needs a soil erosion permit from the Kent County Road Commission.
-- **Zoning.** Lot size and setbacks depend on the zoning district. We check the township or city zoning before you buy.
+- **Zoning.** Lot size and setbacks depend on the zoning district. In Vergennes Township, the minimum is 1 acre in the R-1 district and 3 acres in the rural agricultural district, and 10,000 square feet in the lake residential district where sewer is available. We check the zoning before you buy.
+- **Living here.** The Fallasburg Covered Bridge, near Lowell, is listed on the National Register of Historic Places.
 
 ## Photos *from Lowell*
 
