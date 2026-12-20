@@ -784,7 +784,7 @@ function areasHub() {
   </section>
   <section class="sec more-homes" data-sec="areas-list" data-label="Town pages">
     <div class="house-grid">${list.map(a => { const c = a.photo; return `<a class="house-card" href="#/areas/${a.id}"><span class="hc-img">${pic(c, SIZES.third, `<img ${imgAttrs(c, SIZES.third)} alt="${esc(altOf(c))}" loading="lazy" fetchpriority="low">`)}</span>
-      <span class="hc-name">${esc(a.name)}</span><span class="hc-meta">${a.homes.length} Spaces home${a.homes.length > 1 ? 's' : ''}</span></a>`; }).join('')}</div>
+      <span class="hc-name">${esc(a.name)}</span></a>`; }).join('')}</div>
   </section>
   <section class="sec svc-more" data-sec="areas-more" data-label="More towns">
     ${otherHomes.length ? `<div class="svc-block">${E('areasHub.otherTitle', 'h2', 'h-sm')}<ul class="town-list">${otherHomes.map(h => `<li>${link('projects/' + h.id, esc(h.town))}</li>`).join('')}</ul></div>` : ''}
