@@ -631,7 +631,7 @@ function pageHero(key, title, lead) {
 function photoGroup(key) {
   const pg = T(`pages.${key}`);
   return `<div class="sec-head">${E(`pages.${key}.galleryTitle`, 'h2', 'h-md')}${E(`pages.${key}.galleryNote`, 'p')}</div>
-    <div class="mosaic">${pg.gallery.map((id, i) => `<button type="button" class="mo" data-lb="${i}">${I(`content.pages.${key}.gallery.${i}`, '', false, i ? SIZES.third : SIZES.half)}</button>`).join('')}</div>`;
+    <div class="mosaic">${pg.gallery.map((id, i) => { const lab = (photo(id) || {}).label; return `<button type="button" class="mo" data-lb="${i}">${I(`content.pages.${key}.gallery.${i}`, '', false, i ? SIZES.third : SIZES.half)}${lab ? `<span class="mo-cap">${esc(lab)}</span>` : ''}</button>`; }).join('')}</div>`;
 }
 
 /* Plain-worded links to the service pages, so search engines see what each page is about (Elite Strategies review, 2026-12-11). */
@@ -800,7 +800,7 @@ function areasHub() {
 const houses = () => PROJECTS.filter(p => photosOf(p.id).length);
 const roomsOf = id => CATS.map(([k, label]) => ({ k, label, photos: photosOf(id).filter(p => p.cat === k) })).filter(r => r.photos.length);
 const houseHay = h => `${h.name} ${h.town} ${KINDS[h.kind] || ''} ${photosOf(h.id).map(p => `${ROOMS[p.cat]} ${p.tags}`).join(' ')}`.toLowerCase();
-const tileGrid = (list, labels = true, eagerFirst = false) => `<div class="masonry" data-photos="${list.map(p => p.id).join(',')}">${list.map((p, i) => `<button type="button" class="tile" data-lb="${i}"><span class="tile-img" style="aspect-ratio:${(IMGMETA[p.src] || [4, 3])[0]}/${(IMGMETA[p.src] || [4, 3])[1]}">${pic(p.id, SIZES.third, `<img ${imgAttrs(p.id, SIZES.third)} alt="${esc(altOf(p.id))}"${eagerFirst && i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>`)}</span>${labels ? `<span>${esc(ROOMS[p.cat])}</span>` : ''}</button>`).join('')}</div>`;
+const tileGrid = (list, labels = true, eagerFirst = false) => `<div class="masonry" data-photos="${list.map(p => p.id).join(',')}">${list.map((p, i) => `<button type="button" class="tile" data-lb="${i}"><span class="tile-img" style="aspect-ratio:${(IMGMETA[p.src] || [4, 3])[0]}/${(IMGMETA[p.src] || [4, 3])[1]}">${pic(p.id, SIZES.third, `<img ${imgAttrs(p.id, SIZES.third)} alt="${esc(altOf(p.id))}"${eagerFirst && i === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>`)}</span>${labels ? `<span>${esc(p.label || ROOMS[p.cat])}</span>` : ''}</button>`).join('')}</div>`;
 
 function projectsPage(id, room) {
   const h = project(id);
@@ -1505,8 +1505,8 @@ function bindSite() {
     if (tile && !document.body.classList.contains('swapping')) {
       const holder = tile.parentElement;
       const list = holder.dataset.photos
-        ? holder.dataset.photos.split(',').map(photo).map(p => ({ src: fullSrc(p), alt: altOf(p.id), caption: `${ROOMS[p.cat]}, ${projName(p)}` }))
-        : $$('img', holder).map(im => ({ src: im.dataset.full || im.currentSrc || im.src, alt: im.alt, caption: im.alt.replace(/, built by Spaces Designer Homes$/, '') }));
+        ? holder.dataset.photos.split(',').map(photo).map(p => ({ src: fullSrc(p), alt: altOf(p.id), caption: p.label || `${ROOMS[p.cat]}, ${projName(p)}` }))
+        : $$('img', holder).map(im => ({ src: im.dataset.full || im.currentSrc || im.src, alt: im.alt, caption: ((im.closest('.mo') && $('.mo-cap', im.closest('.mo'))) || {}).textContent || im.alt.replace(/, built by Spaces Designer Homes$/, '') }));
       openLightbox(list, +tile.dataset.lb);
       return;
     }
