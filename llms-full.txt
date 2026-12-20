@@ -748,7 +748,7 @@ Source: https://dollrockjean.github.io/spaces-website/team/
 
 One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.
 
-[**TA** Tracy AndersonFounder / Owner](https://dollrockjean.github.io/spaces-website/team/tracy/)[**BB** Beth BuskardDesign Consultant](https://dollrockjean.github.io/spaces-website/team/beth/)[**BJ** Bill JarmanConstruction Superintendent](https://dollrockjean.github.io/spaces-website/team/bill/)[![Tim Lamson, Sales & Marketing at Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/team/tim-lamson.jpg) Tim LamsonSales & Marketing](https://dollrockjean.github.io/spaces-website/team/tim/)[**DW** Doug WickensProject Developer](https://dollrockjean.github.io/spaces-website/team/doug/)[**VW** Victoria WillisPermits & Inspections](https://dollrockjean.github.io/spaces-website/team/victoria/)
+[**TA**Coming Soon Tracy AndersonFounder / Owner](https://dollrockjean.github.io/spaces-website/team/tracy/)[**BB**Coming Soon Beth BuskardDesign Consultant](https://dollrockjean.github.io/spaces-website/team/beth/)[**BJ**Coming Soon Bill JarmanConstruction Superintendent](https://dollrockjean.github.io/spaces-website/team/bill/)[![Tim Lamson, Sales & Marketing at Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/team/tim-lamson.jpg) Tim LamsonSales & Marketing](https://dollrockjean.github.io/spaces-website/team/tim/)[**DW**Coming Soon Doug WickensProject Developer](https://dollrockjean.github.io/spaces-website/team/doug/)[**VW**Coming Soon Victoria WillisPermits & Inspections](https://dollrockjean.github.io/spaces-website/team/victoria/)
 
 ## Tell us about *your home*
 
@@ -1343,7 +1343,7 @@ Tap a room to see its photos.
 
 Source: https://dollrockjean.github.io/spaces-website/team/tracy/
 
-**TA**
+**TA**Coming Soon
 
 # Tracy Anderson
 
@@ -1365,7 +1365,7 @@ A conversation, not a sales pitch. Tell us what you're picturing and we'll reach
 
 Source: https://dollrockjean.github.io/spaces-website/team/beth/
 
-**BB**
+**BB**Coming Soon
 
 # Beth Buskard
 
@@ -1387,7 +1387,7 @@ A conversation, not a sales pitch. Tell us what you're picturing and we'll reach
 
 Source: https://dollrockjean.github.io/spaces-website/team/bill/
 
-**BJ**
+**BJ**Coming Soon
 
 # Bill Jarman
 
@@ -1429,7 +1429,7 @@ A conversation, not a sales pitch. Tell us what you're picturing and we'll reach
 
 Source: https://dollrockjean.github.io/spaces-website/team/doug/
 
-**DW**
+**DW**Coming Soon
 
 # Doug Wickens
 
@@ -1451,7 +1451,7 @@ A conversation, not a sales pitch. Tell us what you're picturing and we'll reach
 
 Source: https://dollrockjean.github.io/spaces-website/team/victoria/
 
-**VW**
+**VW**Coming Soon
 
 # Victoria Willis
 

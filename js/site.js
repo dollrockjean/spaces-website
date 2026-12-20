@@ -959,7 +959,7 @@ function teamPage(id) {
   const smSet = (m, sizes) => m.photoSm && m.photo && m.photoSm.split('/').pop() === m.photo.split('/').pop()
     ? ` srcset="${esc(m.photoSm)} 400w, ${esc(srcOf(m.photo))} 800w" sizes="${sizes}"` : '';
   const head = (m, sizes = '(min-width: 1100px) 280px, (min-width: 760px) 33vw, 50vw') => m.photo ? `<img data-img="content.team.${team.indexOf(m)}.photo" src="${esc(srcOf(m.photo))}"${smSet(m, sizes)} width="800" height="1000" alt="${esc(m.name)}, ${esc(m.role)} at Spaces Designer Homes">`
-    : `<span class="mono" data-img="content.team.${team.indexOf(m)}.photo" role="img" aria-label="${esc(m.name)}"><img src="assets/logo/logo-icon-light.svg?v=2" ${logoBox('logo-icon')} alt=""><b>${initials(m.name)}</b></span>`;
+    : `<span class="mono" data-img="content.team.${team.indexOf(m)}.photo" role="img" aria-label="${esc(m.name)}"><img src="assets/logo/logo-icon-light.svg?v=2" ${logoBox('logo-icon')} alt=""><b>${initials(m.name)}</b><small class="mono-note">Coming Soon</small></span>`;
   if (id) {
     const i = team.findIndex(m => m.id === id);
     if (i < 0) return teamPage('');
