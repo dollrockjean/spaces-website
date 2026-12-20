@@ -39,7 +39,7 @@ We took down an older house in Park Township and built this one in its place, ac
 
 Real Spaces homes. Tap a photo to see it bigger.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Before you build
 

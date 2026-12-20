@@ -40,7 +40,7 @@ This home is in Casco Township, just north of South Haven, on public water and s
 
 Real Spaces homes. Tap a photo to see it bigger.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Before you build
 

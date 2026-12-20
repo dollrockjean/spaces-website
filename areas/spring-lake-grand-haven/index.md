@@ -40,7 +40,7 @@ This home is in Spring Lake Township, right on Spring Lake. We rebuilt on the ex
 
 Real Spaces homes. Tap a photo to see it bigger.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Before you build
 

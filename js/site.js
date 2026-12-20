@@ -686,7 +686,7 @@ function servicePage(key) {
   </section>
   <section class="sec gallery-sec" data-sec="svc-gallery" data-label="Page photos">
     ${photoGroup(key)}
-    <p class="sec-more">${link('projects', 'See every project', 'btn btn-line')}</p>
+    <p class="sec-more">${link('projects', 'See more projects', 'btn btn-line')}</p>
   </section>` + SECTION_RENDER.process() + (faq.length ? `
   <section class="sec faq svc-faq" data-sec="svc-faq" data-label="Questions">
     <h2 class="h-md">Questions</h2>
@@ -761,7 +761,7 @@ function areasPage(id) {
   <section class="sec gallery-sec" data-sec="area-gallery" data-label="Page photos">
     <div class="sec-head"><h2 class="h-md">Photos from ${esc(a.name)}</h2><p>Real Spaces homes. Tap a photo to see it bigger.</p></div>
     ${tileGrid(photos, false)}
-    <p class="sec-more">${link('projects', 'See every project', 'btn btn-line')}</p>
+    <p class="sec-more">${link('projects', 'See more projects', 'btn btn-line')}</p>
   </section>
   <section class="sec svc-more" data-sec="area-details" data-label="Cost, timing and details">
     ${areaFacts()}
