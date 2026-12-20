@@ -36,7 +36,7 @@ This home is in Caledonia Township on well and septic. We used the lot's natural
 
 Real Spaces homes. Tap a photo to see it bigger.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Before you build
 

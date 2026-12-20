@@ -43,7 +43,7 @@ This home sits in Vergennes Township, just outside Lowell, on its own well and s
 
 Real Spaces homes. Tap a photo to see it bigger.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Before you build
 

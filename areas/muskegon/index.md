@@ -40,7 +40,7 @@ This home sits on top of a dune, yet the lot falls outside the state's Critical 
 
 Real Spaces homes. Tap a photo to see it bigger.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Before you build
 

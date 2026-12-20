@@ -47,7 +47,7 @@ This cottage sits in Ganges Township, near Fennville, on its own well and septic
 
 Real Spaces homes. Tap a photo to see it bigger.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Before you build
 

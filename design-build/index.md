@@ -78,7 +78,7 @@ We also build across Kent County, Ottawa County, Allegan County, Muskegon County
 
 Homes our team drew, priced and built.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Here's how we'll build *it together*
 

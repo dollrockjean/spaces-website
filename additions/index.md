@@ -71,7 +71,7 @@ We also build across Kent County, Ottawa County, Allegan County, Muskegon County
 
 Pool houses, sunrooms and porches made to match the home.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Here's how we'll build *it together*
 
