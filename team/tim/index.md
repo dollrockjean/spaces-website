@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/team/tim/
 
 Sales & Marketing
 
-Tim leads sales and marketing at Spaces, and is glad to answer your first questions about building with us.
+Tim is glad to answer your initial questions about building with Spaces Designer Homes. He also helps with where your house sits on the property and goes through the plans with you, so you get a clear quote.
 
 [Email Tim](mailto:info@spacesdesignerhomes.com?subject=Hello%20Tim%20Lamson)
 
