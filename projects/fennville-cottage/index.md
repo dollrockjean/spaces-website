@@ -18,4 +18,4 @@ Tap a room to see its photos.
 
 [![Modern Farmhouse, a Spaces Designer Homes project in Caledonia](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseCaledonia13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
 
-[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+[See more homes](https://dollrockjean.github.io/spaces-website/projects/)

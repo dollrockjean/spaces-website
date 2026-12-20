@@ -18,4 +18,4 @@ Tap a room to see its photos.
 
 [![Spring Lake, a Spaces Designer Homes project in Spring Lake](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring LakeSpring Lake5 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)[![Muskegon Dune, a Spaces Designer Homes project in Muskegon](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg) Muskegon DuneMuskegon4 photos](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)[![Pool House, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-wide.jpg) Pool HouseWest Michigan8 photos](https://dollrockjean.github.io/spaces-website/projects/pool-house/)
 
-[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+[See more homes](https://dollrockjean.github.io/spaces-website/projects/)

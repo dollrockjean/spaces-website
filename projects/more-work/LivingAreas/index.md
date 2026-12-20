@@ -12,6 +12,6 @@ Tap a photo to see it bigger.
 
 [Front](https://dollrockjean.github.io/spaces-website/projects/more-work/FullFront/)
 
-[Back to More Spaces homes](https://dollrockjean.github.io/spaces-website/projects/more-work/)[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+[Back to More Spaces homes](https://dollrockjean.github.io/spaces-website/projects/more-work/)[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 
 [How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
