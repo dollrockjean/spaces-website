@@ -358,7 +358,7 @@ const NAV = [
   { label: 'Build', hub: 'build', kids: [['design-build', 'Design-Build'], ['custom-homes', 'Custom Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
   { label: 'Our Projects', hub: 'projects', kids: [['projects', 'All Projects'], ['areas', 'Where We Build']] },
   { label: 'Design Studio', route: 'studio' },
-  { label: 'Why Spaces', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Our Team'], ['awards', 'Awards']] },
+  { label: 'Why Spaces', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Meet Your Team'], ['awards', 'Awards']] },
   { label: 'FAQ', route: 'faq' },
   { label: 'Blog', route: 'blog' },
   { label: 'University', route: 'university', soon: true },
@@ -397,7 +397,7 @@ function footer() {
       <div class="ftr-cols">
         <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
         <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('areas', 'Where We Build')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
-        <div><h2>Why Spaces</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Our Team')}</li><li>${link('awards', 'Awards')}</li></ul></div>
+        <div><h2>Why Spaces</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Meet Your Team')}</li><li>${link('awards', 'Awards')}</li></ul></div>
         <div><h2>Contact Us</h2><ul class="reach">
           <li><a href="tel:${T('biz.phone').replace(/\D/g, '')}">${E('biz.phone')}</a></li>
           <li><a class="ftr-email" href="mailto:${esc(T('biz.email'))}"><span data-edit="content.biz.email">${esc(shownEmail(T('biz.email'))).replace('@', '<wbr>@')}</span></a></li>
@@ -1127,7 +1127,7 @@ const PAGES = {
     desc: id => { const a = (T('areas') || []).find(x => x.id === id); return a ? a.body : T('areasHub.body'); } },
   studio: { title: () => 'Design Studio', render: studioPage },
   about: { title: () => 'Our Story', render: aboutPage },
-  team: { title: id => { const m = T('team').find(x => x.id === id); return m ? `${m.name}, ${m.role}` : 'Our Team'; }, render: teamPage,
+  team: { title: id => { const m = T('team').find(x => x.id === id); return m ? `${m.name}, ${m.role}` : 'Meet Your Team'; }, render: teamPage,
     desc: id => { const m = T('team').find(x => x.id === id); return m ? `${m.name}, ${m.role} at Spaces Designer Homes. ${m.bio}` : ''; } },
   blog: { title: id => (T('posts').find(p => p.id === id) || {}).title || 'Blog', render: blogPage, desc: id => (T('posts').find(p => p.id === id) || {}).excerpt },
   awards: { title: () => 'Awards', render: awardsPage, desc: () => `${T('awards.award')}, ${T('awards.awardDetail')}. Spaces Designer Homes is rated 5.0 on Houzz and 4.4 on Google.` },
