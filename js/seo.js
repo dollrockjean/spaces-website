@@ -30,7 +30,7 @@ const SDH_SEO = (() => {
       d: 'Home design and selections at the Spaces Design Studio in Grand Rapids: 2D and 3D models, real samples, and cabinets, counters, floors, tile and lighting.' },
     about: { t: 'Our Story' + SUF, name: 'Our Story',
       d: 'Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors. Read how one team designs and builds your home.' },
-    team: { t: 'Meet the Spaces Team' + SUF, name: 'Our Team',
+    team: { t: 'Meet Your Team | Custom Home Builders in West Michigan', name: 'Our Team',
       d: 'Meet the Spaces Designer Homes team. One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.' },
     awards: { t: 'BBB Torch Award for Ethics Winner' + SUF, name: 'Awards' },
     blog: { t: 'Building and Remodeling Blog' + SUF, name: 'Blog',
