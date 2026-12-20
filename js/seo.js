@@ -40,7 +40,7 @@ const SDH_SEO = (() => {
     university: { t: 'Spaces University' + SUF, name: 'Spaces University',
       d: 'Free classes and guides for anyone thinking about building or remodeling: how budgets really work, how to pick a lot, what to ask any builder, and more.' },
     contact: { t: 'Contact Spaces Designer Homes in Grand Rapids', name: 'Contact Us',
-      d: 'Tell us about your project and we will reach out to set up a time to talk. Call 616-682-7119 or visit the studio at 3624 29th St SE, Grand Rapids.' },
+      d: 'Tell us about your project and we will reach out to set up a time to talk. Call 616-682-7119 or visit the Design Studio at 3624 29th St SE, Grand Rapids.' },
     'privacy-policy': { t: 'Privacy Policy' + SUF, name: 'Privacy Policy',
       d: 'Plain-language privacy policy: what Spaces Designer Homes LLC collects when you use this website, why we collect it, and the choices you have.' },
     terms: { t: 'Terms of Use' + SUF, name: 'Terms of Use',

@@ -28,7 +28,7 @@ On its own, this website stores only one small thing in your browser: the time o
 
 ## Fonts, maps and videos
 
-The site’s fonts load from Google Fonts. The studio address links open Google Maps in a new tab. If a video from YouTube or Vimeo is added to a page, it loads that company’s player when the page opens.
+The site’s fonts load from Google Fonts. The Design Studio address links open Google Maps in a new tab. If a video from YouTube or Vimeo is added to a page, it loads that company’s player when the page opens.
 
 ## Your choices
 

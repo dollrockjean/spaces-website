@@ -175,7 +175,7 @@ ${C.voice.facts.introBody.replace(/\s*Every photo on this page[^.]*\./, '')}
 
 - Phone: ${C.biz.phone}
 - Email: ${C.biz.email}
-- Studio: ${C.biz.street}, ${C.biz.city}
+- Design Studio: ${C.biz.street}, ${C.biz.city}
 - Award: ${C.awards.award}, ${C.awards.awardDetail}
 - Ratings: ${C.awards.proof.slice(0, 2).map(x => `${x.big} ${x.label}`).join(', ')}
 - Service area: ${C.pages.serviceTowns.join(', ')}. Counties: ${C.pages.serviceCounties}
