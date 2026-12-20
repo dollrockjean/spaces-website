@@ -18,4 +18,4 @@ Tap a room to see its photos.
 
 [![Fennville Cottage, a Spaces Designer Homes project in Fennville](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Fennville CottageFennville13 photos](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)[![Modern Farmhouse, a Spaces Designer Homes project in Caledonia](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseCaledonia13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
 
-[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+[See more homes](https://dollrockjean.github.io/spaces-website/projects/)

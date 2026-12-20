@@ -18,4 +18,4 @@ Tap a room to see its photos.
 
 [![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[![Spring Lake, a Spaces Designer Homes project in Spring Lake](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring LakeSpring Lake5 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)[![Muskegon Dune, a Spaces Designer Homes project in Muskegon](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg) Muskegon DuneMuskegon4 photos](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)
 
-[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+[See more homes](https://dollrockjean.github.io/spaces-website/projects/)

@@ -846,7 +846,7 @@ function moreHomes(h) {
   return `<section class="sec more-homes" data-sec="more-homes" data-label="More homes">
     <h2 class="h-md">More homes</h2>
     <div class="house-grid">${pick.map(x => houseCard(x, [])).join('')}</div>
-    <p class="big-actions"><a class="btn btn-solid" href="#/projects">See all homes</a></p>
+    <p class="big-actions"><a class="btn btn-solid" href="#/projects">See more homes</a></p>
   </section>`;
 }
 
@@ -880,7 +880,7 @@ function roomPage(h, room) {
     ${tileGrid(list, false, true)}
     ${others.length ? `<h2 class="h-sm other-rooms-title">Other rooms in ${esc(h.name)}</h2>
     <div class="other-rooms">${others.map((r, i) => `<a class="other-room" href="#/projects/${h.id}/${r.k}">${pic(r.photos[0].id, SIZES.third, `<img ${imgAttrs(r.photos[0].id, SIZES.third)} alt=""${i < 2 && list.length <= 2 ? '' : ' loading="lazy"'}>`)}<span>${esc(r.label)}</span></a>`).join('')}</div>` : ''}
-    <p class="big-actions"><a class="btn btn-solid" href="#/projects/${h.id}">${backIcon.replace('<svg', '<svg class="btn-ico"')} Back to ${esc(h.name)}</a><a class="btn btn-line" href="#/projects">See all homes</a></p>
+    <p class="big-actions"><a class="btn btn-solid" href="#/projects/${h.id}">${backIcon.replace('<svg', '<svg class="btn-ico"')} Back to ${esc(h.name)}</a><a class="btn btn-line" href="#/projects">See more homes</a></p>
     ${kindLinks(h)}
   </section>`;
 }

@@ -18,4 +18,4 @@ Tap a room to see its photos.
 
 [![Pool House, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-wide.jpg) Pool HouseWest Michigan8 photos](https://dollrockjean.github.io/spaces-website/projects/pool-house/)[![Remodel highlights, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/home8.jpg) Remodel highlightsWest Michigan6 photos](https://dollrockjean.github.io/spaces-website/projects/remodels/)[![More Spaces homes, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg) More Spaces homesWest Michigan5 photos](https://dollrockjean.github.io/spaces-website/projects/more-work/)
 
-[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+[See more homes](https://dollrockjean.github.io/spaces-website/projects/)

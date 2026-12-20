@@ -18,4 +18,4 @@ Tap a room to see its photos.
 
 [![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
 
-[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+[See more homes](https://dollrockjean.github.io/spaces-website/projects/)

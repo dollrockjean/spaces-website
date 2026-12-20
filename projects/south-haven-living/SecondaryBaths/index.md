@@ -12,6 +12,6 @@ Tap a photo to see it bigger.
 
 [Front](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/FullFront/)[From above](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/Aerial/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/Kitchen/)
 
-[Back to South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+[Back to South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 
 [How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
