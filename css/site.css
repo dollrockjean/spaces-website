@@ -545,6 +545,8 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .mono-note { font-size: .82em; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
 .m-name { font-weight: 600; font-size: 1.04em; }
 .m-role { color: var(--soft); font-size: .9em; }
+/* One line on what each person does for a client (Tim, Dec 20 2026). */
+.m-line { margin-top: 6px; font-size: .92em; line-height: 1.45; color: var(--ink); }
 .add-member { border: 1.5px dashed var(--line); aspect-ratio: 4/5; place-items: center; align-content: center; color: var(--soft); border-radius: var(--r); }
 .add-member span { font-size: 2.2em; line-height: 1; }
 .person-grid { display: grid; gap: 32px; }

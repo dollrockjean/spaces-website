@@ -975,7 +975,7 @@ function teamPage(id) {
     <h1 class="h-lg">Our Team</h1><p class="lede">One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.</p>
     ${tabs}
     <div class="team-grid">${team.map((m, i) => `<a class="member" href="#/team/${esc(m.id)}"><figure class="headshot">${head(m)}</figure>
-      <span class="m-name" data-edit="content.team.${i}.name">${esc(m.name)}</span><span class="m-role" data-edit="content.team.${i}.role">${esc(m.role)}</span></a>`).join('')}
+      <span class="m-name" data-edit="content.team.${i}.name">${esc(m.name)}</span><span class="m-role" data-edit="content.team.${i}.role">${esc(m.role)}</span>${m.line ? `<span class="m-line" data-edit="content.team.${i}.line">${esc(m.line)}</span>` : ''}</a>`).join('')}
       <button type="button" class="member add-member edit-only"><span>+</span>Add a team member</button></div>
   </section>` + contactBlock();
 }
