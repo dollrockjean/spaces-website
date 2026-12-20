@@ -32,7 +32,7 @@ You bring the vision: the saved photos, the someday list, the way your family re
 
 ## What are *you* envisioning?
 
-[![White farmhouse front with garage in Modern Farmhouse, Caledonia, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Custom HomesBuilt from your ideas, start to finish](https://dollrockjean.github.io/spaces-website/custom-homes/)[![Pool house from the backyard in Pool House, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-house.jpg) AdditionsMore room, without moving](https://dollrockjean.github.io/spaces-website/additions/)[![Remodeled kitchen with navy cabinets and tile by Spaces Designer Homes, West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/home8.jpg) RemodelingKitchens, baths and whole homes](https://dollrockjean.github.io/spaces-website/remodeling/)[![Dining room with windows in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-dining.jpg) Our ProjectsSearch every home we have shared](https://dollrockjean.github.io/spaces-website/projects/)[![Design selections at the Spaces Designer Homes studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg) Design StudioPick every finish in one place](https://dollrockjean.github.io/spaces-website/studio/)[![Entry foyer and front door in Modern Farmhouse, Caledonia, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-entry.jpg) Meet the TeamThe people who will build with you](https://dollrockjean.github.io/spaces-website/team/)
+[![White farmhouse front with garage in Modern Farmhouse, Caledonia, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Custom HomesBuilt from your ideas, start to finish](https://dollrockjean.github.io/spaces-website/custom-homes/)[![Pool house from the backyard in Pool House, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-house.jpg) AdditionsMore room, without moving](https://dollrockjean.github.io/spaces-website/additions/)[![Remodeled kitchen with navy cabinets and tile by Spaces Designer Homes, West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/home8.jpg) RemodelingKitchens, baths and whole homes](https://dollrockjean.github.io/spaces-website/remodeling/)[![Dining room with windows in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-dining.jpg) Our ProjectsSearch every home we have shared](https://dollrockjean.github.io/spaces-website/projects/)[![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg) Design StudioPick every finish in one place](https://dollrockjean.github.io/spaces-website/studio/)[![Entry foyer and front door in Modern Farmhouse, Caledonia, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-entry.jpg) Meet the TeamThe people who will build with you](https://dollrockjean.github.io/spaces-website/team/)
 
 ## Homes we *have built*
 
@@ -88,13 +88,13 @@ Honest workFraming, waterproofing and mechanicals get the same care as the parts
 
 StewardshipA home is one of the biggest trusts a family can give. We treat it that way.
 
-![Design selections at the Spaces Designer Homes studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)
+![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)
 
 ## The Spaces *Design Studio*
 
-Our Grand Rapids studio is where your home stops being an idea. Sit down with our in-house Design Consultant, touch real samples and choose cabinets, counters, floors, tile and lighting, often in a single day.
+Our Grand Rapids Design Studio is where your home stops being an idea. Sit down with our in-house Design Consultant, touch real samples and choose cabinets, counters, floors, tile and lighting, often in a single day.
 
-[Visit the studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Visit the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## From *the blog*
 
@@ -108,4 +108,4 @@ A conversation, not a sales pitch. Tell us what you're picturing and we'll reach
 
 - Call us[616-682-7119](tel:6166827119)
 - Email[Info@SpacesDesignerHomes.com](mailto:info@spacesdesignerhomes.com)
-- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
+- Visit the Design Studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)

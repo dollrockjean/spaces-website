@@ -10,7 +10,7 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 
 - Custom homes, additions and remodels
 - One team for design, pricing and the build
-- Design selections at our studio in Grand Rapids
+- Design selections at our Design Studio in Grand Rapids
 
 ![Red tulips in front of the De Zwaan windmill on Windmill Island, Holland, Michigan](https://dollrockjean.github.io/spaces-website/assets/img/town-holland-de-zwaan-windmill-tulips.jpg)
 
@@ -78,4 +78,4 @@ A conversation, not a sales pitch. Tell us what you're picturing and we'll reach
 
 - Call us[616-682-7119](tel:6166827119)
 - Email[Info@SpacesDesignerHomes.com](mailto:info@spacesdesignerhomes.com)
-- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
+- Visit the Design Studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)

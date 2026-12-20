@@ -267,7 +267,7 @@ const srcOf = v => (!v ? '' : v.startsWith('data:') || v.includes('/') ? v : pho
 const altOf = v => {
   const p = photo(v); if (!p) return 'Photo of a Spaces Designer Homes project';
   if (p.alt) return p.alt;   // a photo that says what it is in its own words (e.g. a stock photo that is not our work)
-  if (p.project === 'studio') return `Design selections at the Spaces Designer Homes studio, ${p.town}`;
+  if (p.project === 'studio') return `Design selections at the Spaces Designer Homes Design Studio, ${p.town}`;
   const name = projName(p);   // a photo with no project name used to read "More in , Grand Rapids"
   // desc = what this photo shows, in a few plain words (PHOTOS in data.js), so photos of one room do not all share one label.
   const what = p.desc ? p.desc.charAt(0).toUpperCase() + p.desc.slice(1) : (ROOMS[p.cat] || 'Photo');
@@ -600,7 +600,7 @@ function contactBlock(head = 'h2') {   // the Contact page passes h1: it is that
       <ul class="contact-ways">
         <li><span>Call us</span><a href="tel:${tel}">${esc(T('biz.phone'))}</a></li>
         <li><span>Email</span><a href="mailto:${esc(T('biz.email'))}">${esc(shownEmail(T('biz.email')))}</a></li>
-        <li><span>Visit the studio</span><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${esc(T('biz.street'))}, Grand Rapids</a></li>
+        <li><span>Visit the Design Studio</span><a href="https://maps.google.com/?q=${encodeURIComponent(T('biz.street') + ' ' + T('biz.city'))}" target="_blank" rel="noopener">${esc(T('biz.street'))}, Grand Rapids</a></li>
       </ul></div>
     <form class="contact-form" novalidate data-hs-do-not-collect="true" data-clarity-mask="True" data-t="${Date.now()}">
       <label>Your name<input name="name" autocomplete="name" required maxlength="100"></label>
@@ -743,7 +743,7 @@ function areasPage(id) {
   return areaHero(`content.areas.${i}.photo`, `areas.${i}.title`, `areas.${i}.lead`) + `
   <section class="sec svc" data-sec="area-intro" data-label="Page intro">
     <div class="svc-body">${E(`areas.${i}.body`, 'p', 'lede svc-answer')}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
-    <ul class="checks"><li>Custom homes, additions and remodels</li><li>One team for design, pricing and the build</li><li>Design selections at our studio in Grand Rapids</li></ul>
+    <ul class="checks"><li>Custom homes, additions and remodels</li><li>One team for design, pricing and the build</li><li>Design selections at our Design Studio in Grand Rapids</li></ul>
   </section>
   ${townPhotos(a)}
   <section class="sec more-homes" data-sec="area-homes" data-label="Homes in this town">
@@ -1030,7 +1030,7 @@ function studioPage() {
   const pg = T('pages.studio');
   return pageHero('studio') + `
   <section class="sec svc" data-sec="studio-intro" data-label="Studio intro">
-    <div class="svc-body">${E('pages.studio.body', 'p', 'lede')}<a class="btn btn-solid" href="#/contact">Book a studio visit</a></div>
+    <div class="svc-body">${E('pages.studio.body', 'p', 'lede')}<a class="btn btn-solid" href="#/contact">Book a Design Studio visit</a></div>
     <div class="materials"><h2 class="h-sm">What you will choose here</h2><ul>${pg.materials.map((m, i) => `<li data-edit="content.pages.studio.materials.${i}">${esc(m)}</li>`).join('')}</ul></div>
   </section>
   ${pg.designTitle ? `<section class="sec svc-more" data-sec="studio-design" data-label="Home design">
