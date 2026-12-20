@@ -1,6 +1,6 @@
 Source: https://dollrockjean.github.io/spaces-website/team/bill/
 
-**BJ**
+**BJ**Coming Soon
 
 # Bill Jarman
 

@@ -1,6 +1,6 @@
 Source: https://dollrockjean.github.io/spaces-website/team/tracy/
 
-**TA**
+**TA**Coming Soon
 
 # Tracy Anderson
 

@@ -1,6 +1,6 @@
 Source: https://dollrockjean.github.io/spaces-website/team/beth/
 
-**BB**
+**BB**Coming Soon
 
 # Beth Buskard
 
