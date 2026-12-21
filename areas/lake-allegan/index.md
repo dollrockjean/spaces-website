@@ -1,10 +1,10 @@
-Source: https://dollrockjean.github.io/spaces-website/areas/caledonia/
+Source: https://dollrockjean.github.io/spaces-website/areas/lake-allegan/
 
-# Custom homes in Caledonia, Michigan
+# Custom homes on Lake Allegan
 
-Custom homes, additions and remodels in Caledonia
+Custom homes, additions and remodels on Lake Allegan
 
-Spaces Designer Homes designs and builds custom homes, additions and remodels in Caledonia. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.
+Spaces Designer Homes designs and builds custom homes, additions and remodels on Lake Allegan. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.
 
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 
@@ -12,27 +12,25 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 - One team for design, pricing and the build
 - Design selections at our Design Studio in Grand Rapids
 
-## Spaces homes *in Caledonia*
+## Spaces homes on *Lake Allegan*
 
-[![Modern Farmhouse, a Spaces Designer Homes project in Caledonia](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseCaledonia13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
+[![Modern Farmhouse, a Spaces Designer Homes project on Lake Allegan](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseLake Allegan13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
 
 A white modern farmhouse with a vaulted living room, beams and a fireplace, a white oak kitchen island with gold pendants, white oak mudroom lockers, a primary bath and a lower-level family room.
 
-This home is in Caledonia Township on well and septic. We used the lot's natural slope for a walkout lower level, and the permit stayed simple.
+This home is on Lake Allegan, on well and septic. We used the lot's natural slope for a walkout lower level, and the permit stayed simple.
 
 [Walk through Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
 
-## Building in Caledonia: what to know
+## Building on Lake Allegan: what to know
 
-- **Permits.** Caledonia Township runs its own Building Department. A new home application also goes to the township's planning, zoning, utilities and fire departments, and it needs a zoning compliance form. A typical permit takes about 30 days.
-- **Water and sewer.** Some lots connect to township sewer and water. Others need a private well and septic system, permitted and inspected by the Kent County Health Department. Book the well inspection early so it does not hold up your occupancy permit.
-- **Driveways.** Every new home needs a driveway permit from the Kent County Road Commission. A private road that serves more than one home also needs a recorded driveway maintenance agreement.
-- **Lakes, streams and wetlands.** Building within 500 feet of a lake, stream, river or wetland needs a soil erosion permit from the Kent County Road Commission, and the township asks for a stormwater permit for site work.
-- **Big homes.** Homes over 3,500 square feet of living space need sealed plans.
-- **Zoning.** Lot size and setbacks depend on the zoning district. We check it before you buy.
-- **Schools.** Caledonia Community Schools serves the Caledonia area.
+- **The lake.** Lake Allegan is about 1,600 acres on the Kalamazoo River, just outside the City of Allegan. Consumers Energy's Calkins Bridge Dam holds the water level steady.
+- **Permits.** Lake Allegan is in Valley Township, and nearby lots can fall in a neighboring township such as Allegan Township. Each township issues its own building permits, so we start with the township your lot is in.
+- **Well and septic.** Lots without city water and sewer need a private well and septic system, permitted by the Allegan County Health Department. Its site evaluation looks at the soil, the seasonal high water table, the lot size and the slope, and it can evaluate raw land before you buy.
+- **Shoreline and wetlands.** Wetlands within 500 feet of an inland lake or stream are regulated by the State of Michigan, and work at the water's edge, such as a seawall, can need a state permit too.
+- **Zoning.** Lot size and setbacks depend on the township's zoning district. We check it before you buy.
 
-## Photos *from Caledonia*
+## Photos from *Lake Allegan*
 
 Real Spaces homes. Tap a photo to see it bigger.
 

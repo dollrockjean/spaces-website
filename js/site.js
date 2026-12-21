@@ -747,7 +747,7 @@ function areasPage(id) {
   </section>
   ${townPhotos(a)}
   <section class="sec more-homes" data-sec="area-homes" data-label="Homes in this town">
-    <h2 class="h-md">Spaces homes in ${esc(a.name)}</h2>
+    <h2 class="h-md">Spaces homes ${esc(inTown(a.name))}</h2>
     <div class="house-grid area-homes">${homes.map(x => `<div class="area-home">${houseCard(x.h, [])}
       <p data-edit="content.areas.${i}.homes.${x.k}.text">${esc(x.text)}</p>
       ${x.lot ? `<p class="area-lot" data-edit="content.areas.${i}.homes.${x.k}.lot">${esc(x.lot)}</p>` : ''}
@@ -825,7 +825,7 @@ function houseCard(h, words) {
   const nameHit = words.every(w => `${h.name} ${h.town}`.toLowerCase().includes(w));
   const cover = match.length && !nameHit ? match[0].id : h.cover;
   const note = match.length && !nameHit ? `${match.length} matching photo${match.length > 1 ? 's' : ''}` : `${all.length} photos`;
-  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.third, `<img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project in ${esc(h.town)}" loading="lazy" fetchpriority="low">`)}</span>
+  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.third, `<img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project ${esc(inTown(h.town))}" loading="lazy" fetchpriority="low">`)}</span>
     <span class="hc-name">${esc(h.name)}</span><span class="hc-meta">${esc(h.town)}<i aria-hidden="true"></i>${note}</span></a>`;
 }
 
@@ -833,6 +833,8 @@ function houseCard(h, words) {
    a big back button that stays on screen, plain titles, one hint, and no hidden steps. */
 const backIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>';
 const backBar = (href, label) => `<div class="backbar"><a class="back-btn" href="${href}">${backIcon}<span>${label}</span></a></div>`;
+/* "on Lake Allegan", "in Holland" */
+const inTown = t => `${/^Lake /.test(t || '') ? 'on' : 'in'} ${t}`;
 const townLine = h => `${esc(h.town)}${h.town === 'West Michigan' ? '' : ', Michigan'}`;
 // Every project page points to the service page for its kind of work, so visitors (and search engines) can go from
 // the photos to what it costs and how it works.
@@ -1121,8 +1123,8 @@ const PAGES = {
   remodeling: { title: () => 'Remodeling', render: () => servicePage('remodel') },
   projects: { title: (id, room) => { const h = project(id); return h ? (room && ROOMS[room] ? `${ROOMS[room]}, ${h.name}` : h.name) : 'Our Projects'; }, render: projectsPage,
     desc: (id, room) => { const h = project(id); if (!h) return ''; const n = photosOf(h.id).length;
-      return room && ROOMS[room] ? `${ROOMS[room]} photos from ${h.name} in ${h.town}, built by Spaces Designer Homes.`
-        : `${h.name} in ${h.town}, ${{ custom: 'a custom home', addition: 'an addition', remodel: 'remodeling work' }[h.kind] || 'a home'} by Spaces Designer Homes. Walk through ${n} photos room by room.`; } },
+      return room && ROOMS[room] ? `${ROOMS[room]} photos from ${h.name} ${inTown(h.town)}, built by Spaces Designer Homes.`
+        : `${h.name} ${inTown(h.town)}, ${{ custom: 'a custom home', addition: 'an addition', remodel: 'remodeling work' }[h.kind] || 'a home'} by Spaces Designer Homes. Walk through ${n} photos room by room.`; } },
   areas: { title: id => { const a = (T('areas') || []).find(x => x.id === id); return a ? a.title : 'Where we build'; }, render: areasPage,
     desc: id => { const a = (T('areas') || []).find(x => x.id === id); return a ? a.body : T('areasHub.body'); } },
   studio: { title: () => 'Design Studio', render: studioPage },

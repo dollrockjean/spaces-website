@@ -6,7 +6,7 @@ September 12, 2026
 
 # Our five steps, *from first idea to keys*
 
-![Vaulted living room with beams and fireplace in Modern Farmhouse, Caledonia, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-living.jpg)
+![Vaulted living room with beams and fireplace in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-living.jpg)
 
 Every Spaces home follows the same five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder. You are never handed off to a stranger. The same team guides you through all of it, so by the time we break ground you already know what your home will look like, feel like and cost. Construction is almost the easy part.
 

@@ -15,7 +15,8 @@
     ["/project/home-on-river/", "/projects/"],
     ["/project/golden-view/", "/projects/"],
     ["/project/saugatuck-cottage/", "/projects/"],
-    ["/project/lake-allegan-home/", "/projects/"],
+    ["/project/lake-allegan-home/", "/areas/lake-allegan/"],
+    ["/areas/caledonia/", "/areas/lake-allegan/"],
     ["/index.php", "/"],
     ["/contact-us/", "/contact/"],
     ["/home/", "/"]
