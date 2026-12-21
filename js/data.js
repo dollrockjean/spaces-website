@@ -520,7 +520,7 @@ const DEFAULT_CONTENT = {
        South Haven Living is left out on purpose: that lot is not on the water. */
     lake: {
       title: 'Custom Lake Homes in West Michigan', lead: 'Designed for the view. Built for the lot.',
-      photo: 'muskegon-deck',
+      photo: 'thornapple-great-room-2',   // Tim's pick (Dec 21): great room over the Thornapple River, no telephone pole
       body: 'Spaces Designer Homes is a full-service design-build partner for custom lake homes in West Michigan. We walk the lot with you before you buy, design the home around your views and the site, handle the permits and build it with one in-house team, from contract through completion.',
       more: 'Lake lots are not like other lots. Slope, shoreline, wetlands, dunes, soil and setbacks all shape where a home can sit and what it costs. We have built on Muskegon Lake, Spring Lake, Lake Allegan and the Thornapple River, and across the street from Lake Macatawa, so we know what to check first, and we tell you what we find up front.',
       points: ['A lot walk before you buy, at no charge', 'A home designed around your views and your lot', 'Permits and inspections handled for you', 'One team from contract through completion'],
@@ -557,7 +557,7 @@ const DEFAULT_CONTENT = {
         { q: 'How long does it take to build a lake home?', a: 'About 6 to 8 months from groundbreaking to move-in, plus time up front for design, selections and permits.' },
       ],
       galleryTitle: 'Inside our lake homes', galleryNote: 'Rooms from Spaces homes on the water.',
-      gallery: ['muskegon-living', 'thornapple-sunroom', 'farm-living', 'muskegon-kitchen', 'thornapple-great-room-2', 'springlake-front'],
+      gallery: ['muskegon-living', 'thornapple-sunroom', 'farm-living', 'muskegon-kitchen', 'holland-wide', 'springlake-front'],
     },
     /* Shared blocks on every service page: proof (written out in words so AI tools can quote it) and the towns we build in. */
     serviceProof: {
