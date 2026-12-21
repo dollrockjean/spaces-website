@@ -46,7 +46,7 @@ let PHOTOS = [
   { id: 'springlake-stairs', src: '2025-11-img_3346-1.jpg', project: 'spring-lake', town: 'Spring Lake', type: 'custom', cat: 'LivingAreas', desc: 'staircase with railing', tags: 'staircase stairs railing' },
   // Muskegon Dune
   { id: 'muskegon-front', src: '2025-10-img_1031.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'Aerial', desc: 'aerial view of the modern dune home', tags: 'dune lake aerial outside modern' },
-  { id: 'muskegon-deck', src: '2025-10-img_1002.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'OtherAngles', desc: 'deck with lake view', tags: 'deck lake view water porch' },
+  { id: 'muskegon-deck', src: 'muskegon-deck-lake-view.jpg',   /* Dec 21 2026 (Tim): telephone pole and wires retouched out; original 2025-10-img_1002.jpg kept */ project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'OtherAngles', desc: 'deck with lake view', tags: 'deck lake view water porch' },
   { id: 'muskegon-living', src: '2025-10-img_1006.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'LivingAreas', desc: 'living room with lake view windows', tags: 'living room lake view windows built-in' },
   { id: 'muskegon-kitchen', src: '2025-10-img_1009-1.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'Kitchen', desc: 'kitchen with open shelves', tags: 'kitchen open shelves' },
   // Fennville Cottage (high-res print photos)
@@ -556,8 +556,8 @@ const DEFAULT_CONTENT = {
         { q: 'Can you build a walkout lower level on a lake lot?', a: 'Often, yes. On Lake Allegan we used the lot’s natural slope for a walkout lower level. A walkout can cost more, because the walkout wall is framing, siding, doors and windows instead of a poured concrete wall.' },
         { q: 'How long does it take to build a lake home?', a: 'About 6 to 8 months from groundbreaking to move-in, plus time up front for design, selections and permits.' },
       ],
-      galleryTitle: 'Inside our lake homes', galleryNote: 'Rooms from Spaces homes on the water.',
-      gallery: ['muskegon-living', 'thornapple-sunroom', 'farm-living', 'muskegon-kitchen', 'holland-wide', 'springlake-front'],
+      galleryTitle: 'Inside our lake homes', galleryNote: 'Spaces homes on the water, inside and out.',
+      gallery: ['muskegon-deck', 'lakefront-front', 'muskegon-living', 'thornapple-sunroom', 'farm-living', 'springlake-front'],
     },
     /* Shared blocks on every service page: proof (written out in words so AI tools can quote it) and the towns we build in. */
     serviceProof: {
