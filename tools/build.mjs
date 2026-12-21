@@ -227,6 +227,10 @@ if (cfg.base === '/') {
   write('_redirects', `# Old WordPress addresses to the new pages, then the QR code short links (made by tools/build.mjs from tools/redirects.json)\n${lines.join('\n')}\n`);
   // HTTPS-only for a year (no subdomains, so mail and other services are never affected). The page's CSS and
   // scripts are always linked with ?v=<hash of their content>, so browsers may keep them a year: any edit changes the address.
+  if (cfg.hubspotForms && cfg.hubspotId) {   // the forms' own-address route, for browsers that block HubSpot (tools/lead-worker.js)
+    write('_worker.js', fs.readFileSync(path.join(ROOT, 'tools/lead-worker.js'), 'utf8').replace('__FORMS__', JSON.stringify({ portal: String(cfg.hubspotId), ...cfg.hubspotForms })));
+    write('_routes.json', JSON.stringify({ version: 1, include: ['/api/lead'], exclude: [] }));
+  }
   write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n\n/assets/*\n  Cache-Control: public, max-age=604800\n\n/css/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/js/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 }
 if (cfg.index && cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);   // proves to IndexNow the site is ours

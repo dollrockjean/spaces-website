@@ -265,5 +265,25 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
   ok(!/https:\/\/api\.hsforms\.com/.test(csp({ ...base })), 'CSP: api.hsforms.com not listed when no HubSpot form is set');
 }
 
+{ // a browser that blocks HubSpot (Brave, ad blockers): the message goes through our own address instead
+  const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' }, hosts: ['spacesdesignerhomes.com'] };
+  const s = openContact(async (b, n) => { if (n === 1) throw new TypeError('Failed to fetch'); return { ok: true, status: 200, json: async () => ({}) }; }, cfg);
+  s.fill(); await s.send();
+  ok(s.calls.length === 2 && s.calls[1].url === '/api/lead' && s.calls[1].body.form === 'contact' && s.calls[1].body.fields.length > 3, 'HubSpot blocked: the message goes through /api/lead', JSON.stringify(s.calls.map(c => c.url)));
+  ok(/Thanks! We got your message/.test(s.msg.textContent), 'HubSpot blocked: thanks shows once our own address confirms');
+}
+{ // the backup address itself
+  const src = fs.readFileSync(new URL('./lead-worker.js', import.meta.url), 'utf8').replace('__FORMS__', JSON.stringify({ portal: '1', contact: 'c-id' }));
+  const worker = (await import('data:text/javascript,' + encodeURIComponent(src))).default;
+  const real = globalThis.fetch, sent = []; globalThis.fetch = async (u, o) => { sent.push([u, JSON.parse(o.body)]); return new Response('{}', { status: 200 }); };
+  const hit = (body, origin = 'https://spacesdesignerhomes.com', method = 'POST') => worker.fetch(new Request('https://spacesdesignerhomes.com/api/lead', { method, headers: { Origin: origin }, body: method === 'POST' ? JSON.stringify(body) : undefined }), {});
+  const good = { form: 'contact', fields: [{ name: 'email', value: 'a@b.co' }, { name: 'lifecyclestage', value: 'x' }], context: { pageUri: 'https://spacesdesignerhomes.com/contact/' } };
+  ok((await hit(good)).status === 200 && /\/1\/c-id$/.test(sent[0][0]) && sent[0][1].fields.length === 1, 'backup address: passes only known fields to the right form', JSON.stringify(sent));
+  ok((await hit(good, 'https://evil.example')).status === 403 && (await hit({ ...good, form: 'other' })).status === 400 && (await hit(null, undefined, 'GET')).status === 405 && sent.length === 1, 'backup address: other sites, unknown forms and plain visits are refused');
+  const page = await worker.fetch(new Request('https://spacesdesignerhomes.com/about/'), { ASSETS: { fetch: async () => new Response('page') } });
+  ok(await page.text() === 'page', 'backup address: every other address is just the site');
+  globalThis.fetch = real;
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed ? 1 : 0);

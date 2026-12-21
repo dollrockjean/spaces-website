@@ -1398,7 +1398,9 @@ const hsFields = data => {
 async function postHubspot(url, data, signal) {
   let hutk = ''; try { hutk = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1] || ''; } catch (e) { /* cookies blocked */ }
   const body = { fields: hsFields(data), context: { pageUri: location.href, pageName: document.title, ...(hutk ? { hutk } : {}) } };
-  const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal });
+  const send = (to, what) => fetch(to, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(what), signal });
+  let r; try { r = await send(url, body); }
+  catch (e) { if (signal && signal.aborted) throw e; r = await send('/api/lead', { form: data.form, ...body }); }   // HubSpot blocked by the browser: go through our own address (functions/api/lead.js)
   if (r.ok) return { ok: true };
   let j = null; try { j = await r.json(); } catch (e) { /* not json */ }
   if (r.status === 400 && j && /EMAIL/i.test(JSON.stringify(j.errors || []))) return { ok: false, error: 'email' };
