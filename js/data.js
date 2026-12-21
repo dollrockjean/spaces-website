@@ -46,7 +46,7 @@ let PHOTOS = [
   { id: 'springlake-stairs', src: '2025-11-img_3346-1.jpg', project: 'spring-lake', town: 'Spring Lake', type: 'custom', cat: 'LivingAreas', desc: 'staircase with railing', tags: 'staircase stairs railing' },
   // Muskegon Dune
   { id: 'muskegon-front', src: '2025-10-img_1031.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'Aerial', desc: 'aerial view of the modern dune home', tags: 'dune lake aerial outside modern' },
-  { id: 'muskegon-deck', src: 'muskegon-deck-lake-view.jpg',   /* Dec 21 2026 (Tim): telephone pole and wires retouched out; original 2025-10-img_1002.jpg kept */ project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'OtherAngles', desc: 'deck with lake view', tags: 'deck lake view water porch' },
+  { id: 'muskegon-deck', src: 'muskegon-deck-lake-view-v2.jpg', /* Dec 21 2026 (Tim): telephone pole and wires retouched out; v2 also removes the neighbor houses and garage; original 2025-10-img_1002.jpg kept */ project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'OtherAngles', desc: 'deck with lake view', tags: 'deck lake view water porch' },
   { id: 'muskegon-living', src: '2025-10-img_1006.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'LivingAreas', desc: 'living room with lake view windows', tags: 'living room lake view windows built-in' },
   { id: 'muskegon-kitchen', src: '2025-10-img_1009-1.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'Kitchen', desc: 'kitchen with open shelves', tags: 'kitchen open shelves' },
   // Fennville Cottage (high-res print photos)
