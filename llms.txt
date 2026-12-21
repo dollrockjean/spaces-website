@@ -20,7 +20,7 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 - [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team in Grand Rapids and West Michigan.
 - [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and clear numbers before we start.
 - [Design Studio](https://dollrockjean.github.io/spaces-website/studio/index.md): Home design and selections at the Spaces Design Studio in Grand Rapids: 2D and 3D models, real samples, and cabinets, counters, floors, tile and lighting.
-- [Our Projects](https://dollrockjean.github.io/spaces-website/projects/index.md): See real Spaces homes in Saugatuck, Fennville, Holland, Lowell, Caledonia, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.
+- [Our Projects](https://dollrockjean.github.io/spaces-website/projects/index.md): See real Spaces homes in Fennville, Holland, Lowell, Caledonia, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.
 - [Where We Build](https://dollrockjean.github.io/spaces-website/areas/index.md): Towns where Spaces Designer Homes builds custom homes, additions and remodels, from Grand Rapids to the lakeshore, with real Spaces homes in each one.
 - [Our Story](https://dollrockjean.github.io/spaces-website/about/index.md): Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors. Read how one team designs and builds your home.
 - [Meet Your Team](https://dollrockjean.github.io/spaces-website/team/index.md): Meet the Spaces Designer Homes team. One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.
@@ -57,7 +57,7 @@ Every new Spaces home comes with a 12-month warranty. After that, our Keyholder 
 
 ### Where in West Michigan do you build?
 
-All over West Michigan, from Grand Rapids to the lakeshore. Past homes include Grand Rapids, Holland, Saugatuck, Lowell, Spring Lake, Muskegon, South Haven and Fennville.
+All over West Michigan, from Grand Rapids to the lakeshore. Past homes include Grand Rapids, Holland, Lowell, Spring Lake, Muskegon, South Haven and Fennville.
 
 ### How many homes do you build a year?
 
@@ -138,7 +138,7 @@ About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus
 ## Where we build
 
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/index.md): Custom homes, additions and remodels in Holland, MI, designed and built by one Spaces team. See the Holland Cottage room by room and what a build costs.
-- [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/index.md): Custom homes, additions and remodels in Saugatuck, Douglas and Fennville by Spaces Designer Homes. See our Saugatuck and Fennville homes room by room.
+- [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/index.md): Custom homes, additions and remodels in Saugatuck, Douglas and Fennville by Spaces Designer Homes. See our Fennville home room by room.
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/index.md): Custom homes, additions and remodels in Spring Lake and Grand Haven by Spaces Designer Homes. Walk through our Spring Lake home and watch its drone video.
 - [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/index.md): Custom homes, additions and remodels in South Haven, MI by Spaces Designer Homes. Walk through South Haven Living room by room and watch its drone video.
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/index.md): Custom homes, additions and remodels in Lowell, MI by Spaces Designer Homes. Walk through the Lowell Contemporary room by room and watch its video tour.
@@ -147,7 +147,6 @@ About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus
 
 ## Projects
 
-- [Saugatuck Living](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/index.md): Saugatuck Living, a custom home by Spaces Designer Homes in Saugatuck, Michigan. Walk through 4 photos room by room and see how one team builds.
 - [Fennville Cottage](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/index.md): Fennville Cottage, a custom home by Spaces Designer Homes in Fennville, Michigan. Walk through 13 photos room by room and see how one team builds.
 - [Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/index.md): Modern Farmhouse, a custom home by Spaces Designer Homes in Caledonia, Michigan. Walk through 13 photos room by room and see how one team builds.
 - [Lowell Contemporary](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/index.md): Lowell Contemporary, a custom home by Spaces Designer Homes in Lowell, Michigan. Walk through 10 photos room by room and see how one team builds.
