@@ -427,7 +427,7 @@ const DEFAULT_CONTENT = {
       sections: [
         { h: 'What does a custom home cost in West Michigan?', p: 'A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.' },
         { h: 'How long does it take to build?', p: 'About 6 to 8 months from groundbreaking to move-in, plus time up front for design and selections. A typical permit takes about 30 days. Extra large homes take longer.' },
-        { h: 'Have a lot, or still looking?', p: 'We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.' },
+        { h: 'Have a homesite, or still looking?', p: 'We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.' },
         { h: 'After you move in', p: 'Every new Spaces home comes with a 12-month warranty. Our Keyholder Program adds seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home, for as long as you own it.' },
       ],
       faq: [
