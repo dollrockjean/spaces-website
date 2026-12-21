@@ -12,7 +12,7 @@ Tap a room to see its photos.
 
 [**Front**2 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/FullFront/)[**Living spaces**3 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/LivingAreas/)[**Kitchen**4 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Kitchen/)[**Mudroom & laundry**1 photo](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Mudroom/)[**Bathrooms**1 photo](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/SecondaryBaths/)[**Bedrooms**1 photo](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Bedrooms/)
 
-[How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
+[How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[How we build lake homes](https://dollrockjean.github.io/spaces-website/lake-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
 
 ## More homes
 
