@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/lake-homes/
 
 # Custom Lake Homes in West Michigan
 
-Designed for the view. Built for the lot.
+Designed for the view. Built for the homesite.
 
 Spaces Designer Homes is a full-service design-build partner for custom lake homes in West Michigan. We walk the lot with you before you buy, design the home around your views and the site, handle the permits and build it with one in-house team, from contract through completion.
 
@@ -11,7 +11,7 @@ Lake lots are not like other lots. Slope, shoreline, wetlands, dunes, soil and s
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 
 - A lot walk before you buy, at no charge
-- A home designed around your views and your lot
+- A home designed around your views and your homesite
 - Permits and inspections handled for you
 - One team from contract through completion
 

@@ -519,11 +519,11 @@ const DEFAULT_CONTENT = {
        (wetlands, inland lakes and streams, soil erosion, critical dunes, high risk erosion areas) on Dec 21 2026.
        South Haven Living is left out on purpose: that lot is not on the water. */
     lake: {
-      title: 'Custom Lake Homes in West Michigan', lead: 'Designed for the view. Built for the lot.',
+      title: 'Custom Lake Homes in West Michigan', lead: 'Designed for the view. Built for the homesite.',
       photo: 'thornapple-great-room-2',   // Tim's pick (Dec 21): great room over the Thornapple River, no telephone pole
       body: 'Spaces Designer Homes is a full-service design-build partner for custom lake homes in West Michigan. We walk the lot with you before you buy, design the home around your views and the site, handle the permits and build it with one in-house team, from contract through completion.',
       more: 'Lake lots are not like other lots. Slope, shoreline, wetlands, dunes, soil and setbacks all shape where a home can sit and what it costs. We have built on Muskegon Lake, Spring Lake, Lake Allegan and the Thornapple River, and across the street from Lake Macatawa, so we know what to check first, and we tell you what we find up front.',
-      points: ['A lot walk before you buy, at no charge', 'A home designed around your views and your lot', 'Permits and inspections handled for you', 'One team from contract through completion'],
+      points: ['A lot walk before you buy, at no charge', 'A home designed around your views and your homesite', 'Permits and inspections handled for you', 'One team from contract through completion'],
       sections: [
         { h: 'Spaces homes on the water', homes: [
           { project: 'muskegon-dune', where: 'on Muskegon Lake', p: 'A modern home on top of a dune, with a lake-view deck and tall lake-view windows. The lot falls outside the state’s Critical Dune Area, so no state dune permit was needed.' },
