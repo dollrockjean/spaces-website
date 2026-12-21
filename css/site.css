@@ -753,6 +753,13 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
 .award-photos .mo img, .award-photos .mo:first-child img, .award-photos .mo:nth-child(even):last-child img { aspect-ratio: 4/3; }
 .award-photos .mo:only-child { grid-column: 1 / -1; }
 @container site (min-width: 900px) { .award-photos { grid-template-columns: repeat(3, 1fr); gap: 14px; } }
+/* One award photo (Tim, Dec 21 2026): heading, note and photo centered as one block, photo as wide as the award card above. */
+.award-photos-sec-one { max-width: 980px; }
+.award-photos-sec-one .sec-head { margin-left: auto; margin-right: auto; text-align: center; margin-bottom: 28px; }
+.award-photos.award-photos-one { display: block; margin: 0 auto; }
+.award-photos-one .mo { display: block; width: 100%; border-radius: var(--r); overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,.14); }
+.award-photos-one .mo img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; }
+@container site (max-width: 559px) { .award-photos-one .mo { border-radius: 4px; box-shadow: 0 10px 26px rgba(0,0,0,.12); } }
 .awards-proof { max-width: 980px; padding-top: 24px; }
 .awards-proof .proof { margin-top: 24px; }
 .ftr-award { color: inherit; }
