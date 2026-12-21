@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "h": "0cd784089902",
+  "h": "22ba384bc988",
   "d": "2026-12-21"
  },
  "build/index.html": {
@@ -12,27 +12,27 @@
   "d": "2026-12-21"
  },
  "design-build/index.html": {
-  "h": "9e3b100ddcd3",
+  "h": "af3d8d094c06",
   "d": "2026-12-21"
  },
  "custom-homes/index.html": {
-  "h": "0d002420e02b",
+  "h": "1818863bac31",
   "d": "2026-12-21"
  },
  "additions/index.html": {
-  "h": "53a201870921",
+  "h": "301bb8b949b2",
   "d": "2026-12-21"
  },
  "remodeling/index.html": {
-  "h": "64d8d59d9aa3",
+  "h": "a4fb553d66fe",
   "d": "2026-12-21"
  },
  "projects/index.html": {
-  "h": "84c76991b32e",
+  "h": "265737d2ec12",
   "d": "2026-12-21"
  },
  "studio/index.html": {
-  "h": "392bd9478b23",
+  "h": "93e9acf7a518",
   "d": "2026-12-21"
  },
  "about/index.html": {
@@ -44,11 +44,11 @@
   "d": "2026-12-21"
  },
  "awards/index.html": {
-  "h": "ca21d096e1cb",
+  "h": "821effd9b37a",
   "d": "2026-12-21"
  },
  "blog/index.html": {
-  "h": "cb416d0b8bed",
+  "h": "c34f255b789b",
   "d": "2026-12-21"
  },
  "faq/index.html": {
@@ -60,7 +60,7 @@
   "d": "2026-12-21"
  },
  "areas/index.html": {
-  "h": "8ae35c951198",
+  "h": "b340929eb88d",
   "d": "2026-12-21"
  },
  "contact/index.html": {
@@ -75,8 +75,44 @@
   "h": "55e0df5109f0",
   "d": "2026-12-21"
  },
+ "projects/thornapple-river-craftsman/index.html": {
+  "h": "b96995bd2b44",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/FullFront/index.html": {
+  "h": "d0b5829ed63a",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/LivingAreas/index.html": {
+  "h": "e5ba5d91528a",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/Kitchen/index.html": {
+  "h": "faecf3b5b065",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/Mudroom/index.html": {
+  "h": "73831b0ccb7f",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/MasterBath/index.html": {
+  "h": "665ac2812313",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/SecondaryBaths/index.html": {
+  "h": "693601197c11",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/Bedrooms/index.html": {
+  "h": "9a253f524c48",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/Other/index.html": {
+  "h": "f8c78d7f7faf",
+  "d": "2026-12-21"
+ },
  "projects/fennville-cottage/index.html": {
-  "h": "bdb802a973f6",
+  "h": "b47660f7d1ec",
   "d": "2026-12-21"
  },
  "projects/fennville-cottage/OtherAngles/index.html": {
@@ -100,43 +136,71 @@
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/index.html": {
-  "h": "495b4375ea39",
+  "h": "b6802ec83ca4",
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/FullFront/index.html": {
-  "h": "5e20ca3d70fd",
+  "h": "d2611ed30e63",
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/IntFrontEntrance/index.html": {
-  "h": "db1d591c2e85",
+  "h": "fd4006e32164",
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/LivingAreas/index.html": {
-  "h": "4be223086ca7",
+  "h": "9b717953e742",
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/Kitchen/index.html": {
-  "h": "4d10cd6503fb",
+  "h": "8099dffb6631",
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/Mudroom/index.html": {
-  "h": "e6e075dfa2d4",
+  "h": "96075da9b6c8",
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/MasterBath/index.html": {
-  "h": "92ac11797c6b",
+  "h": "52ffc6471041",
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/SecondaryBaths/index.html": {
-  "h": "33286ff6ea66",
+  "h": "4a4b9f5c8bb1",
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/Bedrooms/index.html": {
-  "h": "82b7111cbc08",
+  "h": "d13109c8cd14",
+  "d": "2026-12-21"
+ },
+ "projects/holland-cottage/index.html": {
+  "h": "c75e705cc1b8",
+  "d": "2026-12-21"
+ },
+ "projects/holland-cottage/FullFront/index.html": {
+  "h": "bb6afc2bc59c",
+  "d": "2026-12-21"
+ },
+ "projects/holland-cottage/LivingAreas/index.html": {
+  "h": "7c587048de80",
+  "d": "2026-12-21"
+ },
+ "projects/holland-cottage/Kitchen/index.html": {
+  "h": "552ce062ef7e",
+  "d": "2026-12-21"
+ },
+ "projects/holland-cottage/Mudroom/index.html": {
+  "h": "9379d8d29e9e",
+  "d": "2026-12-21"
+ },
+ "projects/holland-cottage/SecondaryBaths/index.html": {
+  "h": "e8a8a3c18dcd",
+  "d": "2026-12-21"
+ },
+ "projects/holland-cottage/Bedrooms/index.html": {
+  "h": "e5e946b69f09",
   "d": "2026-12-21"
  },
  "projects/lowell-contemporary/index.html": {
-  "h": "debeb86aa750",
+  "h": "c97c0b24c64a",
   "d": "2026-12-21"
  },
  "projects/lowell-contemporary/FullFront/index.html": {
@@ -165,34 +229,6 @@
  },
  "projects/lowell-contemporary/Bedrooms/index.html": {
   "h": "b0160d6dc48e",
-  "d": "2026-12-21"
- },
- "projects/holland-cottage/index.html": {
-  "h": "75ad03a13c24",
-  "d": "2026-12-21"
- },
- "projects/holland-cottage/FullFront/index.html": {
-  "h": "bb6afc2bc59c",
-  "d": "2026-12-21"
- },
- "projects/holland-cottage/LivingAreas/index.html": {
-  "h": "7c587048de80",
-  "d": "2026-12-21"
- },
- "projects/holland-cottage/Kitchen/index.html": {
-  "h": "552ce062ef7e",
-  "d": "2026-12-21"
- },
- "projects/holland-cottage/Mudroom/index.html": {
-  "h": "9379d8d29e9e",
-  "d": "2026-12-21"
- },
- "projects/holland-cottage/SecondaryBaths/index.html": {
-  "h": "e8a8a3c18dcd",
-  "d": "2026-12-21"
- },
- "projects/holland-cottage/Bedrooms/index.html": {
-  "h": "e5e946b69f09",
   "d": "2026-12-21"
  },
  "projects/south-haven-living/index.html": {
@@ -240,7 +276,7 @@
   "d": "2026-12-21"
  },
  "projects/muskegon-dune/index.html": {
-  "h": "4004e2c60484",
+  "h": "4d99106ce637",
   "d": "2026-12-21"
  },
  "projects/muskegon-dune/OtherAngles/index.html": {
@@ -260,7 +296,7 @@
   "d": "2026-12-21"
  },
  "projects/pool-house/index.html": {
-  "h": "fc139d922829",
+  "h": "7ae64a6a9685",
   "d": "2026-12-21"
  },
  "projects/pool-house/FullFront/index.html": {
@@ -280,7 +316,7 @@
   "d": "2026-12-21"
  },
  "projects/remodels/index.html": {
-  "h": "440b8932c066",
+  "h": "5ffc0d654a62",
   "d": "2026-12-21"
  },
  "projects/remodels/Kitchen/index.html": {
@@ -296,15 +332,15 @@
   "d": "2026-12-21"
  },
  "projects/more-work/index.html": {
-  "h": "adffd3958661",
+  "h": "b6175e011683",
   "d": "2026-12-21"
  },
  "projects/more-work/FullFront/index.html": {
-  "h": "049b0dcd9ccc",
+  "h": "44c6ae6d546c",
   "d": "2026-12-21"
  },
  "projects/more-work/LivingAreas/index.html": {
-  "h": "c02a0dcddfbb",
+  "h": "607442cbe158",
   "d": "2026-12-21"
  },
  "team/tracy/index.html": {
@@ -336,7 +372,7 @@
   "d": "2026-12-21"
  },
  "blog/planning-guide/index.html": {
-  "h": "ad4c75db8bc6",
+  "h": "18260ce1f5c8",
   "d": "2026-12-21"
  },
  "blog/what-does-it-cost/index.html": {
@@ -348,35 +384,35 @@
   "d": "2026-12-21"
  },
  "blog/five-steps/index.html": {
-  "h": "6c86cb3cccbc",
+  "h": "cdd20849bd89",
   "d": "2026-12-21"
  },
  "areas/holland/index.html": {
-  "h": "5daa7ff0406c",
+  "h": "0cc13152c497",
   "d": "2026-12-21"
  },
  "areas/saugatuck-douglas-fennville/index.html": {
-  "h": "67d01fb16ab5",
+  "h": "4162bb536417",
   "d": "2026-12-21"
  },
  "areas/spring-lake-grand-haven/index.html": {
-  "h": "a3443d3ccbec",
+  "h": "e9702b134968",
   "d": "2026-12-21"
  },
  "areas/south-haven/index.html": {
-  "h": "cbfbfce7af71",
+  "h": "95ceb15254e3",
   "d": "2026-12-21"
  },
  "areas/lowell/index.html": {
-  "h": "c295401ba3a6",
+  "h": "29c648688f63",
   "d": "2026-12-21"
  },
  "areas/muskegon/index.html": {
-  "h": "ab264cf7990c",
+  "h": "9541c673f97f",
   "d": "2026-12-21"
  },
- "areas/caledonia/index.html": {
-  "h": "76a958397225",
+ "areas/lake-allegan/index.html": {
+  "h": "9cf155426e7b",
   "d": "2026-12-21"
  }
 }
