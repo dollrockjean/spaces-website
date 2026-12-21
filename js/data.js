@@ -514,6 +514,51 @@ const DEFAULT_CONTENT = {
       galleryTitle: 'Designed and built by Spaces', galleryNote: 'Homes our team drew, priced and built.',
       gallery: ['farm-living', 'fennville-island', 'lowell-kitchen', 'pool-house', 'remodel-kitchen', 'southhaven-loft'],
     },
+    /* Lake homes page (Dec 21 2026, Tim approved the page; HubSpot AEO recommendation for "lake homes West Michigan").
+       Only real Spaces homes on or by the water, with what each lot needed. State rules checked against EGLE's own pages
+       (wetlands, inland lakes and streams, soil erosion, critical dunes, high risk erosion areas) on Dec 21 2026.
+       South Haven Living is left out on purpose: that lot is not on the water. */
+    lake: {
+      title: 'Custom Lake Homes in West Michigan', lead: 'Designed for the view. Built for the lot.',
+      photo: 'muskegon-deck',
+      body: 'Spaces Designer Homes is a full-service design-build partner for custom lake homes in West Michigan. We walk the lot with you before you buy, design the home around your views and the site, handle the permits and build it with one in-house team, from contract through completion.',
+      more: 'Lake lots are not like other lots. Slope, shoreline, wetlands, dunes, soil and setbacks all shape where a home can sit and what it costs. We have built on Muskegon Lake, Spring Lake, Lake Allegan and the Thornapple River, and across the street from Lake Macatawa, so we know what to check first, and we tell you what we find up front.',
+      points: ['A lot walk before you buy, at no charge', 'A home designed around your views and your lot', 'Permits and inspections handled for you', 'One team from contract through completion'],
+      sections: [
+        { h: 'Spaces homes on the water', homes: [
+          { project: 'muskegon-dune', where: 'on Muskegon Lake', p: 'A modern home on top of a dune, with a lake-view deck and tall lake-view windows. The lot falls outside the state’s Critical Dune Area, so no state dune permit was needed.' },
+          { project: 'spring-lake', where: 'on Spring Lake', p: 'A white two-story home rebuilt on the existing foundation, which kept the original setbacks. We pulled a soil erosion permit for the shoreline.' },
+          { project: 'modern-farmhouse', where: 'on Lake Allegan', p: 'A white modern farmhouse on well and septic. We used the lot’s natural slope for a walkout lower level, and the permit stayed simple.' },
+          { project: 'thornapple-river-craftsman', where: 'on the Thornapple River in Ada', p: 'A craftsman home with a two-story great room, a sunroom and a lower-level family room that all look out over the river.' },
+          { project: 'holland-cottage', where: 'across the street from Lake Macatawa', p: 'We took down an older house in Park Township and built this cottage in its place. That close to the lake, a soil erosion permit came with the job.' },
+        ] },
+        { h: 'How we build your lake home', steps: [
+          { t: 'Walk the lot first.', p: 'Before you buy, we walk it with you at no charge. We read the survey for width, depth and the building envelope, and look at the slope, signs of wetlands and how utilities reach the lot.' },
+          { t: 'Design around the water.', p: 'Our in-house team draws your home in 2D and 3D around your views, the slope and the setbacks, so you see it before a single board is cut.' },
+          { t: 'Choose every finish.', p: 'Pick cabinets, counters, floors, tile and lighting with our in-house Design Consultant at the Design Studio in Grand Rapids, and approve every choice and its price before we order it.' },
+          { t: 'Get the permits right.', p: 'Victoria Willis handles permits and inspections. A typical permit takes about 30 days. Lakefront, dune and wetland lots take longer, and we plan for that from the start.' },
+          { t: 'Build with one team.', p: 'Our Construction Superintendent keeps the build on schedule and on budget, about 6 to 8 months from groundbreaking to move-in, and the Keyholder Program keeps us close after you get the keys.' },
+        ] },
+        { h: 'What the State of Michigan regulates near the water', p: 'These rules come from Michigan’s Department of Environment, Great Lakes, and Energy (EGLE). Townships, zoning and the county health department add their own, and we check every one for your lot.', list: [
+          'Wetlands within 1,000 feet of Lake Michigan, or within 500 feet of an inland lake, river or stream, are regulated by the state.',
+          'Dredging or filling below the ordinary high water mark of an inland lake or stream needs a state permit, and so does a permanent dock left in all year.',
+          'An earth change within 500 feet of a lake or stream typically needs a soil erosion permit, whatever its size.',
+          'Building a house, driveway, septic system or retaining wall in a Lake Michigan Critical Dune Area needs a state permit. The state allows 30 days to confirm the application is complete and 60 days to decide, or 90 days with a public hearing.',
+          'In a Lake Michigan High Risk Erosion Area, a new home needs a state permit and must sit back far enough for 30 or 60 years of projected erosion.',
+        ] },
+        { h: 'What a lake home costs', p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. We do not price by the square foot, design selections are included, and there is no minimum budget.' },
+      ],
+      faq: [
+        { q: 'Do you build lake homes in West Michigan?', a: 'Yes. Spaces has designed and built homes on Muskegon Lake, Spring Lake, Lake Allegan and the Thornapple River, and across the street from Lake Macatawa in Holland. One in-house team handles the design, the permits and the build.' },
+        { q: 'Will you look at a lake lot before I buy it?', a: 'Yes. We walk a lot with you before you buy it, at no charge, and tell you what it means for your design and your budget.' },
+        { q: 'Do lake lots take longer to permit?', a: 'Often. A typical permit takes about 30 days. Lakefront, dune and wetland lots can take longer and cost more, because they involve protected areas the State of Michigan regulates.' },
+        { q: 'Do I need a state permit for a dock or seawall?', a: 'A permanent dock left in all year needs a permit from the State of Michigan (EGLE). A seasonal private dock usually does not, if it meets the state’s conditions. Work at the water’s edge, such as a seawall, can need a state permit too.' },
+        { q: 'Can you build a walkout lower level on a lake lot?', a: 'Often, yes. On Lake Allegan we used the lot’s natural slope for a walkout lower level. A walkout can cost more, because the walkout wall is framing, siding, doors and windows instead of a poured concrete wall.' },
+        { q: 'How long does it take to build a lake home?', a: 'About 6 to 8 months from groundbreaking to move-in, plus time up front for design, selections and permits.' },
+      ],
+      galleryTitle: 'Inside our lake homes', galleryNote: 'Rooms from Spaces homes on the water.',
+      gallery: ['muskegon-living', 'thornapple-sunroom', 'farm-living', 'muskegon-kitchen', 'thornapple-great-room-2', 'springlake-front'],
+    },
     /* Shared blocks on every service page: proof (written out in words so AI tools can quote it) and the towns we build in. */
     serviceProof: {
       title: 'Why families choose Spaces',

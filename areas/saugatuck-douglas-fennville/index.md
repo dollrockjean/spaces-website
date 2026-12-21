@@ -49,7 +49,7 @@ Real Spaces homes. Tap a photo to see it bigger.
 - Design selections included, at our Design Studio in Grand Rapids
 - 12-month warranty plus the Keyholder Program
 
-[Is your lot buildable?](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[What a custom home costs](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[Planning a custom home](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[Questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+[Is your lot buildable?](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[What a custom home costs](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[Planning a custom home](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[Building a lake home](https://dollrockjean.github.io/spaces-website/lake-homes/)[Questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
 
 ## Why families choose Spaces
 
@@ -70,7 +70,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 - [Lake Allegan](https://dollrockjean.github.io/spaces-website/areas/lake-allegan/)
 - [Every town](https://dollrockjean.github.io/spaces-website/areas/)
 
-[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

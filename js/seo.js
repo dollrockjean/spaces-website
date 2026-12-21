@@ -18,6 +18,8 @@ const SDH_SEO = (() => {
       d: 'Spaces Designer Homes is a design-build company in Grand Rapids, MI. One team designs, prices and builds your custom home, addition or remodel.' },
     'custom-homes': { t: 'Custom Homes in Grand Rapids, MI' + SUF, name: 'Custom Homes',
       d: 'Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One team designs, prices and builds. About $750K for 3,000 sq ft, plus your lot.' },
+    'lake-homes': { t: 'Custom Lake Homes in West Michigan | Spaces Designer Homes', name: 'Custom Lake Homes',
+      d: 'Custom lake homes in West Michigan, designed and built by one team: a lot walk before you buy, a design around your view, permits and the build to the keys.' },
     additions: { t: 'Home Additions in Grand Rapids, MI' + SUF, name: 'Home Additions',
       d: 'Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team in Grand Rapids and West Michigan.' },
     remodeling: { t: 'Home Remodeling in Grand Rapids, MI' + SUF, name: 'Remodeling',

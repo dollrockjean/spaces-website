@@ -635,9 +635,9 @@ function photoGroup(key) {
 }
 
 /* Plain-worded links to the service pages, so search engines see what each page is about (Elite Strategies review, 2026-12-11). */
-const SERVICE_LINKS = [['design-build', 'Design-build in Grand Rapids'], ['custom-homes', 'Custom home builder in Grand Rapids'], ['additions', 'Home additions'], ['remodeling', 'Home remodeling'], ['studio', 'Home design and the Design Studio']];
+const SERVICE_LINKS = [['design-build', 'Design-build in Grand Rapids'], ['custom-homes', 'Custom home builder in Grand Rapids'], ['lake-homes', 'Custom lake homes in West Michigan'], ['additions', 'Home additions'], ['remodeling', 'Home remodeling'], ['studio', 'Home design and the Design Studio']];
 const serviceLinks = (skip = '') => `<p class="intro-links">${SERVICE_LINKS.filter(([r]) => r !== skip).map(([r, l]) => link(r, l)).join('')}</p>`;
-const SERVICE_ROUTE = { designbuild: 'design-build', custom: 'custom-homes', additions: 'additions', remodel: 'remodeling' };
+const SERVICE_ROUTE = { designbuild: 'design-build', custom: 'custom-homes', additions: 'additions', remodel: 'remodeling', lake: 'lake-homes' };
 
 /* Ratings written out in words with links to the profiles themselves, so people and AI tools can check them. */
 function serviceProof() {
@@ -667,6 +667,7 @@ function serviceBlock(key, x, i) {
   return `<div class="svc-block"><h2 class="h-sm" data-edit="${p}.h">${esc(x.h)}</h2>
       ${x.p ? `<p data-edit="${p}.p">${esc(x.p)}</p>` : ''}
       ${x.list ? `<ul class="checks">${x.list.map((l, k) => `<li data-edit="${p}.list.${k}">${esc(l)}</li>`).join('')}</ul>` : ''}
+      ${x.homes ? `<ul class="checks svc-homes">${x.homes.map((hm, k) => { const h = project(hm.project); return h ? `<li><strong>${link('projects/' + h.id, esc(h.name))}</strong>, <span data-edit="${p}.homes.${k}.where">${esc(hm.where)}</span>. <span data-edit="${p}.homes.${k}.p">${esc(hm.p)}</span></li>` : ''; }).join('')}</ul>` : ''}
       ${x.steps ? `<ol class="svc-steps">${x.steps.map((st, k) => `<li><strong data-edit="${p}.steps.${k}.t">${esc(st.t)}</strong> <span data-edit="${p}.steps.${k}.p">${esc(st.p)}</span></li>`).join('')}</ol>` : ''}
     </div>`;
 }
@@ -710,7 +711,7 @@ function areaFacts() {
   const f = T('areaFacts');
   return `<div class="svc-block">${E('areaFacts.title', 'h2', 'h-sm')}
       <ul class="checks">${f.items.map((x, i) => `<li data-edit="content.areaFacts.items.${i}">${esc(x)}</li>`).join('')}</ul>
-      <p class="intro-links">${link('blog/buildable-lots', 'Is your lot buildable?')}${link('blog/what-does-it-cost', 'What a custom home costs')}${link('blog/planning-guide', 'Planning a custom home')}${link('faq', 'Questions and answers')}</p>
+      <p class="intro-links">${link('blog/buildable-lots', 'Is your lot buildable?')}${link('blog/what-does-it-cost', 'What a custom home costs')}${link('blog/planning-guide', 'Planning a custom home')}${link('lake-homes', 'Building a lake home')}${link('faq', 'Questions and answers')}</p>
     </div>`;
 }
 
@@ -839,7 +840,9 @@ const townLine = h => `${esc(h.place || h.town)}${h.town === 'West Michigan' ? '
 // Every project page points to the service page for its kind of work, so visitors (and search engines) can go from
 // the photos to what it costs and how it works.
 const KIND_LINK = { custom: ['custom-homes', 'How we build custom homes'], addition: ['additions', 'How we build additions'], remodel: ['remodeling', 'How we remodel'] };
-const kindLinks = h => { const k = KIND_LINK[h.kind]; return k ? `<p class="intro-links">${link(k[0], k[1])}${link('design-build', 'What design-build means')}</p>` : ''; };
+// Homes on the water (listed on the lake homes page) also link to it.
+const onWater = h => ((T('pages.lake.sections') || []).find(x => x.homes) || { homes: [] }).homes.some(x => x.project === h.id);
+const kindLinks = h => { const k = KIND_LINK[h.kind]; return k ? `<p class="intro-links">${link(k[0], k[1])}${onWater(h) ? link('lake-homes', 'How we build lake homes') : ''}${link('design-build', 'What design-build means')}</p>` : ''; };
 
 function moreHomes(h) {
   const others = houses().filter(x => x.id !== h.id);
@@ -1119,6 +1122,7 @@ const PAGES = {
   } },
   'design-build': { title: () => 'Design-Build', render: () => servicePage('designbuild') },
   'custom-homes': { title: () => 'Custom Homes', render: () => servicePage('custom') },
+  'lake-homes': { title: () => 'Custom Lake Homes', render: () => servicePage('lake') },
   additions: { title: () => 'Home Additions', render: () => servicePage('additions') },
   remodeling: { title: () => 'Remodeling', render: () => servicePage('remodel') },
   projects: { title: (id, room) => { const h = project(id); return h ? (room && ROOMS[room] ? `${ROOMS[room]}, ${h.name}` : h.name) : 'Our Projects'; }, render: projectsPage,

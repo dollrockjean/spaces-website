@@ -14,4 +14,4 @@ Tap a photo to see it bigger.
 
 [Back to Thornapple River Craftsman](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 
-[How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
+[How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[How we build lake homes](https://dollrockjean.github.io/spaces-website/lake-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
