@@ -147,6 +147,7 @@ About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus
 
 ## Projects
 
+- [Lakeside Craftsman](https://dollrockjean.github.io/spaces-website/projects/lakeside-craftsman/index.md): Lakeside Craftsman, a custom home by Spaces Designer Homes in West Michigan. Walk through 2 photos room by room and see how one team builds.
 - [Fennville Cottage](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/index.md): Fennville Cottage, a custom home by Spaces Designer Homes in Fennville, Michigan. Walk through 13 photos room by room and see how one team builds.
 - [Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/index.md): Modern Farmhouse, a custom home by Spaces Designer Homes in Caledonia, Michigan. Walk through 13 photos room by room and see how one team builds.
 - [Lowell Contemporary](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/index.md): Lowell Contemporary, a custom home by Spaces Designer Homes in Lowell, Michigan. Walk through 10 photos room by room and see how one team builds.
@@ -156,7 +157,7 @@ About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus
 - [Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/index.md): Muskegon Dune, a custom home by Spaces Designer Homes in Muskegon, Michigan. Walk through 4 photos room by room and see how one team builds.
 - [Pool House](https://dollrockjean.github.io/spaces-website/projects/pool-house/index.md): Pool House, a home addition by Spaces Designer Homes in West Michigan. Walk through 8 photos room by room and see how one team builds.
 - [Remodel highlights](https://dollrockjean.github.io/spaces-website/projects/remodels/index.md): Remodel highlights, a remodel by Spaces Designer Homes in West Michigan. Walk through 6 photos room by room and see how one team builds.
-- [More Spaces homes](https://dollrockjean.github.io/spaces-website/projects/more-work/index.md): More Spaces homes, a custom home by Spaces Designer Homes in West Michigan. Walk through 5 photos room by room and see how one team builds.
+- [More Spaces homes](https://dollrockjean.github.io/spaces-website/projects/more-work/index.md): More Spaces homes, a custom home by Spaces Designer Homes in West Michigan. Walk through 3 photos room by room and see how one team builds.
 
 ## Team
 

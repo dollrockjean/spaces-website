@@ -87,8 +87,8 @@ let PHOTOS = [
   { id: 'farm-lower', src: 'p-farm-lower.jpg', project: 'modern-farmhouse', town: 'Caledonia', type: 'custom', cat: 'LivingAreas', desc: 'lower level family room', tags: 'lower level family room' },
   { id: 'farm-bed3', src: 'p-farm-bed3.jpg', project: 'modern-farmhouse', town: 'Caledonia', type: 'custom', cat: 'Bedrooms', desc: 'bedroom with arched headboard', tags: 'bedroom arched headboard' },
   // Lakefront craftsman
-  { id: 'lakefront-front', src: 'hero-image.jpg', project: 'more-work', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'craftsman home with blue siding', tags: 'lake front craftsman blue siding' },
-  { id: 'lakefront-front2', src: 'guide-craftsman-front.jpg', project: 'more-work', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'craftsman front with garage', tags: 'craftsman front garage blue siding' },
+  { id: 'lakefront-front', src: 'hero-image.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'craftsman home with blue siding', tags: 'lake front craftsman blue siding' },
+  { id: 'lakefront-front2', src: 'guide-craftsman-front.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'craftsman front with garage', tags: 'craftsman front garage blue siding' },
   { id: 'wooded-drive', src: 'guide-wooded-drive.jpg', project: 'more-work', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'wooded driveway', tags: 'woods trees driveway outside' },
   // Not a Spaces project: a free Unsplash photo (Unsplash License, by Krystal Fuller), used on the buildable-lots post. Kept out of project galleries.
   { id: 'mi-dunes', src: 'lake-michigan-dunes-grand-mere.jpg', project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'lake michigan dunes beach lakeshore', alt: 'Lake Michigan dunes at Grand Mere State Park, Stevensville, Michigan' },
@@ -126,6 +126,8 @@ const KINDS = { custom: 'Custom homes', addition: 'Additions & pool houses', rem
 
 /* The houses on Our Projects. Public names only, never client names or addresses. */
 let PROJECTS = [
+  // featured: shown first and larger on Our Projects (only when nobody is searching or filtering).
+  { id: 'lakeside-craftsman', name: 'Lakeside Craftsman', town: 'West Michigan', kind: 'custom', cover: 'lakefront-front', featured: true },
   { id: 'fennville-cottage', name: 'Fennville Cottage', town: 'Fennville', kind: 'custom', cover: 'fennville-patio' },
   { id: 'modern-farmhouse', name: 'Modern Farmhouse', town: 'Caledonia', kind: 'custom', cover: 'farm-front' },
   { id: 'lowell-contemporary', name: 'Lowell Contemporary', town: 'Lowell', kind: 'custom', cover: 'lowell-front', video: 'lowell-inside' },
@@ -135,7 +137,7 @@ let PROJECTS = [
   { id: 'muskegon-dune', name: 'Muskegon Dune', town: 'Muskegon', kind: 'custom', cover: 'muskegon-front' },
   { id: 'pool-house', name: 'Pool House', town: 'West Michigan', kind: 'addition', cover: 'pool-wide' },
   { id: 'remodels', group: true, name: 'Remodel highlights', town: 'West Michigan', kind: 'remodel', cover: 'remodel-kitchen' },
-  { id: 'more-work', group: true, name: 'More Spaces homes', town: 'West Michigan', kind: 'custom', cover: 'lakefront-front' },
+  { id: 'more-work', group: true, name: 'More Spaces homes', town: 'West Michigan', kind: 'custom', cover: 'wooded-drive' },
 ];
 const project = id => PROJECTS.find(p => p.id === id);
 const photosOf = id => PHOTOS.filter(p => p.project === id).sort((a, b) => CATS.findIndex(c => c[0] === a.cat) - CATS.findIndex(c => c[0] === b.cat));

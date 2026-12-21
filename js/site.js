@@ -818,14 +818,15 @@ function projectsPage(id, room) {
   </section>`;
 }
 
-function houseCard(h, words) {
+function houseCard(h, words, big = false) {
   // When searching for a room or feature, the card shows a matching photo and says how many match.
   const all = photosOf(h.id);
   const match = words.length ? all.filter(p => words.every(w => `${ROOMS[p.cat]} ${p.tags}`.toLowerCase().includes(w))) : [];
   const nameHit = words.every(w => `${h.name} ${h.town}`.toLowerCase().includes(w));
   const cover = match.length && !nameHit ? match[0].id : h.cover;
   const note = match.length && !nameHit ? `${match.length} matching photo${match.length > 1 ? 's' : ''}` : `${all.length} photos`;
-  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.third, `<img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project in ${esc(h.town)}" loading="lazy" fetchpriority="low">`)}</span>
+  const size = big ? SIZES.full : SIZES.third;
+  return `<a class="house-card${big ? ' house-card-big' : ''}" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, size, `<img ${imgAttrs(cover, size)} alt="${esc(h.name)}, a Spaces Designer Homes project in ${esc(h.town)}"${big ? ' fetchpriority="high"' : ' loading="lazy" fetchpriority="low"'}>`)}</span>
     <span class="hc-name">${esc(h.name)}</span><span class="hc-meta">${esc(h.town)}<i aria-hidden="true"></i>${note}</span></a>`;
 }
 
@@ -895,8 +896,11 @@ function initProjects() {
     const run = () => {
       const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
       const hits = houses().filter(h => (!kind || h.kind === kind) && words.every(w => houseHay(h).includes(w)));
+      // With no search or filter, the featured home comes first and spans the full width.
+      const plain = !words.length && !kind;
+      if (plain) hits.sort((a, b) => !!b.featured - !!a.featured);
       // realLinks: the cards are written as "#/projects/..."; without it a tap went to the home page.
-      grid.innerHTML = realLinks(hits.map(h => houseCard(h, words)).join(''));
+      grid.innerHTML = realLinks(hits.map(h => houseCard(h, words, plain && !!h.featured)).join(''));
       count.innerHTML = hits.length ? `${hits.length} home${hits.length > 1 ? 's' : ''}`
         : `Nothing matches that yet. Try “kitchen”, “lake” or “Holland”. <button type="button" class="linkish clear-search">Show all homes</button>`;
     };

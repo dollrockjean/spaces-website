@@ -28,7 +28,7 @@
   "d": "2026-12-20"
  },
  "projects/index.html": {
-  "h": "774e0b77a770",
+  "h": "992079e28fb7",
   "d": "2026-12-21"
  },
  "studio/index.html": {
@@ -74,6 +74,14 @@
  "terms/index.html": {
   "h": "9fbac16db0fc",
   "d": "2026-12-20"
+ },
+ "projects/lakeside-craftsman/index.html": {
+  "h": "7a7dffd54fe3",
+  "d": "2026-12-21"
+ },
+ "projects/lakeside-craftsman/FullFront/index.html": {
+  "h": "2a396404ce97",
+  "d": "2026-12-21"
  },
  "projects/fennville-cottage/index.html": {
   "h": "d6b05da1f601",
@@ -240,8 +248,8 @@
   "d": "2026-12-20"
  },
  "projects/muskegon-dune/index.html": {
-  "h": "93e47a28b827",
-  "d": "2026-12-20"
+  "h": "f52c3d2a6cde",
+  "d": "2026-12-21"
  },
  "projects/muskegon-dune/OtherAngles/index.html": {
   "h": "4784e6fafd67",
@@ -260,7 +268,7 @@
   "d": "2026-12-20"
  },
  "projects/pool-house/index.html": {
-  "h": "9f1c97473a70",
+  "h": "f61b70c65ee7",
   "d": "2026-12-21"
  },
  "projects/pool-house/FullFront/index.html": {
@@ -280,7 +288,7 @@
   "d": "2026-12-20"
  },
  "projects/remodels/index.html": {
-  "h": "5a3f36695d60",
+  "h": "610dc2e03290",
   "d": "2026-12-21"
  },
  "projects/remodels/Kitchen/index.html": {
@@ -296,16 +304,16 @@
   "d": "2026-12-20"
  },
  "projects/more-work/index.html": {
-  "h": "9b1cb872cd4c",
+  "h": "92ca7a4ecb3e",
   "d": "2026-12-21"
  },
  "projects/more-work/FullFront/index.html": {
-  "h": "d8e967521f7d",
-  "d": "2026-12-20"
+  "h": "1bf893598102",
+  "d": "2026-12-21"
  },
  "projects/more-work/LivingAreas/index.html": {
-  "h": "2964f68aa70a",
-  "d": "2026-12-20"
+  "h": "c576e7c4542b",
+  "d": "2026-12-21"
  },
  "team/tracy/index.html": {
   "h": "939166f4f410",
