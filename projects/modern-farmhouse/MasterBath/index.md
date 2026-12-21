@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/
 
 [Back to Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
 
-# Primary bath in Modern Farmhouse, Caledonia, Michigan
+# Primary bath in Modern Farmhouse, Lake Allegan, Michigan
 
 Modern Farmhouse1 photo
 

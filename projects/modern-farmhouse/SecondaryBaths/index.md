@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/
 
 [Back to Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
 
-# Bathrooms in Modern Farmhouse, Caledonia, Michigan
+# Bathrooms in Modern Farmhouse, Lake Allegan, Michigan
 
 Modern Farmhouse1 photo
 

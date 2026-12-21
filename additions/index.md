@@ -48,12 +48,13 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 - Grand Rapids
 - East Grand Rapids
 - [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
-- [Caledonia](https://dollrockjean.github.io/spaces-website/areas/caledonia/)
+- Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Douglas](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Lake Allegan](https://dollrockjean.github.io/spaces-website/areas/lake-allegan/)
 - [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
 - [Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - [Spring Lake](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)

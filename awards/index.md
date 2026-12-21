@@ -25,7 +25,7 @@ Your Vision. Our Masterpiece.
 
 ## From *the awards*
 
-Photos from the 2026 BBB Torch Awards for Ethics.
+A photo from the 2026 BBB Torch Awards for Ethics.
 
 ## Ratings *and memberships*
 

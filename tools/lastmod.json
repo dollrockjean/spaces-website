@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "h": "bbc51db80ad1",
+  "h": "5bc6ecee3503",
   "d": "2026-12-21"
  },
  "build/index.html": {
@@ -12,28 +12,28 @@
   "d": "2026-12-21"
  },
  "design-build/index.html": {
-  "h": "e42a188668e7",
+  "h": "209bf2794b34",
   "d": "2026-12-21"
  },
  "custom-homes/index.html": {
-  "h": "846f60eb32b5",
+  "h": "ab0e0087cc58",
   "d": "2026-12-21"
  },
  "additions/index.html": {
-  "h": "3ba1567c9c30",
+  "h": "2b26d6e3d75c",
   "d": "2026-12-21"
  },
  "remodeling/index.html": {
-  "h": "cc51355aad81",
+  "h": "d11f55302131",
   "d": "2026-12-21"
  },
  "projects/index.html": {
-  "h": "aa279220d4f4",
+  "h": "43d2a08c888b",
   "d": "2026-12-21"
  },
  "studio/index.html": {
-  "h": "301eaa75100d",
-  "d": "2026-12-20"
+  "h": "9acddd16205e",
+  "d": "2026-12-21"
  },
  "about/index.html": {
   "h": "d3ea1a792728",
@@ -44,11 +44,11 @@
   "d": "2026-12-20"
  },
  "awards/index.html": {
-  "h": "7cbc32222a4e",
-  "d": "2026-12-20"
+  "h": "21bd4da94f74",
+  "d": "2026-12-21"
  },
  "blog/index.html": {
-  "h": "3e2d9b0c7ad3",
+  "h": "408a13ed3221",
   "d": "2026-12-21"
  },
  "faq/index.html": {
@@ -60,7 +60,7 @@
   "d": "2026-12-20"
  },
  "areas/index.html": {
-  "h": "cb275a1db7c7",
+  "h": "a3430149995b",
   "d": "2026-12-21"
  },
  "contact/index.html": {
@@ -76,7 +76,7 @@
   "d": "2026-12-20"
  },
  "projects/thornapple-river-craftsman/index.html": {
-  "h": "c39572e2db4f",
+  "h": "66dcfd420076",
   "d": "2026-12-21"
  },
  "projects/thornapple-river-craftsman/FullFront/index.html": {
@@ -88,7 +88,7 @@
   "d": "2026-12-21"
  },
  "projects/fennville-cottage/index.html": {
-  "h": "7c46183f225e",
+  "h": "3538958524e3",
   "d": "2026-12-21"
  },
  "projects/fennville-cottage/OtherAngles/index.html": {
@@ -112,40 +112,40 @@
   "d": "2026-12-20"
  },
  "projects/modern-farmhouse/index.html": {
-  "h": "7a53f242b264",
+  "h": "a1d58fbaf6f1",
   "d": "2026-12-21"
  },
  "projects/modern-farmhouse/FullFront/index.html": {
-  "h": "80443c82308d",
-  "d": "2026-12-20"
+  "h": "bd6626b4dade",
+  "d": "2026-12-21"
  },
  "projects/modern-farmhouse/IntFrontEntrance/index.html": {
-  "h": "2d4412c65b0c",
-  "d": "2026-12-20"
+  "h": "0b29818da01e",
+  "d": "2026-12-21"
  },
  "projects/modern-farmhouse/LivingAreas/index.html": {
-  "h": "0d9144244a0b",
-  "d": "2026-12-20"
+  "h": "6031a50aca86",
+  "d": "2026-12-21"
  },
  "projects/modern-farmhouse/Kitchen/index.html": {
-  "h": "9c7e7fcb157f",
-  "d": "2026-12-20"
+  "h": "630980ac8b77",
+  "d": "2026-12-21"
  },
  "projects/modern-farmhouse/Mudroom/index.html": {
-  "h": "767e06f8e14f",
-  "d": "2026-12-20"
+  "h": "b7ee6fd10ce1",
+  "d": "2026-12-21"
  },
  "projects/modern-farmhouse/MasterBath/index.html": {
-  "h": "e28d19b77137",
-  "d": "2026-12-20"
+  "h": "502573f45757",
+  "d": "2026-12-21"
  },
  "projects/modern-farmhouse/SecondaryBaths/index.html": {
-  "h": "efc0703eddc3",
-  "d": "2026-12-20"
+  "h": "32a35688e6cf",
+  "d": "2026-12-21"
  },
  "projects/modern-farmhouse/Bedrooms/index.html": {
-  "h": "7f0c0efe0931",
-  "d": "2026-12-20"
+  "h": "31057657eda6",
+  "d": "2026-12-21"
  },
  "projects/holland-cottage/index.html": {
   "h": "fe86030f20ac",
@@ -308,7 +308,7 @@
   "d": "2026-12-20"
  },
  "projects/more-work/index.html": {
-  "h": "08c37b6ef079",
+  "h": "8013d3bccaa3",
   "d": "2026-12-21"
  },
  "projects/more-work/FullFront/index.html": {
@@ -348,7 +348,7 @@
   "d": "2026-12-20"
  },
  "blog/planning-guide/index.html": {
-  "h": "4e6964975976",
+  "h": "1c80de3c90fb",
   "d": "2026-12-21"
  },
  "blog/what-does-it-cost/index.html": {
@@ -360,35 +360,35 @@
   "d": "2026-12-20"
  },
  "blog/five-steps/index.html": {
-  "h": "fff4ecf9715d",
-  "d": "2026-12-20"
+  "h": "4171fb63a75b",
+  "d": "2026-12-21"
  },
  "areas/holland/index.html": {
-  "h": "680684a4baef",
-  "d": "2026-12-20"
+  "h": "53e20d804f93",
+  "d": "2026-12-21"
  },
  "areas/saugatuck-douglas-fennville/index.html": {
-  "h": "c2853835112e",
+  "h": "ba08b269e1b7",
   "d": "2026-12-21"
  },
  "areas/spring-lake-grand-haven/index.html": {
-  "h": "94fbb41400c8",
-  "d": "2026-12-20"
+  "h": "3f0f19b9c11f",
+  "d": "2026-12-21"
  },
  "areas/south-haven/index.html": {
-  "h": "4e31259518d1",
-  "d": "2026-12-20"
+  "h": "a08a55392543",
+  "d": "2026-12-21"
  },
  "areas/lowell/index.html": {
-  "h": "e462265ced8c",
-  "d": "2026-12-20"
+  "h": "3364e8f842b0",
+  "d": "2026-12-21"
  },
  "areas/muskegon/index.html": {
-  "h": "c801c86988c8",
-  "d": "2026-12-20"
+  "h": "6a7da6d1d4aa",
+  "d": "2026-12-21"
  },
- "areas/caledonia/index.html": {
-  "h": "a13716788f0b",
-  "d": "2026-12-20"
+ "areas/lake-allegan/index.html": {
+  "h": "dad39ee7860d",
+  "d": "2026-12-21"
  }
 }
