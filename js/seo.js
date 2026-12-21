@@ -23,7 +23,7 @@ const SDH_SEO = (() => {
     remodeling: { t: 'Home Remodeling in Grand Rapids, MI' + SUF, name: 'Remodeling',
       d: 'Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and clear numbers before we start.' },
     projects: { t: 'Custom Home Projects and Photos' + SUF, name: 'Our Projects',
-      d: 'See real Spaces homes in Fennville, Holland, Lowell, Caledonia, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.' },
+      d: 'See real Spaces homes in Fennville, Holland, Lowell, Lake Allegan, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.' },
     areas: { t: 'Where We Build in West Michigan' + SUF, name: 'Where We Build',
       d: 'Towns where Spaces Designer Homes builds custom homes, additions and remodels, from Grand Rapids to the lakeshore, with real Spaces homes in each one.' },
     studio: { t: 'Home Design Studio in Grand Rapids' + SUF, name: 'Design Studio',
@@ -71,8 +71,8 @@ const SDH_SEO = (() => {
       d: 'Custom homes, additions and remodels in Lowell, MI by Spaces Designer Homes. Walk through the Lowell Contemporary room by room and watch its video tour.' },
     muskegon: { t: 'Custom Lake Homes in Muskegon, MI' + SUF, name: 'Muskegon',
       d: 'Custom homes, additions and remodels in Muskegon and Norton Shores by Spaces Designer Homes. See our dune home on Muskegon Lake, room by room.' },
-    caledonia: { t: 'Custom Home Builder in Caledonia, MI' + SUF, name: 'Caledonia',
-      d: 'Custom homes, additions and remodels in Caledonia, MI by Spaces Designer Homes. Walk through our Modern Farmhouse room by room and see what a build costs.' },
+    'lake-allegan': { t: 'Custom Homes on Lake Allegan, MI' + SUF, name: 'Lake Allegan',
+      d: 'Custom homes, additions and remodels on Lake Allegan by Spaces Designer Homes. Walk through our Modern Farmhouse room by room and see what a build costs.' },
     'south-haven': { t: 'Custom Homes in South Haven, MI' + SUF, name: 'South Haven',
       d: 'Custom homes, additions and remodels in South Haven, MI by Spaces Designer Homes. Walk through South Haven Living room by room and watch its drone video.' },
   };
@@ -96,11 +96,11 @@ const SDH_SEO = (() => {
       const n = photoCount(id);
       if (sub && room(sub)) return {
         t: titled(`${room(sub)}, ${h.name}`),
-        d: `${room(sub)} photos from ${h.name}, a ${kindWord(h)} by Spaces Designer Homes in ${where(h)}. Open the project to walk through every room.`,
+        d: `${room(sub)} photos from ${h.name}, a ${kindWord(h)} by Spaces Designer Homes ${/^Lake /.test(h.town || '') ? 'on' : 'in'} ${where(h)}. Open the project to walk through every room.`,
       };
       return {
         t: `${h.name}${tag(h)}${SUF}`,
-        d: `${h.name}, a ${kindWord(h)} by Spaces Designer Homes in ${where(h)}. Walk through ${n} photo${n === 1 ? '' : 's'} room by room and see how one team builds.`,
+        d: `${h.name}, a ${kindWord(h)} by Spaces Designer Homes ${/^Lake /.test(h.town || '') ? 'on' : 'in'} ${where(h)}. Walk through ${n} photo${n === 1 ? '' : 's'} room by room and see how one team builds.`,
       };
     }
     if (name === 'team' && id) {
