@@ -591,11 +591,6 @@ body.editing-words p.edit-only { display: block !important; }
 .hc-meta { display: flex; align-items: center; gap: 10px; font-size: .88em; color: var(--soft); }
 .hc-meta i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .6; }
 @container site (min-width: 640px) { .house-grid { grid-template-columns: 1fr 1fr; } }
-/* The featured home on Our Projects: full width, wider photo, bigger name. */
-.house-card-big { grid-column: 1 / -1; }
-.house-card-big .hc-img img { aspect-ratio: 2/1; }
-.house-card-big .hc-name { font-size: 2em; }
-@container site (min-width: 640px) { .house-card-big .hc-img img { aspect-ratio: 21/9; } .house-card-big .hc-name { font-size: 2.4em; } }
 @container site (min-width: 1000px) { .house-grid { grid-template-columns: repeat(3, 1fr); gap: 44px 28px; } }
 .house-video { margin: 0 0 44px; }
 .house-video video { width: 100%; aspect-ratio: 16/9; border-radius: var(--r); background: #24313d; display: block; }

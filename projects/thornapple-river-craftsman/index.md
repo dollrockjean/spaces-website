@@ -1,14 +1,16 @@
-Source: https://dollrockjean.github.io/spaces-website/projects/lakeside-craftsman/
+Source: https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/
 
 [All homes](https://dollrockjean.github.io/spaces-website/projects/)
 
-# Lakeside Craftsman
+# Thornapple *River Craftsman*
 
-West Michigan2 photos
+Thornapple River, Ada, Michigan3 photos
 
-![Lakeside Craftsman, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg)
+![Thornapple River Craftsman, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg)
 
-Tap a photo to see it bigger. Use the buttons to show one room.
+Tap a room to see its photos.
+
+[**Front**2 photos](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/FullFront/)[**Living spaces**1 photo](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/LivingAreas/)
 
 [How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
 

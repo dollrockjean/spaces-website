@@ -42,7 +42,7 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 
 - Grand Rapids
 - East Grand Rapids
-- Ada
+- [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
 - [Caledonia](https://dollrockjean.github.io/spaces-website/areas/caledonia/)
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)

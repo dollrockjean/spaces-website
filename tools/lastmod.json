@@ -12,23 +12,23 @@
   "d": "2026-12-21"
  },
  "design-build/index.html": {
-  "h": "475a5c55ec17",
-  "d": "2026-12-20"
+  "h": "e42a188668e7",
+  "d": "2026-12-21"
  },
  "custom-homes/index.html": {
-  "h": "ae31910c6033",
-  "d": "2026-12-20"
+  "h": "846f60eb32b5",
+  "d": "2026-12-21"
  },
  "additions/index.html": {
-  "h": "23ac89a5d11d",
-  "d": "2026-12-20"
+  "h": "3ba1567c9c30",
+  "d": "2026-12-21"
  },
  "remodeling/index.html": {
-  "h": "9dccfceefec7",
-  "d": "2026-12-20"
+  "h": "cc51355aad81",
+  "d": "2026-12-21"
  },
  "projects/index.html": {
-  "h": "0b1eb5c05f26",
+  "h": "aa279220d4f4",
   "d": "2026-12-21"
  },
  "studio/index.html": {
@@ -60,7 +60,7 @@
   "d": "2026-12-20"
  },
  "areas/index.html": {
-  "h": "72bb0e022d99",
+  "h": "cb275a1db7c7",
   "d": "2026-12-21"
  },
  "contact/index.html": {
@@ -75,12 +75,16 @@
   "h": "9fbac16db0fc",
   "d": "2026-12-20"
  },
- "projects/lakeside-craftsman/index.html": {
-  "h": "9de32e1e7caf",
+ "projects/thornapple-river-craftsman/index.html": {
+  "h": "c39572e2db4f",
   "d": "2026-12-21"
  },
- "projects/lakeside-craftsman/FullFront/index.html": {
-  "h": "2a396404ce97",
+ "projects/thornapple-river-craftsman/FullFront/index.html": {
+  "h": "f49504387ced",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/LivingAreas/index.html": {
+  "h": "e4707d36aba2",
   "d": "2026-12-21"
  },
  "projects/fennville-cottage/index.html": {
@@ -248,7 +252,7 @@
   "d": "2026-12-20"
  },
  "projects/muskegon-dune/index.html": {
-  "h": "f52c3d2a6cde",
+  "h": "cea67fe85ef0",
   "d": "2026-12-21"
  },
  "projects/muskegon-dune/OtherAngles/index.html": {
@@ -268,7 +272,7 @@
   "d": "2026-12-20"
  },
  "projects/pool-house/index.html": {
-  "h": "f61b70c65ee7",
+  "h": "9228528eb4cf",
   "d": "2026-12-21"
  },
  "projects/pool-house/FullFront/index.html": {
@@ -288,7 +292,7 @@
   "d": "2026-12-20"
  },
  "projects/remodels/index.html": {
-  "h": "610dc2e03290",
+  "h": "1e6dcf725feb",
   "d": "2026-12-21"
  },
  "projects/remodels/Kitchen/index.html": {
@@ -304,15 +308,15 @@
   "d": "2026-12-20"
  },
  "projects/more-work/index.html": {
-  "h": "92ca7a4ecb3e",
+  "h": "08c37b6ef079",
   "d": "2026-12-21"
  },
  "projects/more-work/FullFront/index.html": {
-  "h": "1bf893598102",
+  "h": "fcd81610498c",
   "d": "2026-12-21"
  },
  "projects/more-work/LivingAreas/index.html": {
-  "h": "c576e7c4542b",
+  "h": "d1225a40fe59",
   "d": "2026-12-21"
  },
  "team/tracy/index.html": {

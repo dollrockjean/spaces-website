@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/more-work/LivingA
 
 # Living spaces, More Spaces homes
 
-More Spaces homes2 photos
+More Spaces homes1 photo
 
 Tap a photo to see it bigger.
 
