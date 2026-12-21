@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fe
 
 # Custom homes in Saugatuck, Douglas and Fennville
 
-Cottage and golf course homes around Saugatuck
+Cottage homes around Saugatuck, Douglas and Fennville
 
 Spaces Designer Homes designs and builds custom homes, additions and remodels in Saugatuck, Douglas and Fennville. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.
 
@@ -17,14 +17,6 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels in
 Saugatuck from the air, with the Kalamazoo River and Lake Michigan beyond Photo: [Saugatuck, Michigan](https://commons.wikimedia.org/wiki/File:Saugatuck,_Michigan.jpg) by WMrapids, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), via Wikimedia Commons
 
 ## Spaces homes in Saugatuck, *Douglas and Fennville*
-
-[![Saugatuck Living, a Spaces Designer Homes project in Saugatuck](https://dollrockjean.github.io/spaces-website/assets/img/saugatuck-living-drone-view.jpg) Saugatuck LivingSaugatuck4 photos](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
-
-A stone, wood and tall-window home in a golf course community near Saugatuck.
-
-This home sits in a golf course community in Saugatuck Township, on well and septic. It is far enough from the water that it needed no soil erosion permit.
-
-[Walk through Saugatuck Living](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
 
 [![Fennville Cottage, a Spaces Designer Homes project in Fennville](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Fennville CottageFennville13 photos](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)
 

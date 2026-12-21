@@ -1,15 +1,15 @@
 {
  "index.html": {
-  "h": "ff50006496d4",
-  "d": "2026-12-20"
+  "h": "bbc51db80ad1",
+  "d": "2026-12-21"
  },
  "build/index.html": {
   "h": "dc2269a6d267",
   "d": "2026-12-20"
  },
  "about-us/index.html": {
-  "h": "1df32b553067",
-  "d": "2026-12-20"
+  "h": "fc3dca1c2857",
+  "d": "2026-12-21"
  },
  "design-build/index.html": {
   "h": "475a5c55ec17",
@@ -28,8 +28,8 @@
   "d": "2026-12-20"
  },
  "projects/index.html": {
-  "h": "825891549a48",
-  "d": "2026-12-20"
+  "h": "774e0b77a770",
+  "d": "2026-12-21"
  },
  "studio/index.html": {
   "h": "301eaa75100d",
@@ -48,20 +48,20 @@
   "d": "2026-12-20"
  },
  "blog/index.html": {
-  "h": "9f8b2e140b5d",
-  "d": "2026-12-20"
+  "h": "3e2d9b0c7ad3",
+  "d": "2026-12-21"
  },
  "faq/index.html": {
-  "h": "629db5f4a855",
-  "d": "2026-12-20"
+  "h": "4c38d21d116b",
+  "d": "2026-12-21"
  },
  "university/index.html": {
   "h": "39e1257baf52",
   "d": "2026-12-20"
  },
  "areas/index.html": {
-  "h": "4f0e9d0dc759",
-  "d": "2026-12-20"
+  "h": "72bb0e022d99",
+  "d": "2026-12-21"
  },
  "contact/index.html": {
   "h": "8385ba8806e1",
@@ -73,22 +73,6 @@
  },
  "terms/index.html": {
   "h": "9fbac16db0fc",
-  "d": "2026-12-20"
- },
- "projects/saugatuck-living/index.html": {
-  "h": "e58172f58eea",
-  "d": "2026-12-20"
- },
- "projects/saugatuck-living/FullFront/index.html": {
-  "h": "2a06674f8870",
-  "d": "2026-12-20"
- },
- "projects/saugatuck-living/OtherAngles/index.html": {
-  "h": "46d98d2d8ac6",
-  "d": "2026-12-20"
- },
- "projects/saugatuck-living/Aerial/index.html": {
-  "h": "ae070ac295d3",
   "d": "2026-12-20"
  },
  "projects/fennville-cottage/index.html": {
@@ -276,8 +260,8 @@
   "d": "2026-12-20"
  },
  "projects/pool-house/index.html": {
-  "h": "a53f2d9b1312",
-  "d": "2026-12-20"
+  "h": "9f1c97473a70",
+  "d": "2026-12-21"
  },
  "projects/pool-house/FullFront/index.html": {
   "h": "59b977baa70e",
@@ -296,8 +280,8 @@
   "d": "2026-12-20"
  },
  "projects/remodels/index.html": {
-  "h": "50c9b287a4cd",
-  "d": "2026-12-20"
+  "h": "5a3f36695d60",
+  "d": "2026-12-21"
  },
  "projects/remodels/Kitchen/index.html": {
   "h": "55ac8281ad3a",
@@ -312,8 +296,8 @@
   "d": "2026-12-20"
  },
  "projects/more-work/index.html": {
-  "h": "e258e8c3b4e4",
-  "d": "2026-12-20"
+  "h": "9b1cb872cd4c",
+  "d": "2026-12-21"
  },
  "projects/more-work/FullFront/index.html": {
   "h": "d8e967521f7d",
@@ -352,8 +336,8 @@
   "d": "2026-12-20"
  },
  "blog/planning-guide/index.html": {
-  "h": "db455b0d08ca",
-  "d": "2026-12-20"
+  "h": "4e6964975976",
+  "d": "2026-12-21"
  },
  "blog/what-does-it-cost/index.html": {
   "h": "583e7a824a8e",
@@ -372,8 +356,8 @@
   "d": "2026-12-20"
  },
  "areas/saugatuck-douglas-fennville/index.html": {
-  "h": "23e31faf7645",
-  "d": "2026-12-20"
+  "h": "c2853835112e",
+  "d": "2026-12-21"
  },
  "areas/spring-lake-grand-haven/index.html": {
   "h": "94fbb41400c8",

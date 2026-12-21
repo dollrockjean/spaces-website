@@ -1098,7 +1098,7 @@ function universityPage() {
 /* Overview pages for the Build and Why Spaces menu headings. */
 const HUB_ART = {
   'design-build': ['lowell-front', 'One team designs and builds'], 'custom-homes': ['farm-front', 'Built from your ideas, start to finish'], additions: ['pool-house', 'More room, without moving'], remodeling: ['remodel-kitchen', 'Kitchens, baths and whole homes'],
-  about: ['wooded-drive', 'How Spaces started and what we stand for'], team: ['farm-entry', 'The people who will build with you'], awards: ['saugatuck-front', '2026 BBB Torch Award for Ethics winner'], faq: ['fennville-living', 'Straight answers about cost and timing'],
+  about: ['wooded-drive', 'How Spaces started and what we stand for'], team: ['farm-entry', 'The people who will build with you'], awards: ['holland-front', '2026 BBB Torch Award for Ethics winner'], faq: ['fennville-living', 'Straight answers about cost and timing'],
 };
 function hubPage(key) {
   const n = NAV.find(x => x.hub === key);
