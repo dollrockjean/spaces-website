@@ -51,13 +51,18 @@ function render(route, { noindex = false } = {}) {
     const copy = `assets/share/og/${u.slice(`${SITE}assets/img/`.length)}`;
     if (fs.existsSync(path.join(ROOT, copy))) m.setAttribute('content', SITE + copy);
   });
+  // The home headline is italic. Without this the italic font arrives late and the headline is redrawn (slow phones: about 2 seconds later).
+  if (!route) doc.querySelector('link[rel="preload"][as="font"]')?.insertAdjacentHTML('afterend', '<link rel="preload" href="assets/fonts/jost-italic-latin.woff2" as="font" type="font/woff2" crossorigin>');
   const drawnAs = typeof w.__sdhRoute === 'function' ? w.__sdhRoute() : '';
   if (drawnAs === 'not-found' && route !== 'page-not-found') problems.push(`${route || 'home'}: drew as "page not found" (an error while drawing it, see above)`);
   if (!doc.querySelector('main')) throw new Error(`${route || 'home'}: the page did not draw (no <main>). ${problems.slice(-3).join(' | ')}`);
   if (!noindex) mdOf[route] = toMarkdown(doc.querySelector('main'), `${SITE}${route ? route + '/' : ''}`, SITE);
   // data-t is the moment the form was drawn (a spam check made fresh on every visit); saving it would
   // make every page look changed on every build.
-  return dom.serialize().replace(/ data-t="\d+"/g, '');   // the page's own timers are left to run out; the build exits when done
+  // Cloudflare hides email addresses behind a script, so AI and search crawlers that run no code read "[email protected]".
+  // These two comments switch that off for the page (the addresses are already public in the page's business details).
+  return dom.serialize().replace(/ data-t="\d+"/g, '')   // the page's own timers are left to run out; the build exits when done
+    .replace(/<body[^>]*>/, '$&<!--email_off-->').replace('</body>', '<!--/email_off--></body>');
 }
 
 /* Remove the page files the last build made, so a deleted page does not linger. */
