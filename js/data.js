@@ -124,14 +124,16 @@ const CATS = [
 const ROOMS = Object.fromEntries(CATS);
 const KINDS = { custom: 'Custom homes', addition: 'Additions & pool houses', remodel: 'Remodels' };
 
-/* The houses on Our Projects. Public names only, never client names or addresses. */
+/* The houses on Our Projects. Public names only, never client names or addresses.
+   Order (Tim, Dec 21 2026): best homes first. The featured home leads, then full photo sets before short ones,
+   and the catch-all groups (Pool House, Remodel highlights, More Spaces homes) last. */
 let PROJECTS = [
   // featured: shown first and larger on Our Projects (only when nobody is searching or filtering).
   { id: 'lakeside-craftsman', name: 'Lakeside Craftsman', town: 'West Michigan', kind: 'custom', cover: 'lakefront-front', featured: true },
   { id: 'fennville-cottage', name: 'Fennville Cottage', town: 'Fennville', kind: 'custom', cover: 'fennville-patio' },
   { id: 'modern-farmhouse', name: 'Modern Farmhouse', town: 'Caledonia', kind: 'custom', cover: 'farm-front' },
-  { id: 'lowell-contemporary', name: 'Lowell Contemporary', town: 'Lowell', kind: 'custom', cover: 'lowell-front', video: 'lowell-inside' },
   { id: 'holland-cottage', name: 'Holland Cottage', town: 'Holland', kind: 'custom', cover: 'holland-wide' },
+  { id: 'lowell-contemporary', name: 'Lowell Contemporary', town: 'Lowell', kind: 'custom', cover: 'lowell-front', video: 'lowell-inside' },
   { id: 'south-haven-living', name: 'South Haven Living', town: 'South Haven', kind: 'custom', cover: 'southhaven-front' },
   { id: 'spring-lake', name: 'Spring Lake', town: 'Spring Lake', kind: 'custom', cover: 'springlake-front', video: 'springlake' },
   { id: 'muskegon-dune', name: 'Muskegon Dune', town: 'Muskegon', kind: 'custom', cover: 'muskegon-front' },

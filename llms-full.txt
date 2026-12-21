@@ -621,7 +621,7 @@ Search homes
 
 11 homes
 
-[![Lakeside Craftsman, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg) Lakeside CraftsmanWest Michigan2 photos](https://dollrockjean.github.io/spaces-website/projects/lakeside-craftsman/)[![Fennville Cottage, a Spaces Designer Homes project in Fennville](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Fennville CottageFennville13 photos](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)[![Modern Farmhouse, a Spaces Designer Homes project in Caledonia](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseCaledonia13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[![Spring Lake, a Spaces Designer Homes project in Spring Lake](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring LakeSpring Lake5 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)[![Muskegon Dune, a Spaces Designer Homes project in Muskegon](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg) Muskegon DuneMuskegon4 photos](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)[![Pool House, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-wide.jpg) Pool HouseWest Michigan8 photos](https://dollrockjean.github.io/spaces-website/projects/pool-house/)[![Remodel highlights, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/home8.jpg) Remodel highlightsWest Michigan6 photos](https://dollrockjean.github.io/spaces-website/projects/remodels/)[![More Spaces homes, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/guide-wooded-drive.jpg) More Spaces homesWest Michigan3 photos](https://dollrockjean.github.io/spaces-website/projects/more-work/)
+[![Lakeside Craftsman, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg) Lakeside CraftsmanWest Michigan2 photos](https://dollrockjean.github.io/spaces-website/projects/lakeside-craftsman/)[![Fennville Cottage, a Spaces Designer Homes project in Fennville](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Fennville CottageFennville13 photos](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)[![Modern Farmhouse, a Spaces Designer Homes project in Caledonia](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseCaledonia13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[![Spring Lake, a Spaces Designer Homes project in Spring Lake](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring LakeSpring Lake5 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)[![Muskegon Dune, a Spaces Designer Homes project in Muskegon](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg) Muskegon DuneMuskegon4 photos](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)[![Pool House, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-wide.jpg) Pool HouseWest Michigan8 photos](https://dollrockjean.github.io/spaces-website/projects/pool-house/)[![Remodel highlights, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/home8.jpg) Remodel highlightsWest Michigan6 photos](https://dollrockjean.github.io/spaces-website/projects/remodels/)[![More Spaces homes, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/guide-wooded-drive.jpg) More Spaces homesWest Michigan3 photos](https://dollrockjean.github.io/spaces-website/projects/more-work/)
 
 ---
 
@@ -1089,7 +1089,7 @@ Tap a photo to see it bigger. Use the buttons to show one room.
 
 ## More homes
 
-[![Fennville Cottage, a Spaces Designer Homes project in Fennville](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Fennville CottageFennville13 photos](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)[![Modern Farmhouse, a Spaces Designer Homes project in Caledonia](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseCaledonia13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
+[![Fennville Cottage, a Spaces Designer Homes project in Fennville](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Fennville CottageFennville13 photos](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/)[![Modern Farmhouse, a Spaces Designer Homes project in Caledonia](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseCaledonia13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
 
 [See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 
@@ -1113,7 +1113,7 @@ Tap a room to see its photos.
 
 ## More homes
 
-[![Modern Farmhouse, a Spaces Designer Homes project in Caledonia](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseCaledonia13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)
+[![Modern Farmhouse, a Spaces Designer Homes project in Caledonia](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Modern FarmhouseCaledonia13 photos](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)
 
 [See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 
@@ -1137,7 +1137,31 @@ Tap a room to see its photos.
 
 ## More homes
 
-[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
+[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
+
+[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
+
+---
+
+Source: https://dollrockjean.github.io/spaces-website/projects/holland-cottage/
+
+[All homes](https://dollrockjean.github.io/spaces-website/projects/)
+
+# Holland Cottage
+
+Holland, Michigan12 photos
+
+![Holland Cottage, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg)
+
+Tap a room to see its photos.
+
+[**Front**2 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/FullFront/)[**Living spaces**3 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/LivingAreas/)[**Kitchen**4 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Kitchen/)[**Mudroom & laundry**1 photo](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Mudroom/)[**Bathrooms**1 photo](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/SecondaryBaths/)[**Bedrooms**1 photo](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Bedrooms/)
+
+[How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
+
+## More homes
+
+[![Lowell Contemporary, a Spaces Designer Homes project in Lowell](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell ContemporaryLowell10 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/)[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[![Spring Lake, a Spaces Designer Homes project in Spring Lake](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring LakeSpring Lake5 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
 
 [See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 
@@ -1158,30 +1182,6 @@ Drone video. Press play to watch.
 Tap a room to see its photos.
 
 [**Front**1 photo](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/FullFront/)[**Outside & back**1 photo](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/OtherAngles/)[**Entry**1 photo](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/IntFrontEntrance/)[**Living spaces**1 photo](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/LivingAreas/)[**Kitchen**3 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/Kitchen/)[**Bathrooms**1 photo](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/SecondaryBaths/)[**Bedrooms**2 photos](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/Bedrooms/)
-
-[How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
-
-## More homes
-
-[![Holland Cottage, a Spaces Designer Homes project in Holland](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland CottageHolland12 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[![Spring Lake, a Spaces Designer Homes project in Spring Lake](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring LakeSpring Lake5 photos](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)
-
-[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
-
----
-
-Source: https://dollrockjean.github.io/spaces-website/projects/holland-cottage/
-
-[All homes](https://dollrockjean.github.io/spaces-website/projects/)
-
-# Holland Cottage
-
-Holland, Michigan12 photos
-
-![Holland Cottage, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg)
-
-Tap a room to see its photos.
-
-[**Front**2 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/FullFront/)[**Living spaces**3 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/LivingAreas/)[**Kitchen**4 photos](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Kitchen/)[**Mudroom & laundry**1 photo](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Mudroom/)[**Bathrooms**1 photo](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/SecondaryBaths/)[**Bedrooms**1 photo](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/Bedrooms/)
 
 [How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
 

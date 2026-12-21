@@ -28,7 +28,7 @@
   "d": "2026-12-20"
  },
  "projects/index.html": {
-  "h": "992079e28fb7",
+  "h": "0b1eb5c05f26",
   "d": "2026-12-21"
  },
  "studio/index.html": {
@@ -76,7 +76,7 @@
   "d": "2026-12-20"
  },
  "projects/lakeside-craftsman/index.html": {
-  "h": "7a7dffd54fe3",
+  "h": "9de32e1e7caf",
   "d": "2026-12-21"
  },
  "projects/lakeside-craftsman/FullFront/index.html": {
@@ -84,8 +84,8 @@
   "d": "2026-12-21"
  },
  "projects/fennville-cottage/index.html": {
-  "h": "d6b05da1f601",
-  "d": "2026-12-20"
+  "h": "7c46183f225e",
+  "d": "2026-12-21"
  },
  "projects/fennville-cottage/OtherAngles/index.html": {
   "h": "1a9a133b1f13",
@@ -108,8 +108,8 @@
   "d": "2026-12-20"
  },
  "projects/modern-farmhouse/index.html": {
-  "h": "07bc57a070c2",
-  "d": "2026-12-20"
+  "h": "7a53f242b264",
+  "d": "2026-12-21"
  },
  "projects/modern-farmhouse/FullFront/index.html": {
   "h": "80443c82308d",
@@ -143,9 +143,37 @@
   "h": "7f0c0efe0931",
   "d": "2026-12-20"
  },
- "projects/lowell-contemporary/index.html": {
-  "h": "d96d34005204",
+ "projects/holland-cottage/index.html": {
+  "h": "fe86030f20ac",
+  "d": "2026-12-21"
+ },
+ "projects/holland-cottage/FullFront/index.html": {
+  "h": "1e80f8e0d36f",
   "d": "2026-12-20"
+ },
+ "projects/holland-cottage/LivingAreas/index.html": {
+  "h": "abea46873ee1",
+  "d": "2026-12-20"
+ },
+ "projects/holland-cottage/Kitchen/index.html": {
+  "h": "e1574f10012c",
+  "d": "2026-12-20"
+ },
+ "projects/holland-cottage/Mudroom/index.html": {
+  "h": "2e8fa04b45ab",
+  "d": "2026-12-20"
+ },
+ "projects/holland-cottage/SecondaryBaths/index.html": {
+  "h": "ed2b5b7e5c66",
+  "d": "2026-12-20"
+ },
+ "projects/holland-cottage/Bedrooms/index.html": {
+  "h": "2869e5e43fb4",
+  "d": "2026-12-20"
+ },
+ "projects/lowell-contemporary/index.html": {
+  "h": "829a524bece9",
+  "d": "2026-12-21"
  },
  "projects/lowell-contemporary/FullFront/index.html": {
   "h": "0449b7ae06fa",
@@ -173,34 +201,6 @@
  },
  "projects/lowell-contemporary/Bedrooms/index.html": {
   "h": "42593b191050",
-  "d": "2026-12-20"
- },
- "projects/holland-cottage/index.html": {
-  "h": "1fb3f8928363",
-  "d": "2026-12-20"
- },
- "projects/holland-cottage/FullFront/index.html": {
-  "h": "1e80f8e0d36f",
-  "d": "2026-12-20"
- },
- "projects/holland-cottage/LivingAreas/index.html": {
-  "h": "abea46873ee1",
-  "d": "2026-12-20"
- },
- "projects/holland-cottage/Kitchen/index.html": {
-  "h": "e1574f10012c",
-  "d": "2026-12-20"
- },
- "projects/holland-cottage/Mudroom/index.html": {
-  "h": "2e8fa04b45ab",
-  "d": "2026-12-20"
- },
- "projects/holland-cottage/SecondaryBaths/index.html": {
-  "h": "ed2b5b7e5c66",
-  "d": "2026-12-20"
- },
- "projects/holland-cottage/Bedrooms/index.html": {
-  "h": "2869e5e43fb4",
   "d": "2026-12-20"
  },
  "projects/south-haven-living/index.html": {
