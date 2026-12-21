@@ -9,7 +9,7 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 - Design Studio: 3624 29th St SE, #A, Grand Rapids, Michigan 49512
 - Award: 2026 BBB Torch Award for Ethics winner, BBB of Michigan, Category II: 4–15 Employees
 - Ratings: 5.0 stars on Houzz, 4.4 stars on Google
-- Service area: Grand Rapids, East Grand Rapids, Ada, Caledonia, Lowell, Holland, Saugatuck, Douglas, Fennville, South Haven, Grand Haven, Spring Lake, Norton Shores, Muskegon, Pentwater, Ludington, Manistee. Counties: Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
+- Service area: Grand Rapids, East Grand Rapids, Ada, Caledonia, Lowell, Holland, Saugatuck, Douglas, Fennville, Lake Allegan, South Haven, Grand Haven, Spring Lake, Norton Shores, Muskegon, Pentwater, Ludington, Manistee. Counties: Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 - Every page below is a clean Markdown copy of the page on the site. The same pages as normal web pages: https://dollrockjean.github.io/spaces-website/
 - All of it in one file: https://dollrockjean.github.io/spaces-website/llms-full.txt
 
@@ -20,7 +20,7 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 - [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team in Grand Rapids and West Michigan.
 - [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and clear numbers before we start.
 - [Design Studio](https://dollrockjean.github.io/spaces-website/studio/index.md): Home design and selections at the Spaces Design Studio in Grand Rapids: 2D and 3D models, real samples, and cabinets, counters, floors, tile and lighting.
-- [Our Projects](https://dollrockjean.github.io/spaces-website/projects/index.md): See real Spaces homes in Fennville, Holland, Lowell, Caledonia, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.
+- [Our Projects](https://dollrockjean.github.io/spaces-website/projects/index.md): See real Spaces homes in Fennville, Holland, Lowell, Lake Allegan, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.
 - [Where We Build](https://dollrockjean.github.io/spaces-website/areas/index.md): Towns where Spaces Designer Homes builds custom homes, additions and remodels, from Grand Rapids to the lakeshore, with real Spaces homes in each one.
 - [Our Story](https://dollrockjean.github.io/spaces-website/about/index.md): Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors. Read how one team designs and builds your home.
 - [Meet Your Team](https://dollrockjean.github.io/spaces-website/team/index.md): Meet the Spaces Designer Homes team. One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.
@@ -143,12 +143,12 @@ About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus
 - [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/index.md): Custom homes, additions and remodels in South Haven, MI by Spaces Designer Homes. Walk through South Haven Living room by room and watch its drone video.
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/index.md): Custom homes, additions and remodels in Lowell, MI by Spaces Designer Homes. Walk through the Lowell Contemporary room by room and watch its video tour.
 - [Muskegon](https://dollrockjean.github.io/spaces-website/areas/muskegon/index.md): Custom homes, additions and remodels in Muskegon and Norton Shores by Spaces Designer Homes. See our dune home on Muskegon Lake, room by room.
-- [Caledonia](https://dollrockjean.github.io/spaces-website/areas/caledonia/index.md): Custom homes, additions and remodels in Caledonia, MI by Spaces Designer Homes. Walk through our Modern Farmhouse room by room and see what a build costs.
+- [Lake Allegan](https://dollrockjean.github.io/spaces-website/areas/lake-allegan/index.md): Custom homes, additions and remodels on Lake Allegan by Spaces Designer Homes. Walk through our Modern Farmhouse room by room and see what a build costs.
 
 ## Projects
 
 - [Fennville Cottage](https://dollrockjean.github.io/spaces-website/projects/fennville-cottage/index.md): Fennville Cottage, a custom home by Spaces Designer Homes in Fennville, Michigan. Walk through 13 photos room by room and see how one team builds.
-- [Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/index.md): Modern Farmhouse, a custom home by Spaces Designer Homes in Caledonia, Michigan. Walk through 13 photos room by room and see how one team builds.
+- [Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/index.md): Modern Farmhouse, a custom home by Spaces Designer Homes on Lake Allegan, Michigan. Walk through 13 photos room by room and see how one team builds.
 - [Lowell Contemporary](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/index.md): Lowell Contemporary, a custom home by Spaces Designer Homes in Lowell, Michigan. Walk through 10 photos room by room and see how one team builds.
 - [Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/index.md): Holland Cottage, a custom home by Spaces Designer Homes in Holland, Michigan. Walk through 12 photos room by room and see how one team builds.
 - [South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/index.md): South Haven Living, a custom home by Spaces Designer Homes in South Haven, Michigan. Walk through 8 photos room by room and see how one team builds.

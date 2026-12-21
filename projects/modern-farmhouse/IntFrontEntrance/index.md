@@ -2,7 +2,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/
 
 [Back to Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)
 
-# Entry in Modern Farmhouse, Caledonia, Michigan
+# Entry in Modern Farmhouse, Lake Allegan, Michigan
 
 Modern Farmhouse1 photo
 
