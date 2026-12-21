@@ -28,7 +28,7 @@
   "d": "2026-12-21"
  },
  "projects/index.html": {
-  "h": "aa279220d4f4",
+  "h": "cf0e59626659",
   "d": "2026-12-21"
  },
  "studio/index.html": {
@@ -76,15 +76,39 @@
   "d": "2026-12-20"
  },
  "projects/thornapple-river-craftsman/index.html": {
-  "h": "c39572e2db4f",
+  "h": "557888425ae1",
   "d": "2026-12-21"
  },
  "projects/thornapple-river-craftsman/FullFront/index.html": {
-  "h": "f49504387ced",
+  "h": "ae99633d3dba",
   "d": "2026-12-21"
  },
  "projects/thornapple-river-craftsman/LivingAreas/index.html": {
-  "h": "e4707d36aba2",
+  "h": "c9da82cda8a6",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/Kitchen/index.html": {
+  "h": "216f34754ad6",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/Mudroom/index.html": {
+  "h": "187b47ac7f0a",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/MasterBath/index.html": {
+  "h": "adfbc9096780",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/SecondaryBaths/index.html": {
+  "h": "fdd764b36d00",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/Bedrooms/index.html": {
+  "h": "3ff839f1a7fb",
+  "d": "2026-12-21"
+ },
+ "projects/thornapple-river-craftsman/Other/index.html": {
+  "h": "a13d238002d2",
   "d": "2026-12-21"
  },
  "projects/fennville-cottage/index.html": {
@@ -272,7 +296,7 @@
   "d": "2026-12-20"
  },
  "projects/pool-house/index.html": {
-  "h": "9228528eb4cf",
+  "h": "d12f4b2d7d75",
   "d": "2026-12-21"
  },
  "projects/pool-house/FullFront/index.html": {
@@ -292,7 +316,7 @@
   "d": "2026-12-20"
  },
  "projects/remodels/index.html": {
-  "h": "1e6dcf725feb",
+  "h": "eca904491679",
   "d": "2026-12-21"
  },
  "projects/remodels/Kitchen/index.html": {
@@ -308,7 +332,7 @@
   "d": "2026-12-20"
  },
  "projects/more-work/index.html": {
-  "h": "08c37b6ef079",
+  "h": "8c978ede002b",
   "d": "2026-12-21"
  },
  "projects/more-work/FullFront/index.html": {

@@ -10,7 +10,7 @@ Tap a photo to see it bigger.
 
 ## Other rooms in Thornapple River Craftsman
 
-[Living spaces](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/LivingAreas/)
+[Living spaces](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/Kitchen/)[Mudroom & laundry](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/Mudroom/)[Primary bath](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/MasterBath/)[Bathrooms](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/SecondaryBaths/)[Bedrooms](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/Bedrooms/)[More](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/Other/)
 
 [Back to Thornapple River Craftsman](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 
