@@ -87,8 +87,8 @@ let PHOTOS = [
   { id: 'farm-lower', src: 'p-farm-lower.jpg', project: 'modern-farmhouse', town: 'Lake Allegan', type: 'custom', cat: 'LivingAreas', desc: 'lower level family room', tags: 'lower level family room' },
   { id: 'farm-bed3', src: 'p-farm-bed3.jpg', project: 'modern-farmhouse', town: 'Lake Allegan', type: 'custom', cat: 'Bedrooms', desc: 'bedroom with arched headboard', tags: 'bedroom arched headboard' },
   // Lakefront craftsman
-  { id: 'lakefront-front', src: 'hero-image.jpg', project: 'more-work', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'craftsman home with blue siding', tags: 'lake front craftsman blue siding' },
-  { id: 'lakefront-front2', src: 'guide-craftsman-front.jpg', project: 'more-work', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'craftsman front with garage', tags: 'craftsman front garage blue siding' },
+  { id: 'lakefront-front', src: 'hero-image.jpg', project: 'thornapple-river-craftsman', town: 'Ada', type: 'custom', cat: 'FullFront', desc: 'craftsman home with blue siding on the Thornapple River', tags: 'river front craftsman blue siding thornapple' },
+  { id: 'lakefront-front2', src: 'guide-craftsman-front.jpg', project: 'thornapple-river-craftsman', town: 'Ada', type: 'custom', cat: 'FullFront', desc: 'craftsman front with garage', tags: 'craftsman front garage blue siding' },
   { id: 'wooded-drive', src: 'guide-wooded-drive.jpg', project: 'more-work', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'wooded driveway', tags: 'woods trees driveway outside' },
   // Not a Spaces project: a free Unsplash photo (Unsplash License, by Krystal Fuller), used on the buildable-lots post. Kept out of project galleries.
   { id: 'mi-dunes', src: 'lake-michigan-dunes-grand-mere.jpg', project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'lake michigan dunes beach lakeshore', alt: 'Lake Michigan dunes at Grand Mere State Park, Stevensville, Michigan' },
@@ -99,7 +99,7 @@ let PHOTOS = [
   { id: "town-south-haven", src: "town-south-haven-pierhead-light.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "The red South Haven South Pierhead Light at the end of its pier on Lake Michigan, South Haven, Michigan", caption: "The South Haven South Pierhead Light", credit: {"title": "South Haven South Pierhead Light", "by": "Carol M. Highsmith", "license": "Public domain", "file": "https://commons.wikimedia.org/wiki/File:South_Haven_South_Pierhead_Light_is_a_lighthouse_in_Michigan_LCCN2011630330.tif", "via": "Library of Congress, via Wikimedia Commons"} },
   { id: "town-saugatuck", src: "town-saugatuck-aerial-kalamazoo-river.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "Aerial view of Saugatuck, Michigan, its marinas on the Kalamazoo River and the wooded dunes toward Lake Michigan", caption: "Saugatuck from the air, with the Kalamazoo River and Lake Michigan beyond", credit: {"title": "Saugatuck, Michigan", "by": "WMrapids", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "file": "https://commons.wikimedia.org/wiki/File:Saugatuck,_Michigan.jpg", "via": "via Wikimedia Commons"} },
   { id: "town-holland", src: "town-holland-de-zwaan-windmill-tulips.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "Red tulips in front of the De Zwaan windmill on Windmill Island, Holland, Michigan", caption: "De Zwaan windmill and tulips on Windmill Island", credit: {"title": "De Zwaan (windmill)", "by": "Astridmigu7", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "https://commons.wikimedia.org/wiki/File:De_Zwaan_(windmill).jpg", "via": "via Wikimedia Commons"} },
-  { id: 'great-room', src: 'home3.jpg', project: 'more-work', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'great room with stone fireplace', tags: 'great room stone fireplace two story windows' },
+  { id: 'great-room', src: 'home3.jpg', project: 'thornapple-river-craftsman', town: 'Ada', type: 'custom', cat: 'LivingAreas', desc: 'great room with stone fireplace', tags: 'great room stone fireplace two story windows' },
   { id: 'sunroom', src: 'sunroom-copy.jpg', project: 'more-work', town: 'West Michigan', type: 'addition', cat: 'LivingAreas', desc: 'sunroom addition with wood ceiling', tags: 'sunroom addition brick wood ceiling' },
   // Remodels
   { id: 'remodel-bath', src: 'bathroom-remodel.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'SecondaryBaths', desc: 'remodeled bathroom with tiled glass walk-in shower', label: 'Bathroom: Glass walk-in shower with full tile', tags: 'bathroom remodel' },
@@ -124,18 +124,22 @@ const CATS = [
 const ROOMS = Object.fromEntries(CATS);
 const KINDS = { custom: 'Custom homes', addition: 'Additions & pool houses', remodel: 'Remodels' };
 
-/* The houses on Our Projects. Public names only, never client names or addresses. */
+/* The houses on Our Projects. Public names only, never client names or addresses.
+   Order (Tim, Dec 21 2026): best homes first. The Thornapple River home leads (Tim's pick), then full photo sets before short ones,
+   and the catch-all groups (Pool House, Remodel highlights, More Spaces homes) last. */
 let PROJECTS = [
+  // place: an optional fuller location line shown instead of the town (Tim, Dec 21 2026).
+  { id: 'thornapple-river-craftsman', name: 'Thornapple River Craftsman', town: 'Ada', place: 'Thornapple River, Ada', kind: 'custom', cover: 'lakefront-front' },
   { id: 'fennville-cottage', name: 'Fennville Cottage', town: 'Fennville', kind: 'custom', cover: 'fennville-patio' },
   { id: 'modern-farmhouse', name: 'Modern Farmhouse', town: 'Lake Allegan', kind: 'custom', cover: 'farm-front' },
-  { id: 'lowell-contemporary', name: 'Lowell Contemporary', town: 'Lowell', kind: 'custom', cover: 'lowell-front', video: 'lowell-inside' },
   { id: 'holland-cottage', name: 'Holland Cottage', town: 'Holland', kind: 'custom', cover: 'holland-wide' },
+  { id: 'lowell-contemporary', name: 'Lowell Contemporary', town: 'Lowell', kind: 'custom', cover: 'lowell-front', video: 'lowell-inside' },
   { id: 'south-haven-living', name: 'South Haven Living', town: 'South Haven', kind: 'custom', cover: 'southhaven-front' },
   { id: 'spring-lake', name: 'Spring Lake', town: 'Spring Lake', kind: 'custom', cover: 'springlake-front', video: 'springlake' },
   { id: 'muskegon-dune', name: 'Muskegon Dune', town: 'Muskegon', kind: 'custom', cover: 'muskegon-front' },
   { id: 'pool-house', name: 'Pool House', town: 'West Michigan', kind: 'addition', cover: 'pool-wide' },
   { id: 'remodels', group: true, name: 'Remodel highlights', town: 'West Michigan', kind: 'remodel', cover: 'remodel-kitchen' },
-  { id: 'more-work', group: true, name: 'More Spaces homes', town: 'West Michigan', kind: 'custom', cover: 'lakefront-front' },
+  { id: 'more-work', group: true, name: 'More Spaces homes', town: 'West Michigan', kind: 'custom', cover: 'wooded-drive' },
 ];
 const project = id => PROJECTS.find(p => p.id === id);
 const photosOf = id => PHOTOS.filter(p => p.project === id).sort((a, b) => CATS.findIndex(c => c[0] === a.cat) - CATS.findIndex(c => c[0] === b.cat));

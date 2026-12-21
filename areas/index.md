@@ -10,11 +10,14 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels ac
 
 [![Wide view of the white cottage front in Holland Cottage, Holland, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)[![Patio with fire pit and stone steps in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)[![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)[![Two-story home with wraparound porch in South Haven Living, South Haven, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)[![Modern front of the home in Lowell Contemporary, Lowell, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)[![Aerial view of the modern dune home in Muskegon Dune, Muskegon, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg) Muskegon](https://dollrockjean.github.io/spaces-website/areas/muskegon/)[![White farmhouse front with garage in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Lake Allegan](https://dollrockjean.github.io/spaces-website/areas/lake-allegan/)
 
+## Other towns with a Spaces home
+
+- [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+
 ## We also build in
 
 - Grand Rapids
 - East Grand Rapids
-- Ada
 - Caledonia
 - Pentwater
 - Ludington

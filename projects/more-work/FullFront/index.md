@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/projects/more-work/FullFro
 
 # Front, More Spaces homes
 
-More Spaces homes3 photos
+More Spaces homes1 photo
 
 Tap a photo to see it bigger.
 

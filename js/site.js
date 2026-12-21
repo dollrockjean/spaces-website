@@ -826,7 +826,7 @@ function houseCard(h, words) {
   const cover = match.length && !nameHit ? match[0].id : h.cover;
   const note = match.length && !nameHit ? `${match.length} matching photo${match.length > 1 ? 's' : ''}` : `${all.length} photos`;
   return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.third, `<img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project ${esc(inTown(h.town))}" loading="lazy" fetchpriority="low">`)}</span>
-    <span class="hc-name">${esc(h.name)}</span><span class="hc-meta">${esc(h.town)}<i aria-hidden="true"></i>${note}</span></a>`;
+    <span class="hc-name">${esc(h.name)}</span><span class="hc-meta">${esc(h.place || h.town)}<i aria-hidden="true"></i>${note}</span></a>`;
 }
 
 /* House and room pages are built for people who don't use websites much:
@@ -835,7 +835,7 @@ const backIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 
 const backBar = (href, label) => `<div class="backbar"><a class="back-btn" href="${href}">${backIcon}<span>${label}</span></a></div>`;
 /* "on Lake Allegan", "in Holland" */
 const inTown = t => `${/^Lake /.test(t || '') ? 'on' : 'in'} ${t}`;
-const townLine = h => `${esc(h.town)}${h.town === 'West Michigan' ? '' : ', Michigan'}`;
+const townLine = h => `${esc(h.place || h.town)}${h.town === 'West Michigan' ? '' : ', Michigan'}`;
 // Every project page points to the service page for its kind of work, so visitors (and search engines) can go from
 // the photos to what it costs and how it works.
 const KIND_LINK = { custom: ['custom-homes', 'How we build custom homes'], addition: ['additions', 'How we build additions'], remodel: ['remodeling', 'How we remodel'] };
