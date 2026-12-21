@@ -23,7 +23,7 @@ A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, plu
 
 About 6 to 8 months from groundbreaking to move-in, plus time up front for design and selections. A typical permit takes about 30 days. Extra large homes take longer.
 
-## Have a lot, or still looking?
+## Have a homesite, or still looking?
 
 We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.
 

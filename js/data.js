@@ -46,7 +46,7 @@ let PHOTOS = [
   { id: 'springlake-stairs', src: '2025-11-img_3346-1.jpg', project: 'spring-lake', town: 'Spring Lake', type: 'custom', cat: 'LivingAreas', desc: 'staircase with railing', tags: 'staircase stairs railing' },
   // Muskegon Dune
   { id: 'muskegon-front', src: '2025-10-img_1031.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'Aerial', desc: 'aerial view of the modern dune home', tags: 'dune lake aerial outside modern' },
-  { id: 'muskegon-deck', src: 'muskegon-deck-lake-view.jpg',   /* Dec 21 2026 (Tim): telephone pole and wires retouched out; original 2025-10-img_1002.jpg kept */ project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'OtherAngles', desc: 'deck with lake view', tags: 'deck lake view water porch' },
+  { id: 'muskegon-deck', src: 'muskegon-deck-lake-view-v2.jpg', /* Dec 21 2026 (Tim): telephone pole and wires retouched out; v2 also removes the neighbor houses and garage; original 2025-10-img_1002.jpg kept */ project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'OtherAngles', desc: 'deck with lake view', tags: 'deck lake view water porch' },
   { id: 'muskegon-living', src: '2025-10-img_1006.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'LivingAreas', desc: 'living room with lake view windows', tags: 'living room lake view windows built-in' },
   { id: 'muskegon-kitchen', src: '2025-10-img_1009-1.jpg', project: 'muskegon-dune', town: 'Muskegon', type: 'custom', cat: 'Kitchen', desc: 'kitchen with open shelves', tags: 'kitchen open shelves' },
   // Fennville Cottage (high-res print photos)
@@ -427,7 +427,7 @@ const DEFAULT_CONTENT = {
       sections: [
         { h: 'What does a custom home cost in West Michigan?', p: 'A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.' },
         { h: 'How long does it take to build?', p: 'About 6 to 8 months from groundbreaking to move-in, plus time up front for design and selections. A typical permit takes about 30 days. Extra large homes take longer.' },
-        { h: 'Have a lot, or still looking?', p: 'We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.' },
+        { h: 'Have a homesite, or still looking?', p: 'We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.' },
         { h: 'After you move in', p: 'Every new Spaces home comes with a 12-month warranty. Our Keyholder Program adds seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home, for as long as you own it.' },
       ],
       faq: [
@@ -519,11 +519,11 @@ const DEFAULT_CONTENT = {
        (wetlands, inland lakes and streams, soil erosion, critical dunes, high risk erosion areas) on Dec 21 2026.
        South Haven Living is left out on purpose: that lot is not on the water. */
     lake: {
-      title: 'Custom Lake Homes in West Michigan', lead: 'Designed for the view. Built for the lot.',
+      title: 'Custom Lake Homes in West Michigan', lead: 'Designed for the view. Built for the homesite.',
       photo: 'thornapple-great-room-2',   // Tim's pick (Dec 21): great room over the Thornapple River, no telephone pole
       body: 'Spaces Designer Homes is a full-service design-build partner for custom lake homes in West Michigan. We walk the lot with you before you buy, design the home around your views and the site, handle the permits and build it with one in-house team, from contract through completion.',
       more: 'Lake lots are not like other lots. Slope, shoreline, wetlands, dunes, soil and setbacks all shape where a home can sit and what it costs. We have built on Muskegon Lake, Spring Lake, Lake Allegan and the Thornapple River, and across the street from Lake Macatawa, so we know what to check first, and we tell you what we find up front.',
-      points: ['A lot walk before you buy, at no charge', 'A home designed around your views and your lot', 'Permits and inspections handled for you', 'One team from contract through completion'],
+      points: ['A lot walk before you buy, at no charge', 'A home designed around your views and your homesite', 'Permits and inspections handled for you', 'One team from contract through completion'],
       sections: [
         { h: 'Spaces homes on the water', homes: [
           { project: 'muskegon-dune', where: 'on Muskegon Lake', p: 'A modern home on top of a dune, with a lake-view deck and tall lake-view windows. The lot falls outside the state’s Critical Dune Area, so no state dune permit was needed.' },

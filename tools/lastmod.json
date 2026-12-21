@@ -4,7 +4,11 @@
   "d": "2026-12-21"
  },
  "build/index.html": {
+<<<<<<< HEAD
   "h": "1cdc21f31f07",
+=======
+  "h": "bad6409289b9",
+>>>>>>> origin/main
   "d": "2026-12-21"
  },
  "about-us/index.html": {
@@ -16,11 +20,19 @@
   "d": "2026-12-21"
  },
  "custom-homes/index.html": {
+<<<<<<< HEAD
   "h": "61a535579f5b",
   "d": "2026-12-21"
  },
  "lake-homes/index.html": {
   "h": "062f2e28072a",
+=======
+  "h": "8cb465d3e36d",
+  "d": "2026-12-21"
+ },
+ "lake-homes/index.html": {
+  "h": "7837a260fdc1",
+>>>>>>> origin/main
   "d": "2026-12-21"
  },
  "additions/index.html": {
@@ -280,6 +292,7 @@
   "d": "2026-12-21"
  },
  "projects/muskegon-dune/index.html": {
+<<<<<<< HEAD
   "h": "2e6dfec85c7b",
   "d": "2026-12-21"
  },
@@ -297,6 +310,25 @@
  },
  "projects/muskegon-dune/Kitchen/index.html": {
   "h": "6adadfe75cf8",
+=======
+  "h": "d68602aed0d0",
+  "d": "2026-12-21"
+ },
+ "projects/muskegon-dune/OtherAngles/index.html": {
+  "h": "890f3af72779",
+  "d": "2026-12-21"
+ },
+ "projects/muskegon-dune/Aerial/index.html": {
+  "h": "d5245e708e86",
+  "d": "2026-12-21"
+ },
+ "projects/muskegon-dune/LivingAreas/index.html": {
+  "h": "a0c46b99fb72",
+  "d": "2026-12-21"
+ },
+ "projects/muskegon-dune/Kitchen/index.html": {
+  "h": "282f7c89b40a",
+>>>>>>> origin/main
   "d": "2026-12-21"
  },
  "projects/pool-house/index.html": {
@@ -412,7 +444,11 @@
   "d": "2026-12-21"
  },
  "areas/muskegon/index.html": {
+<<<<<<< HEAD
   "h": "2a67f6e19fd3",
+=======
+  "h": "1369e1b81812",
+>>>>>>> origin/main
   "d": "2026-12-21"
  },
  "areas/lake-allegan/index.html": {
