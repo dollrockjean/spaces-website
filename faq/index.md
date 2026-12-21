@@ -30,7 +30,7 @@ Every new Spaces home comes with a 12-month warranty. After that, our Keyholder 
 
 **Where in West Michigan do you build?**
 
-All over West Michigan, from Grand Rapids to the lakeshore. Past homes include Grand Rapids, Holland, Saugatuck, Lowell, Spring Lake, Muskegon, South Haven and Fennville.
+All over West Michigan, from Grand Rapids to the lakeshore. Past homes include Grand Rapids, Holland, Lowell, Spring Lake, Muskegon, South Haven and Fennville.
 
 **How many homes do you build a year?**
 
