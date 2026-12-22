@@ -23,7 +23,7 @@ A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, plu
 
 About 6 to 8 months from groundbreaking to move-in, plus time up front for design and selections. A typical permit takes about 30 days. Extra large homes take longer.
 
-## Have a lot, or still looking?
+## Have a homesite, or still looking?
 
 We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.
 
@@ -46,13 +46,14 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 
 - Grand Rapids
 - East Grand Rapids
-- Ada
-- [Caledonia](https://dollrockjean.github.io/spaces-website/areas/caledonia/)
+- [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+- Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Douglas](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Lake Allegan](https://dollrockjean.github.io/spaces-website/areas/lake-allegan/)
 - [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
 - [Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - [Spring Lake](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
@@ -70,7 +71,7 @@ We also build across Kent County, Ottawa County, Allegan County, Muskegon County
 
 A few rooms from homes we designed and built.
 
-[See every project](https://dollrockjean.github.io/spaces-website/projects/)
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Here's how we'll build *it together*
 
@@ -98,7 +99,7 @@ No. A resale home can be priced by the square foot because everything in it is a
 
 [More questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
 
-[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 
@@ -106,4 +107,4 @@ A conversation, not a sales pitch. Tell us what you're picturing and we'll reach
 
 - Call us[616-682-7119](tel:6166827119)
 - Email[Info@SpacesDesignerHomes.com](mailto:info@spacesdesignerhomes.com)
-- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
+- Visit the Design Studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)

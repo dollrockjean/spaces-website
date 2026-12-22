@@ -51,13 +51,18 @@ function render(route, { noindex = false } = {}) {
     const copy = `assets/share/og/${u.slice(`${SITE}assets/img/`.length)}`;
     if (fs.existsSync(path.join(ROOT, copy))) m.setAttribute('content', SITE + copy);
   });
+  // The home headline is italic. Without this the italic font arrives late and the headline is redrawn (slow phones: about 2 seconds later).
+  if (!route) doc.querySelector('link[rel="preload"][as="font"]')?.insertAdjacentHTML('afterend', '<link rel="preload" href="assets/fonts/jost-italic-latin.woff2" as="font" type="font/woff2" crossorigin>');
   const drawnAs = typeof w.__sdhRoute === 'function' ? w.__sdhRoute() : '';
   if (drawnAs === 'not-found' && route !== 'page-not-found') problems.push(`${route || 'home'}: drew as "page not found" (an error while drawing it, see above)`);
   if (!doc.querySelector('main')) throw new Error(`${route || 'home'}: the page did not draw (no <main>). ${problems.slice(-3).join(' | ')}`);
   if (!noindex) mdOf[route] = toMarkdown(doc.querySelector('main'), `${SITE}${route ? route + '/' : ''}`, SITE);
   // data-t is the moment the form was drawn (a spam check made fresh on every visit); saving it would
   // make every page look changed on every build.
-  return dom.serialize().replace(/ data-t="\d+"/g, '');   // the page's own timers are left to run out; the build exits when done
+  // Cloudflare hides email addresses behind a script, so AI and search crawlers that run no code read "[email protected]".
+  // These two comments switch that off for the page (the addresses are already public in the page's business details).
+  return dom.serialize().replace(/ data-t="\d+"/g, '')   // the page's own timers are left to run out; the build exits when done
+    .replace(/<body[^>]*>/, '$&<!--email_off-->').replace('</body>', '<!--/email_off--></body>');
 }
 
 /* Remove the page files the last build made, so a deleted page does not linger. */
@@ -166,7 +171,7 @@ write('robots.txt', cfg.index
 /* A plain-text map of the site for AI tools (llmstxt.org). Built only from the site's own words. */
 const line = r => `- [${pages[r].name}](${SITE}${r ? r + '/' : ''}index.md): ${pages[r].desc}`;
 const group = pre => list.filter(r => !r.room && r.path.startsWith(pre + '/')).map(r => line(r.path)).join('\n');
-const MAIN = ['design-build', 'custom-homes', 'additions', 'remodeling', 'studio', 'projects', 'areas', 'about', 'team', 'awards', 'faq', 'blog', 'contact'];
+const MAIN = ['design-build', 'custom-homes', 'lake-homes', 'additions', 'remodeling', 'studio', 'projects', 'areas', 'about', 'team', 'awards', 'faq', 'blog', 'contact'];
 write('llms.txt', `# ${C.biz.name}
 
 > ${C.footer.blurb}
@@ -175,7 +180,7 @@ ${C.voice.facts.introBody.replace(/\s*Every photo on this page[^.]*\./, '')}
 
 - Phone: ${C.biz.phone}
 - Email: ${C.biz.email}
-- Studio: ${C.biz.street}, ${C.biz.city}
+- Design Studio: ${C.biz.street}, ${C.biz.city}
 - Award: ${C.awards.award}, ${C.awards.awardDetail}
 - Ratings: ${C.awards.proof.slice(0, 2).map(x => `${x.big} ${x.label}`).join(', ')}
 - Service area: ${C.pages.serviceTowns.join(', ')}. Counties: ${C.pages.serviceCounties}
@@ -222,6 +227,10 @@ if (cfg.base === '/') {
   write('_redirects', `# Old WordPress addresses to the new pages, then the QR code short links (made by tools/build.mjs from tools/redirects.json)\n${lines.join('\n')}\n`);
   // HTTPS-only for a year (no subdomains, so mail and other services are never affected). The page's CSS and
   // scripts are always linked with ?v=<hash of their content>, so browsers may keep them a year: any edit changes the address.
+  if (cfg.hubspotForms && cfg.hubspotId) {   // the forms' own-address route, for browsers that block HubSpot (tools/lead-worker.js)
+    write('_worker.js', fs.readFileSync(path.join(ROOT, 'tools/lead-worker.js'), 'utf8').replace('__FORMS__', JSON.stringify({ portal: String(cfg.hubspotId), ...cfg.hubspotForms })));
+    write('_routes.json', JSON.stringify({ version: 1, include: ['/api/lead'], exclude: [] }));
+  }
   write('_headers', `/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Strict-Transport-Security: max-age=31536000\n\n/assets/*\n  Cache-Control: public, max-age=604800\n\n/css/*\n  Cache-Control: public, max-age=31536000, immutable\n\n/js/*\n  Cache-Control: public, max-age=31536000, immutable\n`);
 }
 if (cfg.index && cfg.indexNowKey) write(`${cfg.indexNowKey}.txt`, cfg.indexNowKey);   // proves to IndexNow the site is ours

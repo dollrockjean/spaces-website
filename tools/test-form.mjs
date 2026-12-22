@@ -66,11 +66,11 @@ const good = { name: 'Pat Example', email: 'Pat@Example.com', phone: '616-555-01
 const scripts = ['js/imgmeta.js', 'js/data.js', 'js/seo.js', 'js/site.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n;\n');
 
 /* Opens the contact page in a pretend browser whose network goes to `net(body) -> {ok,json|throw}`. */
-function openContact(net) {
+function openContact(net, cfg = { form: 'https://script.google.com/macros/s/TEST/exec' }, pageUrl = 'https://spacesdesignerhomes.com/contact/?team=off') {
   const html = page({ base: '/', site: 'https://spacesdesignerhomes.com/', index: true })
-    .replace(/<meta name="sdh-config"[^>]*>/, `<meta name="sdh-config" content="${JSON.stringify({ form: 'https://script.google.com/macros/s/TEST/exec' }).replace(/"/g, '&quot;')}">`);
+    .replace(/<meta name="sdh-config"[^>]*>/, `<meta name="sdh-config" content="${JSON.stringify(cfg).replace(/"/g, '&quot;')}">`);
   const vc = new VirtualConsole();
-  const dom = new JSDOM(html, { url: 'https://spacesdesignerhomes.com/contact/?team=off', runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
+  const dom = new JSDOM(html, { url: pageUrl, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: vc });
   const w = dom.window;
   w.HTMLMediaElement.prototype.play = () => Promise.resolve(); w.HTMLMediaElement.prototype.load = () => {};
   w.scrollTo = () => {}; w.Element.prototype.scrollIntoView = () => {};
@@ -219,6 +219,70 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
     await new Promise(r => setTimeout(r, 30));
     ok(!!s.w.document.querySelector(want) && !s.w.document.querySelector('.not-found'), `stray percent: ${path} shows the Contact page`, s.w.document.title);
   }
+}
+
+{ // HubSpot route (Shari's Contact Us form): no Sheet address at all, the message goes to api.hsforms.com
+  const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' }, hosts: ['spacesdesignerhomes.com'] };
+  const okHs = async () => ({ ok: true, status: 200, json: async () => ({ inlineMessage: 'Thanks' }) });
+  const s = openContact(okHs, cfg);
+  s.fill({ name: 'Pat Q Example', place: 'Holland', kind: 'A remodel', msg: 'We want a new kitchen.' }); await s.send();
+  const c = s.calls[0] || {};
+  ok(s.calls.length === 1 && c.url === 'https://api.hsforms.com/submissions/v3/integration/submit/245324294/e3f7dd1c-83ee-44f3-9724-c00211e84cfd', 'HubSpot: posts to the HubSpot form API with the portal and form id', c.url);
+  const f = Object.fromEntries(((c.body || {}).fields || []).map(x => [x.name, x.value]));
+  ok(f.firstname === 'Pat' && f.lastname === 'Q Example' && f.email === 'pat@example.com' && f.phone === '616-555-0100', 'HubSpot: name split into firstname/lastname, email and phone sent', JSON.stringify(f));
+  ok(/Planning: A remodel/.test(f.message) && /City or township: Holland/.test(f.message) && /We want a new kitchen\./.test(f.message), 'HubSpot: kind, city and message all land in the message field (Shari\'s form has no city or kind field)', f.message);
+  ok(!('city' in f) && !('place' in f) && !('kind' in f), 'HubSpot: only fields that exist on the form are sent');
+  ok(c.body && c.body.context && /spacesdesignerhomes\.com/.test(c.body.context.pageUri), 'HubSpot: page address sent as context');
+  ok(/Thanks! We got your message/.test(s.msg.textContent), 'HubSpot: thanks shows after HubSpot accepts');
+  ok(/^We want a new kitchen\./.test(f.message), 'HubSpot: their own words come first in the message', f.message);
+  ok(s.form.getAttribute('data-hs-do-not-collect') === 'true', 'HubSpot: the form tells HubSpot not to collect it a second time (no duplicate submissions)');
+}
+{ // a preview or local address never reaches HubSpot
+  const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' }, hosts: ['spacesdesignerhomes.com'] };
+  const s = openContact(async () => ({ ok: true, status: 200, json: async () => ({}) }), cfg, 'https://preview.example.com/contact/?team=off');
+  s.fill(); await s.send();
+  ok(s.calls.length === 0, 'HubSpot: a preview address (not the real domain) never sends to HubSpot');
+}
+{ // a plain refusal (not busy, not down) is not retried and keeps what was typed
+  const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' }, hosts: ['spacesdesignerhomes.com'] };
+  const s = openContact(async () => ({ ok: false, status: 400, json: async () => ({ errors: [{ errorType: 'FIELD_NOT_IN_FORM_DEFINITION' }] }) }), cfg);
+  s.fill({ msg: 'Keep this text.' }); await s.send();
+  ok(s.calls.length === 1 && /could not send/.test(s.msg.textContent) && s.form.elements.msg.value === 'Keep this text.', 'HubSpot: other refusals say it did not send, keep the text, no second try', s.msg.textContent);
+}
+{ // HubSpot refuses: the visitor never sees thanks
+  const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' }, hosts: ['spacesdesignerhomes.com'] };
+  const s = openContact(async () => ({ ok: false, status: 500, json: async () => ({}) }), cfg);
+  s.fill(); await s.send();
+  ok(!/Thanks! We got your message/.test(s.msg.textContent) && /not working right now|could not/i.test(s.msg.textContent) && s.form.elements.name.value === 'Pat Example', 'HubSpot error: no fake thanks, typed text kept, call/email offered', s.msg.textContent);
+  const s2 = openContact(async () => ({ ok: false, status: 400, json: async () => ({ errors: [{ errorType: 'INVALID_EMAIL' }] }) }), cfg);
+  s2.fill(); await s2.send();
+  ok(/check your email address/.test(s2.msg.textContent), 'HubSpot invalid email: asks to check the address');
+}
+{ // CSP lets the page reach HubSpot only when a HubSpot form is configured
+  const { csp } = await import('./lib.mjs');
+  const base = { origin: 'https://spacesdesignerhomes.com/', analyticsHosts: ['spacesdesignerhomes.com'], hubspotId: '245324294', hubspotHost: 'js-na2.hs-scripts.com' };
+  ok(/connect-src[^;]*https:\/\/api\.hsforms\.com/.test(csp({ ...base, hubspotForms: { contact: 'x' } })), 'CSP: connect-src allows api.hsforms.com when a HubSpot form is set');
+  ok(!/https:\/\/api\.hsforms\.com/.test(csp({ ...base })), 'CSP: api.hsforms.com not listed when no HubSpot form is set');
+}
+
+{ // a browser that blocks HubSpot (Brave, ad blockers): the message goes through our own address instead
+  const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' }, hosts: ['spacesdesignerhomes.com'] };
+  const s = openContact(async (b, n) => { if (n === 1) throw new TypeError('Failed to fetch'); return { ok: true, status: 200, json: async () => ({}) }; }, cfg);
+  s.fill(); await s.send();
+  ok(s.calls.length === 2 && s.calls[1].url === '/api/lead' && s.calls[1].body.form === 'contact' && s.calls[1].body.fields.length > 3, 'HubSpot blocked: the message goes through /api/lead', JSON.stringify(s.calls.map(c => c.url)));
+  ok(/Thanks! We got your message/.test(s.msg.textContent), 'HubSpot blocked: thanks shows once our own address confirms');
+}
+{ // the backup address itself
+  const src = fs.readFileSync(new URL('./lead-worker.js', import.meta.url), 'utf8').replace('__FORMS__', JSON.stringify({ portal: '1', contact: 'c-id' }));
+  const worker = (await import('data:text/javascript,' + encodeURIComponent(src))).default;
+  const real = globalThis.fetch, sent = []; globalThis.fetch = async (u, o) => { sent.push([u, JSON.parse(o.body)]); return new Response('{}', { status: 200 }); };
+  const hit = (body, origin = 'https://spacesdesignerhomes.com', method = 'POST') => worker.fetch(new Request('https://spacesdesignerhomes.com/api/lead', { method, headers: { Origin: origin }, body: method === 'POST' ? JSON.stringify(body) : undefined }), {});
+  const good = { form: 'contact', fields: [{ name: 'email', value: 'a@b.co' }, { name: 'lifecyclestage', value: 'x' }], context: { pageUri: 'https://spacesdesignerhomes.com/contact/' } };
+  ok((await hit(good)).status === 200 && /\/1\/c-id$/.test(sent[0][0]) && sent[0][1].fields.length === 1, 'backup address: passes only known fields to the right form', JSON.stringify(sent));
+  ok((await hit(good, 'https://evil.example')).status === 403 && (await hit({ ...good, form: 'other' })).status === 400 && (await hit(null, undefined, 'GET')).status === 405 && sent.length === 1, 'backup address: other sites, unknown forms and plain visits are refused');
+  const page = await worker.fetch(new Request('https://spacesdesignerhomes.com/about/'), { ASSETS: { fetch: async () => new Response('page') } });
+  ok(await page.text() === 'page', 'backup address: every other address is just the site');
+  globalThis.fetch = real;
 }
 
 console.log(`\n${passed} passed, ${failed} failed`);

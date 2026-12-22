@@ -16,6 +16,6 @@ Tap a room to see its photos.
 
 ## More homes
 
-[![Remodel highlights, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/home8.jpg) Remodel highlightsWest Michigan6 photos](https://dollrockjean.github.io/spaces-website/projects/remodels/)[![More Spaces homes, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg) More Spaces homesWest Michigan5 photos](https://dollrockjean.github.io/spaces-website/projects/more-work/)[![Saugatuck Living, a Spaces Designer Homes project in Saugatuck](https://dollrockjean.github.io/spaces-website/assets/img/saugatuck-living-drone-view.jpg) Saugatuck LivingSaugatuck4 photos](https://dollrockjean.github.io/spaces-website/projects/saugatuck-living/)
+[![Remodel highlights, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/home8.jpg) Remodel highlightsWest Michigan6 photos](https://dollrockjean.github.io/spaces-website/projects/remodels/)[![More Spaces homes, a Spaces Designer Homes project in West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/guide-wooded-drive.jpg) More Spaces homesWest Michigan2 photos](https://dollrockjean.github.io/spaces-website/projects/more-work/)[![Thornapple River Craftsman, a Spaces Designer Homes project in Ada](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg) Thornapple River CraftsmanThornapple River, Ada33 photos](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
 
-[See all homes](https://dollrockjean.github.io/spaces-website/projects/)
+[See more homes](https://dollrockjean.github.io/spaces-website/projects/)

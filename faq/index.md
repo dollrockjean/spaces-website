@@ -30,7 +30,7 @@ Every new Spaces home comes with a 12-month warranty. After that, our Keyholder 
 
 **Where in West Michigan do you build?**
 
-All over West Michigan, from Grand Rapids to the lakeshore. Past homes include Grand Rapids, Holland, Saugatuck, Lowell, Spring Lake, Muskegon, South Haven and Fennville.
+All over West Michigan, from Grand Rapids to the lakeshore. Past homes include Grand Rapids, Holland, Lowell, Spring Lake, Muskegon, South Haven and Fennville.
 
 **How many homes do you build a year?**
 
@@ -84,7 +84,7 @@ Yes, and we encourage it. We ask that visits be scheduled with our construction 
 
 Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule for you, and a direct line to the people who built your home for as long as you own it.
 
-[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 
@@ -92,4 +92,4 @@ A conversation, not a sales pitch. Tell us what you're picturing and we'll reach
 
 - Call us[616-682-7119](tel:6166827119)
 - Email[Info@SpacesDesignerHomes.com](mailto:info@spacesdesignerhomes.com)
-- Visit the studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
+- Visit the Design Studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
