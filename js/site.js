@@ -506,7 +506,7 @@ function droneVideo() {
 const SECTION_RENDER = {
   trust() {
     return `<section class="sec trust" data-sec="trust" data-label="Why families choose us" aria-labelledby="trust-h">
-      <h2 class="sr" id="trust-h">Why families choose Spaces</h2>
+      <h2 class="sr" id="trust-h">Why families choose Spaces Designer Homes</h2>
       <ul class="trust-list">${T('trust.items').map((t, i) => `<li>${drawing(DRAW[t.icon] ? t.icon : 'home')}<div><h3 data-edit="content.trust.items.${i}.title">${esc(t.title)}</h3><p data-edit="content.trust.items.${i}.text">${esc(t.text)}</p></div></li>`).join('')}</ul>
     </section>`;
   },
