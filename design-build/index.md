@@ -75,7 +75,7 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 
-## Designed and built *by Spaces*
+## Designed and built by *Spaces Designer Homes*
 
 Homes our team drew, priced and built.
 
