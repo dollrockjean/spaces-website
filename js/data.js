@@ -419,7 +419,7 @@ const DEFAULT_CONTENT = {
        body = the one-sentence answer at the top. sections = short headed blocks. faq = the page's own questions
        (also sent to search engines as questions and answers, so keep them word for word what the page shows). */
     custom: {
-      title: 'Custom Homes in Grand Rapids and West Michigan', lead: 'A home built around you, not a plan you have to squeeze into.',
+      title: 'Custom Homes by Spaces Designer Homes in Grand Rapids and West Michigan', lead: 'A home built around you, not a plan you have to squeeze into.',
       photo: 'farm-front',
       body: 'Spaces Designer Homes is a custom design-build home builder in Grand Rapids, Michigan. One in-house team listens to your vision, designs your home to your specifications, prices it and builds it, from Grand Rapids to the lakeshore.',
       more: 'Whether you have ideas in your head, a few saved photos or a full plan, our in-house team turns it into 2D and 3D drawings, so you can see your vision come to life before a single board is cut. You choose every finish with our in-house Design Consultant at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no surprise fees.',
@@ -511,7 +511,7 @@ const DEFAULT_CONTENT = {
         { q: 'How is design-build different from hiring a general contractor?', a: 'A general contractor usually builds from plans someone else drew. A design-build firm like Spaces designs the home and builds it, so one team answers for both.' },
         { q: 'How long does it take?', a: 'About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus time up front for design and selections.' },
       ],
-      galleryTitle: 'Designed and built by Spaces', galleryNote: 'Homes our team drew, priced and built.',
+      galleryTitle: 'Designed and built by Spaces Designer Homes', galleryNote: 'Homes our team drew, priced and built.',
       gallery: ['farm-living', 'fennville-island', 'lowell-kitchen', 'pool-house', 'remodel-kitchen', 'southhaven-loft'],
     },
     /* Lake homes page (Dec 21 2026, Tim approved the page; HubSpot AEO recommendation for "lake homes West Michigan").
