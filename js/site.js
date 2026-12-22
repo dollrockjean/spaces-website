@@ -263,6 +263,8 @@ const App = {
 /* ---------- small render helpers ---------- */
 const T = p => getPath(App.state.content, p);
 const E = (p, tag = 'span', cls = '') => `<${tag}${cls ? ` class="${cls}"` : ''} data-edit="content.${p}">${esc(T(p))}</${tag}>`;
+/* Keeps our full name together on its own line in a page's big title (Tim, Dec 21). */
+const brandLine = html => html.replace('Spaces Designer Homes', '<span class="brand-line">Spaces Designer Homes</span>');
 const srcOf = v => (!v ? '' : v.startsWith('data:') || v.includes('/') ? v : photoSrc(v));
 const altOf = v => {
   const p = photo(v); if (!p) return 'Photo of a Spaces Designer Homes project';
@@ -623,7 +625,7 @@ function pageHero(key, title, lead) {
   return `<section class="hero hero-page" data-sec="page-hero" data-label="Page top photo">
     <div class="slides"><figure class="slide on">${I(`content.pages.${key}.photo`, '', true)}</figure></div>
     <div class="hero-shade"></div>
-    <div class="hero-inner">${E(`pages.${key}.title`, 'h1', 'hero-title')}${E(`pages.${key}.lead`, 'p', 'hero-sub')}</div>
+    <div class="hero-inner">${brandLine(E(`pages.${key}.title`, 'h1', 'hero-title'))}${E(`pages.${key}.lead`, 'p', 'hero-sub')}</div>
   </section>`;
 }
 
