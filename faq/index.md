@@ -34,7 +34,7 @@ All over West Michigan, from Grand Rapids to the lakeshore. Past homes include G
 
 **How many homes do you build a year?**
 
-About 8 to 10 homes a year across West Michigan, plus additions and remodels. Spaces has been building since 2017, led by a builder working since 2010.
+About 8 to 10 homes a year across West Michigan, plus additions and remodels. Spaces has been building since 2018, led by a builder working since 2010.
 
 **Are you insured and accredited?**
 
