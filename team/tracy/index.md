@@ -6,7 +6,7 @@ Source: https://dollrockjean.github.io/spaces-website/team/tracy/
 
 Founder / Owner
 
-Tracy has been building homes since 2010 and started Spaces in 2017. Tracy stays personally involved in every home, from the first design meeting to the final walkthrough.
+Tracy has been building homes since 2010 and started Spaces in 2018. Tracy stays personally involved in every home, from the first design meeting to the final walkthrough.
 
 [Email Tracy](mailto:info@spacesdesignerhomes.com?subject=Hello%20Tracy%20Anderson)
 
