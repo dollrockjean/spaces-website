@@ -209,8 +209,8 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 .slogan { font-style: italic; }
 .ftr-tag.slogan { white-space: pre-wrap; }   /* shows both spaces after "Vision." */
 .hero-page .hero-title { font-size: clamp(2.2em, 5.6cqi, 3.6em); margin-bottom: 12px; max-width: 15em; }
-.hero-title .brand-line { display: block; }
-@media (min-width: 420px) { .hero-title .brand-line { white-space: nowrap; } }
+/* Our full name stays on one line; on narrow phones it shrinks a touch to fit (Tim, Dec 21). */
+.hero-title .brand-line { display: block; white-space: nowrap; font-size: min(1em, calc((100vw - 40px) / 10.4)); }
 .hero-sub { font-size: 1.06em; font-weight: 500; line-height: 1.55; max-width: 30em; margin: 0 0 30px; color: rgba(255,255,255,.94); text-shadow: 0 1px 14px rgba(0,0,0,.35); }
 .hero-page .hero-sub { margin: 0; }
 .hero-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; }
