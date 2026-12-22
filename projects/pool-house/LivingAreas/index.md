@@ -4,13 +4,13 @@ Source: https://dollrockjean.github.io/spaces-website/projects/pool-house/Living
 
 # Living spaces in Pool House, West Michigan
 
-Pool House2 photos
+Pool House3 photos
 
 Tap a photo to see it bigger.
 
 ## Other rooms in Pool House
 
-[Front](https://dollrockjean.github.io/spaces-website/projects/pool-house/FullFront/)[Outside & back](https://dollrockjean.github.io/spaces-website/projects/pool-house/OtherAngles/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/pool-house/Kitchen/)
+[Front](https://dollrockjean.github.io/spaces-website/projects/pool-house/FullFront/)[Outside & back](https://dollrockjean.github.io/spaces-website/projects/pool-house/OtherAngles/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/pool-house/Kitchen/)[Bathrooms](https://dollrockjean.github.io/spaces-website/projects/pool-house/SecondaryBaths/)
 
 [Back to Pool House](https://dollrockjean.github.io/spaces-website/projects/pool-house/)[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 

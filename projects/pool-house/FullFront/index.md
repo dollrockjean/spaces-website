@@ -10,7 +10,7 @@ Tap a photo to see it bigger.
 
 ## Other rooms in Pool House
 
-[Outside & back](https://dollrockjean.github.io/spaces-website/projects/pool-house/OtherAngles/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/pool-house/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/pool-house/Kitchen/)
+[Outside & back](https://dollrockjean.github.io/spaces-website/projects/pool-house/OtherAngles/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/pool-house/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/pool-house/Kitchen/)[Bathrooms](https://dollrockjean.github.io/spaces-website/projects/pool-house/SecondaryBaths/)
 
 [Back to Pool House](https://dollrockjean.github.io/spaces-website/projects/pool-house/)[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 

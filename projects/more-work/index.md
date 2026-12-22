@@ -4,13 +4,11 @@ Source: https://dollrockjean.github.io/spaces-website/projects/more-work/
 
 # More *Spaces homes*
 
-West Michigan2 photos
+West Michigan1 photos
 
-![More Spaces homes, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/guide-wooded-drive.jpg)
+![More Spaces homes, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/sunroom-copy.jpg)
 
-Tap a room to see its photos.
-
-[**Front**1 photo](https://dollrockjean.github.io/spaces-website/projects/more-work/FullFront/)[**Living spaces**1 photo](https://dollrockjean.github.io/spaces-website/projects/more-work/LivingAreas/)
+Tap a photo to see it bigger. Use the buttons to show one room.
 
 [How we build custom homes](https://dollrockjean.github.io/spaces-website/custom-homes/)[What design-build means](https://dollrockjean.github.io/spaces-website/design-build/)
 
