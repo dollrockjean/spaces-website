@@ -781,16 +781,18 @@ function areasHub() {
   const covered = list.flatMap(a => a.towns);
   const otherHomes = houses().filter(h => h.town !== 'West Michigan' && !covered.includes(h.town));
   const rest = (T('pages.serviceTowns') || []).filter(t => !covered.includes(t) && !otherHomes.some(h => h.town === t));
+  // Every town page, plus any home in a town without its own page (its card opens the home itself), A to Z by town (Tim, Dec 23 2026).
+  const cards = [...list.map(a => ({ to: 'areas/' + a.id, name: a.name, photo: a.photo })),
+    ...otherHomes.map(h => ({ to: 'projects/' + h.id, name: h.town, photo: h.cover }))].sort((x, y) => x.name.localeCompare(y.name));
   return areaHero('content.areasHub.photo', 'areasHub.title', 'areasHub.lead') + `
   <section class="sec svc" data-sec="areas-intro" data-label="Page intro">
     <div class="svc-body">${E('areasHub.body', 'p', 'lede svc-answer')}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
   </section>
   <section class="sec more-homes" data-sec="areas-list" data-label="Town pages">
-    <div class="house-grid">${list.map(a => { const c = a.photo; return `<a class="house-card" href="#/areas/${a.id}"><span class="hc-img">${pic(c, SIZES.third, `<img ${imgAttrs(c, SIZES.third)} alt="${esc(altOf(c))}" loading="lazy" fetchpriority="low">`)}</span>
-      <span class="hc-name">${esc(a.name)}</span></a>`; }).join('')}</div>
+    <div class="house-grid">${cards.map(({ to, name, photo: c }) => `<a class="house-card" href="#/${to}"><span class="hc-img">${pic(c, SIZES.third, `<img ${imgAttrs(c, SIZES.third)} alt="${esc(altOf(c))}" loading="lazy" fetchpriority="low">`)}</span>
+      <span class="hc-name">${esc(name)}</span></a>`).join('')}</div>
   </section>
   <section class="sec svc-more" data-sec="areas-more" data-label="More towns">
-    ${otherHomes.length ? `<div class="svc-block">${E('areasHub.otherTitle', 'h2', 'h-sm')}<ul class="town-list">${otherHomes.map(h => `<li>${link('projects/' + h.id, esc(h.town))}</li>`).join('')}</ul></div>` : ''}
     <div class="svc-block">${E('areasHub.alsoTitle', 'h2', 'h-sm')}<ul class="town-list">${rest.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
       ${T('pages.serviceCounties') ? `<p class="svc-counties">We also build across ${E('pages.serviceCounties')}</p>` : ''}</div>
     ${areaFacts()}
