@@ -155,12 +155,14 @@ About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus
 - [Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/index.md): Modern Farmhouse, a custom home by Spaces Designer Homes on Lake Allegan, Michigan. Walk through 13 photos room by room and see how one team builds.
 - [Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/index.md): Holland Cottage, a custom home by Spaces Designer Homes in Holland, Michigan. Walk through 12 photos room by room and see how one team builds.
 - [Lowell Contemporary](https://dollrockjean.github.io/spaces-website/projects/lowell-contemporary/index.md): Lowell Contemporary, a custom home by Spaces Designer Homes in Lowell, Michigan. Walk through 10 photos room by room and see how one team builds.
-- [South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/index.md): South Haven Living, a custom home by Spaces Designer Homes in South Haven, Michigan. Walk through 8 photos room by room and see how one team builds.
+- [South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/index.md): South Haven Living, a custom home by Spaces Designer Homes in South Haven, Michigan. Walk through 16 photos room by room and see how one team builds.
+- [Lakeside Craftsman](https://dollrockjean.github.io/spaces-website/projects/lakeside-craftsman/index.md): Lakeside Craftsman, a custom home by Spaces Designer Homes in West Michigan. Walk through 10 photos room by room and see how one team builds.
+- [Country Farmhouse](https://dollrockjean.github.io/spaces-website/projects/country-farmhouse/index.md): Country Farmhouse, a custom home by Spaces Designer Homes in West Michigan. Walk through 12 photos room by room and see how one team builds.
+- [Gabled Cottage](https://dollrockjean.github.io/spaces-website/projects/gabled-cottage/index.md): Gabled Cottage, a custom home by Spaces Designer Homes in West Michigan. Walk through 11 photos room by room and see how one team builds.
 - [Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/index.md): Spring Lake, a custom home by Spaces Designer Homes in Spring Lake, Michigan. Walk through 5 photos room by room and see how one team builds.
 - [Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/index.md): Muskegon Dune, a custom home by Spaces Designer Homes in Muskegon, Michigan. Walk through 4 photos room by room and see how one team builds.
-- [Pool House](https://dollrockjean.github.io/spaces-website/projects/pool-house/index.md): Pool House, a home addition by Spaces Designer Homes in West Michigan. Walk through 8 photos room by room and see how one team builds.
-- [Remodel highlights](https://dollrockjean.github.io/spaces-website/projects/remodels/index.md): Remodel highlights, a remodel by Spaces Designer Homes in West Michigan. Walk through 6 photos room by room and see how one team builds.
-- [More Spaces homes](https://dollrockjean.github.io/spaces-website/projects/more-work/index.md): More Spaces homes, a custom home by Spaces Designer Homes in West Michigan. Walk through 2 photos room by room and see how one team builds.
+- [Pool House](https://dollrockjean.github.io/spaces-website/projects/pool-house/index.md): Pool House, a home addition by Spaces Designer Homes in West Michigan. Walk through 14 photos room by room and see how one team builds.
+- [Remodel highlights](https://dollrockjean.github.io/spaces-website/projects/remodels/index.md): Remodel highlights, a remodel by Spaces Designer Homes in West Michigan. Walk through 11 photos room by room and see how one team builds.
 
 ## Team
 

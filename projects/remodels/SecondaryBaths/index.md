@@ -4,13 +4,13 @@ Source: https://dollrockjean.github.io/spaces-website/projects/remodels/Secondar
 
 # Bathrooms, Remodel highlights
 
-Remodel highlights2 photos
+Remodel highlights1 photo
 
 Tap a photo to see it bigger.
 
 ## Other rooms in Remodel highlights
 
-[Kitchen](https://dollrockjean.github.io/spaces-website/projects/remodels/Kitchen/)[Mudroom & laundry](https://dollrockjean.github.io/spaces-website/projects/remodels/Mudroom/)
+[Entry](https://dollrockjean.github.io/spaces-website/projects/remodels/IntFrontEntrance/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/remodels/Kitchen/)[Mudroom & laundry](https://dollrockjean.github.io/spaces-website/projects/remodels/Mudroom/)
 
 [Back to Remodel highlights](https://dollrockjean.github.io/spaces-website/projects/remodels/)[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 

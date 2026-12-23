@@ -10,7 +10,7 @@ Tap a photo to see it bigger.
 
 ## Other rooms in South Haven Living
 
-[From above](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/Aerial/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/Kitchen/)[Bathrooms](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/SecondaryBaths/)
+[Outside & back](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/OtherAngles/)[From above](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/Aerial/)[Living spaces](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/LivingAreas/)[Kitchen](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/Kitchen/)[Bathrooms](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/SecondaryBaths/)[More](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/Other/)
 
 [Back to South Haven Living](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)[See more homes](https://dollrockjean.github.io/spaces-website/projects/)
 

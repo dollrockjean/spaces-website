@@ -121,7 +121,7 @@ let PHOTOS = [
   { id: 'thornapple-lower-level-bar', src: 'thornapple-lower-level-bar.jpg', project: 'thornapple-river-craftsman', town: 'Ada', type: 'custom', cat: 'Other', desc: 'lower-level kitchenette', tags: 'lower level kitchenette bar' },
   { id: 'thornapple-lower-level-2', src: 'thornapple-lower-level-2.jpg', project: 'thornapple-river-craftsman', town: 'Ada', type: 'custom', cat: 'Other', desc: 'lower-level family room and stairs', tags: 'lower level family room stairs' },
   { id: 'thornapple-lower-level-3', src: 'thornapple-lower-level-3.jpg', project: 'thornapple-river-craftsman', town: 'Ada', type: 'custom', cat: 'Other', desc: 'lower-level family room', tags: 'lower level family room' },
-  { id: 'wooded-drive', src: 'guide-wooded-drive.jpg', project: 'more-work', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'wooded driveway', tags: 'woods trees driveway outside' },
+  { id: 'wooded-drive', src: 'guide-wooded-drive.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'navy craftsman home at the end of a wooded drive', tags: 'woods trees driveway outside front craftsman' },
   // Not a Spaces project: a free Unsplash photo (Unsplash License, by Krystal Fuller), used on the buildable-lots post. Kept out of project galleries.
   { id: 'mi-dunes', src: 'lake-michigan-dunes-grand-mere.jpg', project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'lake michigan dunes beach lakeshore', alt: 'Lake Michigan dunes at Grand Mere State Park, Stevensville, Michigan' },
   { id: "town-lowell-summer", src: "town-lowell-fallasburg-bridge-summer.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "The wooden Fallasburg Covered Bridge over the Flat River near Lowell, Michigan, in summer", caption: "The Fallasburg Covered Bridge near Lowell, in summer", credit: {"title": "Fallasburg Covered Bridge7", "by": "Darcyjeh5", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "https://commons.wikimedia.org/wiki/File:Fallasburg_Covered_Bridge7.jpg", "via": "via Wikimedia Commons"} },
@@ -131,14 +131,67 @@ let PHOTOS = [
   { id: "town-south-haven", src: "town-south-haven-pierhead-light.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "The red South Haven South Pierhead Light at the end of its pier on Lake Michigan, South Haven, Michigan", caption: "The South Haven South Pierhead Light", credit: {"title": "South Haven South Pierhead Light", "by": "Carol M. Highsmith", "license": "Public domain", "file": "https://commons.wikimedia.org/wiki/File:South_Haven_South_Pierhead_Light_is_a_lighthouse_in_Michigan_LCCN2011630330.tif", "via": "Library of Congress, via Wikimedia Commons"} },
   { id: "town-saugatuck", src: "town-saugatuck-aerial-kalamazoo-river.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "Aerial view of Saugatuck, Michigan, its marinas on the Kalamazoo River and the wooded dunes toward Lake Michigan", caption: "Saugatuck from the air, with the Kalamazoo River and Lake Michigan beyond", credit: {"title": "Saugatuck, Michigan", "by": "WMrapids", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "file": "https://commons.wikimedia.org/wiki/File:Saugatuck,_Michigan.jpg", "via": "via Wikimedia Commons"} },
   { id: "town-holland", src: "town-holland-de-zwaan-windmill-tulips.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "Red tulips in front of the De Zwaan windmill on Windmill Island, Holland, Michigan", caption: "De Zwaan windmill and tulips on Windmill Island", credit: {"title": "De Zwaan (windmill)", "by": "Astridmigu7", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "https://commons.wikimedia.org/wiki/File:De_Zwaan_(windmill).jpg", "via": "via Wikimedia Commons"} },
-  { id: 'sunroom', src: 'sunroom-copy.jpg', project: 'more-work', town: 'West Michigan', type: 'addition', cat: 'LivingAreas', desc: 'sunroom addition with wood ceiling', tags: 'sunroom addition brick wood ceiling' },
   // Remodels
+  // More photos from the original Drive shoots (Dec 22 2026, Tim OK'd): South Haven, Pool House, three new homes and the remodel set.
+  { id: 'southhaven-side', src: 'south-haven-living-side-and-garage.jpg', project: 'south-haven-living', town: 'South Haven', type: 'custom', cat: 'OtherAngles', desc: 'side of the home with porch and garage', tags: 'outside side garage porch' },
+  { id: 'southhaven-patio', src: 'south-haven-living-back-patio.jpg', project: 'south-haven-living', town: 'South Haven', type: 'custom', cat: 'OtherAngles', desc: 'back patio under tall windows', tags: 'outside back patio windows' },
+  { id: 'southhaven-great-room', src: 'south-haven-living-great-room.jpg', project: 'south-haven-living', town: 'South Haven', type: 'custom', cat: 'LivingAreas', desc: 'great room with sectional sofa and loft above', tags: 'living great room loft' },
+  { id: 'southhaven-sitting', src: 'south-haven-living-upstairs-sitting-area.jpg', project: 'south-haven-living', town: 'South Haven', type: 'custom', cat: 'LivingAreas', desc: 'upstairs sitting area beside the open stair rail', tags: 'loft sitting area upstairs' },
+  { id: 'southhaven-kitchen-length', src: 'south-haven-living-kitchen-full-length.jpg', project: 'south-haven-living', town: 'South Haven', type: 'custom', cat: 'Kitchen', desc: 'long kitchen island with gas range and white cabinets', tags: 'kitchen island range white cabinets' },
+  { id: 'southhaven-kitchen-end', src: 'south-haven-living-kitchen-from-pantry.jpg', project: 'south-haven-living', town: 'South Haven', type: 'custom', cat: 'Kitchen', desc: 'kitchen with navy island and gold pendant lights', tags: 'kitchen navy island pendants' },
+  { id: 'southhaven-bath-2', src: 'south-haven-living-bath-double-vanity.jpg', project: 'south-haven-living', town: 'South Haven', type: 'custom', cat: 'SecondaryBaths', desc: 'bathroom with walk-in shower and double vanity', tags: 'bathroom shower double vanity' },
+  { id: 'southhaven-barn-door', src: 'south-haven-living-barn-door.jpg', project: 'south-haven-living', town: 'South Haven', type: 'custom', cat: 'Other', desc: 'black sliding barn door in the hallway', tags: 'barn door hallway' },
+  { id: 'pool-side', src: 'p-pool-house-side.jpg', project: 'pool-house', town: 'West Michigan', type: 'addition', cat: 'OtherAngles', desc: 'pool house with sliding doors onto the pool deck', tags: 'pool house outside deck' },
+  { id: 'pool-and-house', src: 'p-pool-and-house.jpg', project: 'pool-house', town: 'West Michigan', type: 'addition', cat: 'OtherAngles', desc: 'pool and pool house in the trees', tags: 'pool house backyard trees' },
+  { id: 'pool-house-corner', src: 'p-pool-house-corner.jpg', project: 'pool-house', town: 'West Michigan', type: 'addition', cat: 'OtherAngles', desc: 'corner of the pool house with deep roof overhang', tags: 'pool house outside overhang' },
+  { id: 'pool-dining-2', src: 'p-pool-dining-table.jpg', project: 'pool-house', town: 'West Michigan', type: 'addition', cat: 'LivingAreas', desc: 'dining table under a wood ceiling', tags: 'pool house dining wood ceiling' },
+  { id: 'pool-kitchenette', src: 'p-pool-kitchenette-doors.jpg', project: 'pool-house', town: 'West Michigan', type: 'addition', cat: 'Kitchen', desc: 'kitchenette with doors out to the pool', tags: 'pool house kitchenette doors' },
+  { id: 'pool-bath', src: 'p-pool-house-bath.jpg', project: 'pool-house', town: 'West Michigan', type: 'addition', cat: 'SecondaryBaths', desc: 'pool house bathroom vanity', tags: 'pool house bathroom vanity' },
+  { id: 'lakeside-porch', src: 'lakeside-craftsman-front-porch.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'ExtFrontEntrance', desc: 'front porch with stone base and gable trim', tags: 'front porch stone gable craftsman' },
+  { id: 'lakeside-back', src: 'lakeside-craftsman-lake-side.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'OtherAngles', desc: 'lake side of the home with two decks', tags: 'outside back decks lake' },
+  { id: 'lakeside-great-room', src: 'lakeside-craftsman-great-room.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'great room with pine ceiling and fireplace', tags: 'great room living pine ceiling fireplace' },
+  { id: 'lakeside-ceiling', src: 'lakeside-craftsman-beamed-ceiling.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'vaulted pine ceiling over windows to the water', tags: 'great room vaulted pine beams windows' },
+  { id: 'lakeside-window', src: 'lakeside-craftsman-water-view.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'wide windows looking out over the water', tags: 'windows water view' },
+  { id: 'lakeside-island', src: 'lakeside-craftsman-navy-island.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'Kitchen', desc: 'kitchen with navy island and bar stools', tags: 'kitchen navy island stools' },
+  { id: 'lakeside-primary-bath', src: 'lakeside-craftsman-primary-bath.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'MasterBath', desc: 'primary bath with freestanding tub and glass shower', tags: 'primary bath tub shower' },
+  { id: 'lakeside-lockers', src: 'lakeside-craftsman-wine-nook-lockers.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'Mudroom', desc: 'wine nook under the stairs and mudroom lockers', tags: 'mudroom lockers wine' },
+  { id: 'farmhouse-front', src: 'country-farmhouse-front.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'white farmhouse with covered porch and three-car garage', tags: 'front outside farmhouse porch garage' },
+  { id: 'farmhouse-porch', src: 'country-farmhouse-porch.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'OtherAngles', desc: 'covered front porch with wood posts', tags: 'front porch outside' },
+  { id: 'farmhouse-mudroom', src: 'country-farmhouse-mudroom.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'Mudroom', desc: 'mudroom bench and cubbies by the back door', tags: 'mudroom bench cubbies' },
+  { id: 'farmhouse-living', src: 'country-farmhouse-living-room.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'living room with stone fireplace wall', tags: 'living fireplace stone' },
+  { id: 'farmhouse-open', src: 'country-farmhouse-open-living.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'living room open to the dining area', tags: 'living dining open' },
+  { id: 'farmhouse-dining', src: 'country-farmhouse-dining.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'dining area by sliding doors to the deck', tags: 'dining doors deck' },
+  { id: 'farmhouse-kitchen', src: 'country-farmhouse-kitchen.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'Kitchen', desc: 'white kitchen with island and yellow stools', tags: 'kitchen white island' },
+  { id: 'farmhouse-island', src: 'country-farmhouse-island.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'Kitchen', desc: 'kitchen island with quartz top', tags: 'kitchen island' },
+  { id: 'farmhouse-bedroom', src: 'country-farmhouse-bedroom.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'Bedrooms', desc: 'bedroom with tray ceiling', tags: 'bedroom tray ceiling' },
+  { id: 'farmhouse-closet', src: 'country-farmhouse-closet.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'Other', desc: 'walk-in closet with built-in shelves', tags: 'closet shelves' },
+  { id: 'farmhouse-deck', src: 'country-farmhouse-deck.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'OtherAngles', desc: 'back deck with black rail', tags: 'deck outside back' },
+  { id: 'cottage-front', src: 'gabled-cottage-front.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'FullFront', desc: 'grey cottage with round gable window and glassed-in porch', tags: 'front outside cottage round window' },
+  { id: 'cottage-side', src: 'gabled-cottage-side.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'OtherAngles', desc: 'cottage side with stone chimney', tags: 'outside side chimney' },
+  { id: 'cottage-garage', src: 'gabled-cottage-garage.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'OtherAngles', desc: 'garage side of the cottage', tags: 'outside garage' },
+  { id: 'cottage-living', src: 'gabled-cottage-living-room.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'living room with stone fireplace and tall windows', tags: 'living fireplace windows' },
+  { id: 'cottage-vaulted', src: 'gabled-cottage-vaulted-room.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'vaulted room open to the dining area and stairs', tags: 'living vaulted dining' },
+  { id: 'cottage-dining', src: 'gabled-cottage-dining.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'dining table beside a wall of windows', tags: 'dining windows' },
+  { id: 'cottage-loft', src: 'gabled-cottage-loft.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'LivingAreas', desc: 'upstairs loft behind the round window', tags: 'loft upstairs round window' },
+  { id: 'cottage-kitchen', src: 'gabled-cottage-kitchen.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'Kitchen', desc: 'white kitchen with peninsula seating', tags: 'kitchen white peninsula' },
+  { id: 'cottage-kitchen-2', src: 'gabled-cottage-kitchen-counters.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'Kitchen', desc: 'white cabinets and stone counters', tags: 'kitchen white cabinets' },
+  { id: 'cottage-bedroom', src: 'gabled-cottage-bedroom.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'Bedrooms', desc: 'primary bedroom', tags: 'bedroom' },
+  { id: 'cottage-bath', src: 'gabled-cottage-bath.jpg', project: 'gabled-cottage', town: 'West Michigan', type: 'custom', cat: 'MasterBath', desc: 'bath with glass shower and wide vanity', tags: 'bath shower vanity' },
+  { id: 'remodel-kitchen-2', src: 'remodel-kitchen-long-counter.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'Kitchen', desc: 'remodeled kitchen with long white counter', label: 'Kitchen: A long counter by the windows', tags: 'kitchen remodel counter' },
+  { id: 'remodel-kitchen-range', src: 'remodel-kitchen-range-wall.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'Kitchen', desc: 'range wall with open shelves', label: 'Kitchen: Range wall with open shelves', tags: 'kitchen remodel range shelves' },
+  { id: 'remodel-kitchen-tall', src: 'remodel-kitchen-tall-cabinets.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'Kitchen', desc: 'tall wood cabinets and glass-front uppers', label: 'Kitchen: Tall storage and glass-front cabinets', tags: 'kitchen remodel cabinets' },
+  { id: 'remodel-kitchen-sink', src: 'remodel-kitchen-white-sink-wall.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'Kitchen', desc: 'white cabinets around the sink', label: 'Kitchen: Bright sink wall', tags: 'kitchen remodel sink white' },
+  { id: 'remodel-entry', src: 'remodel-entry-slat-wall.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'IntFrontEntrance', desc: 'entry with wood slat wall and new stair rail', label: 'Entry: Wood slat wall and new stair rail', tags: 'entry remodel slat wall stair rail' },
+  { id: 'remodel-entry-2', src: 'remodel-entry-front-doors.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'IntFrontEntrance', desc: 'entry toward glass front doors', label: 'Entry: Open view to the front doors', tags: 'entry remodel doors' },
   { id: 'remodel-bath', src: 'bathroom-remodel.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'SecondaryBaths', desc: 'remodeled bathroom with tiled glass walk-in shower', label: 'Bathroom: Glass walk-in shower with full tile', tags: 'bathroom remodel' },
   { id: 'remodel-laundry', src: 'laundry-remodel.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'Mudroom', desc: 'remodeled laundry room with white cabinets', label: 'Laundry: White cabinets and a fresh, bright layout', tags: 'laundry room remodel' },
   { id: 'remodel-mud', src: 'mud-room-remodel.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'Mudroom', desc: 'remodeled mudroom with lockers', label: 'Mudroom: Built-in lockers for coats and gear', tags: 'mudroom remodel lockers' },
   { id: 'remodel-pantry', src: 'pantry-remodel.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'Kitchen', desc: 'remodeled walk-in pantry with floor-to-ceiling shelves', label: 'Pantry: Walk-in pantry with floor-to-ceiling shelves', tags: 'pantry remodel storage' },
-  { id: 'remodel-shower', src: 'golden-view07.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'SecondaryBaths', desc: 'remodeled shower with barn door', label: 'Shower: Tiled shower with a sliding barn door', tags: 'shower barn door bathroom remodel' },
-  { id: 'remodel-kitchen', src: 'home8.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'Kitchen', desc: 'remodeled kitchen with navy cabinets and tile', label: 'Kitchen: Navy cabinets with a tile backsplash', tags: 'kitchen remodel navy cabinets tile' },
+  // golden-view07.jpg was listed as a remodel; it is a bath in the country farmhouse new build (Dec 22 2026).
+  { id: 'farmhouse-shower', src: 'golden-view07.jpg', project: 'country-farmhouse', town: 'West Michigan', type: 'custom', cat: 'MasterBath', desc: 'tiled shower behind a sliding barn door', tags: 'shower barn door bathroom' },
+  { id: 'remodel-kitchen', src: 'remodel-kitchen-wood-cabinets.jpg', project: 'remodels', town: 'West Michigan', type: 'remodel', cat: 'Kitchen', desc: 'remodeled kitchen with wood cabinets and skylight', label: 'Kitchen: Wood cabinets under a new skylight', tags: 'kitchen remodel wood cabinets skylight' },
+  // home8.jpg was listed as a remodel; it is the kitchen of the lakeside craftsman new build (matched to the Drive shoot, Dec 22 2026).
+  { id: 'lakeside-kitchen', src: 'home8.jpg', project: 'lakeside-craftsman', town: 'West Michigan', type: 'custom', cat: 'Kitchen', desc: 'kitchen with navy cabinets and a tile backsplash', tags: 'kitchen navy cabinets tile' },
   // Studio and design renders
   { id: 'studio-samples', src: 'marbel.jpg', project: 'studio', town: 'Grand Rapids', type: 'studio', cat: 'Other', tags: 'countertop samples quartz marble selections' },
   { id: 'yard-sign', src: 'guide-yard-sign.jpg', project: 'studio', town: 'West Michigan', type: 'studio', cat: 'FullFront', tags: 'sign brand' },
@@ -157,7 +210,7 @@ const KINDS = { custom: 'Custom homes', addition: 'Additions & pool houses', rem
 
 /* The houses on Our Projects. Public names only, never client names or addresses.
    Order (Tim, Dec 21 2026): best homes first. The Thornapple River home leads (Tim's pick), then full photo sets before short ones,
-   and the catch-all groups (Pool House, Remodel highlights, More Spaces homes) last. */
+   and the catch-all groups (Pool House, Remodel highlights) last. More Spaces homes (only the brick sunroom left) removed Dec 23 2026 (Tim). */
 let PROJECTS = [
   // place: an optional fuller location line shown instead of the town (Tim, Dec 21 2026).
   { id: 'thornapple-river-craftsman', name: 'Thornapple River Craftsman', town: 'Ada', place: 'Thornapple River, Ada', kind: 'custom', cover: 'lakefront-front' },
@@ -166,11 +219,14 @@ let PROJECTS = [
   { id: 'holland-cottage', name: 'Holland Cottage', town: 'Holland', kind: 'custom', cover: 'holland-wide' },
   { id: 'lowell-contemporary', name: 'Lowell Contemporary', town: 'Lowell', kind: 'custom', cover: 'lowell-front', video: 'lowell-inside' },
   { id: 'south-haven-living', name: 'South Haven Living', town: 'South Haven', kind: 'custom', cover: 'southhaven-front' },
+  // Three homes from the Drive shoots (Dec 22 2026). Names are proposals for Tim; TODO ask Tim the towns (West Michigan until then).
+  { id: 'lakeside-craftsman', name: 'Lakeside Craftsman', town: 'West Michigan', kind: 'custom', cover: 'wooded-drive' },
+  { id: 'country-farmhouse', name: 'Country Farmhouse', town: 'West Michigan', kind: 'custom', cover: 'farmhouse-front' },
+  { id: 'gabled-cottage', name: 'Gabled Cottage', town: 'West Michigan', kind: 'custom', cover: 'cottage-front' },
   { id: 'spring-lake', name: 'Spring Lake', town: 'Spring Lake', kind: 'custom', cover: 'springlake-front', video: 'springlake' },
   { id: 'muskegon-dune', name: 'Muskegon Dune', town: 'Muskegon', kind: 'custom', cover: 'muskegon-front' },
   { id: 'pool-house', name: 'Pool House', town: 'West Michigan', kind: 'addition', cover: 'pool-wide' },
   { id: 'remodels', group: true, name: 'Remodel highlights', town: 'West Michigan', kind: 'remodel', cover: 'remodel-kitchen' },
-  { id: 'more-work', group: true, name: 'More Spaces homes', town: 'West Michigan', kind: 'custom', cover: 'wooded-drive' },
 ];
 const project = id => PROJECTS.find(p => p.id === id);
 const photosOf = id => PHOTOS.filter(p => p.project === id).sort((a, b) => CATS.findIndex(c => c[0] === a.cat) - CATS.findIndex(c => c[0] === b.cat));
@@ -239,7 +295,7 @@ const SPOTLIGHTS = {
   custom: { name: 'Custom homes', clip: 'springlake', photos: ['farm-front', 'fennville-patio', 'holland-wide', 'muskegon-front', 'lowell-front', 'southhaven-front'] },
   lake: { name: 'Lakeshore living', clip: 'holland-lake', photos: ['holland-wide', 'muskegon-deck', 'muskegon-front', 'muskegon-living', 'lakefront-front', 'southhaven-wide'] },
   inside: { name: 'Inside the homes', clip: 'lowell-inside', photos: ['farm-living', 'fennville-living2', 'farm-kitchen', 'lowell-kitchen2', 'southhaven-loft', 'fennville-dining'] },
-  remodel: { name: 'Remodels & additions', clip: 'southhaven', photos: ['remodel-kitchen', 'pool-house', 'remodel-shower', 'sunroom', 'remodel-mud', 'pool-living'] },
+  remodel: { name: 'Remodels & additions', clip: 'southhaven', photos: ['remodel-kitchen', 'pool-house', 'remodel-entry', 'remodel-kitchen-range', 'remodel-mud', 'pool-living'] },
 };
 
 /* Defaults follow Tim Lamson's "1st Pass Items" version (2026-10-28). */
@@ -456,7 +512,7 @@ const DEFAULT_CONTENT = {
         { q: 'Do you handle the permits?', a: 'Yes. Permits and inspections are handled for you.' },
       ],
       galleryTitle: 'Additions we have built', galleryNote: 'Pool houses, sunrooms and porches made to match the home.',
-      gallery: ['pool-house', 'pool-living', 'sunroom', 'pool-deck', 'fennville-porch', 'lowell-porch'],
+      gallery: ['pool-house', 'pool-living', 'pool-kitchenette', 'pool-deck', 'fennville-porch', 'lowell-porch'],
     },
     remodel: {
       title: 'Remodeling in Grand Rapids and West Michigan', lead: 'Life changes. Your home can change with it.',
@@ -479,7 +535,7 @@ const DEFAULT_CONTENT = {
         { q: 'Do you remodel homes you did not build?', a: 'Yes. Most of our remodels are in homes built by someone else, and we remodel homes no matter who built them.' },
       ],
       galleryTitle: 'Recent remodels', galleryNote: 'Kitchens, baths, mudrooms and more.',
-      gallery: ['remodel-kitchen', 'remodel-bath', 'remodel-shower', 'remodel-mud', 'remodel-laundry', 'remodel-pantry'],
+      gallery: ['remodel-kitchen', 'remodel-bath', 'remodel-entry', 'remodel-mud', 'remodel-laundry', 'remodel-pantry'],
     },
     designbuild: {
       title: 'Custom Design-Build in Grand Rapids and West Michigan', lead: 'One team designs your home and builds it.',
