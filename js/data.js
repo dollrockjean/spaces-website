@@ -696,7 +696,6 @@ const DEFAULT_CONTENT = {
   areasHub: {
     title: 'Where we build', lead: 'Grand Rapids and the West Michigan lakeshore', photo: 'holland-wide',
     body: 'Spaces Designer Homes designs and builds custom homes, additions and remodels across Grand Rapids and the West Michigan lakeshore. Each town page below shows real Spaces homes built there, with photos you can walk through room by room.',
-    otherTitle: 'Other towns with a Spaces home',
     alsoTitle: 'We also build in',
   },
   areas: [
