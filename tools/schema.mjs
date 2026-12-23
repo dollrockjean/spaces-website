@@ -110,7 +110,7 @@ export function schemaFor(path, d, SITE, pages) {
   } else if (top === 'areas') {
     out.push({
       '@type': 'ItemList', name: (here.name || clean(here.title)),
-      itemListElement: (C.areas || []).map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: url('areas/' + a.id) })),
+      itemListElement: [...(C.areas || [])].sort((x, y) => x.name.localeCompare(y.name)).map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.title, url: url('areas/' + a.id) })),
     });
   } else if (top === 'studio') {
     // The Design Studio: home design and selections, in the page's own words.
