@@ -131,7 +131,6 @@ let PHOTOS = [
   { id: "town-south-haven", src: "town-south-haven-pierhead-light.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "The red South Haven South Pierhead Light at the end of its pier on Lake Michigan, South Haven, Michigan", caption: "The South Haven South Pierhead Light", credit: {"title": "South Haven South Pierhead Light", "by": "Carol M. Highsmith", "license": "Public domain", "file": "https://commons.wikimedia.org/wiki/File:South_Haven_South_Pierhead_Light_is_a_lighthouse_in_Michigan_LCCN2011630330.tif", "via": "Library of Congress, via Wikimedia Commons"} },
   { id: "town-saugatuck", src: "town-saugatuck-aerial-kalamazoo-river.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "Aerial view of Saugatuck, Michigan, its marinas on the Kalamazoo River and the wooded dunes toward Lake Michigan", caption: "Saugatuck from the air, with the Kalamazoo River and Lake Michigan beyond", credit: {"title": "Saugatuck, Michigan", "by": "WMrapids", "license": "CC0", "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/", "file": "https://commons.wikimedia.org/wiki/File:Saugatuck,_Michigan.jpg", "via": "via Wikimedia Commons"} },
   { id: "town-holland", src: "town-holland-de-zwaan-windmill-tulips.jpg", project: 'stock', town: 'Michigan', type: 'custom', cat: 'FullFront', tags: 'town', alt: "Red tulips in front of the De Zwaan windmill on Windmill Island, Holland, Michigan", caption: "De Zwaan windmill and tulips on Windmill Island", credit: {"title": "De Zwaan (windmill)", "by": "Astridmigu7", "license": "CC BY-SA 4.0", "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/", "file": "https://commons.wikimedia.org/wiki/File:De_Zwaan_(windmill).jpg", "via": "via Wikimedia Commons"} },
-  { id: 'sunroom', src: 'sunroom-copy.jpg', project: 'more-work', town: 'West Michigan', type: 'addition', cat: 'LivingAreas', desc: 'sunroom addition with wood ceiling', tags: 'sunroom addition brick wood ceiling' },
   // Remodels
   // More photos from the original Drive shoots (Dec 22 2026, Tim OK'd): South Haven, Pool House, three new homes and the remodel set.
   { id: 'southhaven-side', src: 'south-haven-living-side-and-garage.jpg', project: 'south-haven-living', town: 'South Haven', type: 'custom', cat: 'OtherAngles', desc: 'side of the home with porch and garage', tags: 'outside side garage porch' },
@@ -211,7 +210,7 @@ const KINDS = { custom: 'Custom homes', addition: 'Additions & pool houses', rem
 
 /* The houses on Our Projects. Public names only, never client names or addresses.
    Order (Tim, Dec 21 2026): best homes first. The Thornapple River home leads (Tim's pick), then full photo sets before short ones,
-   and the catch-all groups (Pool House, Remodel highlights, More Spaces homes) last. */
+   and the catch-all groups (Pool House, Remodel highlights) last. More Spaces homes (only the brick sunroom left) removed Dec 23 2026 (Tim). */
 let PROJECTS = [
   // place: an optional fuller location line shown instead of the town (Tim, Dec 21 2026).
   { id: 'thornapple-river-craftsman', name: 'Thornapple River Craftsman', town: 'Ada', place: 'Thornapple River, Ada', kind: 'custom', cover: 'lakefront-front' },
@@ -228,7 +227,6 @@ let PROJECTS = [
   { id: 'muskegon-dune', name: 'Muskegon Dune', town: 'Muskegon', kind: 'custom', cover: 'muskegon-front' },
   { id: 'pool-house', name: 'Pool House', town: 'West Michigan', kind: 'addition', cover: 'pool-wide' },
   { id: 'remodels', group: true, name: 'Remodel highlights', town: 'West Michigan', kind: 'remodel', cover: 'remodel-kitchen' },
-  { id: 'more-work', group: true, name: 'More Spaces homes', town: 'West Michigan', kind: 'custom', cover: 'sunroom' },
 ];
 const project = id => PROJECTS.find(p => p.id === id);
 const photosOf = id => PHOTOS.filter(p => p.project === id).sort((a, b) => CATS.findIndex(c => c[0] === a.cat) - CATS.findIndex(c => c[0] === b.cat));
@@ -297,7 +295,7 @@ const SPOTLIGHTS = {
   custom: { name: 'Custom homes', clip: 'springlake', photos: ['farm-front', 'fennville-patio', 'holland-wide', 'muskegon-front', 'lowell-front', 'southhaven-front'] },
   lake: { name: 'Lakeshore living', clip: 'holland-lake', photos: ['holland-wide', 'muskegon-deck', 'muskegon-front', 'muskegon-living', 'lakefront-front', 'southhaven-wide'] },
   inside: { name: 'Inside the homes', clip: 'lowell-inside', photos: ['farm-living', 'fennville-living2', 'farm-kitchen', 'lowell-kitchen2', 'southhaven-loft', 'fennville-dining'] },
-  remodel: { name: 'Remodels & additions', clip: 'southhaven', photos: ['remodel-kitchen', 'pool-house', 'remodel-entry', 'sunroom', 'remodel-mud', 'pool-living'] },
+  remodel: { name: 'Remodels & additions', clip: 'southhaven', photos: ['remodel-kitchen', 'pool-house', 'remodel-entry', 'remodel-kitchen-range', 'remodel-mud', 'pool-living'] },
 };
 
 /* Defaults follow Tim Lamson's "1st Pass Items" version (2026-10-28). */
@@ -514,7 +512,7 @@ const DEFAULT_CONTENT = {
         { q: 'Do you handle the permits?', a: 'Yes. Permits and inspections are handled for you.' },
       ],
       galleryTitle: 'Additions we have built', galleryNote: 'Pool houses, sunrooms and porches made to match the home.',
-      gallery: ['pool-house', 'pool-living', 'sunroom', 'pool-deck', 'fennville-porch', 'lowell-porch'],
+      gallery: ['pool-house', 'pool-living', 'pool-kitchenette', 'pool-deck', 'fennville-porch', 'lowell-porch'],
     },
     remodel: {
       title: 'Remodeling in Grand Rapids and West Michigan', lead: 'Life changes. Your home can change with it.',
