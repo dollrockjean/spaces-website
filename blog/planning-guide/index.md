@@ -26,7 +26,7 @@ A typical permit takes about 30 days. Lakefront, dune and wetland lots can take 
 
 ## Keep reading
 
-[What is design build, and how does it work in Grand Rapids and West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/)[How to tell if a lot is buildable in West Michigan](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)
+[Why custom home budgets shift, and how to keep yours steady](https://dollrockjean.github.io/spaces-website/blog/budgets-shift/)[What is design build, and how does it work in Grand Rapids and West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/)
 
 [Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
