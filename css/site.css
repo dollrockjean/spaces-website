@@ -187,6 +187,10 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
 @media (orientation: portrait) and (max-height: 600px) { .hero-home { padding-top: calc(var(--hdr) + var(--hdr-top, 0px) + 72px); } }
 .hero { position: relative; min-height: var(--screen-h); display: flex; flex-direction: column; justify-content: flex-end; color: #fff; overflow: hidden; isolation: isolate; background: #24313d; }
 .hero-page { min-height: calc(var(--screen-h) * .66); }
+/* Keep the title clear of the big logo that hangs over the photo: on short laptop screens the photo grows instead of the title running under the logo. --logo-big matches the on-photo logo heights above. */
+.site[data-logo="stacked"] .hero-page { --logo-big: 140px; padding-top: calc(var(--hdr-top, 0px) + 12px + var(--logo-big) + 28px); }
+@container site (min-width: 560px) { .site[data-logo="stacked"] .hero-page { --logo-big: 190px; } }
+@container site (min-width: 1140px) { .site[data-logo="stacked"] .hero-page { --logo-big: 256px; } }
 .slides, .slide, .hero-video { position: absolute; inset: 0; margin: 0; z-index: -2; }
 .slide { opacity: 0; transition: opacity 1.4s ease; }
 .slide.on { opacity: 1; }
@@ -229,6 +233,18 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
   .hero-dots { display: none; }
 }
 
+/* ---------- short laptop windows ----------
+   On the homepage the slogan ran under the big logo when the window was under about 700 px tall.
+   The slogan, the spacing and (only below about 660 px) the logo scale with the window height, so
+   nothing overlaps and the buttons stay on screen. Taller windows are unchanged. */
+@media (orientation: landscape) and (min-height: 521px) and (max-height: 760px) {
+  .site[data-logo="stacked"] .hero-home .hero-inner { padding-bottom: 72px; }
+  .site[data-logo="stacked"] .hero-home .hero-title { font-size: min(clamp(2.6em, 8.6cqi, 5.4em), 11.4svh); margin-bottom: 14px; }
+  .site[data-logo="stacked"] .hero-home .hero-sub { margin-bottom: 24px; }
+  .hdr.on-photo .logo-logo-stacked { height: min(190px, calc(80svh - 270px)); }
+  @container site (min-width: 1140px) { .hdr.on-photo .logo-logo-stacked { height: min(256px, calc(80svh - 270px)); } }
+}
+
 /* ---------- phone held sideways ----------
    A phone turned on its side is only about 320 to 430 px tall. The big stacked logo (190 px) and the
    large headline then sit on top of each other and the buttons fall off the screen. So on short
@@ -242,6 +258,7 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
   .hdr.on-photo > .call-btn, .hdr.on-photo > .menu-btn, .hdr.on-photo .nav, .hdr.on-photo .btn-hdr { margin-top: calc(var(--hdr-top) + 14px); }
   .hero { min-height: 100vh; min-height: 100svh; }
   .hero-page { min-height: calc(100svh - 24px); }
+  .site[data-logo="stacked"] .hero-page { --logo-big: 68px; padding-top: calc(var(--hdr-top, 0px) + 8px + var(--logo-big) + 12px); }
   .hero-inner, .hero-page .hero-inner { padding-bottom: 64px; }
   .hero-title, .hero-page .hero-title { font-size: clamp(1.7em, 10svh, 3em); line-height: 1.04; margin: 0 0 10px; max-width: none; }
   .hero-sub { font-size: .98em; line-height: 1.45; margin: 0 0 14px; max-width: 34em; }
