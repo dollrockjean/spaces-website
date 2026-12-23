@@ -18,7 +18,7 @@ The South Haven South Pierhead Light Photo: [South Haven South Pierhead Light](h
 
 ## Spaces homes in *South Haven*
 
-[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven8 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
+[![South Haven Living, a Spaces Designer Homes project in South Haven](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven LivingSouth Haven16 photos](https://dollrockjean.github.io/spaces-website/projects/south-haven-living/)
 
 A two-story home with a wraparound porch on a wide lawn, a vaulted living room with a loft overlook, a fireplace and a kitchen island with blue stools.
 
