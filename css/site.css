@@ -233,6 +233,18 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
   .hero-dots { display: none; }
 }
 
+/* ---------- short laptop windows ----------
+   On the homepage the slogan ran under the big logo when the window was under about 700 px tall.
+   The slogan, the spacing and (only below about 660 px) the logo scale with the window height, so
+   nothing overlaps and the buttons stay on screen. Taller windows are unchanged. */
+@media (orientation: landscape) and (min-height: 521px) and (max-height: 760px) {
+  .site[data-logo="stacked"] .hero-home .hero-inner { padding-bottom: 72px; }
+  .site[data-logo="stacked"] .hero-home .hero-title { font-size: min(clamp(2.6em, 8.6cqi, 5.4em), 11.4svh); margin-bottom: 14px; }
+  .site[data-logo="stacked"] .hero-home .hero-sub { margin-bottom: 24px; }
+  .hdr.on-photo .logo-logo-stacked { height: min(190px, calc(80svh - 270px)); }
+  @container site (min-width: 1140px) { .hdr.on-photo .logo-logo-stacked { height: min(256px, calc(80svh - 270px)); } }
+}
+
 /* ---------- phone held sideways ----------
    A phone turned on its side is only about 320 to 430 px tall. The big stacked logo (190 px) and the
    large headline then sit on top of each other and the buttons fall off the screen. So on short
