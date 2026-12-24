@@ -134,7 +134,7 @@ for (const r of list) {
     const house = (data.PROJECTS.find(h => h.id === r.path.split('/')[1]) || {}).name;
     const h1 = d.querySelector('h1');
     if (!house) fail(id, 'room page for a house that is not in PROJECTS');
-    else if (!h1 || !h1.textContent.includes(house)) fail(id, `h1 does not contain the house name "${house}": ${h1 ? norm(h1.textContent) : 'no h1'}`);
+    else if (!h1 || !norm(h1.textContent).includes(house)) fail(id, `h1 does not contain the house name "${house}": ${h1 ? norm(h1.textContent) : 'no h1'}`);
     const hi = [...d.querySelectorAll('img[fetchpriority="high"]')];
     if (hi.length !== 1) fail(id, `${hi.length} images with fetchpriority="high" (want exactly 1)`);
     else if (hi[0].getAttribute('loading') === 'lazy') fail(id, 'the fetchpriority="high" image is also loading="lazy"');

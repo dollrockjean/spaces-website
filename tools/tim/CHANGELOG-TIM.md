@@ -6,4 +6,4 @@
 - The Cloudflare publish key is stored once as a GitHub repo secret (limited to editing the Pages project only). No one needs to handle it again.
 - First run tested by hand: site published, `/`, `/go/card-tim`, `/go/card-tracy`, `/go/show27-custom`, `/contact/`, `/robots.txt` all answered 200 afterwards.
 - `CLAUDE.md` rewritten so Tim's Claude asks "publish now, or have Rocco look first?" and recommends (never forces) Rocco's review for behind-the-scenes changes.
-- How-to for Tim's Claude: `TIM-CLAUDE-SETUP.txt`.
+- How-to for Tim's Claude: `tools/tim/TIM-CLAUDE-SETUP.txt`.
