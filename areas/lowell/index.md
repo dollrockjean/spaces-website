@@ -64,6 +64,10 @@ Real Spaces homes. Tap a photo to see it bigger.
 
 Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
 
+## Home designers for Lowell
+
+Our home designers draw the plans in-house for new homes, additions and remodels, and the same team builds them. [See how we design a home](https://dollrockjean.github.io/spaces-website/home-design/)
+
 ## More towns we build in
 
 - [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)

@@ -8,8 +8,8 @@ const SDH_SEO = (() => {
   const SUF = ' | Spaces Designer Homes';
   const titled = t => (t + SUF).length > 60 ? t : t + SUF;   // a long room title drops the name suffix (search shows the site name anyway)
   const PAGES = {
-    '': { t: 'Custom Home Builder, Grand Rapids' + SUF, name: 'Home',
-      d: 'Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.' },
+    '': { t: 'Custom Home Builder & Home Designer, Grand Rapids | Spaces', name: 'Home',
+      d: 'Home designers and custom home builders in Grand Rapids and West Michigan. Custom homes, additions and remodels, designed and built by one team.' },
     build: { t: 'What We Build' + SUF, name: 'What we build',
       d: 'Custom homes, additions and remodels across Grand Rapids and the West Michigan lakeshore, designed and built by one in-house Spaces Designer Homes team.' },
     'about-us': { t: 'Why Spaces Designer Homes', name: 'Why Spaces',
@@ -52,6 +52,8 @@ const SDH_SEO = (() => {
   };
   // Blog posts: the post's own wording, with a shorter title and a description built from the post itself.
   const POSTS = {
+    'home-designer-architect-interior-designer': { t: 'Home Designer, Architect or Interior Designer?',
+      d: 'What a home designer, an architect and an interior designer each do, which one your project needs, and what to ask before you hire in Grand Rapids.' },
     'what-is-design-build': { t: 'What Is Design Build in Grand Rapids?' + SUF, d: 'Design-build in Grand Rapids: one team designs and builds your home under one agreement, with your budget guiding the plan from the first sketch.' },
     'buildable-lots': { t: 'Buildable Lots in West Michigan' + SUF,
       d: 'How to tell if a West Michigan lot is buildable: survey, slope, wetlands, city water or a well, septic costs and the tests to get before you close.' },

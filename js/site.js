@@ -524,7 +524,8 @@ const SECTION_RENDER = {
       <div class="intro-text">
         ${EV('introTitle', 'h2', 'h-lg')}
         ${EV('introBody', 'p', 'lede')}
-        <p class="intro-links">${link('custom-homes', 'Custom homes in Grand Rapids')}${link('about', 'Read our story')}${link('team', 'Meet the team')}</p>
+        ${E('hero.who', 'p')}
+        <p class="intro-links">${link('home-design', 'Home designers in Grand Rapids')}${link('custom-homes', 'Custom homes in Grand Rapids')}${link('about', 'Read our story')}${link('team', 'Meet the team')}</p>
       </div>
     </section>`;
   },
@@ -802,6 +803,8 @@ function areasPage(id) {
   <section class="sec svc-more" data-sec="area-details" data-label="Cost, timing and details">
     ${areaFacts()}
     ${serviceProof()}
+    <div class="svc-block"><h2 class="h-sm">Home designers for ${esc(a.name)}</h2>
+      <p>Our home designers draw the plans in-house for new homes, additions and remodels, and the same team builds them. ${link('home-design', 'See how we design a home')}</p></div>
     <div class="svc-block"><h2 class="h-sm">More towns we build in</h2>
       <ul class="town-list">${others.map(x => `<li>${link('areas/' + x.id, esc(x.name))}</li>`).join('')}<li>${link('areas', 'Every town')}</li></ul>
     </div>
