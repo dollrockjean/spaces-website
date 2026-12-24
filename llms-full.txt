@@ -228,7 +228,7 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 
 - Grand Rapids
 - East Grand Rapids
-- [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
@@ -377,7 +377,7 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 
 - Grand Rapids
 - East Grand Rapids
-- [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
@@ -505,7 +505,7 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 
 - Grand Rapids
 - East Grand Rapids
-- [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
@@ -664,7 +664,7 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 
 - Grand Rapids
 - East Grand Rapids
-- [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
@@ -798,7 +798,7 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 
 - Grand Rapids
 - East Grand Rapids
-- [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
@@ -911,7 +911,7 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 
 - Grand Rapids
 - East Grand Rapids
-- [Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - Caledonia
 - [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
@@ -1165,7 +1165,7 @@ Plain answers about building, remodeling and living well in West Michigan. Video
 
 Search the blog
 
-[![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg)December 22, 2026 · Building processWhat is design build, and how does it work in Grand Rapids and West Michigan?What design-build means, how it differs from drawing plans first and getting bids, how pricing works during design and who you work with at each step.](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/)[![Lake Michigan dunes at Grand Mere State Park, Stevensville, Michigan](https://dollrockjean.github.io/spaces-website/assets/img/lake-michigan-dunes-grand-mere.jpg)December 15, 2026 · Land & lotsHow to tell if a lot is buildable in West MichiganWhat we check before you buy a lot: the survey, slope, wetlands, utilities, well and septic, and the tests to get before you close.](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[![White farmhouse front with garage in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg)December 2, 2026 · PlanningPlanning a custom home in West Michigan: budget, land, design and the buildWhat a custom home costs, how to pick a lot, how design works and how long the build takes, answered by our team.](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[![Modern white kitchen island in Lowell Contemporary, Lowell, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lowell-009.jpg)October 14, 2026 · Cost & budgetWhat does a custom home really cost in West Michigan?The honest number, and the three things that move it most.](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[![Staircase with railing in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/2025-11-img_3346-1.jpg)September 30, 2026 · Quality & craftWhat is behind the walls matters mostWhy framing, waterproofing and mechanicals get the same care as the kitchen.](https://dollrockjean.github.io/spaces-website/blog/behind-the-walls/)[![Vaulted living room with beams and fireplace in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-living.jpg)September 12, 2026 · Building processOur five steps, from first idea to keysVision, Plan & Budget, Guided Selections, Construction and Keyholder.](https://dollrockjean.github.io/spaces-website/blog/five-steps/)
+[![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg)December 22, 2026 · Building processWhat is design build, and how does it work in Grand Rapids and West Michigan?What design-build means, how it differs from drawing plans first and getting bids, how pricing works during design and who you work with at each step.](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/)[![Lake Michigan dunes at Grand Mere State Park, Stevensville, Michigan](https://dollrockjean.github.io/spaces-website/assets/img/lake-michigan-dunes-grand-mere.jpg)December 15, 2026 · Land & lotsHow to tell if a lot is buildable in West MichiganWhat we check before you buy a lot: the survey, slope, wetlands, utilities, well and septic, and the tests to get before you close.](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[![White farmhouse front with garage in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg)December 2, 2026 · PlanningPlanning a custom home in West Michigan: budget, land, design and the buildWhat a custom home costs, how to pick a lot, how design works and how long the build takes, answered by our team.](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[![Modern white kitchen island in Lowell Contemporary, Lowell, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lowell-009.jpg)October 14, 2026 · Cost & budgetWhat does a custom home really cost in West Michigan?The honest number, what it covers, and the three things that move it most.](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[![Staircase with railing in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/2025-11-img_3346-1.jpg)September 30, 2026 · Quality & craftWhat is behind the walls matters mostWhy framing, waterproofing and mechanicals get the same care as the kitchen.](https://dollrockjean.github.io/spaces-website/blog/behind-the-walls/)[![Vaulted living room with beams and fireplace in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-living.jpg)September 12, 2026 · Building processHow long does it take to build a custom home? Our five stepsAbout 6 to 8 months from groundbreaking to move-in, plus time up front for design. Here is each step.](https://dollrockjean.github.io/spaces-website/blog/five-steps/)
 
 ---
 
@@ -1287,7 +1287,7 @@ Spaces Designer Homes designs and builds custom homes, additions and remodels ac
 
 [Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
 
-[![Craftsman home with blue siding on the Thornapple River in Thornapple River Craftsman, Ada, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg) Ada](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)[![Wide view of the white cottage front in Holland Cottage, Holland, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)[![White farmhouse front with garage in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Lake Allegan](https://dollrockjean.github.io/spaces-website/areas/lake-allegan/)[![Modern front of the home in Lowell Contemporary, Lowell, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)[![Aerial view of the modern dune home in Muskegon Dune, Muskegon, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg) Muskegon](https://dollrockjean.github.io/spaces-website/areas/muskegon/)[![Patio with fire pit and stone steps in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)[![Two-story home with wraparound porch in South Haven Living, South Haven, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)[![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+[![Craftsman home with blue siding on the Thornapple River in Thornapple River Craftsman, Ada, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg) Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)[![Wide view of the white cottage front in Holland Cottage, Holland, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage-hero-image.jpg) Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)[![White farmhouse front with garage in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg) Lake Allegan](https://dollrockjean.github.io/spaces-website/areas/lake-allegan/)[![Modern front of the home in Lowell Contemporary, Lowell, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lowell-contemporary-front-view.jpg) Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)[![Aerial view of the modern dune home in Muskegon Dune, Muskegon, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/2025-10-img_1031.jpg) Muskegon](https://dollrockjean.github.io/spaces-website/areas/muskegon/)[![Patio with fire pit and stone steps in Fennville Cottage, Fennville, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-fennville-patio.jpg) Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)[![Two-story home with wraparound porch in South Haven Living, South Haven, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-front-of-house.jpg) South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)[![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg) Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 
 ## We also build in
 
@@ -1902,7 +1902,7 @@ Yes. We'll price your plans and go from there, and if you want our advice on the
 
 ## Keep reading
 
-[Our five steps, from first idea to keys](https://dollrockjean.github.io/spaces-website/blog/five-steps/)[How to tell if a lot is buildable in West Michigan](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)
+[How long does it take to build a custom home? Our five steps](https://dollrockjean.github.io/spaces-website/blog/five-steps/)[How to tell if a lot is buildable in West Michigan](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)
 
 [Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
@@ -2010,13 +2010,49 @@ Source: https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/
 
 [All posts](https://dollrockjean.github.io/spaces-website/blog/)
 
-October 14, 2026
+October 14, 2026 · Updated December 24, 2026
 
 # What does a custom home really *cost in West Michigan?*
 
 ![Modern white kitchen island in Lowell Contemporary, Lowell, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lowell-009.jpg)
 
-A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in, plus whatever lot you ultimately select. Anyone who gives you a hard number before they understand your vision, your lot and your finishes is guessing. Three things drive the price, roughly in this order: your finishes and selections, your lot and the site work it needs, and how complex the design is. The same 3,000 square feet can swing six figures depending on what goes into it. That is why we put real numbers on each of these before you commit. The price you approve should reflect decisions you made, not assumptions someone buried.
+A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. Anyone who gives you a hard number before they understand your vision, your lot and your finishes is guessing. The same 3,000 square feet can swing six figures depending on what goes into it. Here is what moves it, and how to plan for it.
+
+## What does the $750,000 cover?
+
+Three things, all in one number. Your lot is separate.
+
+- Design, with 2D and 3D plans
+- Site work
+- Finishes, chosen with your Design Consultant at our Grand Rapids Design Studio
+
+## What moves the price the most?
+
+Three things, roughly in this order.
+
+- Your finishes and selections
+- Your lot and the site work it needs
+- How complex the design is
+
+![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg)
+
+## What do a well, septic and permits look like?
+
+These depend on the land, so ask about them before you buy a lot. We will look at a lot with you first, at no charge.
+
+- Well: about $8,000 to $10,000
+- Regular septic system: about $12,000 to $15,000. An engineered system costs more.
+- Permits: a typical one takes about 30 days. Lakefront, dune and wetland lots can be harder and cost more.
+
+## When do you know the real price?
+
+Before you commit. You share your budget at the start, we design to it, and we price the finished blueprint. You approve every selection and its price before we order it, so the price reflects decisions you made, not assumptions someone buried.
+
+![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)
+
+## Is there a minimum budget?
+
+No. We quote each home on what your family needs. We have even built a standalone pool house.
 
 ## Questions
 
@@ -2098,13 +2134,37 @@ Source: https://dollrockjean.github.io/spaces-website/blog/five-steps/
 
 [All posts](https://dollrockjean.github.io/spaces-website/blog/)
 
-September 12, 2026
+September 12, 2026 · Updated December 24, 2026
 
-# Our five steps, *from first idea to keys*
+# How long does it take to build a *custom home? Our five steps*
 
 ![Vaulted living room with beams and fireplace in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-living.jpg)
 
-Every Spaces home follows the same five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder. You are never handed off to a stranger. The same team guides you through all of it, so by the time we break ground you already know what your home will look like, feel like and cost. Construction is almost the easy part.
+Construction takes about 6 to 8 months from groundbreaking to move-in for a fully custom home in West Michigan. Design and selections add time up front, depending on how quickly decisions come together. Extra large homes take longer. Every Spaces home follows the same five steps, and you are never handed off to a stranger. The same team guides you through all of it, so by the time we break ground you already know what your home will look like, feel like and cost. Construction is almost the easy part.
+
+## 1. Vision
+
+We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything. Talk to a lender now, before design starts, so you know how much you can qualify for.
+
+## 2. Plan & Budget
+
+Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice. A typical permit takes about 30 days. Lakefront, dune and wetland lots can be harder.
+
+## 3. Guided Selections
+
+Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
+
+![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)
+
+## 4. Construction
+
+About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way. We ask that visits be scheduled for safety.
+
+## 5. Keyholder
+
+Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
+
+![Covered front porch with wood posts in Country Farmhouse, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/country-farmhouse-porch.jpg)
 
 ## Questions
 
@@ -2127,6 +2187,82 @@ Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule fo
 ## Keep reading
 
 [What is design build, and how does it work in Grand Rapids and West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/)[How to tell if a lot is buildable in West Michigan](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)
+
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+
+## Tell us about *your home*
+
+A conversation, not a sales pitch. Tell us what you're picturing and we'll reach out to set up a time to talk.
+
+- Call us[616-682-7119](tel:6166827119)
+- Email[Info@SpacesDesignerHomes.com](mailto:info@spacesdesignerhomes.com)
+- Visit the Design Studio[3624 29th St SE, #A, Grand Rapids](https://maps.google.com/?q=3624%2029th%20St%20SE%2C%20%23A%20Grand%20Rapids%2C%20Michigan%2049512)
+
+---
+
+Source: https://dollrockjean.github.io/spaces-website/areas/ada/
+
+# Custom homes in Ada, Michigan
+
+Custom homes, additions and remodels in Ada
+
+Spaces Designer Homes designs and builds custom homes, additions and remodels in Ada. One team designs, prices and builds your home, and the same people stay with you from the first conversation to the keys.
+
+[Talk to our team](https://dollrockjean.github.io/spaces-website/contact/)
+
+- Custom homes, additions and remodels
+- One team for design, pricing and the build
+- Design selections at our Design Studio in Grand Rapids
+
+## Spaces homes *in Ada*
+
+[![Thornapple River Craftsman, a Spaces Designer Homes project in Ada](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg) Thornapple River CraftsmanThornapple River, Ada33 photos](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+
+A craftsman home on the Thornapple River with a stone fireplace and a white kitchen with a large island. The two-story great room, the sunroom and the lower-level family room all look out over the river.
+
+[Walk through Thornapple River Craftsman](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)
+
+## Building in Ada: what to know
+
+- **Permits.** In Ada Township, plans go to the township's Planning & Zoning Department first. Once zoning is approved and any water and sewer connection fees are paid, Cascade Township issues the building permit and does the inspections. A typical permit takes about 30 days.
+- **Water and sewer.** Where a lot has no public water or sewer, plan on a private well and septic system, permitted by the Kent County Health Department. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000.
+- **Before you buy a lot.** We will look at a lot with you before you buy it, at no charge, and tell you what it means for your design and your budget.
+
+## Photos *from Ada*
+
+Real Spaces homes. Tap a photo to see it bigger.
+
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
+
+## Before you build
+
+- A nicely appointed 3,000 sq ft custom home in West Michigan runs about $750,000 all-in, plus your lot
+- No per-square-foot pricing and no minimum budget
+- 6 to 8 months from groundbreaking to move-in
+- Design selections included, at our Design Studio in Grand Rapids
+- 12-month warranty plus the Keyholder Program
+
+[Is your lot buildable?](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)[What a custom home costs](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/)[Planning a custom home](https://dollrockjean.github.io/spaces-website/blog/planning-guide/)[Building a lake home](https://dollrockjean.github.io/spaces-website/lake-homes/)[Questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
+
+## Why families choose Spaces
+
+- 2026 BBB Torch Award for Ethics winner, named by BBB of Michigan (Category II: 4–15 Employees)
+- BBB Accredited since 2019 with an A+ rating, and a member of the Home Builders Association
+- Rated 5.0 stars on Houzz and 4.4 stars on Google
+- Building in West Michigan since 2018, led by a builder working since 2010, about 8 to 10 homes a year plus additions and remodels
+
+Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
+
+## More towns we build in
+
+- [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
+- [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
+- [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
+- [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
+- [Lowell](https://dollrockjean.github.io/spaces-website/areas/lowell/)
+- [Muskegon](https://dollrockjean.github.io/spaces-website/areas/muskegon/)
+- [Lake Allegan](https://dollrockjean.github.io/spaces-website/areas/lake-allegan/)
+- [Every town](https://dollrockjean.github.io/spaces-website/areas/)
 
 [Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
@@ -2204,6 +2340,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 
 ## More towns we build in
 
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
@@ -2288,6 +2425,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 
 ## More towns we build in
 
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
 - [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
@@ -2373,6 +2511,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 
 ## More towns we build in
 
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [South Haven](https://dollrockjean.github.io/spaces-website/areas/south-haven/)
@@ -2458,6 +2597,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 
 ## More towns we build in
 
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
@@ -2546,6 +2686,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 
 ## More towns we build in
 
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
@@ -2631,6 +2772,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 
 ## More towns we build in
 
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
@@ -2710,6 +2852,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 
 ## More towns we build in
 
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)

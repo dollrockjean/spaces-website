@@ -2,13 +2,49 @@ Source: https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/
 
 [All posts](https://dollrockjean.github.io/spaces-website/blog/)
 
-October 14, 2026
+October 14, 2026 · Updated December 24, 2026
 
 # What does a custom home really *cost in West Michigan?*
 
 ![Modern white kitchen island in Lowell Contemporary, Lowell, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lowell-009.jpg)
 
-A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in, plus whatever lot you ultimately select. Anyone who gives you a hard number before they understand your vision, your lot and your finishes is guessing. Three things drive the price, roughly in this order: your finishes and selections, your lot and the site work it needs, and how complex the design is. The same 3,000 square feet can swing six figures depending on what goes into it. That is why we put real numbers on each of these before you commit. The price you approve should reflect decisions you made, not assumptions someone buried.
+A nicely appointed 3,000 square foot custom home in West Michigan typically runs around $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. Anyone who gives you a hard number before they understand your vision, your lot and your finishes is guessing. The same 3,000 square feet can swing six figures depending on what goes into it. Here is what moves it, and how to plan for it.
+
+## What does the $750,000 cover?
+
+Three things, all in one number. Your lot is separate.
+
+- Design, with 2D and 3D plans
+- Site work
+- Finishes, chosen with your Design Consultant at our Grand Rapids Design Studio
+
+## What moves the price the most?
+
+Three things, roughly in this order.
+
+- Your finishes and selections
+- Your lot and the site work it needs
+- How complex the design is
+
+![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg)
+
+## What do a well, septic and permits look like?
+
+These depend on the land, so ask about them before you buy a lot. We will look at a lot with you first, at no charge.
+
+- Well: about $8,000 to $10,000
+- Regular septic system: about $12,000 to $15,000. An engineered system costs more.
+- Permits: a typical one takes about 30 days. Lakefront, dune and wetland lots can be harder and cost more.
+
+## When do you know the real price?
+
+Before you commit. You share your budget at the start, we design to it, and we price the finished blueprint. You approve every selection and its price before we order it, so the price reflects decisions you made, not assumptions someone buried.
+
+![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)
+
+## Is there a minimum budget?
+
+No. We quote each home on what your family needs. We have even built a standalone pool house.
 
 ## Questions
 

@@ -56,16 +56,18 @@ const SDH_SEO = (() => {
     'buildable-lots': { t: 'Buildable Lots in West Michigan' + SUF,
       d: 'How to tell if a West Michigan lot is buildable: survey, slope, wetlands, city water or a well, septic costs and the tests to get before you close.' },
     'what-does-it-cost': { t: 'Custom Home Cost in West Michigan' + SUF,
-      d: 'A nicely appointed 3,000 sq ft custom home in West Michigan runs around $750,000 all-in, plus your lot. See the three things that move the price most.' },
+      d: 'A nicely appointed 3,000 sq ft custom home in West Michigan runs around $750,000 all-in, plus your lot. See what that covers and what moves the price.' },
     'behind-the-walls': { t: 'What Is Behind the Walls Matters' + SUF,
       d: 'Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.' },
-    'five-steps': { t: 'Our Five Steps, From Idea to Keys' + SUF,
-      d: 'Every Spaces home follows five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder, guided by one team from idea to keys.' },
+    'five-steps': { t: 'How Long Does It Take to Build a Custom Home?',
+      d: 'About 6 to 8 months from groundbreaking to move-in in West Michigan, plus time up front for design. See the five steps every Spaces home follows.' },
     'planning-guide': { t: 'Plan a Custom Home in West Michigan' + SUF,
       d: 'What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.' },
   };
   // Town pages: only towns with a finished Spaces home on the site.
   const AREAS = {
+    ada: { t: 'Custom Home Builder in Ada, MI' + SUF, name: 'Ada',
+      d: 'Custom homes, additions and remodels in Ada, MI, designed and built by one Spaces team. Walk through our Thornapple River home and see what a build costs.' },
     holland: { t: 'Custom Home Builder in Holland, MI' + SUF, name: 'Holland',
       d: 'Custom homes, additions and remodels in Holland, MI, designed and built by one Spaces team. See the Holland Cottage room by room and what a build costs.' },
     'saugatuck-douglas-fennville': { t: 'Custom Homes in Saugatuck, Douglas and Fennville', name: 'Saugatuck, Douglas and Fennville',

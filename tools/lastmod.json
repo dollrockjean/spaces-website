@@ -12,27 +12,27 @@
   "d": "2026-12-24"
  },
  "design-build/index.html": {
-  "h": "a1890eb09087",
+  "h": "0b0b10defef4",
   "d": "2026-12-24"
  },
  "home-design/index.html": {
-  "h": "eafe43c0d50e",
+  "h": "4cbe4c9ef2d7",
   "d": "2026-12-24"
  },
  "custom-homes/index.html": {
-  "h": "cef38ff7e9eb",
+  "h": "2ba8eede5e3c",
   "d": "2026-12-24"
  },
  "lake-homes/index.html": {
-  "h": "99ed9fa0f3b2",
+  "h": "02f8e3b37c73",
   "d": "2026-12-24"
  },
  "additions/index.html": {
-  "h": "7fc3a8aa5242",
+  "h": "cf72d5fd3dac",
   "d": "2026-12-24"
  },
  "remodeling/index.html": {
-  "h": "28e0e10ea175",
+  "h": "5b4267e98c06",
   "d": "2026-12-24"
  },
  "projects/index.html": {
@@ -56,7 +56,7 @@
   "d": "2026-12-24"
  },
  "blog/index.html": {
-  "h": "07f16fc7bd1f",
+  "h": "3518bc568e47",
   "d": "2026-12-24"
  },
  "faq/index.html": {
@@ -68,7 +68,7 @@
   "d": "2026-12-24"
  },
  "areas/index.html": {
-  "h": "e7aa3a4f9604",
+  "h": "f393e9f13825",
   "d": "2026-12-24"
  },
  "contact/index.html": {
@@ -476,55 +476,59 @@
   "d": "2026-12-24"
  },
  "blog/what-is-design-build/index.html": {
-  "h": "56dffaa95624",
+  "h": "461dc79e1eeb",
   "d": "2026-12-24"
  },
  "blog/buildable-lots/index.html": {
-  "h": "a6bf1072d10f",
+  "h": "1ba52122ee93",
   "d": "2026-12-24"
  },
  "blog/planning-guide/index.html": {
-  "h": "f2d834e17969",
+  "h": "c29147efec47",
   "d": "2026-12-24"
  },
  "blog/what-does-it-cost/index.html": {
-  "h": "9fb51ee7075f",
+  "h": "779948246ec9",
   "d": "2026-12-24"
  },
  "blog/behind-the-walls/index.html": {
-  "h": "88fe9fd7f4ec",
+  "h": "e7f6395fa657",
   "d": "2026-12-24"
  },
  "blog/five-steps/index.html": {
-  "h": "9eedc90e84c2",
+  "h": "5c5bb71f3443",
+  "d": "2026-12-24"
+ },
+ "areas/ada/index.html": {
+  "h": "783ca9f6c9e7",
   "d": "2026-12-24"
  },
  "areas/holland/index.html": {
-  "h": "842074e1b547",
+  "h": "05e4d031e65a",
   "d": "2026-12-24"
  },
  "areas/saugatuck-douglas-fennville/index.html": {
-  "h": "575a5c4e66d6",
+  "h": "c12642275a2b",
   "d": "2026-12-24"
  },
  "areas/spring-lake-grand-haven/index.html": {
-  "h": "73fa2cfcb05e",
+  "h": "8ad2a288297b",
   "d": "2026-12-24"
  },
  "areas/south-haven/index.html": {
-  "h": "8f1d66913486",
+  "h": "40ddeb09b599",
   "d": "2026-12-24"
  },
  "areas/lowell/index.html": {
-  "h": "19570f8b9ceb",
+  "h": "b677efa42303",
   "d": "2026-12-24"
  },
  "areas/muskegon/index.html": {
-  "h": "ed1f209406ac",
+  "h": "7243ff600f51",
   "d": "2026-12-24"
  },
  "areas/lake-allegan/index.html": {
-  "h": "332110180716",
+  "h": "17a368cc27a7",
   "d": "2026-12-24"
  }
 }

@@ -582,6 +582,9 @@ body.editing-words p.edit-only { display: block !important; }
 .post-photo { margin: 28px 0; }
 .post-photo img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: var(--r); }
 .post-body { white-space: pre-line; font-size: 1.06em; max-width: 38em; }
+.post-section { margin-top: 2em; }
+.post-section p { font-size: 1.06em; max-width: 38em; margin-top: .5em; }
+.post-section .checks { margin-top: 1em; max-width: 38em; }
 
 /* Story, FAQ, University */
 .story { max-width: 900px; }
