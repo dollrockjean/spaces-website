@@ -16,20 +16,32 @@ From one bathroom to a whole home, we plan and build remodels start to finish. O
 - Whole-home renovations
 - Our in-house Design Consultant for every selection
 
-## Remodeling designers and builders on one team
+![Remodeled kitchen with long white counter by Spaces Designer Homes, West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/remodel-kitchen-long-counter.jpg)
+
+## Renovation designers and builders *on one team*
 
 You work with our Grand Rapids remodeling designers from the first idea to the last cabinet pull. They lay out the rooms, show you the plan in 3D and help you choose every finish, then the same team builds it.
 
-## What do remodels cost?
+![Range wall with open shelves by Spaces Designer Homes, West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/remodel-kitchen-range-wall.jpg)
+
+## What do *remodels cost?*
 
 Every job is quoted on its own, because no two homes or wish lists are alike. You get clear numbers before we start, and you approve every choice and its price before we order it. There is no minimum budget, and we remodel at all price points.
 
-## How a Spaces remodel works
+![Entry toward glass front doors by Spaces Designer Homes, West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/remodel-entry-front-doors.jpg)
 
-1. **Bring your ideas.** Saved photos, a Pinterest board or just a feeling.
-2. **See it in 3D.** Walk through a model of your rooms before anything is torn out.
-3. **Hold the real thing.** Cabinets, counters, floors, tile and lighting, all in one room at the Design Studio.
-4. **Sign off with confidence.** You approve every choice and its price before we order a thing.
+## How a Spaces *remodel works*
+
+1. Bring your ideas. Saved photos, a Pinterest board or just a feeling.
+2. See it in 3D. Walk through a model of your rooms before anything is torn out.
+3. Hold the real thing. Cabinets, counters, floors, tile and lighting, all in one room at the Design Studio.
+4. Sign off with confidence. You approve every choice and its price before we order a thing.
+
+## Recent remodels
+
+Kitchens, baths, mudrooms and more.
+
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Why families choose Spaces
 
@@ -66,22 +78,6 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 [See the Spaces homes in each town](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
-
-## Recent remodels
-
-Kitchens, baths, mudrooms and more.
-
-[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
-
-## Here's how we'll build *it together*
-
-Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.
-
-1. Step 1 Vision We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything.
-2. Step 2 Plan & Budget Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice.
-3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
-4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
-5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
 
 ## Questions
 

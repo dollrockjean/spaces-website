@@ -15,14 +15,16 @@ In the traditional route, you hire a draftsman or architect to draw plans, then 
 - Selections in our own Design Studio
 - One team to the keys and after
 
-## Why it works for custom homes, additions and remodels
+![Kitchen island with gold pendants and beams in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-kitchen.jpg)
+
+## Why it works for custom homes, *additions and remodels*
 
 - No handoff gap. The people who draw your home work side by side with the people who build it.
 - Real numbers while you design. A Project Developer puts your project together, from where the house sits on your lot to the blueprint, and gets it ready for a clear quote.
 - Selections in one place. You choose cabinets, counters, floors, tile and lighting with our in-house Design Consultant (included with each project), or your own designer if you prefer, at our Grand Rapids Design Studio, and approve every choice and its price before we order a thing.
 - One team to the keys and after. The Keyholder Program keeps the people who built your home a phone call away for as long as you own it.
 
-## Who is on your team
+## Who is on *your team*
 
 - Founder and Owner: personally involved in every project
 - Sales & Marketing: your first conversation, and glad to answer your questions about building with us
@@ -31,13 +33,33 @@ In the traditional route, you hire a draftsman or architect to draw plans, then 
 - Permits and Inspections: the paperwork right so your build keeps moving
 - Construction Superintendent: on schedule, on budget and right behind the walls
 
-## What it costs
+![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg)
+
+## What *it costs*
+
+- **$750,000**about, all-in, for 3,000 square feet
 
 A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted by the project.
 
 ## Only need plans?
 
 If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.
+
+## Designed and built by *Spaces Designer Homes*
+
+Homes our team drew, priced and built.
+
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
+
+## Here's how we'll build *it together*
+
+Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.
+
+1. Step 1 Vision We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything.
+2. Step 2 Plan & Budget Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice.
+3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
+4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
+5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
 
 ## Why families choose Spaces
 
@@ -74,22 +96,6 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 [See the Spaces homes in each town](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
-
-## Designed and built by *Spaces Designer Homes*
-
-Homes our team drew, priced and built.
-
-[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
-
-## Here's how we'll build *it together*
-
-Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.
-
-1. Step 1 Vision We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything.
-2. Step 2 Plan & Budget Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice.
-3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
-4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
-5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
 
 ## Questions
 

@@ -15,7 +15,9 @@ We design additions that match your rooflines, materials and the feel of your ho
 - Depending on magnitude and complexity, a clear plan for living at home during the build
 - Permits and inspections handled for you
 
-## Addition designers who also build
+![Pool house with sliding doors onto the pool deck in Pool House, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-house-side.jpg)
+
+## Addition designers who *also build*
 
 Our addition designers and our builders are one team in Grand Rapids. The designer who draws your new rooms works side by side with the people who build them, so the drawing, the price and the finished addition agree.
 
@@ -27,7 +29,9 @@ Every addition is quoted on its own, because cost depends on the size, structure
 
 We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.
 
-## What we add on
+![Pool house dining area with wood ceiling in Pool House, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-pool-dining.jpg)
+
+## What we *add on*
 
 - Sunrooms and porches
 - Primary suites
@@ -35,6 +39,22 @@ We plan the build around your family’s life and walk you through it before we 
 - Bathrooms
 - Garages
 - Pool houses, including a standalone pool house
+
+## Additions we *have built*
+
+Pool houses, sunrooms and porches made to match the home.
+
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
+
+## Here's how we'll build *it together*
+
+Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.
+
+1. Step 1 Vision We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything.
+2. Step 2 Plan & Budget Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice.
+3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
+4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
+5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
 
 ## Why families choose Spaces
 
@@ -71,22 +91,6 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 [See the Spaces homes in each town](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
-
-## Additions we *have built*
-
-Pool houses, sunrooms and porches made to match the home.
-
-[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
-
-## Here's how we'll build *it together*
-
-Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.
-
-1. Step 1 Vision We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything.
-2. Step 2 Plan & Budget Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice.
-3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
-4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
-5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
 
 ## Questions
 

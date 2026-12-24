@@ -15,23 +15,61 @@ Lake lots are not like other lots. Slope, shoreline, wetlands, dunes, soil and s
 - Permits and inspections handled for you
 - One team from contract through completion
 
-## Spaces homes on the water
+## Spaces homes on *the water*
 
-- **[Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)**, on Muskegon Lake. A modern home on top of a dune, with a lake-view deck and tall lake-view windows. The lot falls outside the state’s Critical Dune Area, so no state dune permit was needed.
-- **[Spring Lake](https://dollrockjean.github.io/spaces-website/projects/spring-lake/)**, on Spring Lake. A white two-story home rebuilt on the existing foundation, which kept the original setbacks. We pulled a soil erosion permit for the shoreline.
-- **[Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)**, on Lake Allegan. A white modern farmhouse on well and septic. We used the lot’s natural slope for a walkout lower level, and the permit stayed simple.
-- **[Thornapple River Craftsman](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)**, on the Thornapple River in Ada. A craftsman home with a two-story great room, a sunroom and a lower-level family room that all look out over the river.
-- **[Holland Cottage](https://dollrockjean.github.io/spaces-website/projects/holland-cottage/)**, across the street from Lake Macatawa. We took down an older house in Park Township and built this cottage in its place. That close to the lake, a soil erosion permit came with the job.
+![Deck with lake view in Muskegon Dune, Muskegon, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/muskegon-deck-lake-view-v2.jpg)
 
-## How we build your lake home
+### Muskegon Dune
 
-1. **Walk the lot first.** Before you buy, we walk it with you at no charge. We read the survey for width, depth and the building envelope, and look at the slope, signs of wetlands and how utilities reach the lot.
-2. **Design around the water.** Our in-house team draws your home in 2D and 3D around your views, the slope and the setbacks, so you see it before a single board is cut.
-3. **Choose every finish.** Pick cabinets, counters, floors, tile and lighting with our in-house Design Consultant at the Design Studio in Grand Rapids, and approve every choice and its price before we order it.
-4. **Get the permits right.** Victoria Willis handles permits and inspections. A typical permit takes about 30 days. Lakefront, dune and wetland lots take longer, and we plan for that from the start.
-5. **Build with one team.** Our Construction Superintendent keeps the build on schedule and on budget, about 6 to 8 months from groundbreaking to move-in, and the Keyholder Program keeps us close after you get the keys.
+on Muskegon Lake
 
-## What the State of Michigan regulates near the water
+A modern home on top of a dune, with a lake-view deck and tall lake-view windows. The lot falls outside the state’s Critical Dune Area, so no state dune permit was needed.
+
+![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg)
+
+### Spring Lake
+
+on Spring Lake
+
+A white two-story home rebuilt on the existing foundation, which kept the original setbacks. We pulled a soil erosion permit for the shoreline.
+
+![White farmhouse front with garage in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg)
+
+### Modern Farmhouse
+
+on Lake Allegan
+
+A white modern farmhouse on well and septic. We used the lot’s natural slope for a walkout lower level, and the permit stayed simple.
+
+![Craftsman home with blue siding on the Thornapple River in Thornapple River Craftsman, Ada, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg)
+
+### Thornapple River Craftsman
+
+on the Thornapple River in Ada
+
+A craftsman home with a two-story great room, a sunroom and a lower-level family room that all look out over the river.
+
+![White ranch-style home with front walkway in Holland Cottage, Holland, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/holland-cottage.jpg)
+
+### Holland Cottage
+
+across the street from Lake Macatawa
+
+We took down an older house in Park Township and built this cottage in its place. That close to the lake, a soil erosion permit came with the job.
+
+![Dining room with river view windows in Thornapple River Craftsman, Ada, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/thornapple-dining.jpg)
+
+## How we build your *lake home*
+
+1. Walk the lot first. Before you buy, we walk it with you at no charge. We read the survey for width, depth and the building envelope, and look at the slope, signs of wetlands and how utilities reach the lot.
+2. Design around the water. Our in-house team draws your home in 2D and 3D around your views, the slope and the setbacks, so you see it before a single board is cut.
+3. Choose every finish. Pick cabinets, counters, floors, tile and lighting with our in-house Design Consultant at the Design Studio in Grand Rapids, and approve every choice and its price before we order it.
+4. Get the permits right. Victoria Willis handles permits and inspections. A typical permit takes about 30 days. Lakefront, dune and wetland lots take longer, and we plan for that from the start.
+5. Build with one team. Our Construction Superintendent keeps the build on schedule and on budget, about 6 to 8 months from groundbreaking to move-in, and the Keyholder Program keeps us close after you get the keys.
+
+![Wide windows looking out over the water in Lakeside Craftsman, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lakeside-craftsman-water-view.jpg)
+
+## What the State of Michigan *regulates near the water*
 
 These rules come from Michigan’s Department of Environment, Great Lakes, and Energy (EGLE). Townships, zoning and the county health department add their own, and we check every one for your lot.
 
@@ -41,9 +79,19 @@ These rules come from Michigan’s Department of Environment, Great Lakes, and E
 - Building a house, driveway, septic system or retaining wall in a Lake Michigan Critical Dune Area needs a state permit. The state allows 30 days to confirm the application is complete and 60 days to decide, or 90 days with a public hearing.
 - In a Lake Michigan High Risk Erosion Area, a new home needs a state permit and must sit back far enough for 30 or 60 years of projected erosion.
 
-## What a lake home costs
+![Lake side of the home with two decks in Lakeside Craftsman, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lakeside-craftsman-lake-side.jpg)
+
+## What a lake *home costs*
+
+- **$750,000**about, all-in, for 3,000 square feet
 
 A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. We do not price by the square foot, design selections are included, and there is no minimum budget.
+
+## Inside our *lake homes*
+
+Spaces homes on the water, inside and out.
+
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Why families choose Spaces
 
@@ -80,22 +128,6 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 [See the Spaces homes in each town](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
-
-## Inside our *lake homes*
-
-Spaces homes on the water, inside and out.
-
-[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
-
-## Here's how we'll build *it together*
-
-Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.
-
-1. Step 1 Vision We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything.
-2. Step 2 Plan & Budget Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice.
-3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
-4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
-5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
 
 ## Questions
 

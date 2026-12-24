@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/home-design/
 
 Designed around the way you live.
 
-Looking for a home designer in Grand Rapids? Spaces Designer Homes designs custom homes, additions and remodels in-house, then builds them. You see your home in 2D and 3D, choose every finish in our Design Studio, and work with one team from the first sketch to the keys.
+Looking for a home designer in Grand Rapids? Spaces Designer Homes designs custom homes, additions and home renovations in-house, then builds them. You see your home in 2D and 3D, choose every finish in our Design Studio, and work with one team from the first sketch to the keys.
 
 Some home designers draw the plans and hand them off. Others start with the furniture and the paint. We design the whole house: where it sits on your lot, how the rooms connect, what you see from the windows, and every cabinet, counter and light inside it. The people who draw it work side by side with the people who build it, so the price is checked against the design as it takes shape.
 
@@ -15,7 +15,9 @@ Some home designers draw the plans and hand them off. Others start with the furn
 - A Design Consultant included with each project
 - Design only, or design and build
 
-## What our home designers do
+![Great room with pine ceiling and fireplace in Lakeside Craftsman, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/lakeside-craftsman-great-room.jpg)
+
+## What our home *designers do*
 
 - New custom homes, drawn from your ideas and fitted to your lot
 - Additions that match your rooflines, your materials and the feel of your home
@@ -23,27 +25,59 @@ Some home designers draw the plans and hand them off. Others start with the furn
 - Lake homes designed around the view, the slope and the setbacks
 - Interior selections: cabinetry, hardware, flooring, lighting, countertops, tile, plumbing fixtures, paint and trim
 
-## How designing your home works
+![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)
 
-1. **Bring your ideas.** Saved photos, a Pinterest board or just a feeling. Every starting point works.
-2. **Fit the home to the lot.** A Project Developer works out where the house sits on your lot and shapes the blueprint, ready for a clear quote.
-3. **See it in 3D.** Walk through a model of your rooms before anything is built.
-4. **Choose every finish.** Hold the real samples at our Design Studio on 29th Street in Grand Rapids. You approve every choice and its price before we order a thing.
-5. **Build it with the same team.** The team that designed your home builds it, under one agreement.
+## How designing your *home works*
 
-## Homes we designed and built
+1. Bring your ideas. Saved photos, a Pinterest board or just a feeling. Every starting point works.
+2. Fit the home to the lot. A Project Developer works out where the house sits on your lot and shapes the blueprint, ready for a clear quote.
+3. See it in 3D. Walk through a model of your rooms before anything is built.
+4. Choose every finish. Hold the real samples at our Design Studio on 29th Street in Grand Rapids. You approve every choice and its price before we order a thing.
+5. Build it with the same team. The team that designed your home builds it, under one agreement.
 
-- **[Thornapple River Craftsman](https://dollrockjean.github.io/spaces-website/projects/thornapple-river-craftsman/)**, on the Thornapple River in Ada. A two-story great room, a sunroom and a lower-level family room that all look out over the river.
-- **[Muskegon Dune](https://dollrockjean.github.io/spaces-website/projects/muskegon-dune/)**, on Muskegon Lake. A modern home on top of a dune, with a lake-view deck and tall lake-view windows.
-- **[Modern Farmhouse](https://dollrockjean.github.io/spaces-website/projects/modern-farmhouse/)**, on Lake Allegan. A white modern farmhouse that uses the natural slope of the lot for a walkout lower level.
+## Homes we designed *and built*
+
+![Craftsman home with blue siding on the Thornapple River in Thornapple River Craftsman, Ada, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/hero-image.jpg)
+
+### Thornapple River Craftsman
+
+on the Thornapple River in Ada
+
+A two-story great room, a sunroom and a lower-level family room that all look out over the river.
+
+![Deck with lake view in Muskegon Dune, Muskegon, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/muskegon-deck-lake-view-v2.jpg)
+
+### Muskegon Dune
+
+on Muskegon Lake
+
+A modern home on top of a dune, with a lake-view deck and tall lake-view windows.
+
+![White farmhouse front with garage in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-front.jpg)
+
+### Modern Farmhouse
+
+on Lake Allegan
+
+A white modern farmhouse that uses the natural slope of the lot for a walkout lower level.
 
 ## Only need plans?
 
 If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.
 
-## What it costs
+![Navy craftsman home at the end of a wooded drive in Lakeside Craftsman, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/guide-wooded-drive.jpg)
+
+## What *it costs*
+
+- **$750,000**about, all-in, for 3,000 square feet
 
 A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. Design selections are included, and there is no minimum budget. Additions and remodels are quoted by the project.
+
+## Designed by Spaces *Designer Homes*
+
+Rooms and exteriors our team drew and built.
+
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
 
 ## Why families choose Spaces
 
@@ -80,22 +114,6 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 [See the Spaces homes in each town](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
-
-## Designed by Spaces *Designer Homes*
-
-Rooms and exteriors our team drew and built.
-
-[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
-
-## Here's how we'll build *it together*
-
-Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.
-
-1. Step 1 Vision We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything.
-2. Step 2 Plan & Budget Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice.
-3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
-4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
-5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
 
 ## Questions
 

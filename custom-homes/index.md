@@ -15,7 +15,12 @@ Whether you have ideas in your head, a few saved photos or a full plan, our in-h
 - One team from first meeting to move-in
 - Keyholder care for as long as you own the home
 
-## What does a custom home cost in West Michigan?
+![Navy craftsman home at the end of a wooded drive in Lakeside Craftsman, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/guide-wooded-drive.jpg)
+
+## What does a custom home *cost in West Michigan?*
+
+- **$750,000**about, all-in, for 3,000 square feet
+- **$0**extra for design selections
 
 A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.
 
@@ -27,9 +32,27 @@ About 6 to 8 months from groundbreaking to move-in, plus time up front for desig
 
 We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.
 
-## After you move in
+![Covered front porch with wood posts in Country Farmhouse, West Michigan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/country-farmhouse-porch.jpg)
+
+## After you *move in*
 
 Every new Spaces home comes with a 12-month warranty. Our Keyholder Program adds seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home, for as long as you own it.
+
+## Inside our *custom homes*
+
+A few rooms from homes we designed and built.
+
+[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
+
+## Here's how we'll build *it together*
+
+Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.
+
+1. Step 1 Vision We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything.
+2. Step 2 Plan & Budget Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice.
+3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
+4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
+5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
 
 ## Why families choose Spaces
 
@@ -66,22 +89,6 @@ Grand Rapids and the West Michigan lakeshore, from Caledonia to Manistee. Towns 
 [See the Spaces homes in each town](https://dollrockjean.github.io/spaces-website/areas/)
 
 We also build across Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
-
-## Inside our *custom homes*
-
-A few rooms from homes we designed and built.
-
-[See more projects](https://dollrockjean.github.io/spaces-website/projects/)
-
-## Here's how we'll build *it together*
-
-Five steps, one team. Before we break ground, you'll know what your home will look like, feel like and cost.
-
-1. Step 1 Vision We get to know your goals, your lot and your budget, then map out the road ahead before you commit to anything.
-2. Step 2 Plan & Budget Our designers turn your ideas into a home with 2D and 3D plans, and put real numbers behind every choice.
-3. Step 3 Guided Selections Usually two to three selection meetings: exterior choices after you sign, then two interior meetings after groundbreaking. In our Design Studio, or we bring samples to you.
-4. Step 4 Construction About 6 to 8 months from groundbreaking to move-in. A whole team, not one project manager, keeps it moving, and you are welcome on site the whole way.
-5. Step 5 Keyholder Move-in is not goodbye. A 12-month warranty, seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home.
 
 ## Questions
 
