@@ -36,19 +36,16 @@ export function page({ base, site, index }) {
     .replaceAll('{{BASE}}', base)
     .replaceAll('{{SITE}}', site)
     .replaceAll('{{V}}', version())
-    .replaceAll('{{ROBOTS}}', index ? '' : '<meta name="robots" content="noindex">\n')
-    .replaceAll('{{HUBSPOT}}', hubspotTag(cfg));
+    .replaceAll('{{ROBOTS}}', index ? '' : '<meta name="robots" content="noindex">\n');
 }
 
-/* HubSpot tracking (Tim's code). Loads for every visitor, but only in the build for the real domain:
+/* HubSpot tracking (Tim's code). js/analytics.js loads it for every visitor, without cookies until Accept, and only in the build for the real domain:
    the github.io preview and local tests never report visits to HubSpot. */
 export const hubspotOn = cfg => {
   if (!cfg.hubspotId || !cfg.hubspotHost) return false;
   try { return (cfg.analyticsHosts || []).includes(new URL(cfg.origin).host); } catch { return false; }
 };
-export const hubspotTag = cfg => hubspotOn(cfg)
-  ? `<!-- Start of HubSpot Embed Code -->\n<script id="hs-script-loader" async defer src="https://${cfg.hubspotHost}/${cfg.hubspotId}.js"></script>\n<!-- End of HubSpot Embed Code -->\n`
-  : '';
+export const hubspotSrc = cfg => (hubspotOn(cfg) ? `https://${cfg.hubspotHost}/${cfg.hubspotId}.js` : '');
 
 /* Which other sites the page may talk to. Analytics addresses are only allowed once an analytics id is set. */
 export function csp(cfg) {
@@ -86,7 +83,7 @@ export function redirectLines(r) {
 /* The few settings the page's own code reads (form address, analytics ids). Nothing secret: all of it is public by design. */
 export function configMeta(cfg) {
   const hsf = cfg.hubspotForms && cfg.hubspotId ? { portal: String(cfg.hubspotId), ...cfg.hubspotForms } : undefined;
-  const j = JSON.stringify({ form: cfg.formEndpoint || '', ...(hsf ? { hs: hsf } : {}), ga4: cfg.ga4Id || '', clarity: cfg.clarityId || '', hosts: cfg.analyticsHosts || [] });
+  const j = JSON.stringify({ form: cfg.formEndpoint || '', ...(hsf ? { hs: hsf } : {}), ...(hubspotOn(cfg) ? { hub: hubspotSrc(cfg) } : {}), ga4: cfg.ga4Id || '', clarity: cfg.clarityId || '', hosts: cfg.analyticsHosts || [] });
   return `<meta name="sdh-config" content="${j.replace(/&/g, '&amp;').replace(/"/g, '&quot;')}">`;
 }
 
