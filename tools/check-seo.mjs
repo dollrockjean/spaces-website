@@ -338,6 +338,20 @@ for (const f of ['llms.txt', 'llms-full.txt']) {
   notes.push(`${f}: ${urls.length} addresses, ${(t.length / 1024).toFixed(0)} KB`);
 }
 
+// The search and phone icon. Google and phones cut it to a circle, so every size must be square or it shows squashed.
+{
+  const png = f => { const b = fs.readFileSync(path.join(ROOT, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  for (const [f, n] of [['assets/icon/spaces-icon-96.png', 96], ['assets/icon/spaces-icon-192.png', 192], ['apple-touch-icon.png', 180]]) {
+    if (!exists(f)) { fail('icon', `${f} is missing`); continue; }
+    const [w, h] = png(f);
+    if (w !== n || h !== n) fail('icon', `${f} is ${w} by ${h}, not ${n} by ${n}`);
+  }
+  if (!exists('favicon.ico')) fail('icon', 'favicon.ico is missing');
+  const box = (read('assets/icon/spaces-icon.svg').match(/viewBox="[^ ]+ [^ ]+ ([^ ]+) ([^"]+)"/) || []);
+  if (!box[1] || box[1] !== box[2]) fail('icon', 'assets/icon/spaces-icon.svg is not square');
+  if (!/<link rel="icon" href="[^"]*favicon\.ico"/.test(read('index.html'))) fail('icon', 'the home page does not name favicon.ico');
+}
+
 // robots.txt
 {
   const t = exists('robots.txt') ? read('robots.txt') : '';
