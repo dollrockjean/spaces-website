@@ -963,7 +963,7 @@ function initProjects() {
       let n = 0;
       $$('[data-post]', list).forEach(card => {
         const p = T('posts')[+card.dataset.post];
-        const hay = `${p.title} ${p.excerpt} ${p.body} ${p.topic || ''}`.toLowerCase();
+        const hay = `${p.title} ${p.excerpt} ${p.body} ${(p.sections || []).map(x => [x.h, x.p, ...(x.list || [])].join(' ')).join(' ')} ${p.topic || ''}`.toLowerCase();
         const hit = (!topic || p.topic === topic) && words.every(w => hay.includes(w));
         card.hidden = !hit; n += hit;
       });
@@ -1035,6 +1035,11 @@ const morePosts = p => {
   const others = T('posts').filter(x => x.id !== p.id).sort((a, b) => (b.topic === p.topic) - (a.topic === p.topic) || (b.date || '').localeCompare(a.date || '')).slice(0, 2);
   return others.length ? `<section class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links">${others.map(x => link('blog/' + x.id, esc(x.title))).join('')}</p></section>` : '';
 };
+// A post's headed parts, under its opening answer: a heading, a paragraph, then an optional list and photo.
+const postSection = (x, at) => `<section class="post-section"><h2 class="h-sm" data-edit="${at}.h">${esc(x.h)}</h2>
+          <p data-edit="${at}.p">${esc(x.p)}</p>
+          ${x.list ? `<ul class="checks">${x.list.map((li, k) => `<li data-edit="${at}.list.${k}">${esc(li)}</li>`).join('')}</ul>` : ''}
+          ${x.photo ? `<figure class="post-photo">${I(`${at}.photo`, '', false, '(min-width: 860px) 820px, 100vw')}</figure>` : ''}</section>`;
 const blogTopics = () => [...new Set(T('posts').map(p => p.topic).filter(Boolean))];
 
 function blogPage(id) {
@@ -1049,6 +1054,7 @@ function blogPage(id) {
         ${postByline(p)}
         <figure class="post-photo">${I(`content.posts.${i}.photo`, '', true, '(min-width: 860px) 820px, 100vw')}</figure>
         <div class="post-body" data-edit="content.posts.${i}.body">${esc(p.body)}</div>
+        ${(p.sections || []).map((x, j) => postSection(x, `content.posts.${i}.sections.${j}`)).join('')}
         ${(p.faq || []).length ? `<section class="faq post-faq" aria-label="Questions">
           <h2 class="h-md">Questions</h2>
           <div class="faq-list">${p.faq.map((f, j) => `<details${j === 0 ? ' open' : ''}><summary data-edit="content.posts.${i}.faq.${j}.q">${esc(f.q)}</summary><p data-edit="content.posts.${i}.faq.${j}.a">${esc(f.a)}</p></details>`).join('')}</div>
