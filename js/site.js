@@ -357,7 +357,7 @@ function logo(where) {
 /* ---------- header, footer, floating bar ---------- */
 const NAV = [
   { label: 'Home', route: '' },
-  { label: 'Build', hub: 'build', kids: [['design-build', 'Design-Build'], ['custom-homes', 'Custom Homes'], ['lake-homes', 'Lake Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
+  { label: 'Build', hub: 'build', kids: [['design-build', 'Design-Build'], ['home-design', 'Home Design'], ['custom-homes', 'Custom Homes'], ['lake-homes', 'Lake Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
   { label: 'Our Projects', hub: 'projects', kids: [['projects', 'All Projects'], ['areas', 'Where We Build']] },
   { label: 'Design Studio', route: 'studio' },
   { label: 'Why Spaces', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Meet Your Team'], ['awards', 'Awards']] },
@@ -397,7 +397,7 @@ function footer() {
     <div class="ftr-top">
       <div class="ftr-brand">${logo('footer')}<p>${E('footer.blurb')}</p></div>
       <div class="ftr-cols">
-        <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('lake-homes', 'Lake Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
+        <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('home-design', 'Home Design')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('lake-homes', 'Lake Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
         <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('areas', 'Where We Build')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
         <div><h2>Why Spaces</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Meet Your Team')}</li><li>${link('awards', 'Awards')}</li></ul></div>
         <div><h2>Contact Us</h2><ul class="reach">
@@ -593,7 +593,9 @@ const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post
 
 /* The Sheet script only accepts these, so a bot that makes up its own answer is dropped. */
 const KIND_CHOICES = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];
-const HEARD_CHOICES = ['A friend, family or past client', 'Google search', 'Facebook or Instagram', 'Houzz', 'Drove by a Spaces project', 'Builder or trade referral', 'Other'];
+// Word for word the choices of HubSpot's own "How did you hear about us?" field (Tim, Dec 23 2026). HubSpot refuses a choice it does not have, so change both together.
+const HEARD_CHOICES = ['Friend or Family Referral', 'Homeowner Referral', 'Google Search', 'Social Media', 'Houzz', 'Drive-By / Signage', 'Builder Referral', 'Trade Partner Referral', 'Other'];
+const HEARD_FIELD = 'how_did_you_hear_about_us';
 
 function contactBlock(head = 'h2') {   // the Contact page passes h1: it is that page's main heading
   const tel = T('biz.phone').replace(/\D/g, '');
@@ -637,9 +639,9 @@ function photoGroup(key) {
 }
 
 /* Plain-worded links to the service pages, so search engines see what each page is about (Elite Strategies review, 2026-12-11). */
-const SERVICE_LINKS = [['design-build', 'Design-build in Grand Rapids'], ['custom-homes', 'Custom home builder in Grand Rapids'], ['lake-homes', 'Custom lake homes in West Michigan'], ['additions', 'Home additions'], ['remodeling', 'Home remodeling'], ['studio', 'Home design and the Design Studio']];
+const SERVICE_LINKS = [['design-build', 'Design-build in Grand Rapids'], ['custom-homes', 'Custom home builder in Grand Rapids'], ['lake-homes', 'Custom lake homes in West Michigan'], ['additions', 'Home additions'], ['remodeling', 'Home remodeling'], ['home-design', 'Home designer in Grand Rapids'], ['studio', 'The Design Studio']];
 const serviceLinks = (skip = '') => `<p class="intro-links">${SERVICE_LINKS.filter(([r]) => r !== skip).map(([r, l]) => link(r, l)).join('')}</p>`;
-const SERVICE_ROUTE = { designbuild: 'design-build', custom: 'custom-homes', additions: 'additions', remodel: 'remodeling', lake: 'lake-homes' };
+const SERVICE_ROUTE = { designbuild: 'design-build', homedesign: 'home-design', custom: 'custom-homes', additions: 'additions', remodel: 'remodeling', lake: 'lake-homes' };
 
 /* Ratings written out in words with links to the profiles themselves, so people and AI tools can check them. */
 function serviceProof() {
@@ -1106,7 +1108,7 @@ function universityPage() {
 
 /* Overview pages for the Build and Why Spaces menu headings. */
 const HUB_ART = {
-  'design-build': ['lowell-front', 'One team designs and builds'], 'custom-homes': ['farm-front', 'Built from your ideas, start to finish'], 'lake-homes': ['thornapple-great-room-2', 'Designed for the view. Built for the homesite.'], additions: ['pool-house', 'More room, without moving'], remodeling: ['remodel-kitchen', 'Kitchens, baths and whole homes'],
+  'design-build': ['lowell-front', 'One team designs and builds'], 'home-design': ['fennville-kitchen', 'Drawn in-house, seen in 3D'], 'custom-homes': ['farm-front', 'Built from your ideas, start to finish'], 'lake-homes': ['thornapple-great-room-2', 'Designed for the view. Built for the homesite.'], additions: ['pool-house', 'More room, without moving'], remodeling: ['remodel-kitchen', 'Kitchens, baths and whole homes'],
   about: ['wooded-drive', 'How Spaces started and what we stand for'], team: ['farm-entry', 'The people who will build with you'], awards: ['holland-front', '2026 BBB Torch Award for Ethics winner'], faq: ['fennville-living', 'Straight answers about cost and timing'],
 };
 function hubPage(key) {
@@ -1125,6 +1127,7 @@ const PAGES = {
     return heroHome() + s.homeOrder.filter(k => !s.homeHidden.includes(k) && SECTION_RENDER[k]).map(k => SECTION_RENDER[k]()).join('');
   } },
   'design-build': { title: () => 'Design-Build', render: () => servicePage('designbuild') },
+  'home-design': { title: () => 'Home Design', render: () => servicePage('homedesign') },
   'custom-homes': { title: () => 'Custom Homes', render: () => servicePage('custom') },
   'lake-homes': { title: () => 'Custom Lake Homes', render: () => servicePage('lake') },
   additions: { title: () => 'Home Additions', render: () => servicePage('additions') },
@@ -1396,10 +1399,10 @@ const hsFields = data => {
   const extra = [data.kind && 'Planning: ' + data.kind, data.place && 'City or township: ' + data.place, data.heard && 'Heard about us: ' + data.heard,
     (data.ref || data.tag) && 'Came from: ' + [data.ref, data.tag].filter(Boolean).join(' / ')].filter(Boolean).join('\n');
   const note = [data.message, extra].filter(Boolean).join('\n\n');
-  const rows = data.form === 'university' ? [['email', data.email]] : [['firstname', first], ['lastname', last], ['email', data.email], ['phone', data.phone], ['message', note]];
+  const rows = data.form === 'university' ? [['email', data.email]] : [['firstname', first], ['lastname', last], ['email', data.email], ['phone', data.phone], ['message', note], [HEARD_FIELD, data.noHeard ? '' : data.heard]];
   return rows.filter(r => r[1]).map(([name, value]) => ({ name, value }));
 };
-async function postHubspot(url, data, signal) {
+async function postHubspot(url, data, signal, again = false) {
   let hutk = ''; try { hutk = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1] || ''; } catch (e) { /* cookies blocked */ }
   const body = { fields: hsFields(data), context: { pageUri: location.href, pageName: document.title, ...(hutk ? { hutk } : {}) } };
   const send = (to, what) => fetch(to, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(what), signal });
@@ -1407,6 +1410,8 @@ async function postHubspot(url, data, signal) {
   catch (e) { if (signal && signal.aborted) throw e; r = await send('/api/lead', { form: data.form, ...body }); }   // HubSpot blocked by the browser: go through our own address (functions/api/lead.js)
   if (r.ok) return { ok: true };
   let j = null; try { j = await r.json(); } catch (e) { /* not json */ }
+  // HubSpot does not know the "how did you hear" field or choice yet: send the message again without it, so a lead is never lost over it (the answer is also in the message).
+  if (r.status === 400 && !again && data.heard && !(j && /EMAIL/i.test(JSON.stringify(j.errors || [])))) return postHubspot(url, { ...data, noHeard: true }, signal, true);
   if (r.status === 400 && j && /EMAIL/i.test(JSON.stringify(j.errors || []))) return { ok: false, error: 'email' };
   if (r.status === 429 || r.status >= 500) throw new Error('http ' + r.status);   // busy or down: try once more
   return { ok: false, error: 'hubspot' };   // any other refusal: say it did not send, keep what they typed, no second try
