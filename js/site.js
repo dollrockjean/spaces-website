@@ -666,33 +666,64 @@ function serviceTowns() {
     </div>`;
 }
 
-function serviceBlock(key, x, i) {
+/* One detail section of a service page. `look` in js/data.js picks the layout, so no page is one long column of text:
+   split (photo beside words), path (photo beside numbered steps), homes (photo cards), cards (small tinted cards),
+   band (words over a wide photo), pair (two cards side by side) and note (a tinted strip with a drawing). */
+function serviceSection(key, x, i) {
   const p = `content.pages.${key}.sections.${i}`;
-  return `<div class="svc-block"><h2 class="h-sm" data-edit="${p}.h">${esc(x.h)}</h2>
-      ${x.p ? `<p data-edit="${p}.p">${esc(x.p)}</p>` : ''}
-      ${x.list ? `<ul class="checks">${x.list.map((l, k) => `<li data-edit="${p}.list.${k}">${esc(l)}</li>`).join('')}</ul>` : ''}
-      ${x.homes ? `<ul class="checks svc-homes">${x.homes.map((hm, k) => { const h = project(hm.project); return h ? `<li><strong>${link('projects/' + h.id, esc(h.name))}</strong>, <span data-edit="${p}.homes.${k}.where">${esc(hm.where)}</span>. <span data-edit="${p}.homes.${k}.p">${esc(hm.p)}</span></li>` : ''; }).join('')}</ul>` : ''}
-      ${x.steps ? `<ol class="svc-steps">${x.steps.map((st, k) => `<li><strong data-edit="${p}.steps.${k}.t">${esc(st.t)}</strong> <span data-edit="${p}.steps.${k}.p">${esc(st.p)}</span></li>`).join('')}</ol>` : ''}
-    </div>`;
+  const head = `<h2 class="h-md" data-edit="${p}.h">${esc(x.h)}</h2>`;
+  const words = x.p ? `<p data-edit="${p}.p">${esc(x.p)}</p>` : '';
+  const list = cls => x.list ? `<ul class="${cls}">${x.list.map((l, k) => `<li data-edit="${p}.list.${k}">${esc(l)}</li>`).join('')}</ul>` : '';
+  const steps = x.steps ? `<ol class="look-steps">${x.steps.map((st, k) => `<li><h3 data-edit="${p}.steps.${k}.t">${esc(st.t)}</h3><p data-edit="${p}.steps.${k}.p">${esc(st.p)}</p></li>`).join('')}</ol>` : '';
+  const shot = sizes => x.photo ? `<figure class="look-photo">${I(`${p}.photo`, '', false, sizes)}</figure>` : '';
+  const icon = x.icon ? drawing(x.icon) : '';
+  const wrap = (look, html) => `<section class="sec look look-${look}${x.flip ? ' is-flip' : ''}" data-sec="svc-details-${i}" data-label="${esc(x.h)}">${html}</section>`;
+  switch (x.look) {
+    case 'path': return wrap('path', `${shot(SIZES.half)}<div class="look-text">${head}${words}${steps}</div>`);
+    case 'homes': return wrap('homes', `${head}${words}<div class="look-grid" data-n="${x.homes.length}">${x.homes.map((hm, k) => {
+      const h = project(hm.project), ph = h && photosOf(h.id)[0];
+      return h ? `<a class="look-home" href="#/projects/${h.id}">${ph ? pic(ph.id, SIZES.half, `<img ${imgAttrs(ph.id, SIZES.half)} alt="${esc(altOf(ph.id))}" loading="lazy" decoding="async">`) : ''}<h3>${esc(h.name)}</h3><span class="look-where" data-edit="${p}.homes.${k}.where">${esc(hm.where)}</span><p data-edit="${p}.homes.${k}.p">${esc(hm.p)}</p></a>` : '';
+    }).join('')}</div>`);
+    case 'cards': return wrap('cards', `${head}${words}${list('look-tiles')}`);
+    case 'band': return wrap('band', `${shot(SIZES.full)}<div class="look-text">${head}${x.figs ? `<ul class="look-figs">${x.figs.map((f, k) => `<li><b data-edit="${p}.figs.${k}.n">${esc(f.n)}</b><span data-edit="${p}.figs.${k}.t">${esc(f.t)}</span></li>`).join('')}</ul>` : ''}${words}${list('checks')}</div>`);
+    case 'pair': return `<div class="look-card">${icon}<h2 class="h-sm" data-edit="${p}.h">${esc(x.h)}</h2>${words}${list('checks')}</div>`;
+    case 'note': return wrap('note', `<div class="look-strip">${icon}<div><h2 class="h-sm" data-edit="${p}.h">${esc(x.h)}</h2>${words}${list('checks')}</div></div>`);
+    default: return wrap('split', `${shot(SIZES.half)}<div class="look-text">${icon}${head}${words}${list('checks')}${steps}</div>`);
+  }
+}
+
+/* Sections in order; neighbours with the "pair" look share one row. */
+function serviceSections(key) {
+  const list = T(`pages.${key}.sections`) || [];
+  let out = '';
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].look !== 'pair') { out += serviceSection(key, list[i], i); continue; }
+    let cards = '', from = i;
+    for (; i < list.length && list[i].look === 'pair'; i++) cards += serviceSection(key, list[i], i);
+    i--;
+    out += `<section class="sec look look-pair" data-sec="svc-details-${from}" data-label="${esc(list[from].h)}">${cards}</section>`;
+  }
+  return out;
 }
 
 function servicePage(key) {
   const pg = T(`pages.${key}`);
   const faq = pg.faq || [];
+  const ownSteps = (pg.sections || []).some(x => x.steps);   // a page with its own steps skips the general 5-step row, so it is not said twice
   return pageHero(key) + `
   <section class="sec svc" data-sec="svc-intro" data-label="Page intro">
     <div class="svc-body">${E(`pages.${key}.body`, 'p', 'lede svc-answer')}${pg.more ? E(`pages.${key}.more`, 'p') : ''}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
     <ul class="checks">${pg.points.map((p, i) => `<li data-edit="content.pages.${key}.points.${i}">${esc(p)}</li>`).join('')}</ul>
   </section>
-  <section class="sec svc-more" data-sec="svc-details" data-label="Cost, timing and details">
-    ${(pg.sections || []).map((x, i) => serviceBlock(key, x, i)).join('')}
-    ${serviceProof()}
-    ${serviceTowns()}
-  </section>
+  ${serviceSections(key)}
   <section class="sec gallery-sec" data-sec="svc-gallery" data-label="Page photos">
     ${photoGroup(key)}
     <p class="sec-more">${link('projects', 'See more projects', 'btn btn-line')}</p>
-  </section>` + SECTION_RENDER.process() + (faq.length ? `
+  </section>${ownSteps ? '' : SECTION_RENDER.process()}
+  <section class="sec look look-foot" data-sec="svc-proof" data-label="Ratings and towns">
+    ${serviceProof()}
+    ${serviceTowns()}
+  </section>` + (faq.length ? `
   <section class="sec faq svc-faq" data-sec="svc-faq" data-label="Questions">
     <h2 class="h-md">Questions</h2>
     <div class="faq-list">${faq.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary data-edit="content.pages.${key}.faq.${i}.q">${esc(f.q)}</summary><p data-edit="content.pages.${key}.faq.${i}.a">${esc(f.a)}</p></details>`).join('')}</div>

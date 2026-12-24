@@ -481,10 +481,10 @@ const DEFAULT_CONTENT = {
       more: 'Whether you have ideas in your head, a few saved photos or a full plan, our in-house team turns it into 2D and 3D drawings, so you can see your vision come to life before a single board is cut. You choose every finish with our in-house Design Consultant at our Grand Rapids Design Studio. One team stays with you from the first meeting to move-in, and our direct-source pricing means no middleman markups and no surprise fees.',
       points: ['In-house design with 2D and 3D models', 'Real pricing before you commit', 'One team from first meeting to move-in', 'Keyholder care for as long as you own the home'],
       sections: [
-        { h: 'What does a custom home cost in West Michigan?', p: 'A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.' },
-        { h: 'How long does it take to build?', p: 'About 6 to 8 months from groundbreaking to move-in, plus time up front for design and selections. A typical permit takes about 30 days. Extra large homes take longer.' },
-        { h: 'Have a homesite, or still looking?', p: 'We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.' },
-        { h: 'After you move in', p: 'Every new Spaces home comes with a 12-month warranty. Our Keyholder Program adds seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home, for as long as you own it.' },
+        { h: 'What does a custom home cost in West Michigan?', look: 'band', photo: 'wooded-drive', figs: [{ n: '$750,000', t: 'about, all-in, for 3,000 square feet' }, { n: '$0', t: 'extra for design selections' }], p: 'A nicely appointed 3,000 square foot custom home runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot. We quote each home on what your family needs, design selections are included in the build price, and there is no minimum budget. Talk to a lender before design starts so you know what you can qualify for.' },
+        { h: 'How long does it take to build?', look: 'pair', icon: 'build', p: 'About 6 to 8 months from groundbreaking to move-in, plus time up front for design and selections. A typical permit takes about 30 days. Extra large homes take longer.' },
+        { h: 'Have a homesite, or still looking?', look: 'pair', icon: 'home', p: 'We will look at a lot with you before you buy it, at no charge. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front.' },
+        { h: 'After you move in', look: 'split', photo: 'farmhouse-porch', icon: 'key', p: 'Every new Spaces home comes with a 12-month warranty. Our Keyholder Program adds seasonal check-ins, a one-year walkthrough and a direct line to the people who built your home, for as long as you own it.' },
       ],
       faq: [
         { q: 'Can you build on a lot I already own?', a: 'Yes. We will walk it with you and tell you what it means for the design and the budget.' },
@@ -501,10 +501,10 @@ const DEFAULT_CONTENT = {
       more: 'We design additions that match your rooflines, materials and the feel of your home. Our in-house designers show you the addition in 2D and 3D before anything is built, and the same team that designs it builds it. That is design-build, and it means no surprises between the drawing and the job site.',
       points: ['Designs that match your home', 'Sunrooms, suites, garages, bathrooms and pool houses', 'Depending on magnitude and complexity, a clear plan for living at home during the build', 'Permits and inspections handled for you'],
       sections: [
-        { h: 'Addition designers who also build', p: 'Our addition designers and our builders are one team in Grand Rapids. The designer who draws your new rooms works side by side with the people who build them, so the drawing, the price and the finished addition agree.' },
-        { h: 'What does a home addition cost?', p: 'Every addition is quoted on its own, because cost depends on the size, structure and finishes. There is no minimum budget. You get real numbers before you commit, and you approve every selection and its price before we order it.' },
-        { h: 'Living at home during the build', p: 'We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.' },
-        { h: 'What we add on', list: ['Sunrooms and porches', 'Primary suites', 'Kitchen expansions', 'Bathrooms', 'Garages', 'Pool houses, including a standalone pool house'] },
+        { h: 'Addition designers who also build', look: 'split', photo: 'pool-side', p: 'Our addition designers and our builders are one team in Grand Rapids. The designer who draws your new rooms works side by side with the people who build them, so the drawing, the price and the finished addition agree.' },
+        { h: 'What does a home addition cost?', look: 'pair', icon: 'sign', p: 'Every addition is quoted on its own, because cost depends on the size, structure and finishes. There is no minimum budget. You get real numbers before you commit, and you approve every selection and its price before we order it.' },
+        { h: 'Living at home during the build', look: 'pair', icon: 'home', p: 'We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.' },
+        { h: 'What we add on', look: 'split', photo: 'pool-dining', flip: true, list: ['Sunrooms and porches', 'Primary suites', 'Kitchen expansions', 'Bathrooms', 'Garages', 'Pool houses, including a standalone pool house'] },
       ],
       faq: [
         { q: 'Do you build standalone buildings?', a: 'Yes. We have built a standalone pool house, and we design it to match the main home.' },
@@ -522,9 +522,9 @@ const DEFAULT_CONTENT = {
       more: 'From one bathroom to a whole home, we plan and build remodels start to finish. Our in-house Design Consultant helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.',
       points: ['Kitchens and baths', 'Basements and fireplaces', 'Laundry rooms, mudrooms and pantries', 'Whole-home renovations', 'Our in-house Design Consultant for every selection'],
       sections: [
-        { h: 'Remodeling designers and builders on one team', p: 'You work with our Grand Rapids remodeling designers from the first idea to the last cabinet pull. They lay out the rooms, show you the plan in 3D and help you choose every finish, then the same team builds it.' },
-        { h: 'What do remodels cost?', p: 'Every job is quoted on its own, because no two homes or wish lists are alike. You get clear numbers before we start, and you approve every choice and its price before we order it. There is no minimum budget, and we remodel at all price points.' },
-        { h: 'How a Spaces remodel works', steps: [
+        { h: 'Remodeling designers and builders on one team', look: 'split', photo: 'remodel-kitchen-2', flip: true, p: 'You work with our Grand Rapids remodeling designers from the first idea to the last cabinet pull. They lay out the rooms, show you the plan in 3D and help you choose every finish, then the same team builds it.' },
+        { h: 'What do remodels cost?', look: 'band', photo: 'remodel-kitchen-range', p: 'Every job is quoted on its own, because no two homes or wish lists are alike. You get clear numbers before we start, and you approve every choice and its price before we order it. There is no minimum budget, and we remodel at all price points.' },
+        { h: 'How a Spaces remodel works', look: 'path', photo: 'remodel-entry-2', steps: [
           { t: 'Bring your ideas.', p: 'Saved photos, a Pinterest board or just a feeling.' },
           { t: 'See it in 3D.', p: 'Walk through a model of your rooms before anything is torn out.' },
           { t: 'Hold the real thing.', p: 'Cabinets, counters, floors, tile and lighting, all in one room at the Design Studio.' },
@@ -546,13 +546,13 @@ const DEFAULT_CONTENT = {
       more: 'In the traditional route, you hire a draftsman or architect to draw plans, then send those plans out to builders for bids. If the bids come in over budget, the plans go back to the drawing board. With design-build, one company handles both design and construction, under one agreement. You have one team responsible for the whole home, and the price is checked against the design as it takes shape, not after.',
       points: ['One agreement for design and construction', 'Real numbers while you design', 'Selections in our own Design Studio', 'One team to the keys and after'],
       sections: [
-        { h: 'Why it works for custom homes, additions and remodels', list: [
+        { h: 'Why it works for custom homes, additions and remodels', look: 'split', photo: 'farm-kitchen', list: [
           'No handoff gap. The people who draw your home work side by side with the people who build it.',
           'Real numbers while you design. A Project Developer puts your project together, from where the house sits on your lot to the blueprint, and gets it ready for a clear quote.',
           'Selections in one place. You choose cabinets, counters, floors, tile and lighting with our in-house Design Consultant (included with each project), or your own designer if you prefer, at our Grand Rapids Design Studio, and approve every choice and its price before we order a thing.',
           'One team to the keys and after. The Keyholder Program keeps the people who built your home a phone call away for as long as you own it.',
         ] },
-        { h: 'Who is on your team', list: [
+        { h: 'Who is on your team', look: 'cards', list: [
           'Founder and Owner: personally involved in every project',
           'Sales & Marketing: your first conversation, and glad to answer your questions about building with us',
           'Project Developer: where the house sits on your lot, the blueprint and the design, ready for a clear quote',
@@ -560,8 +560,8 @@ const DEFAULT_CONTENT = {
           'Permits and Inspections: the paperwork right so your build keeps moving',
           'Construction Superintendent: on schedule, on budget and right behind the walls',
         ] },
-        { h: 'What it costs', p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted by the project.' },
-        { h: 'Only need plans?', p: 'If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.' },
+        { h: 'What it costs', look: 'band', photo: 'springlake-front', figs: [{ n: '$750,000', t: 'about, all-in, for 3,000 square feet' }], p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. We do not price by the square foot, design selections are included, and there is no minimum budget. Additions and remodels are quoted by the project.' },
+        { h: 'Only need plans?', look: 'note', icon: 'plan', p: 'If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.' },
       ],
       faq: [
         { q: 'Do I need to hire my own designer?', a: 'Each project includes our in-house Design Consultant, but we’ll gladly work with the Interior Designer of your choice, as well.' },
@@ -581,27 +581,27 @@ const DEFAULT_CONTENT = {
       more: 'Some home designers draw the plans and hand them off. Others start with the furniture and the paint. We design the whole house: where it sits on your lot, how the rooms connect, what you see from the windows, and every cabinet, counter and light inside it. The people who draw it work side by side with the people who build it, so the price is checked against the design as it takes shape.',
       points: ['Floor plans and blueprints drawn in-house', '2D and 3D models before a single board is cut', 'A Design Consultant included with each project', 'Design only, or design and build'],
       sections: [
-        { h: 'What our home designers do', list: [
+        { h: 'What our home designers do', look: 'split', photo: 'lakeside-great-room', list: [
           'New custom homes, drawn from your ideas and fitted to your lot',
           'Additions that match your rooflines, your materials and the feel of your home',
           'Remodels of kitchens, baths, basements and whole homes',
           'Lake homes designed around the view, the slope and the setbacks',
           'Interior selections: cabinetry, hardware, flooring, lighting, countertops, tile, plumbing fixtures, paint and trim',
         ] },
-        { h: 'How designing your home works', steps: [
+        { h: 'How designing your home works', look: 'path', photo: 'studio-samples', steps: [
           { t: 'Bring your ideas.', p: 'Saved photos, a Pinterest board or just a feeling. Every starting point works.' },
           { t: 'Fit the home to the lot.', p: 'A Project Developer works out where the house sits on your lot and shapes the blueprint, ready for a clear quote.' },
           { t: 'See it in 3D.', p: 'Walk through a model of your rooms before anything is built.' },
           { t: 'Choose every finish.', p: 'Hold the real samples at our Design Studio on 29th Street in Grand Rapids. You approve every choice and its price before we order a thing.' },
           { t: 'Build it with the same team.', p: 'The team that designed your home builds it, under one agreement.' },
         ] },
-        { h: 'Homes we designed and built', homes: [
+        { h: 'Homes we designed and built', look: 'homes', homes: [
           { project: 'thornapple-river-craftsman', where: 'on the Thornapple River in Ada', p: 'A two-story great room, a sunroom and a lower-level family room that all look out over the river.' },
           { project: 'muskegon-dune', where: 'on Muskegon Lake', p: 'A modern home on top of a dune, with a lake-view deck and tall lake-view windows.' },
           { project: 'modern-farmhouse', where: 'on Lake Allegan', p: 'A white modern farmhouse that uses the natural slope of the lot for a walkout lower level.' },
         ] },
-        { h: 'Only need plans?', p: 'If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.' },
-        { h: 'What it costs', p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. Design selections are included, and there is no minimum budget. Additions and remodels are quoted by the project.' },
+        { h: 'Only need plans?', look: 'note', icon: 'plan', p: 'If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.' },
+        { h: 'What it costs', look: 'band', photo: 'wooded-drive', figs: [{ n: '$750,000', t: 'about, all-in, for 3,000 square feet' }], p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. Design selections are included, and there is no minimum budget. Additions and remodels are quoted by the project.' },
       ],
       faq: [
         { q: 'Do you design homes, or only build them?', a: 'Both. Our in-house team designs your home and builds it. If you only want plans, we offer design-only blueprints, too.' },
@@ -624,28 +624,28 @@ const DEFAULT_CONTENT = {
       more: 'Lake lots are not like other lots. Slope, shoreline, wetlands, dunes, soil and setbacks all shape where a home can sit and what it costs. We have built on Muskegon Lake, Spring Lake, Lake Allegan and the Thornapple River, and across the street from Lake Macatawa, so we know what to check first, and we tell you what we find up front.',
       points: ['A lot walk before you buy, at no charge', 'A home designed around your views and your homesite', 'Permits and inspections handled for you', 'One team from contract through completion'],
       sections: [
-        { h: 'Spaces homes on the water', homes: [
+        { h: 'Spaces homes on the water', look: 'homes', homes: [
           { project: 'muskegon-dune', where: 'on Muskegon Lake', p: 'A modern home on top of a dune, with a lake-view deck and tall lake-view windows. The lot falls outside the state’s Critical Dune Area, so no state dune permit was needed.' },
           { project: 'spring-lake', where: 'on Spring Lake', p: 'A white two-story home rebuilt on the existing foundation, which kept the original setbacks. We pulled a soil erosion permit for the shoreline.' },
           { project: 'modern-farmhouse', where: 'on Lake Allegan', p: 'A white modern farmhouse on well and septic. We used the lot’s natural slope for a walkout lower level, and the permit stayed simple.' },
           { project: 'thornapple-river-craftsman', where: 'on the Thornapple River in Ada', p: 'A craftsman home with a two-story great room, a sunroom and a lower-level family room that all look out over the river.' },
           { project: 'holland-cottage', where: 'across the street from Lake Macatawa', p: 'We took down an older house in Park Township and built this cottage in its place. That close to the lake, a soil erosion permit came with the job.' },
         ] },
-        { h: 'How we build your lake home', steps: [
+        { h: 'How we build your lake home', look: 'path', photo: 'thornapple-dining', steps: [
           { t: 'Walk the lot first.', p: 'Before you buy, we walk it with you at no charge. We read the survey for width, depth and the building envelope, and look at the slope, signs of wetlands and how utilities reach the lot.' },
           { t: 'Design around the water.', p: 'Our in-house team draws your home in 2D and 3D around your views, the slope and the setbacks, so you see it before a single board is cut.' },
           { t: 'Choose every finish.', p: 'Pick cabinets, counters, floors, tile and lighting with our in-house Design Consultant at the Design Studio in Grand Rapids, and approve every choice and its price before we order it.' },
           { t: 'Get the permits right.', p: 'Victoria Willis handles permits and inspections. A typical permit takes about 30 days. Lakefront, dune and wetland lots take longer, and we plan for that from the start.' },
           { t: 'Build with one team.', p: 'Our Construction Superintendent keeps the build on schedule and on budget, about 6 to 8 months from groundbreaking to move-in, and the Keyholder Program keeps us close after you get the keys.' },
         ] },
-        { h: 'What the State of Michigan regulates near the water', p: 'These rules come from Michigan’s Department of Environment, Great Lakes, and Energy (EGLE). Townships, zoning and the county health department add their own, and we check every one for your lot.', list: [
+        { h: 'What the State of Michigan regulates near the water', look: 'split', photo: 'lakeside-window', flip: true, p: 'These rules come from Michigan’s Department of Environment, Great Lakes, and Energy (EGLE). Townships, zoning and the county health department add their own, and we check every one for your lot.', list: [
           'Wetlands within 1,000 feet of Lake Michigan, or within 500 feet of an inland lake, river or stream, are regulated by the state.',
           'Dredging or filling below the ordinary high water mark of an inland lake or stream needs a state permit, and so does a permanent dock left in all year.',
           'An earth change within 500 feet of a lake or stream typically needs a soil erosion permit, whatever its size.',
           'Building a house, driveway, septic system or retaining wall in a Lake Michigan Critical Dune Area needs a state permit. The state allows 30 days to confirm the application is complete and 60 days to decide, or 90 days with a public hearing.',
           'In a Lake Michigan High Risk Erosion Area, a new home needs a state permit and must sit back far enough for 30 or 60 years of projected erosion.',
         ] },
-        { h: 'What a lake home costs', p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. We do not price by the square foot, design selections are included, and there is no minimum budget.' },
+        { h: 'What a lake home costs', look: 'band', photo: 'lakeside-back', figs: [{ n: '$750,000', t: 'about, all-in, for 3,000 square feet' }], p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. Lakefront, dune and wetland lots can be harder and cost more to permit, and we tell you that up front. A well typically costs about $8,000 to $10,000 and a regular septic system about $12,000 to $15,000. We do not price by the square foot, design selections are included, and there is no minimum budget.' },
       ],
       faq: [
         { q: 'Do you build lake homes in West Michigan?', a: 'Yes. Spaces has designed and built homes on Muskegon Lake, Spring Lake, Lake Allegan and the Thornapple River, and across the street from Lake Macatawa in Holland. One in-house team handles the design, the permits and the build.' },
