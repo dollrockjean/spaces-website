@@ -587,7 +587,6 @@ const DEFAULT_CONTENT = {
           'Additions that match your rooflines, your materials and the feel of your home',
           'Remodels of kitchens, baths, basements and whole homes',
           'Lake homes designed around the view, the slope and the setbacks',
-          'Interior selections: cabinetry, hardware, flooring, lighting, countertops, tile, plumbing fixtures, paint and trim',
         ] },
         { h: 'How designing your home works', look: 'path', photo: 'studio-samples', steps: [
           { t: 'Bring your ideas.', p: 'Saved photos, a Pinterest board or just a feeling. Every starting point works.' },
@@ -595,6 +594,12 @@ const DEFAULT_CONTENT = {
           { t: 'See it in 3D.', p: 'Walk through a model of your rooms before anything is built.' },
           { t: 'Choose every finish.', p: 'Hold the real samples at our Design Studio on 29th Street in Grand Rapids. You approve every choice and its price before we order a thing.' },
           { t: 'Build it with the same team.', p: 'The team that designed your home builds it, under one agreement.' },
+        ] },
+        { h: 'Interior design and finishes, included', look: 'split', photo: 'farm-island', flip: true, p: 'Every project comes with our in-house Design Consultant. You sit down together at our Design Studio, hold the real samples and choose the inside of your home, often in a single day.', list: [
+          'Cabinetry, hardware and countertops',
+          'Flooring, tile and lighting',
+          'Plumbing fixtures, paint and trim',
+          'Already have an interior designer? We gladly work with them',
         ] },
         { h: 'Homes we designed and built', look: 'homes', homes: [
           { project: 'thornapple-river-craftsman', where: 'on the Thornapple River in Ada', p: 'A two-story great room, a sunroom and a lower-level family room that all look out over the river.' },
