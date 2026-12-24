@@ -570,6 +570,47 @@ const DEFAULT_CONTENT = {
       galleryTitle: 'Designed and built by Spaces Designer Homes', galleryNote: 'Homes our team drew, priced and built.',
       gallery: ['farm-living', 'fennville-island', 'lowell-kitchen', 'pool-house', 'remodel-kitchen', 'southhaven-loft'],
     },
+    /* Home design page (Dec 24 2026, Rocco: be found for "home designer Grand Rapids"). Only facts already on the
+       design-build, Design Studio and custom homes pages. */
+    homedesign: {
+      title: 'Home Designer in Grand Rapids, Michigan', lead: 'Designed around the way you live.',
+      photo: 'farm-living',
+      body: 'Looking for a home designer in Grand Rapids? Spaces Designer Homes designs custom homes, additions and remodels in-house, then builds them. You see your home in 2D and 3D, choose every finish in our Design Studio, and work with one team from the first sketch to the keys.',
+      more: 'Some home designers draw the plans and hand them off. Others start with the furniture and the paint. We design the whole house: where it sits on your lot, how the rooms connect, what you see from the windows, and every cabinet, counter and light inside it. The people who draw it work side by side with the people who build it, so the price is checked against the design as it takes shape.',
+      points: ['Floor plans and blueprints drawn in-house', '2D and 3D models before a single board is cut', 'A Design Consultant included with each project', 'Design only, or design and build'],
+      sections: [
+        { h: 'What our home designers do', list: [
+          'New custom homes, drawn from your ideas and fitted to your lot',
+          'Additions that match your rooflines, your materials and the feel of your home',
+          'Remodels of kitchens, baths, basements and whole homes',
+          'Lake homes designed around the view, the slope and the setbacks',
+          'Interior selections: cabinetry, hardware, flooring, lighting, countertops, tile, plumbing fixtures, paint and trim',
+        ] },
+        { h: 'How designing your home works', steps: [
+          { t: 'Bring your ideas.', p: 'Saved photos, a Pinterest board or just a feeling. Every starting point works.' },
+          { t: 'Fit the home to the lot.', p: 'A Project Developer works out where the house sits on your lot and shapes the blueprint, ready for a clear quote.' },
+          { t: 'See it in 3D.', p: 'Walk through a model of your rooms before anything is built.' },
+          { t: 'Choose every finish.', p: 'Hold the real samples at our Design Studio on 29th Street in Grand Rapids. You approve every choice and its price before we order a thing.' },
+          { t: 'Build it with the same team.', p: 'The team that designed your home builds it, under one agreement.' },
+        ] },
+        { h: 'Homes we designed and built', homes: [
+          { project: 'thornapple-river-craftsman', where: 'on the Thornapple River in Ada', p: 'A two-story great room, a sunroom and a lower-level family room that all look out over the river.' },
+          { project: 'muskegon-dune', where: 'on Muskegon Lake', p: 'A modern home on top of a dune, with a lake-view deck and tall lake-view windows.' },
+          { project: 'modern-farmhouse', where: 'on Lake Allegan', p: 'A white modern farmhouse that uses the natural slope of the lot for a walkout lower level.' },
+        ] },
+        { h: 'Only need plans?', p: 'If you only want plans, our design-only blueprints are priced per project based on size and complexity, with two revisions included. Need an architect’s stamped drawings? We arrange that for you, too.' },
+        { h: 'What it costs', p: 'A nicely appointed 3,000 square foot custom home in West Michigan runs about $750,000 all-in, plus whatever lot you ultimately select. That covers design, site work and finishes. Design selections are included, and there is no minimum budget. Additions and remodels are quoted by the project.' },
+      ],
+      faq: [
+        { q: 'Do you design homes, or only build them?', a: 'Both. Our in-house team designs your home and builds it. If you only want plans, we offer design-only blueprints, too.' },
+        { q: 'What is the difference between a home designer and an interior designer?', a: 'A home designer plans the house itself: the layout, the rooflines and how it sits on the lot. An interior designer works on the finishes and furnishings inside. At Spaces, our team draws the home, and our in-house Design Consultant guides you through the finishes.' },
+        { q: 'Can I bring my own interior designer?', a: 'Yes. Each project includes our in-house Design Consultant, and we’ll gladly work with the Interior Designer of your choice, as well.' },
+        { q: 'Do I need an architect?', a: 'Our in-house team draws your home. If you need an architect’s stamped drawings, we arrange that for you, too.' },
+        { q: 'Where do I meet with a designer?', a: 'At the Spaces Design Studio, 3624 29th St SE, #A, in Grand Rapids. Call 616-682-7119 to set up a visit.' },
+      ],
+      galleryTitle: 'Designed by Spaces Designer Homes', galleryNote: 'Rooms and exteriors our team drew and built.',
+      gallery: ['farm-living', 'fennville-island', 'lowell-kitchen', 'lowell-front', 'thornapple-sunroom', 'southhaven-loft'],
+    },
     /* Lake homes page (Dec 21 2026, Tim approved the page; HubSpot AEO recommendation for "lake homes West Michigan").
        Only real Spaces homes on or by the water, with what each lot needed. State rules checked against EGLE's own pages
        (wetlands, inland lakes and streams, soil erosion, critical dunes, high risk erosion areas) on Dec 21 2026.

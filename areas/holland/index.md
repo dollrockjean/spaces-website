@@ -70,7 +70,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 - [Lake Allegan](https://dollrockjean.github.io/spaces-website/areas/lake-allegan/)
 - [Every town](https://dollrockjean.github.io/spaces-website/areas/)
 
-[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

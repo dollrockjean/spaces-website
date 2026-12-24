@@ -172,7 +172,7 @@ write('robots.txt', cfg.index
 /* A plain-text map of the site for AI tools (llmstxt.org). Built only from the site's own words. */
 const line = r => `- [${pages[r].name}](${SITE}${r ? r + '/' : ''}index.md): ${pages[r].desc}`;
 const group = pre => list.filter(r => !r.room && r.path.startsWith(pre + '/')).map(r => line(r.path)).join('\n');
-const MAIN = ['design-build', 'custom-homes', 'lake-homes', 'additions', 'remodeling', 'studio', 'projects', 'areas', 'about', 'team', 'awards', 'faq', 'blog', 'contact'];
+const MAIN = ['design-build', 'home-design', 'custom-homes', 'lake-homes', 'additions', 'remodeling', 'studio', 'projects', 'areas', 'about', 'team', 'awards', 'faq', 'blog', 'contact'];
 write('llms.txt', `# ${C.biz.name}
 
 > ${C.footer.blurb}
