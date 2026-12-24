@@ -30,7 +30,7 @@ function pretendGoogle({ mailFails = false } = {}) {
   return { rows, mails, cache, post, get: () => JSON.parse(vm.runInContext('doGet', ctx)().text) };
 }
 
-const good = { name: 'Pat Example', email: 'Pat@Example.com', phone: '616-555-0100', place: 'Holland', kind: 'A remodel', message: 'We want a new kitchen.', form: 'contact', heard: 'Google search', ref: 'google.com', tag: '', first: '/remodeling/', pages: 3 };
+const good = { name: 'Pat Example', email: 'Pat@Example.com', phone: '616-555-0100', place: 'Holland', kind: 'A remodel', message: 'We want a new kitchen.', form: 'contact', heard: 'Google Search', ref: 'google.com', tag: '', first: '/remodeling/', pages: 3 };
 
 /* ---------- 1. the Sheet script on its own ---------- */
 {
@@ -38,9 +38,9 @@ const good = { name: 'Pat Example', email: 'Pat@Example.com', phone: '616-555-01
   ok(g.get().ok === true && g.rows.length === 0, 'GET only says "working", returns no data');
   ok(g.post(good).ok === true && g.rows.length === 1, 'valid message is saved');
   ok(g.mails.length === 1 && g.mails[0].to === 'tracy@example.com,tim@example.com' && g.mails[0].replyTo === 'pat@example.com', 'alert email goes to both people, Reply goes to the visitor');
-  ok(/How did they hear about us\?\nGoogle search/.test(g.mails[0].body) && /google\.com/.test(g.mails[0].body), 'email says how they heard and where they came from');
+  ok(/How did they hear about us\?\nGoogle Search/.test(g.mails[0].body) && /google\.com/.test(g.mails[0].body), 'email says how they heard and where they came from');
   const r = g.rows[0];
-  ok(r[3] === 'pat@example.com' && r[8] === 'Google search' && r[9] === 'google.com' && r[10] === '/remodeling/' && r[11] === 3 && r[12] === 'New', 'row has every column in the right place', JSON.stringify(r));
+  ok(r[3] === 'pat@example.com' && r[8] === 'Google Search' && r[9] === 'google.com' && r[10] === '/remodeling/' && r[11] === 3 && r[12] === 'New', 'row has every column in the right place', JSON.stringify(r));
   ok(g.post({ ...good, email: 'pat2@example.com', website: 'http://spam' }).ok === true && g.rows.length === 1, 'bot that fills the hidden field is dropped silently');
   ok(g.post({ ...good, email: 'not-an-email' }).error === 'email', 'bad email is refused');
   ok(g.post({ ...good, email: 'a1@example.com', name: '' }).error === 'name', 'missing name is refused');
@@ -81,7 +81,7 @@ function openContact(net, cfg = { form: 'https://script.google.com/macros/s/TEST
   w.eval(scripts + '\n;window.__t = { FORM_TIMING, sendForm, T, failureNote };');
   w.__t.FORM_TIMING.minMs = 0; w.__t.FORM_TIMING.retryMs = 5;
   const form = w.document.querySelector('.contact-form'), msg = form.querySelector('.form-msg');
-  const fill = (v = {}) => { const d = { name: 'Pat Example', email: 'pat@example.com', phone: '616-555-0100', place: 'Holland', kind: 'A remodel', msg: 'We want a new kitchen.', heard: 'Google search', ...v }; for (const [k, val] of Object.entries(d)) form.elements[k].value = val; };
+  const fill = (v = {}) => { const d = { name: 'Pat Example', email: 'pat@example.com', phone: '616-555-0100', place: 'Holland', kind: 'A remodel', msg: 'We want a new kitchen.', heard: 'Google Search', ...v }; for (const [k, val] of Object.entries(d)) form.elements[k].value = val; };
   const send = async () => { form.dispatchEvent(new w.Event('submit', { bubbles: true, cancelable: true })); await new Promise(r => setTimeout(r, 60)); };
   return { w, form, msg, fill, send, calls, storage: w.localStorage };
 }
@@ -232,6 +232,9 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
   ok(f.firstname === 'Pat' && f.lastname === 'Q Example' && f.email === 'pat@example.com' && f.phone === '616-555-0100', 'HubSpot: name split into firstname/lastname, email and phone sent', JSON.stringify(f));
   ok(/Planning: A remodel/.test(f.message) && /City or township: Holland/.test(f.message) && /We want a new kitchen\./.test(f.message), 'HubSpot: kind, city and message all land in the message field (Shari\'s form has no city or kind field)', f.message);
   ok(!('city' in f) && !('place' in f) && !('kind' in f), 'HubSpot: only fields that exist on the form are sent');
+  ok(f.how_did_you_hear_about_us === 'Google Search' && /Heard about us: Google Search/.test(f.message), 'HubSpot: how they heard fills its own field, and stays in the message', JSON.stringify(f));
+  const s2 = openContact(okHs, cfg); s2.fill({ heard: '' }); await s2.send();
+  ok(!s2.calls[0].body.fields.some(x => x.name === 'how_did_you_hear_about_us'), 'HubSpot: an unanswered "how did you hear" is left out');
   ok(c.body && c.body.context && /spacesdesignerhomes\.com/.test(c.body.context.pageUri), 'HubSpot: page address sent as context');
   ok(/Thanks! We got your message/.test(s.msg.textContent), 'HubSpot: thanks shows after HubSpot accepts');
   ok(/^We want a new kitchen\./.test(f.message), 'HubSpot: their own words come first in the message', f.message);
@@ -246,8 +249,18 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
 { // a plain refusal (not busy, not down) is not retried and keeps what was typed
   const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' }, hosts: ['spacesdesignerhomes.com'] };
   const s = openContact(async () => ({ ok: false, status: 400, json: async () => ({ errors: [{ errorType: 'FIELD_NOT_IN_FORM_DEFINITION' }] }) }), cfg);
-  s.fill({ msg: 'Keep this text.' }); await s.send();
+  s.fill({ msg: 'Keep this text.', heard: '' }); await s.send();
   ok(s.calls.length === 1 && /could not send/.test(s.msg.textContent) && s.form.elements.msg.value === 'Keep this text.', 'HubSpot: other refusals say it did not send, keep the text, no second try', s.msg.textContent);
+}
+{ // HubSpot does not take the "how did you hear" field or choice: the message still gets through, once, without it
+  const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' }, hosts: ['spacesdesignerhomes.com'] };
+  const heardOf = c => c.body.fields.some(x => x.name === 'how_did_you_hear_about_us');
+  const s = openContact(async (b, n) => (n === 1 ? { ok: false, status: 400, json: async () => ({ errors: [{ errorType: 'FIELD_NOT_IN_FORM_DEFINITION' }] }) } : { ok: true, status: 200, json: async () => ({}) }), cfg);
+  s.fill({ heard: 'Houzz' }); await s.send();
+  ok(s.calls.length === 2 && heardOf(s.calls[0]) && !heardOf(s.calls[1]) && /Heard about us: Houzz/.test(s.calls[1].body.fields.find(x => x.name === 'message').value) && /Thanks! We got your message/.test(s.msg.textContent), 'HubSpot refuses the heard field: sent again without it, the answer kept in the message', s.msg.textContent);
+  const s2 = openContact(async () => ({ ok: false, status: 400, json: async () => ({ errors: [{ errorType: 'OTHER' }] }) }), cfg);
+  s2.fill(); await s2.send();
+  ok(s2.calls.length === 2 && /could not send/.test(s2.msg.textContent), 'HubSpot refuses both times: stops after two and says it did not send', s2.msg.textContent);
 }
 { // HubSpot refuses: the visitor never sees thanks
   const cfg = { hs: { portal: '245324294', contact: 'e3f7dd1c-83ee-44f3-9724-c00211e84cfd' }, hosts: ['spacesdesignerhomes.com'] };
@@ -277,8 +290,8 @@ const answer = g => async body => ({ ok: true, status: 200, json: async () => g.
   const worker = (await import('data:text/javascript,' + encodeURIComponent(src))).default;
   const real = globalThis.fetch, sent = []; globalThis.fetch = async (u, o) => { sent.push([u, JSON.parse(o.body)]); return new Response('{}', { status: 200 }); };
   const hit = (body, origin = 'https://spacesdesignerhomes.com', method = 'POST') => worker.fetch(new Request('https://spacesdesignerhomes.com/api/lead', { method, headers: { Origin: origin }, body: method === 'POST' ? JSON.stringify(body) : undefined }), {});
-  const good = { form: 'contact', fields: [{ name: 'email', value: 'a@b.co' }, { name: 'lifecyclestage', value: 'x' }], context: { pageUri: 'https://spacesdesignerhomes.com/contact/' } };
-  ok((await hit(good)).status === 200 && /\/1\/c-id$/.test(sent[0][0]) && sent[0][1].fields.length === 1, 'backup address: passes only known fields to the right form', JSON.stringify(sent));
+  const good = { form: 'contact', fields: [{ name: 'email', value: 'a@b.co' }, { name: 'how_did_you_hear_about_us', value: 'Houzz' }, { name: 'lifecyclestage', value: 'x' }], context: { pageUri: 'https://spacesdesignerhomes.com/contact/' } };
+  ok((await hit(good)).status === 200 && /\/1\/c-id$/.test(sent[0][0]) && sent[0][1].fields.length === 2, 'backup address: passes only known fields to the right form', JSON.stringify(sent));
   ok((await hit(good, 'https://evil.example')).status === 403 && (await hit({ ...good, form: 'other' })).status === 400 && (await hit(null, undefined, 'GET')).status === 405 && sent.length === 1, 'backup address: other sites, unknown forms and plain visits are refused');
   const page = await worker.fetch(new Request('https://spacesdesignerhomes.com/about/'), { ASSETS: { fetch: async () => new Response('page') } });
   ok(await page.text() === 'page', 'backup address: every other address is just the site');

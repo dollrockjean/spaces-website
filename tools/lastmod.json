@@ -1,75 +1,75 @@
 {
  "index.html": {
-  "h": "5b9ab1d96e13",
-  "d": "2026-12-22"
+  "h": "884f289c9d00",
+  "d": "2026-12-24"
  },
  "build/index.html": {
-  "h": "de47d6db6c6e",
-  "d": "2026-12-22"
+  "h": "228778f3b40a",
+  "d": "2026-12-24"
  },
  "about-us/index.html": {
-  "h": "8fd726c303b4",
-  "d": "2026-12-22"
+  "h": "63cfaffab6b9",
+  "d": "2026-12-24"
  },
  "design-build/index.html": {
-  "h": "bac989740588",
-  "d": "2026-12-22"
+  "h": "c0f1dbcb9b92",
+  "d": "2026-12-24"
  },
  "custom-homes/index.html": {
-  "h": "0b26677d4f74",
-  "d": "2026-12-22"
+  "h": "f45930233729",
+  "d": "2026-12-24"
  },
  "lake-homes/index.html": {
-  "h": "d3df3aeb4c80",
-  "d": "2026-12-22"
+  "h": "d4f07d3222b9",
+  "d": "2026-12-24"
  },
  "additions/index.html": {
-  "h": "3fc4e403aec3",
-  "d": "2026-12-23"
+  "h": "392dc7b6352c",
+  "d": "2026-12-24"
  },
  "remodeling/index.html": {
-  "h": "e9c0d9bd575d",
-  "d": "2026-12-22"
+  "h": "f16e5a164939",
+  "d": "2026-12-24"
  },
  "projects/index.html": {
   "h": "a0e2607abafc",
   "d": "2026-12-23"
  },
  "studio/index.html": {
-  "h": "6a8843f475a1",
-  "d": "2026-12-22"
+  "h": "abeecac89b40",
+  "d": "2026-12-24"
  },
  "about/index.html": {
-  "h": "70ffae604977",
-  "d": "2026-12-22"
+  "h": "66687a0f951e",
+  "d": "2026-12-24"
  },
  "team/index.html": {
-  "h": "ebf6e7b5472f",
-  "d": "2026-12-22"
+  "h": "c8f4b061b06f",
+  "d": "2026-12-24"
  },
  "awards/index.html": {
-  "h": "9b8b55be86eb",
-  "d": "2026-12-22"
+  "h": "7681b74e69be",
+  "d": "2026-12-24"
  },
  "blog/index.html": {
   "h": "9fbab637c379",
   "d": "2026-12-22"
  },
  "faq/index.html": {
-  "h": "2f76ac641f48",
-  "d": "2026-12-22"
+  "h": "b96794a211ae",
+  "d": "2026-12-24"
  },
  "university/index.html": {
   "h": "1c2bd0a2f25c",
   "d": "2026-12-22"
  },
  "areas/index.html": {
-  "h": "aea5416304be",
-  "d": "2026-12-23"
+  "h": "99993bfa2b0f",
+  "d": "2026-12-24"
  },
  "contact/index.html": {
-  "h": "f02bf825ef3d",
-  "d": "2026-12-22"
+  "h": "d68dbf457451",
+  "d": "2026-12-24"
  },
  "privacy-policy/index.html": {
   "h": "289534b82cf6",
@@ -448,79 +448,79 @@
   "d": "2026-12-22"
  },
  "team/tracy/index.html": {
-  "h": "6d589183077f",
-  "d": "2026-12-22"
+  "h": "7620915e2140",
+  "d": "2026-12-24"
  },
  "team/beth/index.html": {
-  "h": "dec724af83d1",
-  "d": "2026-12-22"
+  "h": "090034f862c7",
+  "d": "2026-12-24"
  },
  "team/bill/index.html": {
-  "h": "1cfff7d96a06",
-  "d": "2026-12-22"
+  "h": "d0206f446a74",
+  "d": "2026-12-24"
  },
  "team/tim/index.html": {
-  "h": "c51c92762836",
-  "d": "2026-12-22"
+  "h": "cda546a547ed",
+  "d": "2026-12-24"
  },
  "team/doug/index.html": {
-  "h": "76360d045e64",
-  "d": "2026-12-22"
+  "h": "fdf575fcee5e",
+  "d": "2026-12-24"
  },
  "team/victoria/index.html": {
-  "h": "6c1e0a617382",
-  "d": "2026-12-22"
+  "h": "f99d5f4b4d8c",
+  "d": "2026-12-24"
  },
  "blog/what-is-design-build/index.html": {
-  "h": "30df66d67059",
-  "d": "2026-12-22"
+  "h": "198a15935fa5",
+  "d": "2026-12-24"
  },
  "blog/buildable-lots/index.html": {
-  "h": "0823b1ffeb0d",
-  "d": "2026-12-22"
+  "h": "d2870a8dea8d",
+  "d": "2026-12-24"
  },
  "blog/planning-guide/index.html": {
-  "h": "1b58f37808c7",
-  "d": "2026-12-22"
+  "h": "e25434dfe432",
+  "d": "2026-12-24"
  },
  "blog/what-does-it-cost/index.html": {
-  "h": "dde5f6af4e12",
-  "d": "2026-12-22"
+  "h": "1d5b02b63e32",
+  "d": "2026-12-24"
  },
  "blog/behind-the-walls/index.html": {
-  "h": "931f025c2b11",
-  "d": "2026-12-22"
+  "h": "b8b4560445ae",
+  "d": "2026-12-24"
  },
  "blog/five-steps/index.html": {
-  "h": "cee2a2c5191b",
-  "d": "2026-12-22"
+  "h": "5cc3a24d475e",
+  "d": "2026-12-24"
  },
  "areas/holland/index.html": {
-  "h": "56c1b7638f93",
-  "d": "2026-12-22"
+  "h": "ebc65c4fbd7a",
+  "d": "2026-12-24"
  },
  "areas/saugatuck-douglas-fennville/index.html": {
-  "h": "ff9080210eb6",
-  "d": "2026-12-22"
+  "h": "ba364987dfbe",
+  "d": "2026-12-24"
  },
  "areas/spring-lake-grand-haven/index.html": {
-  "h": "e3e38e748578",
-  "d": "2026-12-22"
+  "h": "2dd67eceb827",
+  "d": "2026-12-24"
  },
  "areas/south-haven/index.html": {
-  "h": "5d8681ae45bd",
-  "d": "2026-12-22"
+  "h": "02752b138a0b",
+  "d": "2026-12-24"
  },
  "areas/lowell/index.html": {
-  "h": "92e25c893c43",
-  "d": "2026-12-22"
+  "h": "a0fc55c99bd1",
+  "d": "2026-12-24"
  },
  "areas/muskegon/index.html": {
-  "h": "38f6cb216f32",
-  "d": "2026-12-22"
+  "h": "cf405eb1a655",
+  "d": "2026-12-24"
  },
  "areas/lake-allegan/index.html": {
-  "h": "dc163d15c66d",
-  "d": "2026-12-22"
+  "h": "93ee16934085",
+  "d": "2026-12-24"
  }
 }

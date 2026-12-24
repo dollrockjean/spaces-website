@@ -593,7 +593,9 @@ const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post
 
 /* The Sheet script only accepts these, so a bot that makes up its own answer is dropped. */
 const KIND_CHOICES = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];
-const HEARD_CHOICES = ['A friend, family or past client', 'Google search', 'Facebook or Instagram', 'Houzz', 'Drove by a Spaces project', 'Builder or trade referral', 'Other'];
+// Word for word the choices of HubSpot's own "How did you hear about us?" field (Tim, Dec 23 2026). HubSpot refuses a choice it does not have, so change both together.
+const HEARD_CHOICES = ['Friend or Family Referral', 'Homeowner Referral', 'Google Search', 'Social Media', 'Houzz', 'Drive-By / Signage', 'Builder Referral', 'Trade Partner Referral', 'Other'];
+const HEARD_FIELD = 'how_did_you_hear_about_us';
 
 function contactBlock(head = 'h2') {   // the Contact page passes h1: it is that page's main heading
   const tel = T('biz.phone').replace(/\D/g, '');
@@ -1396,10 +1398,10 @@ const hsFields = data => {
   const extra = [data.kind && 'Planning: ' + data.kind, data.place && 'City or township: ' + data.place, data.heard && 'Heard about us: ' + data.heard,
     (data.ref || data.tag) && 'Came from: ' + [data.ref, data.tag].filter(Boolean).join(' / ')].filter(Boolean).join('\n');
   const note = [data.message, extra].filter(Boolean).join('\n\n');
-  const rows = data.form === 'university' ? [['email', data.email]] : [['firstname', first], ['lastname', last], ['email', data.email], ['phone', data.phone], ['message', note]];
+  const rows = data.form === 'university' ? [['email', data.email]] : [['firstname', first], ['lastname', last], ['email', data.email], ['phone', data.phone], ['message', note], [HEARD_FIELD, data.noHeard ? '' : data.heard]];
   return rows.filter(r => r[1]).map(([name, value]) => ({ name, value }));
 };
-async function postHubspot(url, data, signal) {
+async function postHubspot(url, data, signal, again = false) {
   let hutk = ''; try { hutk = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1] || ''; } catch (e) { /* cookies blocked */ }
   const body = { fields: hsFields(data), context: { pageUri: location.href, pageName: document.title, ...(hutk ? { hutk } : {}) } };
   const send = (to, what) => fetch(to, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(what), signal });
@@ -1407,6 +1409,8 @@ async function postHubspot(url, data, signal) {
   catch (e) { if (signal && signal.aborted) throw e; r = await send('/api/lead', { form: data.form, ...body }); }   // HubSpot blocked by the browser: go through our own address (functions/api/lead.js)
   if (r.ok) return { ok: true };
   let j = null; try { j = await r.json(); } catch (e) { /* not json */ }
+  // HubSpot does not know the "how did you hear" field or choice yet: send the message again without it, so a lead is never lost over it (the answer is also in the message).
+  if (r.status === 400 && !again && data.heard && !(j && /EMAIL/i.test(JSON.stringify(j.errors || [])))) return postHubspot(url, { ...data, noHeard: true }, signal, true);
   if (r.status === 400 && j && /EMAIL/i.test(JSON.stringify(j.errors || []))) return { ok: false, error: 'email' };
   if (r.status === 429 || r.status >= 500) throw new Error('http ' + r.status);   // busy or down: try once more
   return { ok: false, error: 'hubspot' };   // any other refusal: say it did not send, keep what they typed, no second try
