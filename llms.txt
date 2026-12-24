@@ -16,7 +16,7 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 ## Main pages
 
 - [Design-Build](https://dollrockjean.github.io/spaces-website/design-build/index.md): Spaces Designer Homes is a design-build company in Grand Rapids, MI. One team designs, prices and builds your custom home, addition or remodel.
-- [Home Design](https://dollrockjean.github.io/spaces-website/home-design/index.md): Home designers in Grand Rapids who also build. Custom homes, additions and remodels drawn in-house, with 3D models and finishes at our Design Studio.
+- [Home Design](https://dollrockjean.github.io/spaces-website/home-design/index.md): Home designers in Grand Rapids who also build. Homes, additions and remodels drawn in-house in 3D, with interior design and finishes included.
 - [Custom Homes](https://dollrockjean.github.io/spaces-website/custom-homes/index.md): Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One team designs, prices and builds. About $750K for 3,000 sq ft, plus your lot.
 - [Custom Lake Homes](https://dollrockjean.github.io/spaces-website/lake-homes/index.md): Custom lake homes in West Michigan, designed and built by one team: a lot walk before you buy, a design around your view, permits and the build to the keys.
 - [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Home addition designers and builders in Grand Rapids. Sunrooms, primary suites, kitchens, baths and pool houses, designed to match your home by one team.
