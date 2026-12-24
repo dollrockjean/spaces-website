@@ -34,7 +34,7 @@ Yes. We'll price your plans and go from there, and if you want our advice on the
 
 [Our five steps, from first idea to keys](https://dollrockjean.github.io/spaces-website/blog/five-steps/)[How to tell if a lot is buildable in West Michigan](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)
 
-[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

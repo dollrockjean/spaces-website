@@ -125,7 +125,7 @@ About 6 to 8 months from groundbreaking to move-in, plus time up front for desig
 
 [More questions and answers](https://dollrockjean.github.io/spaces-website/faq/)
 
-[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

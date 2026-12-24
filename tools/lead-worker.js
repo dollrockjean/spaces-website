@@ -4,7 +4,7 @@
    It only knows the forms in tools/site.config.json, only takes the fields below, and keeps and logs nothing. */
 const FORMS = __FORMS__;   // filled in by tools/build.mjs from tools/site.config.json
 
-const FIELDS = ['firstname', 'lastname', 'email', 'phone', 'message'];
+const FIELDS = ['firstname', 'lastname', 'email', 'phone', 'message', 'how_did_you_hear_about_us'];
 const reply = (status, body) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
 async function lead(request) {
