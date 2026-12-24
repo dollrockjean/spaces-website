@@ -8,8 +8,8 @@ const SDH_SEO = (() => {
   const SUF = ' | Spaces Designer Homes';
   const titled = t => (t + SUF).length > 60 ? t : t + SUF;   // a long room title drops the name suffix (search shows the site name anyway)
   const PAGES = {
-    '': { t: 'Custom Home Builder, Grand Rapids' + SUF, name: 'Home',
-      d: 'Custom design-build home builder in Grand Rapids and the West Michigan lakeshore. Custom homes, additions and remodels, designed and built by one team.' },
+    '': { t: 'Custom Home Builder & Home Designer, Grand Rapids | Spaces', name: 'Home',
+      d: 'Home designers and custom home builders in Grand Rapids and West Michigan. Custom homes, additions and remodels, designed and built by one team.' },
     build: { t: 'What We Build' + SUF, name: 'What we build',
       d: 'Custom homes, additions and remodels across Grand Rapids and the West Michigan lakeshore, designed and built by one in-house Spaces Designer Homes team.' },
     'about-us': { t: 'Why Spaces Designer Homes', name: 'Why Spaces',
@@ -52,20 +52,24 @@ const SDH_SEO = (() => {
   };
   // Blog posts: the post's own wording, with a shorter title and a description built from the post itself.
   const POSTS = {
+    'home-designer-architect-interior-designer': { t: 'Home Designer, Architect or Interior Designer?',
+      d: 'What a home designer, an architect and an interior designer each do, which one your project needs, and what to ask before you hire in Grand Rapids.' },
     'what-is-design-build': { t: 'What Is Design Build in Grand Rapids?' + SUF, d: 'Design-build in Grand Rapids: one team designs and builds your home under one agreement, with your budget guiding the plan from the first sketch.' },
     'buildable-lots': { t: 'Buildable Lots in West Michigan' + SUF,
       d: 'How to tell if a West Michigan lot is buildable: survey, slope, wetlands, city water or a well, septic costs and the tests to get before you close.' },
     'what-does-it-cost': { t: 'Custom Home Cost in West Michigan' + SUF,
-      d: 'A nicely appointed 3,000 sq ft custom home in West Michigan runs around $750,000 all-in, plus your lot. See the three things that move the price most.' },
+      d: 'A nicely appointed 3,000 sq ft custom home in West Michigan runs around $750,000 all-in, plus your lot. See what that covers and what moves the price.' },
     'behind-the-walls': { t: 'What Is Behind the Walls Matters' + SUF,
       d: 'Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.' },
-    'five-steps': { t: 'Our Five Steps, From Idea to Keys' + SUF,
-      d: 'Every Spaces home follows five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder, guided by one team from idea to keys.' },
+    'five-steps': { t: 'How Long Does It Take to Build a Custom Home?',
+      d: 'About 6 to 8 months from groundbreaking to move-in in West Michigan, plus time up front for design. See the five steps every Spaces home follows.' },
     'planning-guide': { t: 'Plan a Custom Home in West Michigan' + SUF,
       d: 'What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.' },
   };
   // Town pages: only towns with a finished Spaces home on the site.
   const AREAS = {
+    ada: { t: 'Custom Home Builder in Ada, MI' + SUF, name: 'Ada',
+      d: 'Custom homes, additions and remodels in Ada, MI, designed and built by one Spaces team. Walk through our Thornapple River home and see what a build costs.' },
     holland: { t: 'Custom Home Builder in Holland, MI' + SUF, name: 'Holland',
       d: 'Custom homes, additions and remodels in Holland, MI, designed and built by one Spaces team. See the Holland Cottage room by room and what a build costs.' },
     'saugatuck-douglas-fennville': { t: 'Custom Homes in Saugatuck, Douglas and Fennville', name: 'Saugatuck, Douglas and Fennville',

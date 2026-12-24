@@ -22,7 +22,7 @@ Yes, and we encourage it. We ask that visits be scheduled with our construction 
 
 ## Keep reading
 
-[What is design build, and how does it work in Grand Rapids and West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/)[How to tell if a lot is buildable in West Michigan](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)
+[Home designer, architect or interior designer: which one do you need?](https://dollrockjean.github.io/spaces-website/blog/home-designer-architect-interior-designer/)[What is design build, and how does it work in Grand Rapids and West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/)
 
 [Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
