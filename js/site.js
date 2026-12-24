@@ -40,7 +40,7 @@ const VISIT = (() => {
   }
   return v;
 })();
-const tracking = () => !!(SDH.ga4 || SDH.clarity);
+const tracking = () => !!(SDH.ga4 || SDH.clarity || SDH.hub);
 const saveVisit = () => { try { sessionStorage.setItem('sdh-visit', JSON.stringify(VISIT)); } catch (e) { /* fine */ } };
 
 /* Real page addresses (spacesdesignerhomes.com/team/), so Google and answer engines can read each page.
@@ -1166,7 +1166,7 @@ function privacyPage() {
     ${T('privacy.sections').map((s, i) => `<h2 class="h-sm" data-edit="content.privacy.sections.${i}.h">${esc(s.h)}</h2>${s.p.map((t, j) => `<p data-edit="content.privacy.sections.${i}.p.${j}">${esc(t)}</p>`).join('')}`).join('')}
     <h2 class="h-sm">Contact us about your information</h2>
     <p>Spaces Designer Homes LLC, ${esc(T('biz.street'))}, ${esc(T('biz.city'))}. Call <a href="tel:${tel}">${esc(T('biz.phone'))}</a> or email <a href="mailto:${esc(T('biz.email'))}">${esc(shownEmail(T('biz.email')))}</a>.</p>
-    ${tracking() ? '<p><button class="linklike" type="button" data-cookie-choices>Change my cookie choice</button></p>' : ''}
+    ${SDH.ga4 || SDH.clarity ? '<p><button class="linklike" type="button" data-cookie-choices>Change my cookie choice</button></p>' : ''}
   </section>`;
 }
 

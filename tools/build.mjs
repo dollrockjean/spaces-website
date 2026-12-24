@@ -140,7 +140,8 @@ const lmFile = path.join(ROOT, 'tools/lastmod.json');
 const lmOld = fs.existsSync(lmFile) ? JSON.parse(fs.readFileSync(lmFile, 'utf8')) : {};
 const lmNew = {};
 const fingerprint = html => {
-  let t = html.replace(/\?v=[0-9a-f]{8}/g, '').split(SITE).join('@SITE@');
+  // The HubSpot setting and the footer cookie button are on the live build only and are not page words.
+  let t = html.replace(/&quot;hub&quot;:&quot;[^&]*&quot;,/g, '').replace(/<button class="linklike" type="button" data-cookie-choices[^>]*>[^<]*<\/button>/g, '').replace(/\?v=[0-9a-f]{8}/g, '').split(SITE).join('@SITE@');
   if (cfg.base !== '/') t = t.split(cfg.base).join('/');
   return crypto.createHash('sha1').update(t.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/g, '').replace(/<!-- Start of HubSpot Embed Code -->[\s\S]*?<!-- End of HubSpot Embed Code -->\n?/g, '').replace(/<meta name="robots"[^>]*>\n?/g, '')).digest('hex').slice(0, 12);
 };

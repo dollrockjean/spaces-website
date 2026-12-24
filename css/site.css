@@ -799,14 +799,16 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
 .ftr-credit { letter-spacing: .04em; opacity: .75; }
 
 /* The notice sits on the page itself (not inside the site), so it uses plain colors. */
-.consent { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 2147483000; max-width: 520px; margin: 0 auto; background: #FFFFFF; color: #232A31; border: 1px solid rgba(35,42,49,.18); border-radius: 8px; box-shadow: 0 14px 44px rgba(0,25,40,.22); padding: 18px 18px 16px; font: 400 14px/1.5 Montserrat, system-ui, -apple-system, 'Segoe UI', sans-serif; }
-.consent p { margin: 0 0 14px; }
+.consent { position: fixed; left: max(12px, env(safe-area-inset-left, 0px)); right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 41; max-width: 660px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 16px; background: #FFFFFF; color: #232A31; border: 1px solid rgba(35,42,49,.18); border-radius: 8px; box-shadow: 0 10px 34px rgba(0,25,40,.2); padding: 11px 12px 11px 16px; font: 400 14px/1.45 Jost, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+.consent p { margin: 0; flex: 1 1 260px; }
 .consent a { color: inherit; text-underline-offset: 3px; }
-.consent-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.consent-btns button { font: 600 14px/1 Jost, system-ui, sans-serif; min-height: 46px; border-radius: 6px; border: 1.5px solid #232A31; background: #FFFFFF; color: #232A31; cursor: pointer; }
+.consent-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 0 0 auto; }
+.consent-btns button { font: 600 14px/1 Jost, system-ui, sans-serif; min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1.5px solid #232A31; background: #FFFFFF; color: #232A31; cursor: pointer; }
 .consent-btns button:hover { background: #232A31; color: #FFFFFF; }
 .consent-btns button:focus-visible { outline: 3px solid #A98A4E; outline-offset: 2px; }
-@media (min-width: 700px) { .consent { left: 24px; right: auto; bottom: 24px; margin: 0; } }
+.asking .sticky-cta { display: none; }   /* one bar at a time on phones; the contact bar comes back after the answer */
+body:has(.menu-open) .consent, body:has(.lb:not([hidden])) .consent { display: none; }   /* never over the open menu or the photo viewer */
+@media (max-width: 520px) { .consent-btns { flex: 1 1 100%; } }
 .video:has(.video-grid.solo) .sec-title { text-align: center; }
 
 /* phone held sideways: keep the two hero buttons side by side (the button-style links setting above would stretch the second one full width) */
