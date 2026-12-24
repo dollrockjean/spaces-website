@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/home-design/
 
 Designed around the way you live.
 
-Looking for a home designer in Grand Rapids? Spaces Designer Homes designs custom homes, additions and remodels in-house, then builds them. You see your home in 2D and 3D, choose every finish in our Design Studio, and work with one team from the first sketch to the keys.
+Looking for a home designer in Grand Rapids? Spaces Designer Homes designs custom homes, additions and home renovations in-house, then builds them. You see your home in 2D and 3D, choose every finish in our Design Studio, and work with one team from the first sketch to the keys.
 
 Some home designers draw the plans and hand them off. Others start with the furniture and the paint. We design the whole house: where it sits on your lot, how the rooms connect, what you see from the windows, and every cabinet, counter and light inside it. The people who draw it work side by side with the people who build it, so the price is checked against the design as it takes shape.
 

@@ -522,7 +522,7 @@ const DEFAULT_CONTENT = {
       more: 'From one bathroom to a whole home, we plan and build remodels start to finish. Our in-house Design Consultant helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.',
       points: ['Kitchens and baths', 'Basements and fireplaces', 'Laundry rooms, mudrooms and pantries', 'Whole-home renovations', 'Our in-house Design Consultant for every selection'],
       sections: [
-        { h: 'Remodeling designers and builders on one team', look: 'split', photo: 'remodel-kitchen-2', flip: true, p: 'You work with our Grand Rapids remodeling designers from the first idea to the last cabinet pull. They lay out the rooms, show you the plan in 3D and help you choose every finish, then the same team builds it.' },
+        { h: 'Renovation designers and builders on one team', look: 'split', photo: 'remodel-kitchen-2', flip: true, p: 'You work with our Grand Rapids remodeling designers from the first idea to the last cabinet pull. They lay out the rooms, show you the plan in 3D and help you choose every finish, then the same team builds it.' },
         { h: 'What do remodels cost?', look: 'band', photo: 'remodel-kitchen-range', p: 'Every job is quoted on its own, because no two homes or wish lists are alike. You get clear numbers before we start, and you approve every choice and its price before we order it. There is no minimum budget, and we remodel at all price points.' },
         { h: 'How a Spaces remodel works', look: 'path', photo: 'remodel-entry-2', steps: [
           { t: 'Bring your ideas.', p: 'Saved photos, a Pinterest board or just a feeling.' },
@@ -577,7 +577,7 @@ const DEFAULT_CONTENT = {
     homedesign: {
       title: 'Home Designer in Grand Rapids, Michigan', lead: 'Designed around the way you live.',
       photo: 'farm-living',
-      body: 'Looking for a home designer in Grand Rapids? Spaces Designer Homes designs custom homes, additions and remodels in-house, then builds them. You see your home in 2D and 3D, choose every finish in our Design Studio, and work with one team from the first sketch to the keys.',
+      body: 'Looking for a home designer in Grand Rapids? Spaces Designer Homes designs custom homes, additions and home renovations in-house, then builds them. You see your home in 2D and 3D, choose every finish in our Design Studio, and work with one team from the first sketch to the keys.',
       more: 'Some home designers draw the plans and hand them off. Others start with the furniture and the paint. We design the whole house: where it sits on your lot, how the rooms connect, what you see from the windows, and every cabinet, counter and light inside it. The people who draw it work side by side with the people who build it, so the price is checked against the design as it takes shape.',
       points: ['Floor plans and blueprints drawn in-house', '2D and 3D models before a single board is cut', 'A Design Consultant included with each project', 'Design only, or design and build'],
       sections: [

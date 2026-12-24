@@ -18,7 +18,7 @@ From one bathroom to a whole home, we plan and build remodels start to finish. O
 
 ![Remodeled kitchen with long white counter by Spaces Designer Homes, West Michigan](https://dollrockjean.github.io/spaces-website/assets/img/remodel-kitchen-long-counter.jpg)
 
-## Remodeling designers and builders *on one team*
+## Renovation designers and builders *on one team*
 
 You work with our Grand Rapids remodeling designers from the first idea to the last cabinet pull. They lay out the rooms, show you the plan in 3D and help you choose every finish, then the same team builds it.
 
