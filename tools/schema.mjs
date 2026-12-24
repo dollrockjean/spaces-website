@@ -86,10 +86,10 @@ export function schemaFor(path, d, SITE, pages) {
         image: photos.slice(0, 12).map(p => SITE + d.IMG + p.src),
       });
     }
-  } else if (['design-build', 'custom-homes', 'lake-homes', 'additions', 'remodeling'].includes(top)) {
-    const pg = C.pages[{ 'design-build': 'designbuild', 'custom-homes': 'custom', 'lake-homes': 'lake', additions: 'additions', remodeling: 'remodel' }[top]];
+  } else if (['design-build', 'home-design', 'custom-homes', 'lake-homes', 'additions', 'remodeling'].includes(top)) {
+    const pg = C.pages[{ 'design-build': 'designbuild', 'home-design': 'homedesign', 'custom-homes': 'custom', 'lake-homes': 'lake', additions: 'additions', remodeling: 'remodel' }[top]];
     out.push({
-      '@type': 'Service', name: pg.title, serviceType: { 'design-build': 'Design-build construction', 'custom-homes': 'Custom home building', 'lake-homes': 'Custom lake home building', additions: 'Home additions', remodeling: 'Home remodeling' }[top], description: pg.body,
+      '@type': 'Service', name: pg.title, serviceType: { 'design-build': 'Design-build construction', 'home-design': 'Home design', 'custom-homes': 'Custom home building', 'lake-homes': 'Custom lake home building', additions: 'Home additions', remodeling: 'Home remodeling' }[top], description: pg.body,
       url: url(path), image: img(pg.photo), provider: biz,
       areaServed: (C.pages.serviceTowns || []).map(t => ({ '@type': 'City', name: `${t}, Michigan` })),
     });

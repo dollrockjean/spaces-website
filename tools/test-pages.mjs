@@ -79,7 +79,7 @@ try {
   ok(['planted faq crash', 'planted not-found crash'].every(t => crash2.errors.some(e => e.includes(t))), '"page not found" crashing too: both errors are logged', crash2.errors.join(' | '));
 
   // 8. Every kind of page, run for a few seconds with a scroll and a click, as a visitor would.
-  const paths = ['/', '/about/', '/custom-homes/', '/additions/', '/design-build/', '/projects/', '/projects/holland-cottage/', '/projects/holland-cottage/Kitchen/',
+  const paths = ['/', '/about/', '/custom-homes/', '/additions/', '/design-build/', '/home-design/', '/projects/', '/projects/holland-cottage/', '/projects/holland-cottage/Kitchen/',
     '/blog/', '/blog/what-does-it-cost/', '/faq/', '/contact/', '/team/', '/team/tracy/', '/privacy-policy/'];
   const runs = paths.map(p => [p, visit(p)]);
   await sleep(150);
