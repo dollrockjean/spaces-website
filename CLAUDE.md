@@ -37,6 +37,7 @@ Open https://dollrockjean.github.io/spaces-website/?team=sdh-preview once in a b
 - The page folders at the top level (`team/`, `blog/`, `custom-homes/`, `index.html` ...) are **generated** by the build. Do not edit them by hand.
 - Photos: `assets/img/` (strip GPS and camera data first; no client names or addresses in file names).
 - WebP copies: after adding or replacing a photo, run `python3 tools/make-webp.py` (needs Pillow). It makes the lighter `.webp` copies (including a 960-pixel phone size in `assets/img/ph/`) and lists them in `js/imgmeta.js`; a photo without them still shows as its JPEG. The SEO check fails if a listed WebP file is missing.
+- Notes for the team (`tools/tim/`: Tim's setup note and change log). The live site copies every file in the top folder, so put new notes under `tools/`, never at the top.
 - Font: `assets/fonts/` holds Jost, served from the site itself (its rules are at the top of `css/site.css`). Only a font pair tried in the cog loads from Google Fonts.
 - Photo alt text is built from each photo's `desc` in `PHOTOS` (`js/data.js`): a few plain words about what the photo shows. A new project photo needs one (the SEO check fails without it).
 

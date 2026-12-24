@@ -244,7 +244,7 @@ const App = {
     stopHero();
     lbReturn = null;   // route change replaces the whole page, including the photo viewer
     site.classList.remove('menu-open'); document.documentElement.style.overflow = '';
-    site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${page.render(this.route.param, this.route.sub)}</main>` + footer() + stickyBar() + lightboxShell());
+    site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${placeNames(page.render(this.route.param, this.route.sub))}</main>` + footer() + stickyBar() + lightboxShell());
     // A page with no big top photo starts with the solid top bar, before anything is measured, so the bar doesn't
     // fade from see-through to solid each time the page is drawn (visible now that pages show before the scripts run).
     { const hdr = $('.hdr', site); if (hdr && !$('.hero', site)) { hdr.classList.remove('on-photo'); hdr.classList.add('solid'); } }
@@ -262,6 +262,8 @@ const App = {
 
 /* ---------- small render helpers ---------- */
 const T = p => getPath(App.state.content, p);
+// Town names stay on one line in the big headlines, so a phone never shows "Grand" on one line and "Rapids" on the next.
+const placeNames = html => html.replace(/<h[12][ >][^]*?<\/h[12]>/g, h => h.replace(/\b(Grand|West|East|Spring|Byron|New)( Grand)? (Rapids|Michigan|Haven|Lake|Center|Richmond)\b/g, m => m.replace(/ /g, '\u00a0')));
 const E = (p, tag = 'span', cls = '') => `<${tag}${cls ? ` class="${cls}"` : ''} data-edit="content.${p}">${esc(T(p))}</${tag}>`;
 /* Keeps our full name together on its own line in a page's big title (Tim, Dec 21). */
 const brandLine = html => html.replace('Spaces Designer Homes', '<span class="brand-line">Spaces Designer Homes</span>');
@@ -284,6 +286,8 @@ const SIZES = {
   full: '100vw',
   half: '(min-width: 900px) 50vw, 100vw',
   third: '(min-width: 900px) 33vw, 50vw',
+  stack: '(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw', /* cards that are one per row on a phone */
+  post: '(min-width: 900px) 33vw, 100vw',
   card: '(min-width: 760px) 40vw, 85vw',
 };
 function imgAttrs(v, sizes = SIZES.full) {
@@ -533,7 +537,7 @@ const SECTION_RENDER = {
     return `<section class="sec paths" data-sec="paths" data-label="Big photo buttons">
       ${EV('pathsTitle', 'h2', 'h-md sec-title').replace('<h2', '<h2 data-accent-word="you" data-accent-caps="1"')}
       <div class="path-grid">${T('paths.items').map((it, i) => `<a class="path" href="#/${it.route}">
-        ${I(`content.paths.items.${i}.photo`, '', false, i < 2 ? SIZES.half : SIZES.third)}
+        ${I(`content.paths.items.${i}.photo`, '', false, i < 2 ? SIZES.half : SIZES.stack)}
         <span class="path-txt"><span class="path-label" data-edit="content.paths.items.${i}.label">${esc(it.label)}</span><span class="path-sub" data-edit="content.paths.items.${i}.text">${esc(it.text)}</span></span></a>`).join('')}</div>
     </section>`;
   },
@@ -590,7 +594,7 @@ const SECTION_RENDER = {
   contact() { return contactBlock(); },
 };
 
-const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post="${i}">${I(`content.posts.${i}.photo`, '', false, SIZES.third)}<span class="post-date"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.topic ? ` · ${esc(p.topic)}` : ''}</span><span class="post-title">${esc(p.title)}</span><span class="post-ex">${esc(p.excerpt)}</span></a>`;
+const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post="${i}">${I(`content.posts.${i}.photo`, '', false, SIZES.post)}<span class="post-date"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.topic ? ` · ${esc(p.topic)}` : ''}</span><span class="post-title">${esc(p.title)}</span><span class="post-ex">${esc(p.excerpt)}</span></a>`;
 
 /* The Sheet script only accepts these, so a bot that makes up its own answer is dropped. */
 const KIND_CHOICES = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];
@@ -825,7 +829,7 @@ function areasHub() {
     <div class="svc-body">${E('areasHub.body', 'p', 'lede svc-answer')}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
   </section>
   <section class="sec more-homes" data-sec="areas-list" data-label="Town pages">
-    <div class="house-grid">${cards.map(({ to, name, photo: c }) => `<a class="house-card" href="#/${to}"><span class="hc-img">${pic(c, SIZES.third, `<img ${imgAttrs(c, SIZES.third)} alt="${esc(altOf(c))}" loading="lazy" fetchpriority="low">`)}</span>
+    <div class="house-grid">${cards.map(({ to, name, photo: c }) => `<a class="house-card" href="#/${to}"><span class="hc-img">${pic(c, SIZES.stack, `<img ${imgAttrs(c, SIZES.stack)} alt="${esc(altOf(c))}" loading="lazy" fetchpriority="low">`)}</span>
       <span class="hc-name">${esc(name)}</span></a>`).join('')}</div>
   </section>
   <section class="sec svc-more" data-sec="areas-more" data-label="More towns">
@@ -866,7 +870,7 @@ function houseCard(h, words) {
   const nameHit = words.every(w => `${h.name} ${h.town}`.toLowerCase().includes(w));
   const cover = match.length && !nameHit ? match[0].id : h.cover;
   const note = match.length && !nameHit ? `${match.length} matching photo${match.length > 1 ? 's' : ''}` : `${all.length} photos`;
-  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.third, `<img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project ${esc(inTown(h.town))}" loading="lazy" fetchpriority="low">`)}</span>
+  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.stack, `<img ${imgAttrs(cover, SIZES.stack)} alt="${esc(h.name)}, a Spaces Designer Homes project ${esc(inTown(h.town))}" loading="lazy" fetchpriority="low">`)}</span>
     <span class="hc-name">${esc(h.name)}</span><span class="hc-meta">${esc(h.place || h.town)}<i aria-hidden="true"></i>${note}</span></a>`;
 }
 
