@@ -501,6 +501,7 @@ const DEFAULT_CONTENT = {
       more: 'We design additions that match your rooflines, materials and the feel of your home. Our in-house designers show you the addition in 2D and 3D before anything is built, and the same team that designs it builds it. That is design-build, and it means no surprises between the drawing and the job site.',
       points: ['Designs that match your home', 'Sunrooms, suites, garages, bathrooms and pool houses', 'Depending on magnitude and complexity, a clear plan for living at home during the build', 'Permits and inspections handled for you'],
       sections: [
+        { h: 'Addition designers who also build', p: 'Our addition designers and our builders are one team in Grand Rapids. The designer who draws your new rooms works side by side with the people who build them, so the drawing, the price and the finished addition agree.' },
         { h: 'What does a home addition cost?', p: 'Every addition is quoted on its own, because cost depends on the size, structure and finishes. There is no minimum budget. You get real numbers before you commit, and you approve every selection and its price before we order it.' },
         { h: 'Living at home during the build', p: 'We plan the build around your family’s life and walk you through it before we start: which rooms are affected, when, and for how long. Victoria Willis handles permits and inspections. A typical permit takes about 30 days.' },
         { h: 'What we add on', list: ['Sunrooms and porches', 'Primary suites', 'Kitchen expansions', 'Bathrooms', 'Garages', 'Pool houses, including a standalone pool house'] },
@@ -521,6 +522,7 @@ const DEFAULT_CONTENT = {
       more: 'From one bathroom to a whole home, we plan and build remodels start to finish. Our in-house Design Consultant helps you choose every material at our Grand Rapids Design Studio, you see the result in 3D before work starts, and we are honest about what it costs before we begin. Prefer to do some of it yourself? We will gladly follow your lead.',
       points: ['Kitchens and baths', 'Basements and fireplaces', 'Laundry rooms, mudrooms and pantries', 'Whole-home renovations', 'Our in-house Design Consultant for every selection'],
       sections: [
+        { h: 'Remodeling designers and builders on one team', p: 'You work with our Grand Rapids remodeling designers from the first idea to the last cabinet pull. They lay out the rooms, show you the plan in 3D and help you choose every finish, then the same team builds it.' },
         { h: 'What do remodels cost?', p: 'Every job is quoted on its own, because no two homes or wish lists are alike. You get clear numbers before we start, and you approve every choice and its price before we order it. There is no minimum budget, and we remodel at all price points.' },
         { h: 'How a Spaces remodel works', steps: [
           { t: 'Bring your ideas.', p: 'Saved photos, a Pinterest board or just a feeling.' },

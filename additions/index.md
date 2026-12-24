@@ -15,6 +15,10 @@ We design additions that match your rooflines, materials and the feel of your ho
 - Depending on magnitude and complexity, a clear plan for living at home during the build
 - Permits and inspections handled for you
 
+## Addition designers who also build
+
+Our addition designers and our builders are one team in Grand Rapids. The designer who draws your new rooms works side by side with the people who build them, so the drawing, the price and the finished addition agree.
+
 ## What does a home addition cost?
 
 Every addition is quoted on its own, because cost depends on the size, structure and finishes. There is no minimum budget. You get real numbers before you commit, and you approve every selection and its price before we order it.

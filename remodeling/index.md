@@ -16,6 +16,10 @@ From one bathroom to a whole home, we plan and build remodels start to finish. O
 - Whole-home renovations
 - Our in-house Design Consultant for every selection
 
+## Remodeling designers and builders on one team
+
+You work with our Grand Rapids remodeling designers from the first idea to the last cabinet pull. They lay out the rooms, show you the plan in 3D and help you choose every finish, then the same team builds it.
+
 ## What do remodels cost?
 
 Every job is quoted on its own, because no two homes or wish lists are alike. You get clear numbers before we start, and you approve every choice and its price before we order it. There is no minimum budget, and we remodel at all price points.
