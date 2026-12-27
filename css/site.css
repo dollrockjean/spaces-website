@@ -770,10 +770,10 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
 }
 .award-badge { --seal: 108px; display: grid; grid-template-columns: var(--seal) 1fr; gap: 18px; align-items: center; color: var(--ink); text-decoration: none; }
 .award-badge .award-seal { width: var(--seal); height: var(--seal); }
-.award-badge strong { display: block; font-family: var(--f-head); font-size: clamp(1.35em, 7.1cqi, 1.75em); font-weight: 500; line-height: 1.14; text-wrap: balance; }
-@container site (min-width: 760px) { .award-badge { --seal: 136px; gap: 24px; } .award-badge strong { font-size: 2.3em; } }
+.award-badge .award-name { display: block; margin: 0; font-family: var(--f-head); font-size: clamp(1.35em, 7.1cqi, 1.75em); font-weight: 500; line-height: 1.14; text-wrap: balance; }
+@container site (min-width: 760px) { .award-badge { --seal: 136px; gap: 24px; } .award-badge .award-name { font-size: 2.3em; } }
 .award-badge small { display: block; text-wrap: balance; margin-top: 4px; color: var(--soft); font-size: .88em; }
-.award-badge:hover strong, .award-badge:focus-visible strong { color: var(--accent-ink); }
+.award-badge:hover .award-name, .award-badge:focus-visible .award-name { color: var(--accent-ink); }
 .proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
 .proof li { display: grid; gap: 2px; align-content: start; }
 .proof-big { font-family: var(--f-head); font-size: 1.9em; line-height: 1.1; color: var(--accent-ink); }

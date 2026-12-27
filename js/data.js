@@ -723,6 +723,9 @@ const DEFAULT_CONTENT = {
       { name: 'Community', text: 'giving value back to the people and places we serve' },
     ],
     awardClose: 'For a family choosing a design-build firm, that is what ethics looks like day to day. Thank you to our clients, our team and our trade partners.',
+    /* BBB of Michigan's own release naming the winners, posted by the Detroit Regional Chamber (Nov 16 2026). */
+    sourceLink: 'Read the BBB of Michigan announcement',
+    sourceUrl: 'https://www.detroitchamber.com/a-night-to-remember-bbb-of-michigan-celebrates-annual-torch-and-trust-awards-announces-2026-winners-and-honorees/',
     photosTitle: 'From the awards',
     photosNote: 'A photo from the 2026 BBB Torch Awards for Ethics.',
     /* Tim, Dec 21 2026: keep only this photo (the BBB of Michigan backdrop). The solo and stage photos were removed. */
@@ -891,6 +894,7 @@ const DEFAULT_CONTENT = {
     { q: 'Where in West Michigan do you build?', a: 'All over West Michigan, from Grand Rapids to the lakeshore. Past homes include Grand Rapids, Holland, Lowell, Spring Lake, Muskegon, South Haven and Fennville.' },
     { q: 'How many homes do you build a year?', a: 'About 8 to 10 homes a year across West Michigan, plus additions and remodels. Spaces has been building since 2018, led by a builder working since 2010.' },
     { q: 'Are you insured and accredited?', a: 'Yes. Spaces is a licensed builder (license #2102218546), fully insured, a BBB Accredited member and a member of the Home Builders Association. We were named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees).' },
+    { q: 'Has Spaces Designer Homes won any awards?', a: 'Yes. Spaces Designer Homes has been named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees). An independent panel of business, nonprofit and community leaders judges each entry against organizations of similar size on four things: character, culture, customers and community.' },
     { q: 'How long do permits take?', a: 'A typical permit takes about 30 days. Lakefront, dune and wetland lots can take longer and cost more, because they involve protected areas.' },
     { q: 'How many design and selection meetings are there?', a: 'Usually two to three. Exterior selections start after the contract is signed, and two interior selection meetings usually happen after groundbreaking.' },
     { q: 'When should I talk to a lender?', a: 'Before design starts, so you know how much you can qualify for.' },

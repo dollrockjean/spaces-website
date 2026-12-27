@@ -4,7 +4,7 @@ Source: https://dollrockjean.github.io/spaces-website/awards/
 
 Recognized for the way we do business, not just the homes we build.
 
-![BBB Torch Awards for Ethics Winner logo](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)
+![2026 BBB Torch Awards for Ethics Winner logo, awarded to Spaces Designer Homes by BBB of Michigan](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)
 
 ## 2026 BBB Torch Award *for Ethics Winner*
 
@@ -20,6 +20,8 @@ The Torch Awards for Ethics aren’t a popularity contest. An independent panel 
 - **Community:** giving value back to the people and places we serve
 
 For a family choosing a design-build firm, that is what ethics looks like day to day. Thank you to our clients, our team and our trade partners.
+
+[Read the BBB of Michigan announcement](https://www.detroitchamber.com/a-night-to-remember-bbb-of-michigan-celebrates-annual-torch-and-trust-awards-announces-2026-winners-and-honorees/)
 
 Your Vision. Our Masterpiece.
 
