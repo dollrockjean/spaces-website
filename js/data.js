@@ -711,7 +711,7 @@ const DEFAULT_CONTENT = {
   awards: {
     title: 'Awards & Recognition',
     lead: 'Recognized for the way we do business, not just the homes we build.',
-    award: '2026 BBB Torch Award for Ethics winner',
+    award: '2026 BBB Torch Award for Ethics Winner',
     awardDetail: 'BBB of Michigan, Category II: 4–15 Employees',
     /* Torch wording below: BBB of Michigan approved it as written (Nakia Mills, Dec 17 2026); Tim confirmed it Dec 19. Keep it word for word. */
     awardText: 'We’re honored to share that Spaces Designer Homes has been named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees).',

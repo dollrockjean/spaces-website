@@ -6,7 +6,7 @@ Recognized for the way we do business, not just the homes we build.
 
 ![BBB Torch Awards for Ethics Winner logo](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)
 
-## 2026 BBB Torch Award *for Ethics winner*
+## 2026 BBB Torch Award *for Ethics Winner*
 
 BBB of Michigan, Category II: 4–15 Employees
 

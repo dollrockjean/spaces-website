@@ -768,7 +768,8 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
 }
 .award-badge { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: center; color: var(--ink); text-decoration: none; }
 .award-badge .award-seal { width: 84px; height: 84px; }
-.award-badge strong { display: block; font-family: var(--f-head); font-size: 1.2em; font-weight: 500; line-height: 1.25; }
+.award-badge strong { display: block; font-family: var(--f-head); font-size: 1.42em; font-weight: 500; line-height: 1.18; text-wrap: balance; }
+@container site (min-width: 760px) { .award-badge strong { font-size: 1.7em; } }
 .award-badge small { display: block; margin-top: 4px; color: var(--soft); font-size: .88em; }
 .award-badge:hover strong, .award-badge:focus-visible strong { color: var(--accent-ink); }
 .proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }

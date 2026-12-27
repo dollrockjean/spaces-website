@@ -6,7 +6,7 @@ You've pictured this home for years. We'll help you build it, from the first ske
 
 [Start your home](https://dollrockjean.github.io/spaces-website/contact/)[See our homes](https://dollrockjean.github.io/spaces-website/projects/)
 
-[![BBB Torch Awards for Ethics Winner logo](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)**2026 BBB Torch Award for Ethics winner**BBB of Michigan, Category II: 4–15 Employees](https://dollrockjean.github.io/spaces-website/awards/)
+[![BBB Torch Awards for Ethics Winner logo](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)**2026 BBB Torch Award for Ethics Winner**BBB of Michigan, Category II: 4–15 Employees](https://dollrockjean.github.io/spaces-website/awards/)
 
 - 5.0stars on Houzz
 - 4.4stars on Google
