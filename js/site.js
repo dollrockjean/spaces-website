@@ -243,7 +243,7 @@ const App = {
     const page = PAGES[this.route.name];
     stopHero();
     lbReturn = null;   // route change replaces the whole page, including the photo viewer
-    site.classList.remove('menu-open'); document.documentElement.style.overflow = '';
+    site.classList.remove('menu-open'); document.documentElement.style.overflow = ''; document.documentElement.style.paddingRight = '';
     site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${placeNames(page.render(this.route.param, this.route.sub))}</main>` + footer() + stickyBar() + lightboxShell());
     // A page with no big top photo starts with the solid top bar, before anything is measured, so the bar doesn't
     // fade from see-through to solid each time the page is drawn (visible now that pages show before the scripts run).
@@ -1678,10 +1678,17 @@ function setMenu(open) {
   m.inert = !open;
   mb.setAttribute('aria-expanded', String(open));
   $('.sr', mb).textContent = open ? 'Close menu' : 'Menu';
-  document.documentElement.style.overflow = open ? 'hidden' : '';
+  // Hiding the page's scroll bar would make the page a few pixels wider, enough to tip a mid-size window into the
+  // wide layout with the menu gone and the page still dimmed. Padding keeps the width exactly as it was.
+  const root = document.documentElement;
+  const bar = open ? window.innerWidth - root.clientWidth : 0;
+  root.style.overflow = open ? 'hidden' : '';
+  root.style.paddingRight = bar > 0 ? bar + 'px' : '';
   if (open) setTimeout(() => { const a = $('a', m); if (a) a.focus({ preventScroll: true }); }, 80);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#site.menu-open')) { setMenu(false); $('#site .menu-btn').focus(); } });
+/* Window made wider (or a tablet turned) with the phone menu open: the full menu bar takes over, so close the panel. */
+window.addEventListener('resize', () => { const mb = $('#site.menu-open .menu-btn'); if (mb && getComputedStyle(mb).display === 'none') setMenu(false); });
 /* Desktop dropdowns: Escape closes the open one (focus goes back to its arrow); it reopens when you point at it or tab to it again. */
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
