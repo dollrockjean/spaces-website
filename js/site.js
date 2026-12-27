@@ -521,10 +521,8 @@ const SECTION_RENDER = {
     </section>`;
   },
   awards() {
-    // On the home page the top video already carries the Torch logo, so the strip shows only the ratings. Our Story has no video and keeps both.
-    const onVideo = App.route.name === '' && heroShowsAward();
-    return `<section class="sec award-strip${onVideo ? ' ratings-only' : ''}" data-sec="awards" data-label="Award & ratings">
-      ${onVideo ? '' : `<a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>`}
+    return `<section class="sec award-strip" data-sec="awards" data-label="Award & ratings">
+      <a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
       ${proofList()}
     </section>`;
   },
