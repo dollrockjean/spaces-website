@@ -40,6 +40,10 @@ About 8 to 10 homes a year across West Michigan, plus additions and remodels. Sp
 
 Yes. Spaces is a licensed builder (license #2102218546), fully insured, a BBB Accredited member and a member of the Home Builders Association. We were named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees).
 
+**Has Spaces Designer Homes won any awards?**
+
+Yes. Spaces Designer Homes has been named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees). An independent panel of business, nonprofit and community leaders judges each entry against organizations of similar size on four things: character, culture, customers and community.
+
 **How long do permits take?**
 
 A typical permit takes about 30 days. Lakefront, dune and wetland lots can take longer and cost more, because they involve protected areas.

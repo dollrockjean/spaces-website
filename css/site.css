@@ -233,6 +233,28 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
   .hero-dots { display: none; }
 }
 
+/* Torch Winner logo in the bottom right corner of the top video (preview, Dec 27 2026). It sits on the caption's
+   row, so it never covers the buttons. On phones the caption moves left to make room beside it. */
+.hero-meta:has(.hero-award) { align-items: flex-end; }
+.hero-award { flex: none; display: block; border-radius: 18px; }
+.hero-award .award-seal { width: 120px; height: 120px; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 2px rgba(80,55,0,.35), 0 8px 26px rgba(0,0,0,.42); }
+.hero-award:hover .award-seal, .hero-award:focus-visible .award-seal { transform: translateY(-4px); }
+@container site (max-width: 759px) {
+  .hero-meta:has(.hero-award) { justify-content: space-between; align-items: center; padding-bottom: 10px; }
+  .hero-meta:has(.hero-award) .hero-cap b { display: block; }
+  .hero-award { border-radius: 15px; }
+  .hero-home:has(.hero-award) .hero-inner { padding-bottom: 104px; }
+  .hero-award .award-seal { width: 84px; height: 84px; padding: 5px; border-radius: 15px; transform: none; }
+  .hero-award .award-seal::before { padding: 5px; }
+  .hero-award .award-img { border-radius: 11px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero-home:has(.hero-award) .hero-inner { padding-bottom: 64px; }
+  .hero-award .award-seal { width: 80px; height: 80px; padding: 5px; border-radius: 15px; }
+  .hero-award .award-seal::before { padding: 5px; }
+  .hero-award .award-img { border-radius: 11px; }
+}
+
 /* ---------- short laptop windows ----------
    On the homepage the slogan ran under the big logo when the window was under about 700 px tall.
    The slogan, the spacing and (only below about 660 px) the logo scale with the window height, so
@@ -746,19 +768,20 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
   .award-seal::after { animation: none; opacity: .8; }
   .award-seal { transition: none; }
 }
-.award-badge { display: grid; grid-template-columns: 84px 1fr; gap: 16px; align-items: center; color: var(--ink); text-decoration: none; }
-.award-badge .award-seal { width: 84px; height: 84px; }
-.award-badge strong { display: block; font-family: var(--f-head); font-size: 1.2em; font-weight: 500; line-height: 1.25; }
-.award-badge small { display: block; margin-top: 4px; color: var(--soft); font-size: .88em; }
-.award-badge:hover strong, .award-badge:focus-visible strong { color: var(--accent-ink); }
+.award-badge { --seal: 108px; display: grid; grid-template-columns: var(--seal) 1fr; gap: 18px; align-items: center; color: var(--ink); text-decoration: none; }
+.award-badge .award-seal { width: var(--seal); height: var(--seal); }
+.award-badge .award-name { display: block; margin: 0; font-family: var(--f-head); font-size: clamp(1.35em, 7.1cqi, 1.75em); font-weight: 500; line-height: 1.14; text-wrap: balance; }
+@container site (min-width: 760px) { .award-badge { --seal: 136px; gap: 24px; } .award-badge .award-name { font-size: 2.3em; } }
+.award-badge small { display: block; text-wrap: balance; margin-top: 4px; color: var(--soft); font-size: .88em; }
+.award-badge:hover .award-name, .award-badge:focus-visible .award-name { color: var(--accent-ink); }
 .proof { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; }
 .proof li { display: grid; gap: 2px; align-content: start; }
 .proof-big { font-family: var(--f-head); font-size: 1.9em; line-height: 1.1; color: var(--accent-ink); }
 .proof-label { color: var(--soft); font-size: .88em; line-height: 1.4; }
 @container site (min-width: 1000px) {
-  .award-strip { grid-template-columns: 5fr 7fr; align-items: center; gap: 56px; }
   .proof { grid-template-columns: repeat(4, 1fr); }
 }
+@container site (min-width: 1200px) { .award-strip { grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; } }
 .awards { max-width: 980px; }
 .award-card { display: grid; gap: 20px; margin-top: 36px; padding: 28px; background: var(--alt); border-radius: var(--r); }
 .award-card .award-seal { width: 120px; height: 120px; }

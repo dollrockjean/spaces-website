@@ -455,11 +455,17 @@ function heroHome() {
       <p class="hero-sub">${EV('sub')}</p>
       <div class="hero-btns"><a class="btn btn-light" href="#/contact">${EV('button')}</a><a class="link-light" href="#/projects">${E('hero.button2')}</a></div>
     </div>
-    ${s.heroMode === 'video' && !s.heroVideo ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p></div>`; })() : ''}
+    ${heroShowsAward() ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p>${heroAward()}</div>`; })() : ''}
     ${s.heroMode !== 'video' ? `<div class="hero-meta"><p class="hero-cap">${cap(ids[0])}</p>
       <div class="hero-dots">${ids.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div></div>` : ''}
   </section>`;
 }
+
+/* The BBB Torch Awards Winner logo, small, in the bottom right corner of the top video. Links to the awards page. */
+const heroShowsAward = () => App.state.settings.heroMode === 'video' && !App.state.settings.heroVideo;
+// The alt text is what search engines and screen readers get for the logo, and it is the wording of the link on the top video.
+const AWARD_LOGO_ALT = '2026 BBB Torch Awards for Ethics Winner logo, awarded to Spaces Designer Homes by BBB of Michigan';
+const heroAward = () => `<a class="hero-award" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="${AWARD_LOGO_ALT}" decoding="async"></span></a>`;
 
 function heroVideo(url, fallbackId) {
   const yt = (url || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
@@ -518,7 +524,7 @@ const SECTION_RENDER = {
   },
   awards() {
     return `<section class="sec award-strip" data-sec="awards" data-label="Award & ratings">
-      <a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
+      <a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><h2 class="award-name" data-edit="content.awards.award">${esc(T('awards.award'))}</h2><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail')).replace('Category II', 'Category&nbsp;II')}</small></span></a>
       ${proofList()}
     </section>`;
   },
@@ -1118,10 +1124,10 @@ function awardsPage() {
   return `<section class="sec awards" data-sec="awards-top" data-label="Awards">
     ${E('awards.title', 'h1', 'h-lg')}${E('awards.lead', 'p', 'lede')}
     <div class="award-card">
-      <span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span>
+      <span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="${AWARD_LOGO_ALT}" loading="lazy" decoding="async"></span>
       <div class="award-body">${E('awards.award', 'h2', 'h-md')}${E('awards.awardDetail', 'p', 'award-detail')}${E('awards.awardText', 'p')}${E('awards.awardJudging', 'p')}
         <ul class="award-criteria">${(T('awards.awardCriteria') || []).map((c, i) => `<li><strong data-edit="content.awards.awardCriteria.${i}.name">${esc(c.name)}:</strong> <span data-edit="content.awards.awardCriteria.${i}.text">${esc(c.text)}</span></li>`).join('')}</ul>
-        ${E('awards.awardClose', 'p')}<p class="award-tag slogan">${E('footer.tagline')}</p></div>
+        ${E('awards.awardClose', 'p')}<p class="award-source"><a href="${esc(T('awards.sourceUrl'))}" target="_blank" rel="noopener">${E('awards.sourceLink')}</a></p><p class="award-tag slogan">${E('footer.tagline')}</p></div>
     </div>
   </section>
   ${photos.length ? `<section class="sec gallery-sec${photos.length === 1 ? ' award-photos-sec-one' : ''}" data-sec="award-photos" data-label="Award photos">
