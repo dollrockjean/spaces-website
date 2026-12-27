@@ -455,11 +455,15 @@ function heroHome() {
       <p class="hero-sub">${EV('sub')}</p>
       <div class="hero-btns"><a class="btn btn-light" href="#/contact">${EV('button')}</a><a class="link-light" href="#/projects">${E('hero.button2')}</a></div>
     </div>
-    ${s.heroMode === 'video' && !s.heroVideo ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p></div>`; })() : ''}
+    ${heroShowsAward() ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p>${heroAward()}</div>`; })() : ''}
     ${s.heroMode !== 'video' ? `<div class="hero-meta"><p class="hero-cap">${cap(ids[0])}</p>
       <div class="hero-dots">${ids.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div></div>` : ''}
   </section>`;
 }
+
+/* The BBB Torch Awards Winner logo, small, in the bottom right corner of the top video. Links to the awards page. */
+const heroShowsAward = () => App.state.settings.heroMode === 'video' && !App.state.settings.heroVideo;
+const heroAward = () => `<a class="hero-award" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" decoding="async"></span></a>`;
 
 function heroVideo(url, fallbackId) {
   const yt = (url || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
@@ -517,8 +521,10 @@ const SECTION_RENDER = {
     </section>`;
   },
   awards() {
-    return `<section class="sec award-strip" data-sec="awards" data-label="Award & ratings">
-      <a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
+    // On the home page the top video already carries the Torch logo, so the strip shows only the ratings. Our Story has no video and keeps both.
+    const onVideo = App.route.name === '' && heroShowsAward();
+    return `<section class="sec award-strip${onVideo ? ' ratings-only' : ''}" data-sec="awards" data-label="Award & ratings">
+      ${onVideo ? '' : `<a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>`}
       ${proofList()}
     </section>`;
   },

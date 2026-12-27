@@ -233,6 +233,26 @@ h3 { font-family: var(--f-body); font-weight: 600; font-size: 1.06em; line-heigh
   .hero-dots { display: none; }
 }
 
+/* Torch Winner logo in the bottom right corner of the top video (preview, Dec 27 2026). It sits on the caption's
+   row, so it never covers the buttons. On phones the caption moves left to make room beside it. */
+.hero-meta:has(.hero-award) { align-items: flex-end; }
+.hero-award { flex: none; display: block; border-radius: 18px; }
+.hero-award .award-seal { width: 88px; height: 88px; box-shadow: inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 2px rgba(80,55,0,.35), 0 8px 26px rgba(0,0,0,.42); }
+.hero-award:hover .award-seal, .hero-award:focus-visible .award-seal { transform: translateY(-4px); }
+@container site (max-width: 759px) {
+  .hero-meta:has(.hero-award) { justify-content: space-between; align-items: center; padding-bottom: 10px; }
+  .hero-meta:has(.hero-award) .hero-cap b { display: block; }
+  .hero-award { border-radius: 12px; }
+  .hero-award .award-seal { width: 56px; height: 56px; padding: 4px; border-radius: 12px; transform: none; }
+  .hero-award .award-seal::before { padding: 4px; }
+  .hero-award .award-img { border-radius: 9px; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .hero-award .award-seal { width: 60px; height: 60px; padding: 4px; border-radius: 12px; }
+  .hero-award .award-seal::before { padding: 4px; }
+  .hero-award .award-img { border-radius: 9px; }
+}
+
 /* ---------- short laptop windows ----------
    On the homepage the slogan ran under the big logo when the window was under about 700 px tall.
    The slogan, the spacing and (only below about 660 px) the logo scale with the window height, so
@@ -759,6 +779,10 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
   .award-strip { grid-template-columns: 5fr 7fr; align-items: center; gap: 56px; }
   .proof { grid-template-columns: repeat(4, 1fr); }
 }
+/* Ratings on their own (home page, when the Torch logo is on the top video): centered, evenly spread. */
+.ratings-only .proof { width: 100%; max-width: 1120px; margin: 0 auto; text-align: center; }
+.ratings-only .proof-label { text-wrap: balance; }
+@container site (min-width: 1000px) { .award-strip.ratings-only { grid-template-columns: 1fr; } }
 .awards { max-width: 980px; }
 .award-card { display: grid; gap: 20px; margin-top: 36px; padding: 28px; background: var(--alt); border-radius: var(--r); }
 .award-card .award-seal { width: 120px; height: 120px; }
