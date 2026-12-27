@@ -319,7 +319,7 @@ const DEFAULT_SETTINGS = {
   clientVideo: '',
   voice: 'you',
   spotlight: 'lake',
-  homeOrder: ['trust', 'awards', 'intro', 'paths', 'featured', 'process', 'video', 'convictions', 'studio', 'blog', 'contact'],
+  homeOrder: ['awards', 'trust', 'intro', 'paths', 'featured', 'process', 'video', 'convictions', 'studio', 'blog', 'contact'],
   homeHidden: [],
 };
 

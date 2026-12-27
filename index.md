@@ -6,19 +6,19 @@ You've pictured this home for years. We'll help you build it, from the first ske
 
 [Start your home](https://dollrockjean.github.io/spaces-website/contact/)[See our homes](https://dollrockjean.github.io/spaces-website/projects/)
 
-## Why families choose Spaces Designer Homes
-
-- One team, start to finish The people who design your home are the people who build it.
-- Real numbers first Your price reflects decisions you made, not assumptions someone buried.
-- Built on referrals Spaces since 2018, led by a builder working in West Michigan since 2010. We grow mostly by word of mouth.
-- Keyholder care Seasonal check-ins and a direct line for as long as you own your home.
-
 [![BBB Torch Awards for Ethics Winner logo](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)**2026 BBB Torch Award for Ethics winner**BBB of Michigan, Category II: 4–15 Employees](https://dollrockjean.github.io/spaces-website/awards/)
 
 - 5.0stars on Houzz
 - 4.4stars on Google
 - BBBBetter Business Bureau Accredited Member
 - HBAHome Builders Association member
+
+## Why families choose Spaces Designer Homes
+
+- One team, start to finish The people who design your home are the people who build it.
+- Real numbers first Your price reflects decisions you made, not assumptions someone buried.
+- Built on referrals Spaces since 2018, led by a builder working in West Michigan since 2010. We grow mostly by word of mouth.
+- Keyholder care Seasonal check-ins and a direct line for as long as you own your home.
 
 ![Kitchen island with gold pendants and beams in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-kitchen.jpg)
 
