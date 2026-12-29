@@ -55,8 +55,13 @@ Real Spaces homes. Tap a photo to see it bigger.
 
 Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · [Houzz](https://www.houzz.com/professionals/home-builders/spaces-designer-homes-pfvwus-pf~1328835244) · [BBB](https://www.bbb.org/us/mi/grand-rapids/profile/custom-home-builder/spaces-designer-homes-0372-38265655) · [Our awards](https://dollrockjean.github.io/spaces-website/awards/)
 
+## Home designers for Lake Allegan
+
+Our home designers draw the plans in-house for new homes, additions and remodels, and the same team builds them. [See how we design a home](https://dollrockjean.github.io/spaces-website/home-design/)
+
 ## More towns we build in
 
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/)
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/)
 - [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/)
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/)
@@ -65,7 +70,7 @@ Read the reviews: [Google](https://maps.google.com/?cid=7262610446934616855) · 
 - [Muskegon](https://dollrockjean.github.io/spaces-website/areas/muskegon/)
 - [Every town](https://dollrockjean.github.io/spaces-website/areas/)
 
-[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

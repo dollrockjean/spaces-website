@@ -40,7 +40,7 @@ const VISIT = (() => {
   }
   return v;
 })();
-const tracking = () => !!(SDH.ga4 || SDH.clarity);
+const tracking = () => !!(SDH.ga4 || SDH.clarity || SDH.hub);
 const saveVisit = () => { try { sessionStorage.setItem('sdh-visit', JSON.stringify(VISIT)); } catch (e) { /* fine */ } };
 
 /* Real page addresses (spacesdesignerhomes.com/team/), so Google and answer engines can read each page.
@@ -243,8 +243,8 @@ const App = {
     const page = PAGES[this.route.name];
     stopHero();
     lbReturn = null;   // route change replaces the whole page, including the photo viewer
-    site.classList.remove('menu-open'); document.documentElement.style.overflow = '';
-    site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${page.render(this.route.param, this.route.sub)}</main>` + footer() + stickyBar() + lightboxShell());
+    site.classList.remove('menu-open'); document.documentElement.style.overflow = ''; document.documentElement.style.paddingRight = '';
+    site.innerHTML = realLinks(header() + `<main id="main" tabindex="-1">${placeNames(page.render(this.route.param, this.route.sub))}</main>` + footer() + stickyBar() + lightboxShell());
     // A page with no big top photo starts with the solid top bar, before anything is measured, so the bar doesn't
     // fade from see-through to solid each time the page is drawn (visible now that pages show before the scripts run).
     { const hdr = $('.hdr', site); if (hdr && !$('.hero', site)) { hdr.classList.remove('on-photo'); hdr.classList.add('solid'); } }
@@ -262,6 +262,8 @@ const App = {
 
 /* ---------- small render helpers ---------- */
 const T = p => getPath(App.state.content, p);
+// Town names stay on one line in the big headlines, so a phone never shows "Grand" on one line and "Rapids" on the next.
+const placeNames = html => html.replace(/<h[12][ >][^]*?<\/h[12]>/g, h => h.replace(/\b(Grand|West|East|Spring|Byron|New)( Grand)? (Rapids|Michigan|Haven|Lake|Center|Richmond)\b/g, m => m.replace(/ /g, '\u00a0')));
 const E = (p, tag = 'span', cls = '') => `<${tag}${cls ? ` class="${cls}"` : ''} data-edit="content.${p}">${esc(T(p))}</${tag}>`;
 /* Keeps our full name together on its own line in a page's big title (Tim, Dec 21). */
 const brandLine = html => html.replace('Spaces Designer Homes', '<span class="brand-line">Spaces Designer Homes</span>');
@@ -284,6 +286,8 @@ const SIZES = {
   full: '100vw',
   half: '(min-width: 900px) 50vw, 100vw',
   third: '(min-width: 900px) 33vw, 50vw',
+  stack: '(min-width: 900px) 33vw, (min-width: 600px) 50vw, 100vw', /* cards that are one per row on a phone */
+  post: '(min-width: 900px) 33vw, 100vw',
   card: '(min-width: 760px) 40vw, 85vw',
 };
 function imgAttrs(v, sizes = SIZES.full) {
@@ -357,7 +361,7 @@ function logo(where) {
 /* ---------- header, footer, floating bar ---------- */
 const NAV = [
   { label: 'Home', route: '' },
-  { label: 'Build', hub: 'build', kids: [['design-build', 'Design-Build'], ['custom-homes', 'Custom Homes'], ['lake-homes', 'Lake Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
+  { label: 'Build', hub: 'build', kids: [['design-build', 'Design-Build'], ['home-design', 'Home Design'], ['custom-homes', 'Custom Homes'], ['lake-homes', 'Lake Homes'], ['additions', 'Additions'], ['remodeling', 'Remodeling']] },
   { label: 'Our Projects', hub: 'projects', kids: [['projects', 'All Projects'], ['areas', 'Where We Build']] },
   { label: 'Design Studio', route: 'studio' },
   { label: 'Why Spaces', hub: 'about-us', kids: [['about', 'Our Story'], ['team', 'Meet Your Team'], ['awards', 'Awards']] },
@@ -397,7 +401,7 @@ function footer() {
     <div class="ftr-top">
       <div class="ftr-brand">${logo('footer')}<p>${E('footer.blurb')}</p></div>
       <div class="ftr-cols">
-        <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('lake-homes', 'Lake Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
+        <div><h2>Build</h2><ul><li>${link('design-build', 'Design-Build')}</li><li>${link('home-design', 'Home Design')}</li><li>${link('custom-homes', 'Custom Homes')}</li><li>${link('lake-homes', 'Lake Homes')}</li><li>${link('additions', 'Additions')}</li><li>${link('remodeling', 'Remodeling')}</li><li>${link('studio', 'Design Studio')}</li></ul></div>
         <div><h2>Explore</h2><ul><li>${link('projects', 'Our Projects')}</li><li>${link('areas', 'Where We Build')}</li><li>${link('blog', 'Blog')}</li><li>${link('university', 'Spaces University')}</li><li>${link('faq', 'FAQ')}</li></ul></div>
         <div><h2>Why Spaces</h2><ul><li>${link('about', 'Our Story')}</li><li>${link('team', 'Meet Your Team')}</li><li>${link('awards', 'Awards')}</li></ul></div>
         <div><h2>Contact Us</h2><ul class="reach">
@@ -451,11 +455,17 @@ function heroHome() {
       <p class="hero-sub">${EV('sub')}</p>
       <div class="hero-btns"><a class="btn btn-light" href="#/contact">${EV('button')}</a><a class="link-light" href="#/projects">${E('hero.button2')}</a></div>
     </div>
-    ${s.heroMode === 'video' && !s.heroVideo ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p></div>`; })() : ''}
+    ${heroShowsAward() ? (() => { const c = VIDEOS[firstClip()]; return `<div class="hero-meta"><p class="hero-cap"><b>${esc(c.place[0])}</b> ${esc(c.place[1])}</p>${heroAward()}</div>`; })() : ''}
     ${s.heroMode !== 'video' ? `<div class="hero-meta"><p class="hero-cap">${cap(ids[0])}</p>
       <div class="hero-dots">${ids.map((_, i) => `<button type="button" aria-label="Show photo ${i + 1}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div></div>` : ''}
   </section>`;
 }
+
+/* The BBB Torch Awards Winner logo, small, in the bottom right corner of the top video. Links to the awards page. */
+const heroShowsAward = () => App.state.settings.heroMode === 'video' && !App.state.settings.heroVideo;
+// The alt text is what search engines and screen readers get for the logo, and it is the wording of the link on the top video.
+const AWARD_LOGO_ALT = '2026 BBB Torch Awards for Ethics Winner logo, awarded to Spaces Designer Homes by BBB of Michigan';
+const heroAward = () => `<a class="hero-award" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="${AWARD_LOGO_ALT}" decoding="async"></span></a>`;
 
 function heroVideo(url, fallbackId) {
   const yt = (url || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
@@ -514,7 +524,7 @@ const SECTION_RENDER = {
   },
   awards() {
     return `<section class="sec award-strip" data-sec="awards" data-label="Award & ratings">
-      <a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><strong data-edit="content.awards.award">${esc(T('awards.award'))}</strong><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail'))}</small></span></a>
+      <a class="award-badge" href="#/awards"><span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span><span><h2 class="award-name" data-edit="content.awards.award">${esc(T('awards.award'))}</h2><small data-edit="content.awards.awardDetail">${esc(T('awards.awardDetail')).replace('Category II', 'Category&nbsp;II')}</small></span></a>
       ${proofList()}
     </section>`;
   },
@@ -524,7 +534,8 @@ const SECTION_RENDER = {
       <div class="intro-text">
         ${EV('introTitle', 'h2', 'h-lg')}
         ${EV('introBody', 'p', 'lede')}
-        <p class="intro-links">${link('custom-homes', 'Custom homes in Grand Rapids')}${link('about', 'Read our story')}${link('team', 'Meet the team')}</p>
+        ${E('hero.who', 'p')}
+        <p class="intro-links">${link('home-design', 'Home designers in Grand Rapids')}${link('custom-homes', 'Custom homes in Grand Rapids')}${link('about', 'Read our story')}${link('team', 'Meet the team')}</p>
       </div>
     </section>`;
   },
@@ -532,7 +543,7 @@ const SECTION_RENDER = {
     return `<section class="sec paths" data-sec="paths" data-label="Big photo buttons">
       ${EV('pathsTitle', 'h2', 'h-md sec-title').replace('<h2', '<h2 data-accent-word="you" data-accent-caps="1"')}
       <div class="path-grid">${T('paths.items').map((it, i) => `<a class="path" href="#/${it.route}">
-        ${I(`content.paths.items.${i}.photo`, '', false, i < 2 ? SIZES.half : SIZES.third)}
+        ${I(`content.paths.items.${i}.photo`, '', false, i < 2 ? SIZES.half : SIZES.stack)}
         <span class="path-txt"><span class="path-label" data-edit="content.paths.items.${i}.label">${esc(it.label)}</span><span class="path-sub" data-edit="content.paths.items.${i}.text">${esc(it.text)}</span></span></a>`).join('')}</div>
     </section>`;
   },
@@ -589,11 +600,13 @@ const SECTION_RENDER = {
   contact() { return contactBlock(); },
 };
 
-const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post="${i}">${I(`content.posts.${i}.photo`, '', false, SIZES.third)}<span class="post-date"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.topic ? ` · ${esc(p.topic)}` : ''}</span><span class="post-title">${esc(p.title)}</span><span class="post-ex">${esc(p.excerpt)}</span></a>`;
+const postCard = (p, i) => `<a class="post-card" href="#/blog/${p.id}" data-post="${i}">${I(`content.posts.${i}.photo`, '', false, SIZES.post)}<span class="post-date"><time datetime="${p.date}">${fmtDate(p.date)}</time>${p.topic ? ` · ${esc(p.topic)}` : ''}</span><span class="post-title">${esc(p.title)}</span><span class="post-ex">${esc(p.excerpt)}</span></a>`;
 
 /* The Sheet script only accepts these, so a bot that makes up its own answer is dropped. */
 const KIND_CHOICES = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];
-const HEARD_CHOICES = ['A friend, family or past client', 'Google search', 'Facebook or Instagram', 'Houzz', 'Drove by a Spaces project', 'Builder or trade referral', 'Other'];
+// Word for word the choices of HubSpot's own "How did you hear about us?" field (Tim, Dec 23 2026). HubSpot refuses a choice it does not have, so change both together.
+const HEARD_CHOICES = ['Friend or Family Referral', 'Homeowner Referral', 'Google Search', 'Social Media', 'Houzz', 'Drive-By / Signage', 'Builder Referral', 'Trade Partner Referral', 'Other'];
+const HEARD_FIELD = 'how_did_you_hear_about_us';
 
 function contactBlock(head = 'h2') {   // the Contact page passes h1: it is that page's main heading
   const tel = T('biz.phone').replace(/\D/g, '');
@@ -637,9 +650,9 @@ function photoGroup(key) {
 }
 
 /* Plain-worded links to the service pages, so search engines see what each page is about (Elite Strategies review, 2026-12-11). */
-const SERVICE_LINKS = [['design-build', 'Design-build in Grand Rapids'], ['custom-homes', 'Custom home builder in Grand Rapids'], ['lake-homes', 'Custom lake homes in West Michigan'], ['additions', 'Home additions'], ['remodeling', 'Home remodeling'], ['studio', 'Home design and the Design Studio']];
+const SERVICE_LINKS = [['design-build', 'Design-build in Grand Rapids'], ['custom-homes', 'Custom home builder in Grand Rapids'], ['lake-homes', 'Custom lake homes in West Michigan'], ['additions', 'Home additions'], ['remodeling', 'Home remodeling'], ['home-design', 'Home designer in Grand Rapids'], ['studio', 'The Design Studio']];
 const serviceLinks = (skip = '') => `<p class="intro-links">${SERVICE_LINKS.filter(([r]) => r !== skip).map(([r, l]) => link(r, l)).join('')}</p>`;
-const SERVICE_ROUTE = { designbuild: 'design-build', custom: 'custom-homes', additions: 'additions', remodel: 'remodeling', lake: 'lake-homes' };
+const SERVICE_ROUTE = { designbuild: 'design-build', homedesign: 'home-design', custom: 'custom-homes', additions: 'additions', remodel: 'remodeling', lake: 'lake-homes' };
 
 /* Ratings written out in words with links to the profiles themselves, so people and AI tools can check them. */
 function serviceProof() {
@@ -664,33 +677,64 @@ function serviceTowns() {
     </div>`;
 }
 
-function serviceBlock(key, x, i) {
+/* One detail section of a service page. `look` in js/data.js picks the layout, so no page is one long column of text:
+   split (photo beside words), path (photo beside numbered steps), homes (photo cards), cards (small tinted cards),
+   band (words over a wide photo), pair (two cards side by side) and note (a tinted strip with a drawing). */
+function serviceSection(key, x, i) {
   const p = `content.pages.${key}.sections.${i}`;
-  return `<div class="svc-block"><h2 class="h-sm" data-edit="${p}.h">${esc(x.h)}</h2>
-      ${x.p ? `<p data-edit="${p}.p">${esc(x.p)}</p>` : ''}
-      ${x.list ? `<ul class="checks">${x.list.map((l, k) => `<li data-edit="${p}.list.${k}">${esc(l)}</li>`).join('')}</ul>` : ''}
-      ${x.homes ? `<ul class="checks svc-homes">${x.homes.map((hm, k) => { const h = project(hm.project); return h ? `<li><strong>${link('projects/' + h.id, esc(h.name))}</strong>, <span data-edit="${p}.homes.${k}.where">${esc(hm.where)}</span>. <span data-edit="${p}.homes.${k}.p">${esc(hm.p)}</span></li>` : ''; }).join('')}</ul>` : ''}
-      ${x.steps ? `<ol class="svc-steps">${x.steps.map((st, k) => `<li><strong data-edit="${p}.steps.${k}.t">${esc(st.t)}</strong> <span data-edit="${p}.steps.${k}.p">${esc(st.p)}</span></li>`).join('')}</ol>` : ''}
-    </div>`;
+  const head = `<h2 class="h-md" data-edit="${p}.h">${esc(x.h)}</h2>`;
+  const words = x.p ? `<p data-edit="${p}.p">${esc(x.p)}</p>` : '';
+  const list = cls => x.list ? `<ul class="${cls}">${x.list.map((l, k) => `<li data-edit="${p}.list.${k}">${esc(l)}</li>`).join('')}</ul>` : '';
+  const steps = x.steps ? `<ol class="look-steps">${x.steps.map((st, k) => `<li><h3 data-edit="${p}.steps.${k}.t">${esc(st.t)}</h3><p data-edit="${p}.steps.${k}.p">${esc(st.p)}</p></li>`).join('')}</ol>` : '';
+  const shot = sizes => x.photo ? `<figure class="look-photo">${I(`${p}.photo`, '', false, sizes)}</figure>` : '';
+  const icon = x.icon ? drawing(x.icon) : '';
+  const wrap = (look, html) => `<section class="sec look look-${look}${x.flip ? ' is-flip' : ''}" data-sec="svc-details-${i}" data-label="${esc(x.h)}">${html}</section>`;
+  switch (x.look) {
+    case 'path': return wrap('path', `${shot(SIZES.half)}<div class="look-text">${head}${words}${steps}</div>`);
+    case 'homes': return wrap('homes', `${head}${words}<div class="look-grid" data-n="${x.homes.length}">${x.homes.map((hm, k) => {
+      const h = project(hm.project), ph = h && photosOf(h.id)[0];
+      return h ? `<a class="look-home" href="#/projects/${h.id}">${ph ? pic(ph.id, SIZES.half, `<img ${imgAttrs(ph.id, SIZES.half)} alt="${esc(altOf(ph.id))}" loading="lazy" decoding="async">`) : ''}<h3>${esc(h.name)}</h3><span class="look-where" data-edit="${p}.homes.${k}.where">${esc(hm.where)}</span><p data-edit="${p}.homes.${k}.p">${esc(hm.p)}</p></a>` : '';
+    }).join('')}</div>`);
+    case 'cards': return wrap('cards', `${head}${words}${list('look-tiles')}`);
+    case 'band': return wrap('band', `${shot(SIZES.full)}<div class="look-text">${head}${x.figs ? `<ul class="look-figs">${x.figs.map((f, k) => `<li><b data-edit="${p}.figs.${k}.n">${esc(f.n)}</b><span data-edit="${p}.figs.${k}.t">${esc(f.t)}</span></li>`).join('')}</ul>` : ''}${words}${list('checks')}</div>`);
+    case 'pair': return `<div class="look-card">${icon}<h2 class="h-sm" data-edit="${p}.h">${esc(x.h)}</h2>${words}${list('checks')}</div>`;
+    case 'note': return wrap('note', `<div class="look-strip">${icon}<div><h2 class="h-sm" data-edit="${p}.h">${esc(x.h)}</h2>${words}${list('checks')}</div></div>`);
+    default: return wrap('split', `${shot(SIZES.half)}<div class="look-text">${icon}${head}${words}${list('checks')}${steps}</div>`);
+  }
+}
+
+/* Sections in order; neighbours with the "pair" look share one row. */
+function serviceSections(key) {
+  const list = T(`pages.${key}.sections`) || [];
+  let out = '';
+  for (let i = 0; i < list.length; i++) {
+    if (list[i].look !== 'pair') { out += serviceSection(key, list[i], i); continue; }
+    let cards = '', from = i;
+    for (; i < list.length && list[i].look === 'pair'; i++) cards += serviceSection(key, list[i], i);
+    i--;
+    out += `<section class="sec look look-pair" data-sec="svc-details-${from}" data-label="${esc(list[from].h)}">${cards}</section>`;
+  }
+  return out;
 }
 
 function servicePage(key) {
   const pg = T(`pages.${key}`);
   const faq = pg.faq || [];
+  const ownSteps = (pg.sections || []).some(x => x.steps);   // a page with its own steps skips the general 5-step row, so it is not said twice
   return pageHero(key) + `
   <section class="sec svc" data-sec="svc-intro" data-label="Page intro">
     <div class="svc-body">${E(`pages.${key}.body`, 'p', 'lede svc-answer')}${pg.more ? E(`pages.${key}.more`, 'p') : ''}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
     <ul class="checks">${pg.points.map((p, i) => `<li data-edit="content.pages.${key}.points.${i}">${esc(p)}</li>`).join('')}</ul>
   </section>
-  <section class="sec svc-more" data-sec="svc-details" data-label="Cost, timing and details">
-    ${(pg.sections || []).map((x, i) => serviceBlock(key, x, i)).join('')}
-    ${serviceProof()}
-    ${serviceTowns()}
-  </section>
+  ${serviceSections(key)}
   <section class="sec gallery-sec" data-sec="svc-gallery" data-label="Page photos">
     ${photoGroup(key)}
     <p class="sec-more">${link('projects', 'See more projects', 'btn btn-line')}</p>
-  </section>` + SECTION_RENDER.process() + (faq.length ? `
+  </section>${ownSteps ? '' : SECTION_RENDER.process()}
+  <section class="sec look look-foot" data-sec="svc-proof" data-label="Ratings and towns">
+    ${serviceProof()}
+    ${serviceTowns()}
+  </section>` + (faq.length ? `
   <section class="sec faq svc-faq" data-sec="svc-faq" data-label="Questions">
     <h2 class="h-md">Questions</h2>
     <div class="faq-list">${faq.map((f, i) => `<details${i === 0 ? ' open' : ''}><summary data-edit="content.pages.${key}.faq.${i}.q">${esc(f.q)}</summary><p data-edit="content.pages.${key}.faq.${i}.a">${esc(f.a)}</p></details>`).join('')}</div>
@@ -769,6 +813,8 @@ function areasPage(id) {
   <section class="sec svc-more" data-sec="area-details" data-label="Cost, timing and details">
     ${areaFacts()}
     ${serviceProof()}
+    <div class="svc-block"><h2 class="h-sm">Home designers for ${esc(a.name)}</h2>
+      <p>Our home designers draw the plans in-house for new homes, additions and remodels, and the same team builds them. ${link('home-design', 'See how we design a home')}</p></div>
     <div class="svc-block"><h2 class="h-sm">More towns we build in</h2>
       <ul class="town-list">${others.map(x => `<li>${link('areas/' + x.id, esc(x.name))}</li>`).join('')}<li>${link('areas', 'Every town')}</li></ul>
     </div>
@@ -789,7 +835,7 @@ function areasHub() {
     <div class="svc-body">${E('areasHub.body', 'p', 'lede svc-answer')}<a class="btn btn-solid" href="#/contact">Talk to our team</a></div>
   </section>
   <section class="sec more-homes" data-sec="areas-list" data-label="Town pages">
-    <div class="house-grid">${cards.map(({ to, name, photo: c }) => `<a class="house-card" href="#/${to}"><span class="hc-img">${pic(c, SIZES.third, `<img ${imgAttrs(c, SIZES.third)} alt="${esc(altOf(c))}" loading="lazy" fetchpriority="low">`)}</span>
+    <div class="house-grid">${cards.map(({ to, name, photo: c }) => `<a class="house-card" href="#/${to}"><span class="hc-img">${pic(c, SIZES.stack, `<img ${imgAttrs(c, SIZES.stack)} alt="${esc(altOf(c))}" loading="lazy" fetchpriority="low">`)}</span>
       <span class="hc-name">${esc(name)}</span></a>`).join('')}</div>
   </section>
   <section class="sec svc-more" data-sec="areas-more" data-label="More towns">
@@ -830,7 +876,7 @@ function houseCard(h, words) {
   const nameHit = words.every(w => `${h.name} ${h.town}`.toLowerCase().includes(w));
   const cover = match.length && !nameHit ? match[0].id : h.cover;
   const note = match.length && !nameHit ? `${match.length} matching photo${match.length > 1 ? 's' : ''}` : `${all.length} photos`;
-  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.third, `<img ${imgAttrs(cover, SIZES.third)} alt="${esc(h.name)}, a Spaces Designer Homes project ${esc(inTown(h.town))}" loading="lazy" fetchpriority="low">`)}</span>
+  return `<a class="house-card" href="#/projects/${h.id}"><span class="hc-img">${pic(cover, SIZES.stack, `<img ${imgAttrs(cover, SIZES.stack)} alt="${esc(h.name)}, a Spaces Designer Homes project ${esc(inTown(h.town))}" loading="lazy" fetchpriority="low">`)}</span>
     <span class="hc-name">${esc(h.name)}</span><span class="hc-meta">${esc(h.place || h.town)}<i aria-hidden="true"></i>${note}</span></a>`;
 }
 
@@ -930,7 +976,7 @@ function initProjects() {
       let n = 0;
       $$('[data-post]', list).forEach(card => {
         const p = T('posts')[+card.dataset.post];
-        const hay = `${p.title} ${p.excerpt} ${p.body} ${p.topic || ''}`.toLowerCase();
+        const hay = `${p.title} ${p.excerpt} ${p.body} ${(p.sections || []).map(x => [x.h, x.p, ...(x.list || [])].join(' ')).join(' ')} ${p.topic || ''}`.toLowerCase();
         const hit = (!topic || p.topic === topic) && words.every(w => hay.includes(w));
         card.hidden = !hit; n += hit;
       });
@@ -1002,6 +1048,11 @@ const morePosts = p => {
   const others = T('posts').filter(x => x.id !== p.id).sort((a, b) => (b.topic === p.topic) - (a.topic === p.topic) || (b.date || '').localeCompare(a.date || '')).slice(0, 2);
   return others.length ? `<section class="more-posts" aria-label="More from the blog"><h2 class="h-sm">Keep reading</h2><p class="intro-links">${others.map(x => link('blog/' + x.id, esc(x.title))).join('')}</p></section>` : '';
 };
+// A post's headed parts, under its opening answer: a heading, a paragraph, then an optional list and photo.
+const postSection = (x, at) => `<section class="post-section"><h2 class="h-sm" data-edit="${at}.h">${esc(x.h)}</h2>
+          <p data-edit="${at}.p">${esc(x.p)}</p>
+          ${x.list ? `<ul class="checks">${x.list.map((li, k) => `<li data-edit="${at}.list.${k}">${esc(li)}</li>`).join('')}</ul>` : ''}
+          ${x.photo ? `<figure class="post-photo">${I(`${at}.photo`, '', false, '(min-width: 860px) 820px, 100vw')}</figure>` : ''}</section>`;
 const blogTopics = () => [...new Set(T('posts').map(p => p.topic).filter(Boolean))];
 
 function blogPage(id) {
@@ -1016,6 +1067,7 @@ function blogPage(id) {
         ${postByline(p)}
         <figure class="post-photo">${I(`content.posts.${i}.photo`, '', true, '(min-width: 860px) 820px, 100vw')}</figure>
         <div class="post-body" data-edit="content.posts.${i}.body">${esc(p.body)}</div>
+        ${(p.sections || []).map((x, j) => postSection(x, `content.posts.${i}.sections.${j}`)).join('')}
         ${(p.faq || []).length ? `<section class="faq post-faq" aria-label="Questions">
           <h2 class="h-md">Questions</h2>
           <div class="faq-list">${p.faq.map((f, j) => `<details${j === 0 ? ' open' : ''}><summary data-edit="content.posts.${i}.faq.${j}.q">${esc(f.q)}</summary><p data-edit="content.posts.${i}.faq.${j}.a">${esc(f.a)}</p></details>`).join('')}</div>
@@ -1072,10 +1124,10 @@ function awardsPage() {
   return `<section class="sec awards" data-sec="awards-top" data-label="Awards">
     ${E('awards.title', 'h1', 'h-lg')}${E('awards.lead', 'p', 'lede')}
     <div class="award-card">
-      <span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="BBB Torch Awards for Ethics Winner logo" loading="lazy" decoding="async"></span>
+      <span class="award-seal"><img class="award-img" src="assets/img/awards/bbb-torch-winner.png" width="600" height="600" alt="${AWARD_LOGO_ALT}" loading="lazy" decoding="async"></span>
       <div class="award-body">${E('awards.award', 'h2', 'h-md')}${E('awards.awardDetail', 'p', 'award-detail')}${E('awards.awardText', 'p')}${E('awards.awardJudging', 'p')}
         <ul class="award-criteria">${(T('awards.awardCriteria') || []).map((c, i) => `<li><strong data-edit="content.awards.awardCriteria.${i}.name">${esc(c.name)}:</strong> <span data-edit="content.awards.awardCriteria.${i}.text">${esc(c.text)}</span></li>`).join('')}</ul>
-        ${E('awards.awardClose', 'p')}<p class="award-tag slogan">${E('footer.tagline')}</p></div>
+        ${E('awards.awardClose', 'p')}<p class="award-source"><a href="${esc(T('awards.sourceUrl'))}" target="_blank" rel="noopener">${E('awards.sourceLink')}</a></p><p class="award-tag slogan">${E('footer.tagline')}</p></div>
     </div>
   </section>
   ${photos.length ? `<section class="sec gallery-sec${photos.length === 1 ? ' award-photos-sec-one' : ''}" data-sec="award-photos" data-label="Award photos">
@@ -1106,7 +1158,7 @@ function universityPage() {
 
 /* Overview pages for the Build and Why Spaces menu headings. */
 const HUB_ART = {
-  'design-build': ['lowell-front', 'One team designs and builds'], 'custom-homes': ['farm-front', 'Built from your ideas, start to finish'], 'lake-homes': ['thornapple-great-room-2', 'Designed for the view. Built for the homesite.'], additions: ['pool-house', 'More room, without moving'], remodeling: ['remodel-kitchen', 'Kitchens, baths and whole homes'],
+  'design-build': ['lowell-front', 'One team designs and builds'], 'home-design': ['fennville-kitchen', 'Drawn in-house, seen in 3D'], 'custom-homes': ['farm-front', 'Built from your ideas, start to finish'], 'lake-homes': ['thornapple-great-room-2', 'Designed for the view. Built for the homesite.'], additions: ['pool-house', 'More room, without moving'], remodeling: ['remodel-kitchen', 'Kitchens, baths and whole homes'],
   about: ['wooded-drive', 'How Spaces started and what we stand for'], team: ['farm-entry', 'The people who will build with you'], awards: ['holland-front', '2026 BBB Torch Award for Ethics winner'], faq: ['fennville-living', 'Straight answers about cost and timing'],
 };
 function hubPage(key) {
@@ -1125,6 +1177,7 @@ const PAGES = {
     return heroHome() + s.homeOrder.filter(k => !s.homeHidden.includes(k) && SECTION_RENDER[k]).map(k => SECTION_RENDER[k]()).join('');
   } },
   'design-build': { title: () => 'Design-Build', render: () => servicePage('designbuild') },
+  'home-design': { title: () => 'Home Design', render: () => servicePage('homedesign') },
   'custom-homes': { title: () => 'Custom Homes', render: () => servicePage('custom') },
   'lake-homes': { title: () => 'Custom Lake Homes', render: () => servicePage('lake') },
   additions: { title: () => 'Home Additions', render: () => servicePage('additions') },
@@ -1166,7 +1219,7 @@ function privacyPage() {
     ${T('privacy.sections').map((s, i) => `<h2 class="h-sm" data-edit="content.privacy.sections.${i}.h">${esc(s.h)}</h2>${s.p.map((t, j) => `<p data-edit="content.privacy.sections.${i}.p.${j}">${esc(t)}</p>`).join('')}`).join('')}
     <h2 class="h-sm">Contact us about your information</h2>
     <p>Spaces Designer Homes LLC, ${esc(T('biz.street'))}, ${esc(T('biz.city'))}. Call <a href="tel:${tel}">${esc(T('biz.phone'))}</a> or email <a href="mailto:${esc(T('biz.email'))}">${esc(shownEmail(T('biz.email')))}</a>.</p>
-    ${tracking() ? '<p><button class="linklike" type="button" data-cookie-choices>Change my cookie choice</button></p>' : ''}
+    ${SDH.ga4 || SDH.clarity ? '<p><button class="linklike" type="button" data-cookie-choices>Change my cookie choice</button></p>' : ''}
   </section>`;
 }
 
@@ -1396,10 +1449,10 @@ const hsFields = data => {
   const extra = [data.kind && 'Planning: ' + data.kind, data.place && 'City or township: ' + data.place, data.heard && 'Heard about us: ' + data.heard,
     (data.ref || data.tag) && 'Came from: ' + [data.ref, data.tag].filter(Boolean).join(' / ')].filter(Boolean).join('\n');
   const note = [data.message, extra].filter(Boolean).join('\n\n');
-  const rows = data.form === 'university' ? [['email', data.email]] : [['firstname', first], ['lastname', last], ['email', data.email], ['phone', data.phone], ['message', note]];
+  const rows = data.form === 'university' ? [['email', data.email]] : [['firstname', first], ['lastname', last], ['email', data.email], ['phone', data.phone], ['message', note], [HEARD_FIELD, data.noHeard ? '' : data.heard]];
   return rows.filter(r => r[1]).map(([name, value]) => ({ name, value }));
 };
-async function postHubspot(url, data, signal) {
+async function postHubspot(url, data, signal, again = false) {
   let hutk = ''; try { hutk = (document.cookie.match(/(?:^|;\s*)hubspotutk=([^;]+)/) || [])[1] || ''; } catch (e) { /* cookies blocked */ }
   const body = { fields: hsFields(data), context: { pageUri: location.href, pageName: document.title, ...(hutk ? { hutk } : {}) } };
   const send = (to, what) => fetch(to, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(what), signal });
@@ -1407,6 +1460,8 @@ async function postHubspot(url, data, signal) {
   catch (e) { if (signal && signal.aborted) throw e; r = await send('/api/lead', { form: data.form, ...body }); }   // HubSpot blocked by the browser: go through our own address (functions/api/lead.js)
   if (r.ok) return { ok: true };
   let j = null; try { j = await r.json(); } catch (e) { /* not json */ }
+  // HubSpot does not know the "how did you hear" field or choice yet: send the message again without it, so a lead is never lost over it (the answer is also in the message).
+  if (r.status === 400 && !again && data.heard && !(j && /EMAIL/i.test(JSON.stringify(j.errors || [])))) return postHubspot(url, { ...data, noHeard: true }, signal, true);
   if (r.status === 400 && j && /EMAIL/i.test(JSON.stringify(j.errors || []))) return { ok: false, error: 'email' };
   if (r.status === 429 || r.status >= 500) throw new Error('http ' + r.status);   // busy or down: try once more
   return { ok: false, error: 'hubspot' };   // any other refusal: say it did not send, keep what they typed, no second try
@@ -1623,10 +1678,17 @@ function setMenu(open) {
   m.inert = !open;
   mb.setAttribute('aria-expanded', String(open));
   $('.sr', mb).textContent = open ? 'Close menu' : 'Menu';
-  document.documentElement.style.overflow = open ? 'hidden' : '';
+  // Hiding the page's scroll bar would make the page a few pixels wider, enough to tip a mid-size window into the
+  // wide layout with the menu gone and the page still dimmed. Padding keeps the width exactly as it was.
+  const root = document.documentElement;
+  const bar = open ? window.innerWidth - root.clientWidth : 0;
+  root.style.overflow = open ? 'hidden' : '';
+  root.style.paddingRight = bar > 0 ? bar + 'px' : '';
   if (open) setTimeout(() => { const a = $('a', m); if (a) a.focus({ preventScroll: true }); }, 80);
 }
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#site.menu-open')) { setMenu(false); $('#site .menu-btn').focus(); } });
+/* Window made wider (or a tablet turned) with the phone menu open: the full menu bar takes over, so close the panel. */
+window.addEventListener('resize', () => { const mb = $('#site.menu-open .menu-btn'); if (mb && getComputedStyle(mb).display === 'none') setMenu(false); });
 /* Desktop dropdowns: Escape closes the open one (focus goes back to its arrow); it reopens when you point at it or tab to it again. */
 document.addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;

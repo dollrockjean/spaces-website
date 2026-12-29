@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { JSDOM, VirtualConsole } from 'jsdom';
-import { ROOT, page, csp, hubspotTag, redirectLines } from './lib.mjs';
+import { ROOT, page, csp, configMeta, redirectLines } from './lib.mjs';
 
 let failed = 0, passed = 0;
 const scriptErrors = [];   // errors the site's own scripts raise during the visits below (jsdom's 'Not implemented' notes aside)
@@ -18,8 +18,8 @@ function quietButWatching() {
   return vc;
 }
 
-function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1234', consent = null, team = false, urlPath = '/' } = {}) {
-  const cfg = { form: '', ga4: ga, clarity: cl, hosts: ['spacesdesignerhomes.com', 'www.spacesdesignerhomes.com'] };
+function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1234', consent = null, team = false, urlPath = '/', hub = '', scroll = true, cookies = [] } = {}) {
+  const cfg = { form: '', ga4: ga, clarity: cl, ...(hub ? { hub } : {}), hosts: ['spacesdesignerhomes.com', 'www.spacesdesignerhomes.com'] };
   const html = page({ base: '/', site: `https://${host}/`, index: true }).replace(/<meta name="sdh-config"[^>]*>/, `<meta name="sdh-config" content="${JSON.stringify(cfg).replace(/"/g, '&quot;')}">`);
   const dom = new JSDOM(html, { url: `https://${host}${urlPath}${team ? '' : '?team=off'}`, runScripts: 'outside-only', pretendToBeVisual: true, virtualConsole: quietButWatching() });
   const w = dom.window;
@@ -28,9 +28,14 @@ function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1
   w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} });
   if (consent) w.localStorage.setItem('sdh-consent', consent);
   if (team) w.localStorage.setItem('spaces-team', '1');
+  cookies.forEach(c => { w.document.cookie = c; });
   w.eval(code + '\n;window.__t = { App, FONTS };');   // site.js keeps App in a const, so hand it out for the font test
+  const scrollTo = y => { Object.defineProperty(w, 'scrollY', { value: y, configurable: true }); w.dispatchEvent(new w.Event('scroll')); };
+  if (scroll) scrollTo(2000);   // past the top video, where the notice may show
   const loaded = () => [...w.document.head.querySelectorAll('script[src]')].map(s => s.src).filter(s => /googletagmanager|clarity/.test(s));
-  return { w, loaded, notice: () => w.document.querySelector('.consent'), events: () => (w.dataLayer || []).map(a => [...a]) };
+  const hubJs = () => [...w.document.querySelectorAll('script[src]')].filter(s => /hs-scripts/.test(s.src)).length;
+  const hubSaid = () => (w._hsp || []).filter(a => a[0] === 'setHubSpotConsent').map(a => Object.values(a[1]).every(v => v === true) ? 'yes' : Object.values(a[1]).every(v => v === false) ? 'no' : 'mixed').join(',');
+  return { w, loaded, scrollTo, hubJs, hubSaid, notice: () => w.document.querySelector('.consent'), events: () => (w.dataLayer || []).map(a => [...a]) };
 }
 
 { const v = visit(); ok(!!v.notice() && v.loaded().length === 0, 'live site, first visit: notice shows and NOTHING has loaded yet');
@@ -60,12 +65,30 @@ function visit({ host = 'spacesdesignerhomes.com', ga = 'G-TEST123', cl = 'abcd1
   const scriptSrc = c => (c.match(/(?:^|;\s*)script-src ([^;]*)/) || [])[1];
   ok([csp({}), csp({ ga4Id: 'G-1', clarityId: 'c1' })].every(c => scriptSrc(c) && !/'unsafe-(inline|eval)'/.test(scriptSrc(c))), 'scripts still cannot be inline', scriptSrc(csp({ ga4Id: 'G-1' }))); }
 
-{ // HubSpot (Tim, Dec 2026): every visitor on the real domain, never on the preview or localhost
+{ // HubSpot (Tim, Dec 2026): every visitor on the real domain, never on the preview or localhost, and no cookies before Accept
   const live = { origin: "https://spacesdesignerhomes.com", analyticsHosts: ["spacesdesignerhomes.com", "www.spacesdesignerhomes.com"], hubspotId: "245324294", hubspotHost: "js-na2.hs-scripts.com" };
-  ok(hubspotTag(live).includes('src="https://js-na2.hs-scripts.com/245324294.js"'), "real domain: HubSpot tracking code is on the page");
+  const src = 'https://js-na2.hs-scripts.com/245324294.js', has = c => configMeta(c).includes(src);
+  ok(has(live), "real domain: the page knows the HubSpot address");
+  ok(!/<script[^>]*hs-scripts/.test(page({ base: '/', site: 'https://spacesdesignerhomes.com/', index: true, ...live })), "HubSpot is never loaded straight from the page, only after the no-cookies answer is set");
   ok(/script-src [^;]*https:\/\/\*\.hs-scripts\.com/.test(csp(live)) && /connect-src [^;]*https:\/\/\*\.hubspot\.com/.test(csp(live)), "real domain: page rules let HubSpot load and report");
-  ok(hubspotTag({ ...live, origin: "https://dollrockjean.github.io" }) === "" && !/hs-scripts/.test(csp({ ...live, origin: "https://dollrockjean.github.io" })), "preview: no HubSpot");
-  ok(hubspotTag({ ...live, hubspotId: "" }) === "" && !/hubspot/.test(csp({})), "no HubSpot id: nothing loads"); }
+  ok(!has({ ...live, origin: "https://dollrockjean.github.io" }) && !/hs-scripts/.test(csp({ ...live, origin: "https://dollrockjean.github.io" })), "preview: no HubSpot");
+  ok(!has({ ...live, hubspotId: "" }) && !/hubspot/.test(csp({})), "no HubSpot id: nothing loads");
+  const only = { ga: '', cl: '', hub: src };
+  { const v = visit({ ...only, scroll: false, cookies: ['hubspotutk=old', '__hstc=old', 'mine=keep'] });
+    ok(v.hubJs() === 1 && v.hubSaid() === 'no' && v.w.disableHubSpotCookieBanner === true, 'HubSpot, first visit: counts the visit, told no cookies, its own notice off', v.hubSaid());
+    ok(!/hubspotutk|__hstc/.test(v.w.document.cookie) && /mine=keep/.test(v.w.document.cookie), 'HubSpot cookies from before are cleared until the visitor answers, others left alone', v.w.document.cookie);
+    ok(!v.notice(), 'nothing shows over the first screen');
+    v.scrollTo(2000); ok(!!v.notice() && /HubSpot cookies/.test(v.notice().textContent) && !/Google|Clarity/.test(v.notice().textContent), 'past the top video the small bar shows, naming only what is used');
+    v.scrollTo(0); ok(!v.notice() && !v.w.document.documentElement.classList.contains('asking'), 'back at the top it steps aside');
+    v.scrollTo(2000); v.notice().querySelector('[data-consent="yes"]').click(); v.scrollTo(2100);
+    ok(v.hubSaid() === 'no,yes' && !v.notice(), 'Accept: HubSpot is told yes, the bar is gone', v.hubSaid()); }
+  { const v = visit(only); v.notice().querySelector('[data-consent="no"]').click(); v.scrollTo(2100); ok(v.hubSaid() === 'no,no' && !v.notice(), 'No thanks: HubSpot stays at no, no nagging', v.hubSaid()); }
+  { const v = visit({ ...only, consent: 'yes', cookies: ['hubspotutk=kept'] }); ok(v.hubSaid() === 'yes' && !v.notice() && /hubspotutk=kept/.test(v.w.document.cookie), 'returning visitor who said Accept: yes from the start, cookies kept', v.hubSaid()); }
+  { const v = visit({ ...only, consent: 'no' }); ok(v.hubSaid() === 'no' && !v.notice(), 'returning visitor who said No: no from the start, no bar', v.hubSaid()); }
+  { const v = visit({ ...only, consent: 'no' }); const b = v.w.document.querySelector('[data-cookie-choices]'); ok(!!b, 'Cookie choices is in the footer'); b.click(); v.scrollTo(0); ok(!!v.notice(), 'Cookie choices opens the bar and it stays until answered'); }
+  { const v = visit({ ...only, host: 'localhost' }); ok(v.hubJs() === 0 && !v.notice(), 'localhost: no HubSpot, no bar'); }
+  { const v = visit({ ...only, team: true }); ok(v.hubSaid() === 'no' && !v.notice(), 'team editor browser: no cookies, no bar', v.hubSaid()); }
+}
 
 { // QR short links: 302 to the tagged home page, with and without the slash, then a /go/ catch-all
   const lines = redirectLines(JSON.parse(fs.readFileSync(path.join(ROOT, "tools/redirects.json"), "utf8")));

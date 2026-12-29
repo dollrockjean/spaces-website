@@ -7,7 +7,7 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 - Phone: 616-682-7119
 - Email: info@spacesdesignerhomes.com
 - Design Studio: 3624 29th St SE, #A, Grand Rapids, Michigan 49512
-- Award: 2026 BBB Torch Award for Ethics winner, BBB of Michigan, Category II: 4–15 Employees
+- Award: 2026 BBB Torch Award for Ethics Winner, BBB of Michigan, Category II: 4–15 Employees
 - Ratings: 5.0 stars on Houzz, 4.4 stars on Google
 - Service area: Grand Rapids, East Grand Rapids, Ada, Caledonia, Lowell, Holland, Saugatuck, Douglas, Fennville, Lake Allegan, South Haven, Grand Haven, Spring Lake, Norton Shores, Muskegon, Pentwater, Ludington, Manistee. Counties: Kent County, Ottawa County, Allegan County, Muskegon County, Newaygo County, Oceana County, Mason County, Lake County and Manistee County.
 - Every page below is a clean Markdown copy of the page on the site. The same pages as normal web pages: https://dollrockjean.github.io/spaces-website/
@@ -16,16 +16,17 @@ Spaces Designer Homes designs and builds fully custom homes, additions and remod
 ## Main pages
 
 - [Design-Build](https://dollrockjean.github.io/spaces-website/design-build/index.md): Spaces Designer Homes is a design-build company in Grand Rapids, MI. One team designs, prices and builds your custom home, addition or remodel.
+- [Home Design](https://dollrockjean.github.io/spaces-website/home-design/index.md): Home designers in Grand Rapids who also build. Homes, additions and remodels drawn in-house in 3D, with interior design and finishes included.
 - [Custom Homes](https://dollrockjean.github.io/spaces-website/custom-homes/index.md): Custom design-build homes in Grand Rapids and the West Michigan lakeshore. One team designs, prices and builds. About $750K for 3,000 sq ft, plus your lot.
 - [Custom Lake Homes](https://dollrockjean.github.io/spaces-website/lake-homes/index.md): Custom lake homes in West Michigan, designed and built by one team: a lot walk before you buy, a design around your view, permits and the build to the keys.
-- [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Sunrooms, primary suites, kitchens, baths and pool houses designed to match your home, built by one design-build team in Grand Rapids and West Michigan.
-- [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Design-build remodeling in Grand Rapids: kitchens, baths, basements and whole homes, with our in-house Design Consultant and clear numbers before we start.
-- [Design Studio](https://dollrockjean.github.io/spaces-website/studio/index.md): Home design and selections at the Spaces Design Studio in Grand Rapids: 2D and 3D models, real samples, and cabinets, counters, floors, tile and lighting.
+- [Home Additions](https://dollrockjean.github.io/spaces-website/additions/index.md): Home addition designers and builders in Grand Rapids. Sunrooms, primary suites, kitchens, baths and pool houses, designed to match your home by one team.
+- [Remodeling](https://dollrockjean.github.io/spaces-website/remodeling/index.md): Renovation and remodeling designers in Grand Rapids who also build. Kitchens, baths, basements and whole homes, seen in 3D first, with clear numbers.
+- [Design Studio](https://dollrockjean.github.io/spaces-website/studio/index.md): Choose every finish in one place at the Spaces Design Studio in Grand Rapids: real samples of cabinets, counters, floors, tile, lighting and hardware.
 - [Our Projects](https://dollrockjean.github.io/spaces-website/projects/index.md): See real Spaces homes in Fennville, Holland, Lowell, Lake Allegan, South Haven, Spring Lake and Muskegon. Open one to walk through it room by room.
 - [Where We Build](https://dollrockjean.github.io/spaces-website/areas/index.md): Towns where Spaces Designer Homes builds custom homes, additions and remodels, from Grand Rapids to the lakeshore, with real Spaces homes in each one.
 - [Our Story](https://dollrockjean.github.io/spaces-website/about/index.md): Spaces Designer Homes built its name by staying flexible through years that closed other builders’ doors. Read how one team designs and builds your home.
 - [Meet Your Team](https://dollrockjean.github.io/spaces-website/team/index.md): Meet the Spaces Designer Homes team. One team stays with you from the first conversation to the keys, and long after. No rotating cast, no phone tree.
-- [Awards](https://dollrockjean.github.io/spaces-website/awards/index.md): 2026 BBB Torch Award for Ethics winner, BBB of Michigan, Category II: 4–15 Employees. Spaces Designer Homes is rated 5.0 on Houzz and 4.4 on Google.
+- [Awards](https://dollrockjean.github.io/spaces-website/awards/index.md): 2026 BBB Torch Award for Ethics Winner, BBB of Michigan, Category II: 4–15 Employees. Spaces Designer Homes is rated 5.0 on Houzz and 4.4 on Google.
 - [FAQ](https://dollrockjean.github.io/spaces-website/faq/index.md): Straight answers on custom home cost, build time, pricing and process in West Michigan from Spaces Designer Homes. If yours is not here, ask us.
 - [Blog](https://dollrockjean.github.io/spaces-website/blog/index.md): Plain answers about building, remodeling and living well in West Michigan, from the Spaces Designer Homes team. Video posts are on the way.
 - [Contact Us](https://dollrockjean.github.io/spaces-website/contact/index.md): Tell us about your project and we will reach out to set up a time to talk. Call 616-682-7119 or visit the Design Studio at 3624 29th St SE, Grand Rapids.
@@ -67,6 +68,10 @@ About 8 to 10 homes a year across West Michigan, plus additions and remodels. Sp
 ### Are you insured and accredited?
 
 Yes. Spaces is a licensed builder (license #2102218546), fully insured, a BBB Accredited member and a member of the Home Builders Association. We were named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees).
+
+### Has Spaces Designer Homes won any awards?
+
+Yes. Spaces Designer Homes has been named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees). An independent panel of business, nonprofit and community leaders judges each entry against organizations of similar size on four things: character, culture, customers and community.
 
 ### How long do permits take?
 
@@ -130,16 +135,18 @@ About 6 to 8 months from groundbreaking to move-in for a fully custom home, plus
 
 ## Blog
 
+- [Home designer, architect or interior designer: which one do you need?](https://dollrockjean.github.io/spaces-website/blog/home-designer-architect-interior-designer/index.md): What a home designer, an architect and an interior designer each do, which one your project needs, and what to ask before you hire in Grand Rapids.
 - [Why custom home budgets shift, and how to keep yours steady](https://dollrockjean.github.io/spaces-website/blog/budgets-shift/index.md): Why custom home budgets change and how to keep yours steady: design and finishes move the price most, and we price every choice before we order.
 - [What is design build, and how does it work in Grand Rapids and West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/index.md): Design-build in Grand Rapids: one team designs and builds your home under one agreement, with your budget guiding the plan from the first sketch.
 - [How to tell if a lot is buildable in West Michigan](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/index.md): How to tell if a West Michigan lot is buildable: survey, slope, wetlands, city water or a well, septic costs and the tests to get before you close.
 - [Planning a custom home in West Michigan: budget, land, design and the build](https://dollrockjean.github.io/spaces-website/blog/planning-guide/index.md): What a custom home in West Michigan costs, how to pick a lot, how design and selections work and how long the build takes, answered by the Spaces team.
-- [What does a custom home really cost in West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/index.md): A nicely appointed 3,000 sq ft custom home in West Michigan runs around $750,000 all-in, plus your lot. See the three things that move the price most.
+- [What does a custom home really cost in West Michigan?](https://dollrockjean.github.io/spaces-website/blog/what-does-it-cost/index.md): A nicely appointed 3,000 sq ft custom home in West Michigan runs around $750,000 all-in, plus your lot. See what that covers and what moves the price.
 - [What is behind the walls matters most](https://dollrockjean.github.io/spaces-website/blog/behind-the-walls/index.md): Why framing, waterproofing and mechanicals get the same care as the kitchen. The hidden work in a home is where builders cut corners and problems start.
-- [Our five steps, from first idea to keys](https://dollrockjean.github.io/spaces-website/blog/five-steps/index.md): Every Spaces home follows five steps: Vision, Plan & Budget, Guided Selections, Construction and Keyholder, guided by one team from idea to keys.
+- [How long does it take to build a custom home? Our five steps](https://dollrockjean.github.io/spaces-website/blog/five-steps/index.md): About 6 to 8 months from groundbreaking to move-in in West Michigan, plus time up front for design. See the five steps every Spaces home follows.
 
 ## Where we build
 
+- [Ada](https://dollrockjean.github.io/spaces-website/areas/ada/index.md): Custom homes, additions and remodels in Ada, MI, designed and built by one Spaces team. Walk through our Thornapple River home and see what a build costs.
 - [Holland](https://dollrockjean.github.io/spaces-website/areas/holland/index.md): Custom homes, additions and remodels in Holland, MI, designed and built by one Spaces team. See the Holland Cottage room by room and what a build costs.
 - [Saugatuck, Douglas and Fennville](https://dollrockjean.github.io/spaces-website/areas/saugatuck-douglas-fennville/index.md): Custom homes, additions and remodels in Saugatuck, Douglas and Fennville by Spaces Designer Homes. See our Fennville home room by room.
 - [Spring Lake and Grand Haven](https://dollrockjean.github.io/spaces-website/areas/spring-lake-grand-haven/index.md): Custom homes, additions and remodels in Spring Lake and Grand Haven by Spaces Designer Homes. Walk through our Spring Lake home and watch its drone video.

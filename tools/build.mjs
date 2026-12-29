@@ -140,7 +140,8 @@ const lmFile = path.join(ROOT, 'tools/lastmod.json');
 const lmOld = fs.existsSync(lmFile) ? JSON.parse(fs.readFileSync(lmFile, 'utf8')) : {};
 const lmNew = {};
 const fingerprint = html => {
-  let t = html.replace(/\?v=[0-9a-f]{8}/g, '').split(SITE).join('@SITE@');
+  // The HubSpot setting and the footer cookie button are on the live build only and are not page words.
+  let t = html.replace(/&quot;hub&quot;:&quot;[^&]*&quot;,/g, '').replace(/<button class="linklike" type="button" data-cookie-choices[^>]*>[^<]*<\/button>/g, '').replace(/\?v=[0-9a-f]{8}/g, '').split(SITE).join('@SITE@');
   if (cfg.base !== '/') t = t.split(cfg.base).join('/');
   return crypto.createHash('sha1').update(t.replace(/<meta http-equiv="Content-Security-Policy"[^>]*>\n?/g, '').replace(/<!-- Start of HubSpot Embed Code -->[\s\S]*?<!-- End of HubSpot Embed Code -->\n?/g, '').replace(/<meta name="robots"[^>]*>\n?/g, '')).digest('hex').slice(0, 12);
 };
@@ -171,7 +172,7 @@ write('robots.txt', cfg.index
 /* A plain-text map of the site for AI tools (llmstxt.org). Built only from the site's own words. */
 const line = r => `- [${pages[r].name}](${SITE}${r ? r + '/' : ''}index.md): ${pages[r].desc}`;
 const group = pre => list.filter(r => !r.room && r.path.startsWith(pre + '/')).map(r => line(r.path)).join('\n');
-const MAIN = ['design-build', 'custom-homes', 'lake-homes', 'additions', 'remodeling', 'studio', 'projects', 'areas', 'about', 'team', 'awards', 'faq', 'blog', 'contact'];
+const MAIN = ['design-build', 'home-design', 'custom-homes', 'lake-homes', 'additions', 'remodeling', 'studio', 'projects', 'areas', 'about', 'team', 'awards', 'faq', 'blog', 'contact'];
 write('llms.txt', `# ${C.biz.name}
 
 > ${C.footer.blurb}

@@ -40,6 +40,10 @@ About 8 to 10 homes a year across West Michigan, plus additions and remodels. Sp
 
 Yes. Spaces is a licensed builder (license #2102218546), fully insured, a BBB Accredited member and a member of the Home Builders Association. We were named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees).
 
+**Has Spaces Designer Homes won any awards?**
+
+Yes. Spaces Designer Homes has been named a 2026 BBB Torch Award for Ethics winner by BBB of Michigan (Category II: 4–15 Employees). An independent panel of business, nonprofit and community leaders judges each entry against organizations of similar size on four things: character, culture, customers and community.
+
 **How long do permits take?**
 
 A typical permit takes about 30 days. Lakefront, dune and wetland lots can take longer and cost more, because they involve protected areas.
@@ -84,7 +88,7 @@ Yes, and we encourage it. We ask that visits be scheduled with our construction 
 
 Our Keyholder Program: seasonal check-ins, a one-year walkthrough we schedule for you, and a direct line to the people who built your home for as long as you own it.
 
-[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home design and the Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
+[Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
 ## Tell us about *your home*
 

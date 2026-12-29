@@ -1,7 +1,7 @@
 TIM'S CLAUDE: HOW YOU PUBLISH THE SPACES WEBSITE (written 2026-12-09)
 
 Copy this whole file into your Claude chat as your first message, or just say:
-"Read CLAUDE.md and TIM-CLAUDE-SETUP.txt in the spaces-website folder, then help me with the website."
+"Read CLAUDE.md and tools/tim/TIM-CLAUDE-SETUP.txt in the spaces-website folder, then help me with the website."
 
 WHAT YOU CAN DO
 You and Rocco have the same say. You can change the site and publish it yourself.

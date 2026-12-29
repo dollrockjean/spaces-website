@@ -6,19 +6,23 @@ You've pictured this home for years. We'll help you build it, from the first ske
 
 [Start your home](https://dollrockjean.github.io/spaces-website/contact/)[See our homes](https://dollrockjean.github.io/spaces-website/projects/)
 
+![BBB Torch Awards for Ethics Winner logo](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)
+
+## 2026 BBB Torch Award for Ethics Winner
+
+BBB of Michigan, Category II: 4–15 Employees
+
+- 5.0stars on Houzz
+- 4.4stars on Google
+- BBBBetter Business Bureau Accredited Member
+- HBAHome Builders Association member
+
 ## Why families choose Spaces Designer Homes
 
 - One team, start to finish The people who design your home are the people who build it.
 - Real numbers first Your price reflects decisions you made, not assumptions someone buried.
 - Built on referrals Spaces since 2018, led by a builder working in West Michigan since 2010. We grow mostly by word of mouth.
 - Keyholder care Seasonal check-ins and a direct line for as long as you own your home.
-
-[![BBB Torch Awards for Ethics Winner logo](https://dollrockjean.github.io/spaces-website/assets/img/awards/bbb-torch-winner.png)**2026 BBB Torch Award for Ethics winner**BBB of Michigan, Category II: 4–15 Employees](https://dollrockjean.github.io/spaces-website/awards/)
-
-- 5.0stars on Houzz
-- 4.4stars on Google
-- BBBBetter Business Bureau Accredited Member
-- HBAHome Builders Association member
 
 ![Kitchen island with gold pendants and beams in Modern Farmhouse, Lake Allegan, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/p-farm-kitchen.jpg)
 
@@ -28,7 +32,9 @@ Modern Farmhouse kitchen, built by Spaces
 
 You bring the vision: the saved photos, the someday list, the way your family really uses a kitchen. We bring one team that listens first, puts real numbers on every choice, and stays with you long after move-in. You don't need to be a building expert. You just need to be well informed—and we make sure you always are.
 
-[Custom homes in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Read our story](https://dollrockjean.github.io/spaces-website/about/)[Meet the team](https://dollrockjean.github.io/spaces-website/team/)
+We are home designers and custom home builders in Grand Rapids, Michigan. The team that draws your home is the team that builds it.
+
+[Home designers in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[Custom homes in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Read our story](https://dollrockjean.github.io/spaces-website/about/)[Meet the team](https://dollrockjean.github.io/spaces-website/team/)
 
 ## What are *you* envisioning?
 
@@ -100,7 +106,7 @@ Our Grand Rapids Design Studio is where your home stops being an idea. Sit down 
 
 Straight answers about building in West Michigan, written by the people who build here.
 
-[![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)December 29, 2026 · Cost & budgetWhy custom home budgets shift, and how to keep yours steadyWhy custom home budgets change, which decisions move the price most, and how to keep yours steady from first conversation to final price.](https://dollrockjean.github.io/spaces-website/blog/budgets-shift/)[![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg)December 22, 2026 · Building processWhat is design build, and how does it work in Grand Rapids and West Michigan?What design-build means, how it differs from drawing plans first and getting bids, how pricing works during design and who you work with at each step.](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/)[![Lake Michigan dunes at Grand Mere State Park, Stevensville, Michigan](https://dollrockjean.github.io/spaces-website/assets/img/lake-michigan-dunes-grand-mere.jpg)December 15, 2026 · Land & lotsHow to tell if a lot is buildable in West MichiganWhat we check before you buy a lot: the survey, slope, wetlands, utilities, well and septic, and the tests to get before you close.](https://dollrockjean.github.io/spaces-website/blog/buildable-lots/)
+[![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)December 24, 2026 · PlanningHome designer, architect or interior designer: which one do you need?What each one does, when Michigan asks for an architect, and what to ask before you hire a home designer in Grand Rapids.](https://dollrockjean.github.io/spaces-website/blog/home-designer-architect-interior-designer/)[![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)December 29, 2026 · Cost & budgetWhy custom home budgets shift, and how to keep yours steadyWhy custom home budgets change, which decisions move the price most, and how to keep yours steady from first conversation to final price.](https://dollrockjean.github.io/spaces-website/blog/budgets-shift/)[![Two-story home with white siding and covered porch in Spring Lake, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/springlake-front.jpg)December 22, 2026 · Building processWhat is design build, and how does it work in Grand Rapids and West Michigan?What design-build means, how it differs from drawing plans first and getting bids, how pricing works during design and who you work with at each step.](https://dollrockjean.github.io/spaces-website/blog/what-is-design-build/)
 
 ## Tell us about *your home*
 

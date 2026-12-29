@@ -134,7 +134,7 @@ for (const r of list) {
     const house = (data.PROJECTS.find(h => h.id === r.path.split('/')[1]) || {}).name;
     const h1 = d.querySelector('h1');
     if (!house) fail(id, 'room page for a house that is not in PROJECTS');
-    else if (!h1 || !h1.textContent.includes(house)) fail(id, `h1 does not contain the house name "${house}": ${h1 ? norm(h1.textContent) : 'no h1'}`);
+    else if (!h1 || !norm(h1.textContent).includes(house)) fail(id, `h1 does not contain the house name "${house}": ${h1 ? norm(h1.textContent) : 'no h1'}`);
     const hi = [...d.querySelectorAll('img[fetchpriority="high"]')];
     if (hi.length !== 1) fail(id, `${hi.length} images with fetchpriority="high" (want exactly 1)`);
     else if (hi[0].getAttribute('loading') === 'lazy') fail(id, 'the fetchpriority="high" image is also loading="lazy"');
@@ -336,6 +336,20 @@ for (const f of ['llms.txt', 'llms-full.txt']) {
     ['custom-homes', 'faq', 'awards', 'team', 'blog'].forEach(p => { if (!t.includes(`${SITE}${p}/index.md`)) fail(f, `does not list the markdown copy of ${p}`); });
   }
   notes.push(`${f}: ${urls.length} addresses, ${(t.length / 1024).toFixed(0)} KB`);
+}
+
+// The search and phone icon. Google and phones cut it to a circle, so every size must be square or it shows squashed.
+{
+  const png = f => { const b = fs.readFileSync(path.join(ROOT, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+  for (const [f, n] of [['assets/icon/spaces-icon-96.png', 96], ['assets/icon/spaces-icon-192.png', 192], ['apple-touch-icon.png', 180]]) {
+    if (!exists(f)) { fail('icon', `${f} is missing`); continue; }
+    const [w, h] = png(f);
+    if (w !== n || h !== n) fail('icon', `${f} is ${w} by ${h}, not ${n} by ${n}`);
+  }
+  if (!exists('favicon.ico')) fail('icon', 'favicon.ico is missing');
+  const box = (read('assets/icon/spaces-icon.svg').match(/viewBox="[^ ]+ [^ ]+ ([^ ]+) ([^"]+)"/) || []);
+  if (!box[1] || box[1] !== box[2]) fail('icon', 'assets/icon/spaces-icon.svg is not square');
+  if (!/<link rel="icon" href="[^"]*favicon\.ico"/.test(read('index.html'))) fail('icon', 'the home page does not name favicon.ico');
 }
 
 // robots.txt

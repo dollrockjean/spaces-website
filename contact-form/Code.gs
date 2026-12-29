@@ -14,7 +14,7 @@
 const SHEET = 'Messages';
 const HEADERS = ['Received', 'Form', 'Name', 'Email', 'Phone', 'Location', 'Project type', 'Message', 'Heard about us', 'Came from', 'First page', 'Pages viewed', 'Status'];
 const KINDS = ['A new custom home', 'An addition', 'A remodel', 'Not sure yet'];   // must match KIND_CHOICES in js/site.js
-const HEARD = ['A friend, family or past client', 'Google search', 'Facebook or Instagram', 'Houzz', 'Drove by a Spaces project', 'Builder or trade referral', 'Other'];   // must match HEARD_CHOICES in js/site.js
+const HEARD = ['Friend or Family Referral', 'Homeowner Referral', 'Google Search', 'Social Media', 'Houzz', 'Drive-By / Signage', 'Builder Referral', 'Trade Partner Referral', 'Other'];   // must match HEARD_CHOICES in js/site.js
 const LIMITS = { perHour: 30, perEmailMinutes: 2 };
 
 // No reading allowed: a visit to the address only says it is working.
