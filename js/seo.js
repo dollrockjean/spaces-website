@@ -54,6 +54,7 @@ const SDH_SEO = (() => {
   const POSTS = {
     'home-designer-architect-interior-designer': { t: 'Home Designer, Architect or Interior Designer?',
       d: 'What a home designer, an architect and an interior designer each do, which one your project needs, and what to ask before you hire in Grand Rapids.' },
+    'budgets-shift': { t: 'Why Custom Home Budgets Shift' + SUF, d: 'Why custom home budgets change and how to keep yours steady: design and finishes move the price most, and we price every choice before we order.' },
     'what-is-design-build': { t: 'What Is Design Build in Grand Rapids?' + SUF, d: 'Design-build in Grand Rapids: one team designs and builds your home under one agreement, with your budget guiding the plan from the first sketch.' },
     'buildable-lots': { t: 'Buildable Lots in West Michigan' + SUF,
       d: 'How to tell if a West Michigan lot is buildable: survey, slope, wetlands, city water or a well, septic costs and the tests to get before you close.' },

@@ -32,7 +32,7 @@ Yes. We'll price your plans and go from there, and if you want our advice on the
 
 ## Keep reading
 
-[How long does it take to build a custom home? Our five steps](https://dollrockjean.github.io/spaces-website/blog/five-steps/)[Home designer, architect or interior designer: which one do you need?](https://dollrockjean.github.io/spaces-website/blog/home-designer-architect-interior-designer/)
+[How long does it take to build a custom home? Our five steps](https://dollrockjean.github.io/spaces-website/blog/five-steps/)[Why custom home budgets shift, and how to keep yours steady](https://dollrockjean.github.io/spaces-website/blog/budgets-shift/)
 
 [Design-build in Grand Rapids](https://dollrockjean.github.io/spaces-website/design-build/)[Custom home builder in Grand Rapids](https://dollrockjean.github.io/spaces-website/custom-homes/)[Custom lake homes in West Michigan](https://dollrockjean.github.io/spaces-website/lake-homes/)[Home additions](https://dollrockjean.github.io/spaces-website/additions/)[Home remodeling](https://dollrockjean.github.io/spaces-website/remodeling/)[Home designer in Grand Rapids](https://dollrockjean.github.io/spaces-website/home-design/)[The Design Studio](https://dollrockjean.github.io/spaces-website/studio/)
 
