@@ -408,7 +408,7 @@ const DEFAULT_CONTENT = {
       { key: 'additions', label: 'Additions', text: 'More room, without moving', photo: 'pool-house', route: 'additions' },
       { key: 'remodel', label: 'Remodeling', text: 'Kitchens, baths and whole homes', photo: 'remodel-kitchen', route: 'remodeling' },
       { key: 'projects', label: 'Our Projects', text: 'Search every home we have shared', photo: 'fennville-dining', route: 'projects' },
-      { key: 'studio', label: 'Design Studio', text: 'Pick every finish in one place', photo: 'fennville-bath', route: 'studio' },
+      { key: 'studio', label: 'Design Studio', text: 'Pick every finish in one place', photo: 'studio-samples', route: 'studio' },
       { key: 'team', label: 'Meet the Team', text: 'The people who will build with you', photo: 'farm-entry', route: 'team' },
     ],
   },
