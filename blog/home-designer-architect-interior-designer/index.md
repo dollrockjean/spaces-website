@@ -6,7 +6,7 @@ December 24, 2026
 
 # Home designer, *architect or interior designer: which one do you need?*
 
-![Design selections at the Spaces Designer Homes Design Studio, Grand Rapids](https://dollrockjean.github.io/spaces-website/assets/img/marbel.jpg)
+![Great room with sectional sofa and loft above in South Haven Living, South Haven, built by Spaces Designer Homes](https://dollrockjean.github.io/spaces-website/assets/img/south-haven-living-great-room.jpg)
 
 If you search for a home designer in Grand Rapids, you will find people who do very different jobs. Some plan the house. Some choose what goes inside it. Here is how to tell them apart, so you call the right one first. The short answer. If walls, rooms or rooflines are going to change, start with a home designer or an architect. If the layout stays and you want new furniture, colors and finishes, start with an interior designer. If you want one team to plan it and build it, start with a design-build company.
 
