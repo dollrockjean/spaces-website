@@ -767,6 +767,9 @@ em.hl-caps { text-transform: uppercase; letter-spacing: .03em; }
    old file name assets/img/awards/bbb-torch-badge.jpg (the winner logo, kept there so it never breaks). These keep it small. */
 .award-card > .award-img { width: 120px; height: 120px; }
 .award-badge > .award-img { width: var(--seal); height: var(--seal); }
+
+/* A phone number stays on one line: (616) 682-7119 never breaks after the area code. */
+a[href^="tel:"] { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) {
   .award-seal::before { animation: none; --orb: 300deg; }
   .award-seal::after { animation: none; opacity: .8; }
