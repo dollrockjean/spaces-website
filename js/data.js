@@ -325,7 +325,7 @@ const DEFAULT_SETTINGS = {
 
 const DEFAULT_CONTENT = {
   biz: {
-    name: 'Spaces Designer Homes', phone: '616-682-7119', email: 'info@spacesdesignerhomes.com',
+    name: 'Spaces Designer Homes', phone: '(616) 682-7119', email: 'info@spacesdesignerhomes.com',
     street: '3624 29th St SE, #A', city: 'Grand Rapids, Michigan 49512',
     facebook: 'https://www.facebook.com/SpacesDesignerHomes', instagram: 'https://instagram.com/spacesdesignerhomes',
     /* YouTube channel, created Dec 17 2026. Linked in the footer and listed in the business data (sameAs). */
@@ -614,7 +614,7 @@ const DEFAULT_CONTENT = {
         { q: 'What is the difference between a home designer and an interior designer?', a: 'A home designer plans the house itself: the layout, the rooflines and how it sits on the lot. An interior designer works on the finishes and furnishings inside. At Spaces, our team draws the home, and our in-house Design Consultant guides you through the finishes.' },
         { q: 'Can I bring my own interior designer?', a: 'Yes. Each project includes our in-house Design Consultant, and we’ll gladly work with the Interior Designer of your choice, as well.' },
         { q: 'Do I need an architect?', a: 'Our in-house team draws your home. If you need an architect’s stamped drawings, we arrange that for you, too.' },
-        { q: 'Where do I meet with a designer?', a: 'At the Spaces Design Studio, 3624 29th St SE, #A, in Grand Rapids. Call 616-682-7119 to set up a visit.' },
+        { q: 'Where do I meet with a designer?', a: 'At the Spaces Design Studio, 3624 29th St SE, #A, in Grand Rapids. Call (616) 682-7119 to set up a visit.' },
       ],
       galleryTitle: 'Designed by Spaces Designer Homes', galleryNote: 'Rooms and exteriors our team drew and built.',
       gallery: ['farm-living', 'fennville-island', 'lowell-kitchen', 'lowell-front', 'thornapple-sunroom', 'southhaven-loft'],
